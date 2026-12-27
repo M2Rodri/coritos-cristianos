@@ -26,6 +26,14 @@ class BusquedaTest {
     }
 
     @Test
+    fun `por anio`() {
+        val album = cancionero.listas.first { it.id == "sucre-2026" }.canciones
+        for (texto in listOf("2013", "año 2013")) {
+            assertEquals(texto, album.filter { it.grupo == "2013" }, Consulta(texto).buscarEn(album).canciones)
+        }
+    }
+
+    @Test
     fun `por letra, solo lo que empieza asi`() {
         assertEquals(listOf("Génesis 1:1", "Gálatas 2:20"), titulos("g").take(2))
         assertTrue(titulos("sal").first().startsWith("Salmos 1:"))

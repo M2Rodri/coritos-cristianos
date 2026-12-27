@@ -2,25 +2,32 @@ package com.m2rodri.coritos
 
 import androidx.activity.compose.BackHandler
 import androidx.annotation.DrawableRes
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.isImeVisible
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
@@ -57,10 +64,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.heading
@@ -77,6 +88,7 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.first
 
@@ -123,7 +135,7 @@ fun PantallaLista(
     encabezado: @Composable () -> Unit,
     alElegir: (Cancion) -> Unit,
 ) {
-    Marco(coleccion.nombre, alVolver) { margen ->
+    Marco(coleccion.nombre, alVolver = alVolver) { margen ->
         Column(Modifier.padding(margen).consumeWindowInsets(margen)) {
             ListaCanciones(coleccion, favoritos, SIN_CORITOS, marcada, encabezado = encabezado, alElegir = alElegir)
         }
@@ -133,6 +145,7 @@ fun PantallaLista(
 const val SIN_CORITOS = "Todavía no hay coritos en esta sección. Cuando se agreguen, aparecerán aquí solos."
 
 /** El buscador y, debajo, las canciones de [coleccion]. */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun ListaCanciones(
     coleccion: Coleccion,
@@ -151,7 +164,20 @@ fun ListaCanciones(
         return
     }
     var consulta by rememberSaveable { mutableStateOf("") }
-    BackHandler(enabled = consulta.isNotEmpty()) { consulta = "" }
+    var enBuscador by remember { mutableStateOf(false) }
+    val focos = LocalFocusManager.current
+    // Con "atrás" primero se deja el buscador y se vuelve a la lista entera; recién después se sale de ella.
+    BackHandler(enabled = consulta.isNotEmpty() || enBuscador) {
+        consulta = ""
+        focos.clearFocus()
+    }
+    val hayTeclado = WindowInsets.isImeVisible
+    var habiaTeclado by remember { mutableStateOf(false) }
+    LaunchedEffect(hayTeclado) {
+        // El "atrás" que baja el teclado no llega a la app: se nota porque el teclado se fue.
+        if (habiaTeclado && !hayTeclado) focos.clearFocus()
+        habiaTeclado = hayTeclado
+    }
     var tecladoAbierto by rememberSaveable { mutableStateOf(false) }
     var marcadaVista by rememberSaveable { mutableStateOf(marcada) }
     var enfocar by rememberSaveable { mutableStateOf(paraBuscar) }
@@ -172,7 +198,7 @@ fun ListaCanciones(
             horizontalArrangement = Arrangement.spacedBy(10.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Buscador(consulta, Modifier.weight(1f).focusRequester(foco)) { consulta = it }
+            Buscador(consulta, Modifier.weight(1f).focusRequester(foco).onFocusChanged { enBuscador = it.isFocused }) { consulta = it }
             if (coleccion.numerada) {
                 FilledIconButton({ tecladoAbierto = true }, Modifier.size(56.dp)) {
                     Icon(painterResource(R.drawable.ic_teclado), "Ir a un número")
@@ -188,21 +214,32 @@ fun ListaCanciones(
                 // Al recorrer los resultados, el teclado deja libre la pantalla.
                 LaunchedEffect(lista.isScrollInProgress) { if (lista.isScrollInProgress) teclado?.hide() }
                 // Al volver de una letra después de pasar a otras, la lista muestra la última.
+                val grupos = remember(visibles, buscando) { if (buscando) listOf(visibles) else porGrupo(visibles) }
                 LaunchedEffect(marcada) {
                     if (marcada == marcadaVista) return@LaunchedEffect
                     marcadaVista = marcada
                     val posicion = visibles.indexOfFirst { it.id == marcada }
-                    val aLaVista = snapshotFlow { lista.layoutInfo.visibleItemsInfo }.first { it.isNotEmpty() }
-                    // Se suma 1 por el encabezado.
-                    if (posicion >= 0 && aLaVista.none { it.key == marcada }) lista.scrollToItem(posicion + 1)
+                    if (posicion < 0) return@LaunchedEffect
+                    val vista = snapshotFlow { lista.layoutInfo }.first { it.visibleItemsInfo.isNotEmpty() }
+                    val alto = vista.viewportEndOffset
+                    val seVe = vista.visibleItemsInfo.any {
+                        it.key == marcada && it.offset > alto / 8 && it.offset + it.size <= alto
+                    }
+                    // Antes van el encabezado y los títulos de los grupos. Queda con algunas canciones arriba y abajo.
+                    val titulos = if (buscando) 0 else visibles.take(posicion + 1).map { it.grupo }.tramos()
+                    if (!seVe) lista.scrollToItem(1 + titulos + posicion, -alto / 3)
                 }
                 LazyColumn(Modifier.fillMaxSize(), lista) {
                     item { if (hallazgo.parecidas) TituloGrupo("Quizás buscabas") else if (!buscando) encabezado() }
-                    itemsIndexed(visibles, key = { _, cancion -> cancion.id }) { i, cancion ->
-                        if (!buscando && cancion.grupo != null && cancion.grupo != visibles.getOrNull(i - 1)?.grupo) {
-                            TituloGrupo(cancion.grupo)
+                    grupos.forEach { canciones ->
+                        val grupo = canciones.first().grupo
+                        // Se queda arriba mientras se recorren sus canciones.
+                        if (!buscando && grupo != null) {
+                            stickyHeader(key = "grupo " + canciones.first().id) { TituloGrupo(nombreGrupo(grupo)) }
                         }
-                        Fila(cancion, buscado, cancion.id in favoritos, cancion.id == marcada) { alElegir(cancion) }
+                        items(canciones, key = { it.id }) { cancion ->
+                            Fila(cancion, buscado, cancion.id in favoritos, cancion.id == marcada) { alElegir(cancion) }
+                        }
                     }
                 }
             }
@@ -216,6 +253,22 @@ fun ListaCanciones(
         }
     }
 }
+
+/** Cuánto se ve el aviso de que se pasó a otro año. */
+private const val AVISO_GRUPO_MS = 2_500L
+
+/** Las canciones separadas cada vez que cambia el grupo. */
+private fun porGrupo(canciones: List<Cancion>): List<List<Cancion>> {
+    val grupos = mutableListOf<MutableList<Cancion>>()
+    for (cancion in canciones) {
+        if (grupos.isEmpty() || grupos.last().first().grupo != cancion.grupo) grupos += mutableListOf<Cancion>()
+        grupos.last() += cancion
+    }
+    return grupos
+}
+
+/** Cuántos títulos de grupo hay entre estas canciones: uno cada vez que cambia, si tiene. */
+private fun List<String?>.tramos() = filterIndexed { i, grupo -> grupo != null && grupo != getOrNull(i - 1) }.size
 
 @Composable
 private fun TituloGrupo(grupo: String) {
@@ -264,7 +317,17 @@ private fun resaltado(texto: String, buscado: Consulta): AnnotatedString {
 
 @Composable
 private fun Fila(cancion: Cancion, buscado: Consulta, esFavorita: Boolean, esMarcada: Boolean, alTocar: () -> Unit) {
-    Row(Modifier.clickable(onClick = alTocar), verticalAlignment = Alignment.CenterVertically) {
+    val color = MaterialTheme.colorScheme.primary
+    Row(
+        Modifier
+            .clickable(onClick = alTocar)
+            .then(
+                if (!esMarcada) Modifier else Modifier.background(color.copy(alpha = 0.14f)).drawBehind {
+                    drawRect(color, size = Size(6.dp.toPx(), size.height))
+                },
+            ),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
         Text(
             cancion.numero?.toString() ?: "♪",
             Modifier.width(64.dp),
@@ -289,16 +352,20 @@ private fun Fila(cancion: Cancion, buscado: Consulta, esFavorita: Boolean, esMar
                     )
                     // Los resultados van por cercanía, sin los títulos de cada grupo.
                     if (cancion.grupo != null && buscado.terminos.isNotEmpty()) {
-                        Text(cancion.grupo, color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 13.sp)
+                        Text(nombreGrupo(cancion.grupo), color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 13.sp)
                     }
-                }
-                if (esMarcada) {
-                    Icon(
-                        painterResource(R.drawable.ic_marcador),
-                        "Te quedaste aquí",
-                        Modifier.padding(start = 8.dp).size(20.dp),
-                        tint = MaterialTheme.colorScheme.primary,
-                    )
+                    if (esMarcada) {
+                        Row(Modifier.padding(top = 2.dp), verticalAlignment = Alignment.CenterVertically) {
+                            Icon(painterResource(R.drawable.ic_marcador), null, Modifier.size(16.dp), tint = color)
+                            Text(
+                                "Estás aquí",
+                                Modifier.padding(start = 4.dp),
+                                color = color,
+                                fontSize = 14.sp,
+                                fontWeight = FontWeight.Bold,
+                            )
+                        }
+                    }
                 }
                 if (esFavorita) {
                     Icon(
@@ -400,11 +467,27 @@ fun PantallaCancion(
         if (paginas.getOrNull(pagina.currentPage)?.id != cancion.id) pagina.scrollToPage(posicion.coerceAtLeast(0))
     }
     LaunchedEffect(pagina) {
-        snapshotFlow { pagina.settledPage }.drop(1).collect { paginas.getOrNull(it)?.let(alDeslizar) }
+        snapshotFlow { pagina.currentPage }.drop(1).collect { paginas.getOrNull(it)?.let(alDeslizar) }
+    }
+
+    // Avisa un momento cuando se pasa a otro año.
+    var grupoAnterior by remember { mutableStateOf(cancion.grupo) }
+    var grupoNuevo by remember { mutableStateOf("") }
+    var avisarGrupo by remember { mutableStateOf(false) }
+    LaunchedEffect(cancion.grupo) {
+        val cambio = cancion.grupo != null && grupoAnterior != null && cancion.grupo != grupoAnterior
+        grupoAnterior = cancion.grupo
+        avisarGrupo = cambio
+        if (cambio) {
+            grupoNuevo = nombreGrupo(cancion.grupo.orEmpty())
+            delay(AVISO_GRUPO_MS)
+            avisarGrupo = false
+        }
     }
 
     Marco(
         titulo = cancion.tituloCompleto,
+        subtitulo = cancion.grupo?.let(::nombreGrupo),
         alVolver = alVolver,
         acciones = {
             if (coleccion.numerada) {
@@ -446,6 +529,23 @@ fun PantallaCancion(
                         )
                         Letra(visible.letra, 18.sp * (tamano / 100f), Modifier.padding(20.dp))
                     }
+                }
+            }
+        }
+        Box(Modifier.padding(margen).fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
+            AnimatedVisibility(avisarGrupo, enter = fadeIn(), exit = fadeOut()) {
+                Surface(
+                    shape = CircleShape,
+                    color = MaterialTheme.colorScheme.primary,
+                    shadowElevation = 4.dp,
+                    modifier = Modifier.padding(12.dp),
+                ) {
+                    Text(
+                        grupoNuevo,
+                        Modifier.padding(horizontal = 20.dp, vertical = 10.dp),
+                        fontSize = 17.sp,
+                        fontWeight = FontWeight.Bold,
+                    )
                 }
             }
         }
@@ -562,6 +662,7 @@ fun BotonTamano(texto: String, activo: Boolean, alTocar: () -> Unit) {
 @Composable
 fun Marco(
     titulo: String,
+    subtitulo: String? = null,
     alVolver: (() -> Unit)? = null,
     acciones: @Composable () -> Unit = {},
     barraInferior: @Composable () -> Unit = {},
@@ -571,7 +672,24 @@ fun Marco(
         topBar = {
             TopAppBar(
                 title = {
-                    Text(titulo, maxLines = 2, overflow = TextOverflow.Ellipsis, fontSize = 20.sp, lineHeight = 24.sp)
+                    Column {
+                        Text(
+                            titulo,
+                            maxLines = if (subtitulo == null) 2 else 1,
+                            overflow = TextOverflow.Ellipsis,
+                            fontSize = 20.sp,
+                            lineHeight = 24.sp,
+                        )
+                        if (subtitulo != null) {
+                            Text(
+                                subtitulo,
+                                color = MaterialTheme.colorScheme.primary,
+                                fontSize = 15.sp,
+                                fontWeight = FontWeight.Bold,
+                                lineHeight = 18.sp,
+                            )
+                        }
+                    }
                 },
                 navigationIcon = { alVolver?.let { Boton(R.drawable.ic_atras, "Volver", alTocar = it) } },
                 actions = { acciones() },

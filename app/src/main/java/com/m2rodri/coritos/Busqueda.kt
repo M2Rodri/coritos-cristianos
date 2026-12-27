@@ -104,7 +104,7 @@ class Consulta(texto: String) {
     private companion object {
         val ORDINAL = Regex("\\b([1-3])(ra|er|ro|da|do|a|o)\\b")
         val LETRA_Y_NUMERO = Regex("(?<=\\p{L})(?=\\d)|(?<=\\d)(?=\\p{L})")
-        val ANTES_DEL_NUMERO = Regex("^(n|no|nro|num|numero|corito|coro) (?=\\d+$)")
+        val ANTES_DEL_NUMERO = Regex("^(n|no|nro|num|numero|corito|coro|ano) (?=\\d+$)")
     }
 }
 

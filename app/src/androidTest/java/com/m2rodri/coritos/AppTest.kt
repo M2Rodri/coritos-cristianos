@@ -1,18 +1,22 @@
 package com.m2rodri.coritos
 
+import android.accessibilityservice.AccessibilityService
 import android.content.Context
 import android.graphics.Bitmap
 import android.os.SystemClock
 import android.view.InputDevice
 import android.view.MotionEvent
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsFocused
+import androidx.compose.ui.test.assertIsNotFocused
 import androidx.compose.ui.test.assertIsSelected
-import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isSelectable
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
@@ -129,11 +133,11 @@ class AppTest {
         pestana("Recopilación")
         captura("6-recopilacion")
         tocar("Cantando y alabando al Señor")
-        pantalla.onNodeWithText("2011").assertIsDisplayed()
+        pantalla.onNodeWithText("Año 2011").assertIsDisplayed()
         pantalla.onNodeWithText("ANHELO TRABAJAR POR EL SEÑOR").assertIsDisplayed()
         captura("6b-album-por-anio")
         pantalla.onNode(hasSetTextAction()).performTextInput("salvawanna")
-        pantalla.onNodeWithText("2013").assertIsDisplayed()
+        pantalla.onNodeWithText("Año 2013").assertIsDisplayed()
         tocar("KUSIKUNI (Contento Estoy)")
         captura("6c-letra-del-album")
         boton("Volver").performClick()
@@ -189,7 +193,7 @@ class AppTest {
         repeat(30) { boton("Siguiente").performClick() }
         pantalla.onNodeWithText("31 de 276").assertIsDisplayed()
         boton("Volver").performClick()
-        pantalla.waitUntilAtLeastOneExists(hasContentDescription("Te quedaste aquí"), 5_000)
+        pantalla.waitUntilAtLeastOneExists(hasText("Estás aquí"), 5_000)
         captura("15-lista-con-marcador")
 
         // Mal escrito también se encuentra.
@@ -229,7 +233,7 @@ class AppTest {
         tocar("ANHELO TRABAJAR POR EL SEÑOR")
         pantalla.onNodeWithText("1 de 79").assertIsDisplayed()
         atras()
-        pantalla.onNodeWithText("2011").assertIsDisplayed()
+        pantalla.onNodeWithText("Año 2011").assertIsDisplayed()
         atras()
         pantalla.onNode(hasText("Recopilación") and isSelectable()).assertIsSelected()
         pestana("Favoritos")
@@ -241,6 +245,51 @@ class AppTest {
         pantalla.onNodeWithText("Génesis 1:1").assertDoesNotExist()
         atras()
         pantalla.onNodeWithText("Génesis 1:1").assertIsDisplayed()
+    }
+
+    @Test
+    fun alCambiarDeAnioAvisaYAlVolverMarca() {
+        abrir()
+        pestana("Recopilación")
+        tocar("Cantando y alabando al Señor")
+        tocar("DESDE EL PRONTO AMANECER")
+        pantalla.onNodeWithText("Año 2011").assertIsDisplayed()
+        pantalla.onRoot().performTouchInput { swipeLeft() }
+        pantalla.onNodeWithText("7 de 79").assertIsDisplayed()
+        // En el título y en el aviso, que se va solo.
+        pantalla.onAllNodesWithText("Año 2012").assertCountEquals(2)
+        captura("18-aviso-de-anio")
+        pantalla.waitUntil(6_000) { pantalla.onAllNodesWithText("Año 2012").fetchSemanticsNodes().size == 1 }
+
+        repeat(20) { boton("Siguiente").performClick() }
+        pantalla.onNodeWithText("27 de 79").assertIsDisplayed()
+        atras()
+        pantalla.waitUntilAtLeastOneExists(hasText("Estás aquí"), 5_000)
+        pantalla.onNodeWithText("Estás aquí").assertIsDisplayed()
+        captura("19-lista-por-anio-con-marcador")
+    }
+
+    @Test
+    fun alCerrarElBuscadorSinEscribirSigueEnLaLista() {
+        abrir()
+        pestana("Recopilación")
+        tocar("Cantando y alabando al Señor")
+        pantalla.onNode(hasSetTextAction()).performClick()
+        pantalla.onNode(hasSetTextAction()).assertIsFocused()
+        Thread.sleep(2_000) // Lo que tarda en subir el teclado.
+        atrasDeAndroid()
+        pantalla.onNode(hasSetTextAction()).assertIsNotFocused()
+        pantalla.onNodeWithText("Año 2011").assertIsDisplayed()
+        captura("20-lista-sin-buscador")
+        atrasDeAndroid()
+        pantalla.onNode(hasText("Recopilación") and isSelectable()).assertIsSelected()
+    }
+
+    /** El "atrás" de verdad, que primero baja el teclado. */
+    private fun atrasDeAndroid() {
+        instrumentacion.uiAutomation.performGlobalAction(AccessibilityService.GLOBAL_ACTION_BACK)
+        Thread.sleep(1_500)
+        pantalla.waitForIdle()
     }
 
     @Test

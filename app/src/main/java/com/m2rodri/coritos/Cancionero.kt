@@ -29,6 +29,9 @@ data class Cancion(
     val indice: IndiceCancion by lazy { IndiceCancion(this) }
 }
 
+/** El nombre de un [grupo] para mostrar: si es un año, lo dice. */
+fun nombreGrupo(grupo: String) = if (grupo.length == 4 && grupo.all(Char::isDigit)) "Año $grupo" else grupo
+
 /** Una lista de canciones, o una sección con álbumes si [albumes] no es `null`. */
 data class Coleccion(
     val id: String,
