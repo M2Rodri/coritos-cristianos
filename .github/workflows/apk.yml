@@ -68,9 +68,10 @@ jobs:
           profile: pixel_5
           disable-animations: true
           script: |
+            adb shell settings put global hide_error_dialogs 1
             ./gradlew connectedDebugAndroidTest
-            python3 scripts/probar_actualizacion.py
             bash scripts/probar_definitivo.sh
+            python3 scripts/probar_actualizacion.py
       - name: Mostrar qué falló
         if: failure()
         run: grep -rhA 15 "<failure" app/build/outputs/androidTest-results || true

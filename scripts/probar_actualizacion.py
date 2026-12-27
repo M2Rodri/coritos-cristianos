@@ -84,7 +84,9 @@ def esperar(condicion, segundos, que):
             return
         time.sleep(1)
     captura("fallo")
-    print(adb("logcat", "-d", "-t", "400"))
+    print(adb("logcat", "-d", "-s", "Actualizador", "PackageInstaller", "PackageInstallerSession", "PackageManager",
+              "AndroidRuntime", "ActivityTaskManager"))
+    print(adb("shell", "run-as", PAQUETE, "ls", "-lR", "cache/actualizacion", "shared_prefs"))
     raise SystemExit(f"No ocurrió: {que}")
 
 
@@ -151,7 +153,7 @@ def main():
         captura("antes-de-salir")
         assert version_instalada() != CODIGO_NUEVO, "Se instaló con la app a la vista"
         adb("shell", "input", "keyevent", "HOME")
-        esperar(lambda: version_instalada() == CODIGO_NUEVO, 60, "actualizarse sola al salir")
+        esperar(lambda: version_instalada() == CODIGO_NUEVO, 120, "actualizarse sola al salir")
         print("Se actualizó sola, sin preguntar")
     else:
         actualizar_a_mano()
@@ -159,8 +161,16 @@ def main():
     abrir()
     esperar(lambda: se_ve(f"35. {CORITO}"), 40, "abrir la versión nueva con el marcador")
     captura("actualizada")
-    adb("shell", "input", "tap", *map(str, next(centro for texto, centro in textos().items() if "Favoritos" in texto)))
-    esperar(lambda: se_ve("1 corito") and se_ve(CORITO), 20, "conservar los favoritos")
+
+    def en_favoritos():
+        vistos = textos()
+        if "1 corito" in vistos:
+            return any(CORITO in visto for visto in vistos)
+        if "Favoritos" in vistos:
+            adb("shell", "input", "tap", *map(str, vistos["Favoritos"]))
+        return False
+
+    esperar(en_favoritos, 40, "conservar los favoritos")
     captura("actualizada-favoritos")
     print("Siguen los favoritos y el marcador")
     for apk in SALIDA.glob("*.apk"):

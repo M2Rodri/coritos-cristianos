@@ -7,6 +7,7 @@ import android.content.Intent
 import android.content.pm.PackageInstaller
 import android.content.pm.PackageInstaller.SessionParams
 import android.os.Build
+import android.util.Log
 import android.widget.Toast
 import java.io.File
 import java.io.IOException
@@ -101,6 +102,7 @@ class RespuestaInstalador : BroadcastReceiver() {
         val estado = intent.getIntExtra(PackageInstaller.EXTRA_STATUS, PackageInstaller.STATUS_FAILURE)
         if (estado == PackageInstaller.STATUS_SUCCESS) return
         val callada = intent.getBooleanExtra(Actualizador.CALLADA, false)
+        Log.i("Actualizador", "estado $estado: ${intent.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE)}")
 
         if (estado == PackageInstaller.STATUS_PENDING_USER_ACTION && !callada) {
             @Suppress("DEPRECATION") // La forma nueva falla en Android 13.
