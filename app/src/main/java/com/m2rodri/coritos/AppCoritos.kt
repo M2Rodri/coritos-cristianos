@@ -4,13 +4,19 @@ import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -19,6 +25,7 @@ import androidx.compose.material3.pulltorefresh.PullToRefreshDefaults
 import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -30,17 +37,21 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 
-private const val INICIO = "inicio"
-private const val ACERCA = "acerca"
+private const val AJUSTES = "ajustes"
+private const val PESTANA = "pestana/"
 private const val LISTA = "lista/"
 private const val CANCION = "cancion/"
 private const val FAVORITOS = "favoritos"
 
+/** Al pasar a la canción siguiente la pantalla es la misma: solo cambia el id. */
+private fun claveEstado(pantalla: String) = if (pantalla.startsWith(CANCION)) CANCION else pantalla
+
 @Composable
 fun AppCoritos(modelo: CoritosViewModel) {
     val cancionero = modelo.cancionero
-    // Pantallas abiertas, de la primera a la actual: "inicio", "lista/<origen>", "cancion/<origen>/<id>"...
-    var pila by rememberSaveable { mutableStateOf(listOf(INICIO)) }
+    // Pantallas abiertas, de la primera a la actual: "pestana/<id>", "lista/<origen>", "cancion/<origen>/<id>"...
+    // Vacía es la primera pestaña, que es donde se abre la app.
+    var pila by rememberSaveable { mutableStateOf(emptyList<String>()) }
     val estados = rememberSaveableStateHolder()
 
     fun abrir(pantalla: String) {
@@ -51,48 +62,77 @@ fun AppCoritos(modelo: CoritosViewModel) {
         val cerrada = pila.last()
         pila = pila.dropLast(1)
         // Así, al entrar de nuevo, la lista empieza desde arriba.
-        estados.removeState(cerrada)
+        estados.removeState(claveEstado(cerrada))
     }
 
-    BackHandler(enabled = pila.size > 1) { volver() }
+    BackHandler(enabled = pila.isNotEmpty()) { volver() }
 
     Surface {
         if (cancionero == null) return@Surface
         Refrescable(modelo) {
             val favoritas = Coleccion(FAVORITOS, "Favoritos", cancionero.canciones.filter { it.id in modelo.favoritos })
+            val pestanas = cancionero.colecciones.map {
+                if (it.albumes != null) {
+                    Pestana(it, R.drawable.ic_album, R.drawable.ic_album_lleno)
+                } else {
+                    Pestana(it, R.drawable.ic_libro, R.drawable.ic_libro_lleno)
+                }
+            } + Pestana(favoritas, R.drawable.ic_favorito_borde, R.drawable.ic_favorito)
+
             fun coleccion(origen: String) =
                 if (origen == FAVORITOS) favoritas else cancionero.listas.firstOrNull { it.id == origen }
 
-            val pantalla = pila.last()
-            // Al pasar a la canción siguiente la pantalla es la misma: solo cambia el id.
-            val clave = if (pantalla.startsWith(CANCION)) CANCION else pantalla
-            estados.SaveableStateProvider(clave) {
+            fun abrirCancion(origen: Coleccion, cancion: Cancion) = abrir("$CANCION${origen.id}/${cancion.id}")
+
+            val marcada = modelo.marcador?.substringAfter('/')?.let { id -> cancionero.canciones.find { it.id == id } }
+
+            /** El acceso para volver a la canción en la que se quedó. */
+            @Composable
+            fun Marcador() {
+                if (marcada == null) return
+                val suLista = cancionero.listaDe(marcada)
+                TarjetaMarcador(marcada, suLista.nombre.takeIf { suLista != pestanas.first().coleccion && pila.isEmpty() }) {
+                    val origen = coleccion(modelo.marcador.orEmpty().substringBefore('/'))
+                    abrirCancion(origen?.takeIf { marcada in it.canciones } ?: suLista, marcada)
+                }
+            }
+
+            // Las pantallas que se abren desde una sección siguen siendo parte de ella.
+            val seccion = pila.lastOrNull { it.startsWith(PESTANA) }?.removePrefix(PESTANA)
+            val actual = pestanas.find { it.coleccion.id == seccion } ?: pestanas.first()
+            val menu: @Composable () -> Unit = {
+                MenuInferior(pestanas, actual) { elegida ->
+                    // Con "atrás" se vuelve siempre a la primera, y desde ahí se sale.
+                    pila = if (elegida == pestanas.first()) emptyList() else listOf(PESTANA + elegida.coleccion.id)
+                }
+            }
+
+            val pantalla = pila.lastOrNull() ?: (PESTANA + pestanas.first().coleccion.id)
+            estados.SaveableStateProvider(claveEstado(pantalla)) {
                 when {
-                    pantalla == ACERCA -> PantallaAcerca(cancionero, ::volver)
+                    pantalla == AJUSTES -> PantallaAjustes(modelo, cancionero, ::volver, menu)
 
                     pantalla.startsWith(LISTA) -> {
                         val origen = pantalla.removePrefix(LISTA)
                         val lista = coleccion(origen) ?: Coleccion(origen, "")
-                        if (lista.albumes != null) {
-                            PantallaAlbumes(lista, ::volver) { abrir(LISTA + it.id) }
-                        } else PantallaLista(
+                        PantallaLista(
                             coleccion = lista,
-                            avisoVacio = if (origen == FAVORITOS) {
-                                "Toca el corazón de un corito para guardarlo aquí."
-                            } else {
-                                "Todavía no hay coritos en esta sección. Cuando se agreguen, aparecerán aquí solos."
-                            },
+                            favoritos = modelo.favoritos,
+                            marcada = marcada?.id,
                             alVolver = ::volver,
-                            alElegir = { abrir("$CANCION$origen/${it.id}") },
-                        )
+                            menu = menu,
+                            encabezado = { if (marcada in lista.canciones) Marcador() },
+                        ) { abrirCancion(lista, it) }
                     }
 
                     pantalla.startsWith(CANCION) -> {
                         val (origen, id) = pantalla.removePrefix(CANCION).split('/', limit = 2)
                         val cancion = cancionero.canciones.firstOrNull { it.id == id }
                         if (cancion == null) {
-                            PantallaLista(Coleccion("", ""), "Este corito ya no está.", ::volver) {}
+                            // Se quitó mientras se la veía.
+                            LaunchedEffect(Unit) { volver() }
                         } else {
+                            LaunchedEffect(origen, id) { modelo.marcar(origen, id) }
                             PantallaCancion(
                                 cancion = cancion,
                                 coleccion = coleccion(origen) ?: favoritas,
@@ -106,19 +146,47 @@ fun AppCoritos(modelo: CoritosViewModel) {
                         }
                     }
 
-                    else -> PantallaInicio(
-                        colecciones = cancionero.colecciones + favoritas,
-                        alElegir = { abrir(LISTA + it.id) },
-                        alAbrirAcerca = { abrir(ACERCA) },
-                    )
+                    else -> {
+                        PantallaPrincipal(
+                            actual = actual,
+                            menu = menu,
+                            alAbrirAjustes = { abrir(AJUSTES) },
+                            aviso = { TarjetaVersion(modelo) },
+                        ) {
+                            val lista = actual.coleccion
+                            // Desde el inicio se busca en todo, también en los álbumes.
+                            val esInicio = actual == pestanas.first()
+                            if (lista.albumes != null) {
+                                ListaAlbumes(lista.albumes) { abrir(LISTA + it.id) }
+                            } else {
+                                ListaCanciones(
+                                    coleccion = lista,
+                                    favoritos = modelo.favoritos,
+                                    avisoVacio = if (lista == favoritas) {
+                                        "Toca el corazón de un corito para guardarlo aquí."
+                                    } else {
+                                        SIN_CORITOS
+                                    },
+                                    marcada = marcada?.id,
+                                    buscarEn = if (esInicio) cancionero.todas else lista.canciones,
+                                    encabezado = { if (esInicio) Marcador() },
+                                ) { abrirCancion(if (esInicio) cancionero.listaDe(it) else lista, it) }
+                            }
+                        }
+                    }
                 }
             }
         }
     }
 
-    // El aviso espera a que se salga de la letra, para no taparla mientras se canta.
-    if (modelo.novedades.isNotEmpty() && !pila.last().startsWith(CANCION)) {
-        AvisoNovedades(modelo.novedades, modelo::novedadesVistas)
+    // Los avisos esperan a que se salga de la letra, para no taparla mientras se canta.
+    if (pila.lastOrNull()?.startsWith(CANCION) != true) {
+        val app = modelo.appPorConfirmar
+        if (modelo.novedades.isNotEmpty()) {
+            AvisoNovedades(modelo.novedades, modelo::novedadesVistas)
+        } else if (app != null) {
+            AvisoApp(app, alActualizar = modelo::confirmarApp, alPosponer = modelo::posponerApp)
+        }
     }
 }
 
@@ -147,6 +215,50 @@ private fun Refrescable(modelo: CoritosViewModel, contenido: @Composable BoxScop
             )
         },
         content = contenido,
+    )
+}
+
+/** Muestra cómo va la descarga de la versión nueva o, si ya está, el botón para instalarla. */
+@Composable
+fun TarjetaVersion(modelo: CoritosViewModel) {
+    val estado by modelo.versionNueva.collectAsState()
+    val version = estado ?: return
+    Surface(
+        shape = RoundedCornerShape(16.dp),
+        color = MaterialTheme.colorScheme.secondaryContainer,
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
+    ) {
+        when (version) {
+            is EstadoVersion.Bajando -> Column(Modifier.padding(16.dp)) {
+                Text("Bajando la versión ${version.version.nombre}: ${version.porcentaje} %")
+                LinearProgressIndicator({ version.porcentaje / 100f }, Modifier.fillMaxWidth().padding(top = 8.dp))
+            }
+
+            is EstadoVersion.Lista -> Row(
+                Modifier.padding(start = 16.dp, end = 8.dp, top = 8.dp, bottom = 8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text("La versión ${version.version.nombre} está lista", Modifier.weight(1f))
+                Button(modelo::confirmarApp) { Text("Instalar") }
+            }
+        }
+    }
+}
+
+@Composable
+private fun AvisoApp(app: VersionApp, alActualizar: () -> Unit, alPosponer: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = alPosponer,
+        confirmButton = { TextButton(alActualizar) { Text("Instalar") } },
+        dismissButton = { TextButton(alPosponer) { Text("Después") } },
+        title = { Text("Hay una versión nueva de la app") },
+        text = {
+            Text(
+                "Ya está descargada la versión ${app.nombre}. Toca Instalar y luego acepta lo que pregunte Android. " +
+                    "Tus favoritos no se pierden." +
+                    if (Actualizador.puedeSola) "\n\nLas próximas versiones se instalarán solas." else "",
+            )
+        },
     )
 }
 

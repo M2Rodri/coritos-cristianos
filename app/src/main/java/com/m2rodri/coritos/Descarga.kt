@@ -1,0 +1,172 @@
+package com.m2rodri.coritos
+
+import android.Manifest
+import android.annotation.SuppressLint
+import android.app.PendingIntent
+import android.app.job.JobInfo
+import android.app.job.JobParameters
+import android.app.job.JobScheduler
+import android.app.job.JobService
+import android.content.ComponentName
+import android.content.Context
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.os.Build
+import android.os.PersistableBundle
+import androidx.core.app.NotificationChannelCompat
+import androidx.core.app.NotificationCompat
+import androidx.core.app.NotificationManagerCompat
+import androidx.core.content.ContextCompat
+import java.io.IOException
+import java.util.concurrent.TimeUnit
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.launch
+
+/** Cómo va la versión nueva de la app. */
+sealed interface EstadoVersion {
+    val version: VersionApp
+
+    data class Bajando(override val version: VersionApp, val porcentaje: Int) : EstadoVersion
+
+    /** Ya está en el celular: solo falta instalarla. */
+    data class Lista(override val version: VersionApp) : EstadoVersion
+}
+
+/** Lo comparten la pantalla y el trabajo en segundo plano. */
+object Descarga {
+    /** `null` si no hay ninguna versión nueva. */
+    val estado = MutableStateFlow<EstadoVersion?>(null)
+
+    @Volatile
+    var appALaVista = false
+
+    /** Baja [version] aunque se salga de la app. Si se corta internet, Android la sigue cuando vuelve. */
+    fun empezar(contexto: Context, version: VersionApp) {
+        if (estado.value?.version == version) return
+        estado.value = EstadoVersion.Bajando(version, 0)
+        val datos = PersistableBundle().apply {
+            putInt("codigo", version.codigo)
+            putString("nombre", version.nombre)
+            putString("url", version.url)
+            putString("sha256", version.sha256)
+        }
+        val trabajo = trabajo(contexto, TrabajoActualizar.BAJAR).setExtras(datos)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) trabajo.setExpedited(true)
+        contexto.getSystemService(JobScheduler::class.java).schedule(trabajo.build())
+    }
+
+    /** Con la app cerrada, mira de vez en cuando si se publicó una versión nueva. */
+    @SuppressLint("MissingPermission") // RECEIVE_BOOT_COMPLETED está en el manifiesto.
+    fun vigilar(contexto: Context) {
+        val agenda = contexto.getSystemService(JobScheduler::class.java)
+        if (agenda.getPendingJob(TrabajoActualizar.VIGILAR) != null) return
+        val trabajo = trabajo(contexto, TrabajoActualizar.VIGILAR)
+        agenda.schedule(trabajo.setPeriodic(TimeUnit.HOURS.toMillis(12)).setPersisted(true).build())
+    }
+
+    private fun trabajo(contexto: Context, id: Int) =
+        JobInfo.Builder(id, ComponentName(contexto, TrabajoActualizar::class.java))
+            .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY)
+}
+
+class TrabajoActualizar : JobService() {
+    private val ambito = CoroutineScope(Dispatchers.IO)
+    private val tareas = mutableMapOf<Int, Job>()
+
+    override fun onStartJob(parametros: JobParameters): Boolean {
+        tareas[parametros.jobId] = ambito.launch {
+            val repetir = try {
+                if (parametros.jobId == BAJAR) bajar(parametros.extras) else vigilar()
+                false
+            } catch (_: IOException) {
+                true
+            }
+            jobFinished(parametros, repetir)
+        }
+        return true
+    }
+
+    override fun onStopJob(parametros: JobParameters): Boolean {
+        tareas.remove(parametros.jobId)?.cancel()
+        return true
+    }
+
+    private fun vigilar() {
+        val repositorio = Repositorio(filesDir, fuente) {
+            assets.open("coritos.json").use { it.readBytes().decodeToString() }
+        }
+        // Los coritos nuevos no se guardan aquí, para que la app los anuncie cuando se abra.
+        val version = repositorio.publicado()?.app ?: return
+        if (version.codigo > BuildConfig.VERSION_CODE) Descarga.empezar(this, version)
+    }
+
+    private fun bajar(datos: PersistableBundle) {
+        val version = VersionApp(
+            datos.getInt("codigo"),
+            datos.getString("nombre").orEmpty(),
+            datos.getString("url").orEmpty(),
+            datos.getString("sha256").orEmpty(),
+        )
+        val actualizador = Actualizador(this)
+        val tarea = tareas[BAJAR]
+        val apk = bajarApk(version, actualizador.carpeta) { porcentaje ->
+            tarea?.ensureActive()
+            val nuevo = EstadoVersion.Bajando(version, porcentaje)
+            if (Descarga.estado.value != nuevo) {
+                Descarga.estado.value = nuevo
+                if (!Descarga.appALaVista) avisar("Bajando la versión ${version.nombre}", porcentaje)
+            }
+        }
+        Descarga.estado.value = EstadoVersion.Lista(version)
+        when {
+            Descarga.appALaVista -> NotificationManagerCompat.from(this).cancel(AVISO)
+            actualizador.necesitaPermiso(version) -> avisar("La versión ${version.nombre} está lista. Toca para instalar")
+            else -> {
+                NotificationManagerCompat.from(this).cancel(AVISO)
+                actualizador.instalar(apk, version, callada = true)
+            }
+        }
+    }
+
+    /** Muestra una notificación; con [porcentaje], la de la descarga. */
+    @SuppressLint("MissingPermission")
+    private fun avisar(texto: String, porcentaje: Int? = null) {
+        val avisos = NotificationManagerCompat.from(this)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) !=
+            PackageManager.PERMISSION_GRANTED
+        ) {
+            return
+        }
+        avisos.createNotificationChannel(
+            NotificationChannelCompat.Builder(CANAL, NotificationManagerCompat.IMPORTANCE_DEFAULT)
+                .setName("Versiones nuevas de la app").build(),
+        )
+        val abrir = Intent(this, MainActivity::class.java)
+            .setFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+            .putExtra(MainActivity.INSTALAR, porcentaje == null)
+        val alTocar = PendingIntent.getActivity(
+            this, 0, abrir, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+        )
+        val aviso = NotificationCompat.Builder(this, CANAL)
+            .setSmallIcon(R.drawable.ic_libro)
+            .setContentTitle(getString(R.string.app_name))
+            .setContentText(if (porcentaje == null) texto else "$texto: $porcentaje %")
+            .setContentIntent(alTocar)
+            .setAutoCancel(true)
+            .setSilent(porcentaje != null)
+        if (porcentaje != null) aviso.setProgress(100, porcentaje, false)
+        avisos.notify(AVISO, aviso.build())
+    }
+
+    companion object {
+        const val BAJAR = 1
+        const val VIGILAR = 2
+        private const val AVISO = 1
+        private const val CANAL = "versiones"
+    }
+}

@@ -14,8 +14,9 @@ android {
         applicationId = "com.m2rodri.coritos"
         minSdk = 24
         targetSdk = 36
-        versionCode = 2
-        versionName = "1.1"
+        // scripts/probar_actualizacion.py compila además una versión de prueba más nueva.
+        versionCode = System.getenv("CODIGO_PRUEBA")?.toInt() ?: 4
+        versionName = "1.3"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField(
             "String",
@@ -45,6 +46,10 @@ android {
             // La versión de prueba se instala aparte de la definitiva.
             applicationIdSuffix = ".prueba"
             versionNameSuffix = "-prueba"
+            System.getenv("SERVIDOR_PRUEBA")?.let {
+                buildConfigField("String", "URL_RAMAS", "\"$it/ramas\"")
+                buildConfigField("String", "URL_CORITOS", "\"$it/archivo/%s\"")
+            }
         }
         release {
             signingConfig = signingConfigs.findByName("definitiva")

@@ -8,6 +8,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import java.io.File
+import java.io.IOException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
@@ -21,10 +23,19 @@ class CoritosViewModel(app: Application) : AndroidViewModel(app) {
     private val repositorio = Repositorio(app.filesDir, fuente) {
         app.assets.open("coritos.json").use { it.readBytes().decodeToString() }
     }
+    private val actualizador = Actualizador(app)
     private var trabajo: Job? = null
+    private var pospuesta = false
 
     /** `null` mientras se cargan las canciones. */
     var cancionero by mutableStateOf<Cancionero?>(null)
+        private set
+
+    var tema by mutableStateOf(Tema.entries.find { it.name == preferencias.getString(TEMA, null) } ?: Tema.CLARO)
+        private set
+
+    /** Dónde se quedó la persona: la lista y la última canción que abrió, como "<lista>/<canción>". */
+    var marcador by mutableStateOf(preferencias.getString(MARCADOR, null))
         private set
 
     /** Canciones recién llegadas de internet que todavía no se avisaron, por lista. */
@@ -38,6 +49,13 @@ class CoritosViewModel(app: Application) : AndroidViewModel(app) {
     var tamano by mutableIntStateOf(preferencias.getInt(TAMANO, 100))
         private set
 
+    /** Cómo va la versión nueva de la app, o `null` si no hay. */
+    val versionNueva = Descarga.estado
+
+    /** Versión nueva, ya descargada, que hay que ofrecer porque no se puede instalar sola. */
+    var appPorConfirmar by mutableStateOf<VersionApp?>(null)
+        private set
+
     /** `true` mientras gira el círculo de refrescar. */
     var refrescando by mutableStateOf(false)
         private set
@@ -45,6 +63,16 @@ class CoritosViewModel(app: Application) : AndroidViewModel(app) {
     /** Respuesta corta a quien deslizó para refrescar, hasta que se muestra. */
     var mensaje by mutableStateOf<String?>(null)
         private set
+
+    init {
+        val anterior = preferencias.getInt(VERSION, 0)
+        if (anterior in 1 until BuildConfig.VERSION_CODE) mensaje = "La app se actualizó a la versión ${BuildConfig.VERSION_NAME}"
+        if (anterior != BuildConfig.VERSION_CODE) {
+            preferencias.edit().putInt(VERSION, BuildConfig.VERSION_CODE).apply()
+            // Ya no hace falta el APK que se acaba de instalar.
+            actualizador.carpeta.deleteRecursively()
+        }
+    }
 
     /** Carga las canciones la primera vez y busca nuevas. Se repite sola mientras la app está a la vista. */
     fun actualizar() {
@@ -73,13 +101,61 @@ class CoritosViewModel(app: Application) : AndroidViewModel(app) {
 
     private suspend fun buscar(): Resultado {
         val actual = cancionero
-            ?: withContext(Dispatchers.IO) { repositorio.cargar() }.also { cancionero = it }
+            ?: withContext(Dispatchers.IO) { repositorio.cargar() }.also(::mostrar)
         val resultado = withContext(Dispatchers.IO) { repositorio.buscarActualizacion(actual) }
         if (resultado is Resultado.Nuevo) {
             novedades = novedades + resultado.cancionero.nuevasDesde(actual)
-            cancionero = resultado.cancionero
+            mostrar(resultado.cancionero)
         }
+        prepararApp()
         return resultado
+    }
+
+    private fun mostrar(nuevo: Cancionero) {
+        cancionero = nuevo
+        viewModelScope.launch(Dispatchers.Default) { nuevo.prepararBusqueda() }
+    }
+
+    /** Si hay una versión nueva de la app, la baja sin interrumpir; si ya está bajada, la ofrece. */
+    private suspend fun prepararApp() {
+        val version = cancionero?.app ?: return
+        if (version.codigo <= BuildConfig.VERSION_CODE) return
+        val lista = versionNueva.value == EstadoVersion.Lista(version) ||
+            withContext(Dispatchers.IO) { apkBajado(version, actualizador.carpeta) } != null
+        if (!lista) {
+            Descarga.empezar(getApplication(), version)
+            return
+        }
+        versionNueva.value = EstadoVersion.Lista(version)
+        if (!pospuesta && actualizador.necesitaPermiso(version)) appPorConfirmar = version
+    }
+
+    /** Al salir de la app se instala la versión nueva, porque Android la cierra para cambiarla. */
+    fun alSalir() {
+        val lista = versionNueva.value as? EstadoVersion.Lista ?: return
+        if (!actualizador.necesitaPermiso(lista.version)) instalarApp(lista.version, callada = true)
+    }
+
+    /** Instala ya la versión descargada, porque la persona lo pidió. */
+    fun confirmarApp() {
+        posponerApp()
+        val lista = versionNueva.value as? EstadoVersion.Lista ?: return
+        instalarApp(lista.version, callada = false)
+    }
+
+    fun posponerApp() {
+        pospuesta = true
+        appPorConfirmar = null
+    }
+
+    private fun instalarApp(version: VersionApp, callada: Boolean) {
+        val apk = File(actualizador.carpeta, "app-${version.codigo}.apk")
+        try {
+            actualizador.instalar(apk, version, callada)
+        } catch (_: IOException) {
+            // Por ejemplo, sin espacio, o porque se borró. Se vuelve a intentar la próxima vez.
+            versionNueva.value = null
+        }
     }
 
     fun mensajeVisto() {
@@ -95,6 +171,16 @@ class CoritosViewModel(app: Application) : AndroidViewModel(app) {
         preferencias.edit().putStringSet(FAVORITOS, favoritos).apply()
     }
 
+    fun marcar(lista: String, cancion: String) {
+        marcador = "$lista/$cancion"
+        preferencias.edit().putString(MARCADOR, marcador).apply()
+    }
+
+    fun cambiarTema(nuevo: Tema) {
+        tema = nuevo
+        preferencias.edit().putString(TEMA, nuevo.name).apply()
+    }
+
     fun cambiarTamano(diferencia: Int) {
         tamano = (tamano + diferencia).coerceIn(TAMANO_MINIMO, TAMANO_MAXIMO)
         preferencias.edit().putInt(TAMANO, tamano).apply()
@@ -104,6 +190,10 @@ class CoritosViewModel(app: Application) : AndroidViewModel(app) {
         const val TAMANO_MINIMO = 70
         const val TAMANO_MAXIMO = 250
         const val PASO_TAMANO = 10
+        private const val TEMA = "tema"
+        private const val VERSION = "version"
+        // Estos nombres y los ids de las canciones no pueden cambiar: se perderían los favoritos y el marcador.
+        private const val MARCADOR = "marcador"
         private const val FAVORITOS = "favoritos"
         private const val TAMANO = "tamano"
     }

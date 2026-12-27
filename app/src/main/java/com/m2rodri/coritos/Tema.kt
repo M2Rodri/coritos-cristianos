@@ -1,11 +1,43 @@
 package com.m2rodri.coritos
 
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 
-private val Colores = darkColorScheme(
+enum class Tema(val nombre: String) {
+    CLARO("Blanco"),
+    OSCURO("Oscuro"),
+    AUTOMATICO("Automático, como el celular"),
+}
+
+@Composable
+fun Tema.esOscuro(): Boolean = when (this) {
+    Tema.CLARO -> false
+    Tema.OSCURO -> true
+    Tema.AUTOMATICO -> isSystemInDarkTheme()
+}
+
+private val Claro = lightColorScheme(
+    primary = Color(0xFF3650B0),
+    onPrimary = Color.White,
+    secondaryContainer = Color(0xFFDDE3FA),
+    onSecondaryContainer = Color(0xFF1B2560),
+    background = Color.White,
+    onBackground = Color(0xFF1A1C22),
+    surface = Color.White,
+    onSurface = Color(0xFF1A1C22),
+    onSurfaceVariant = Color(0xFF5A5E6E),
+    surfaceContainerLow = Color(0xFFF8F9FE),
+    surfaceContainer = Color(0xFFF1F3FB),
+    surfaceContainerHigh = Color(0xFFECEFF8),
+    surfaceContainerHighest = Color(0xFFE6E9F4),
+    outlineVariant = Color(0xFFDCE0EC),
+)
+
+private val Oscuro = darkColorScheme(
     primary = Color(0xFFB4C5FF),
     onPrimary = Color(0xFF1B2D60),
     secondaryContainer = Color(0xFF3F4559),
@@ -23,6 +55,6 @@ private val Colores = darkColorScheme(
 )
 
 @Composable
-fun TemaCoritos(contenido: @Composable () -> Unit) {
-    MaterialTheme(colorScheme = Colores, content = contenido)
+fun TemaCoritos(oscuro: Boolean, contenido: @Composable () -> Unit) {
+    MaterialTheme(colorScheme = if (oscuro) Oscuro else Claro, content = contenido)
 }

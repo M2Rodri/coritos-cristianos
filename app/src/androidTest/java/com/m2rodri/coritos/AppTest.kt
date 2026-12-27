@@ -1,12 +1,22 @@
 package com.m2rodri.coritos
 
+import android.accessibilityservice.AccessibilityService
 import android.content.Context
 import android.graphics.Bitmap
+import android.os.SystemClock
+import android.view.InputDevice
+import android.view.MotionEvent
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsFocused
+import androidx.compose.ui.test.assertIsNotFocused
+import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isSelectable
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
@@ -14,6 +24,8 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeDown
+import androidx.compose.ui.test.swipeLeft
+import androidx.compose.ui.test.swipeRight
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
@@ -64,6 +76,14 @@ class AppTest {
 
     private fun tocar(texto: String) = pantalla.onNodeWithText(texto).performClick()
 
+    private fun pestana(nombre: String) = pantalla.onNode(hasText(nombre) and isSelectable()).performClick()
+
+    /** El botón "atrás" del celular. */
+    private fun atras() {
+        app.onActivity { it.onBackPressedDispatcher.onBackPressed() }
+        pantalla.waitForIdle()
+    }
+
     private fun boton(descripcion: String) = pantalla.onNodeWithContentDescription(descripcion)
 
     private fun captura(nombre: String) {
@@ -78,10 +98,8 @@ class AppTest {
     @Test
     fun usoNormalSinInternet() {
         abrir()
-        captura("1-inicio")
-        tocar("Coritos")
         pantalla.onNodeWithText("Génesis 1:1").assertIsDisplayed()
-        captura("2-lista")
+        captura("1-inicio")
 
         pantalla.onNode(hasSetTextAction()).performTextInput("zarza ardia")
         pantalla.onNodeWithText("Génesis 1:1").assertDoesNotExist()
@@ -94,6 +112,10 @@ class AppTest {
         boton("Siguiente").performClick()
         pantalla.onNodeWithText("3. Números 6:24 a 26").assertIsDisplayed()
         captura("4-letra")
+        pantalla.onRoot().performTouchInput { swipeLeft() }
+        pantalla.onNodeWithText("4 de 276").assertIsDisplayed()
+        pantalla.onRoot().performTouchInput { swipeRight() }
+        pantalla.onNodeWithText("3. Números 6:24 a 26").assertIsDisplayed()
         tocar("A+")
         pantalla.onNodeWithText("110 %").assertIsDisplayed()
 
@@ -105,26 +127,32 @@ class AppTest {
         tocar("Ir")
         pantalla.onNodeWithText("28 de 276").assertIsDisplayed()
 
+        // La lista muestra dónde se quedó, aunque estaba más abajo.
         boton("Volver").performClick()
-        boton("Volver").performClick()
-        tocar("Recopilación")
+        boton("Borrar búsqueda").performClick()
+        pestana("Recopilación")
         captura("6-recopilacion")
         tocar("Cantando y alabando al Señor")
-        pantalla.onNodeWithText("2011").assertIsDisplayed()
+        pantalla.onNodeWithText("Año 2011").assertIsDisplayed()
         pantalla.onNodeWithText("ANHELO TRABAJAR POR EL SEÑOR").assertIsDisplayed()
         captura("6b-album-por-anio")
         pantalla.onNode(hasSetTextAction()).performTextInput("salvawanna")
-        pantalla.onNodeWithText("2013").assertIsDisplayed()
+        pantalla.onNodeWithText("Año 2013").assertIsDisplayed()
         tocar("KUSIKUNI (Contento Estoy)")
         captura("6c-letra-del-album")
-        boton("Volver").performClick()
         boton("Volver").performClick()
         boton("Volver").performClick()
 
         // Favoritos y tamaño siguen ahí al cerrar y abrir.
         app.close()
         abrir()
-        tocar("Favoritos")
+        pantalla.onNodeWithText("21. KUSIKUNI (Contento Estoy)").assertIsDisplayed()
+        captura("6e-marcador")
+        tocar("Sigue donde te quedaste")
+        pantalla.onNodeWithText("21 de 79").assertIsDisplayed()
+        boton("Volver").performClick()
+        pestana("Favoritos")
+        captura("6d-favoritos")
         tocar("Éxodo 3:2 a 5")
         pantalla.onNodeWithText("1 de 1").assertIsDisplayed()
         pantalla.onNodeWithText("110 %").assertIsDisplayed()
@@ -133,9 +161,144 @@ class AppTest {
     }
 
     @Test
+    fun ajustesYBuscarEnTodos() {
+        abrir()
+        boton("Ajustes").performClick()
+        pantalla.onNodeWithText("Blanco").assertIsSelected()
+        captura("11-ajustes")
+        tocar("Oscuro")
+        captura("11b-ajustes-oscuro")
+        boton("Volver").performClick()
+        captura("12-inicio-oscuro")
+
+        // Desde el inicio se encuentran también los de los álbumes.
+        pantalla.onNode(hasSetTextAction()).performTextInput("contento estoy")
+        pantalla.onNodeWithText("KUSIKUNI (Contento Estoy)").assertIsDisplayed()
+        captura("13-buscar-en-todos")
+        tocar("KUSIKUNI (Contento Estoy)")
+        pantalla.onNodeWithText("21 de 79").assertIsDisplayed()
+
+        // El tema sigue igual al cerrar y abrir.
+        app.close()
+        abrir()
+        captura("14-sigue-oscuro")
+        pantalla.onNodeWithText("De: Cantando y alabando al Señor").assertIsDisplayed()
+        boton("Ajustes").performClick()
+        pantalla.onNodeWithText("Oscuro").assertIsSelected()
+    }
+
+    @Test
+    fun alPasarVariosLaListaMuestraElUltimo() {
+        abrir()
+        tocar("Génesis 1:1")
+        repeat(30) { boton("Siguiente").performClick() }
+        pantalla.onNodeWithText("31 de 276").assertIsDisplayed()
+        boton("Volver").performClick()
+        pantalla.waitUntilAtLeastOneExists(hasText("Estás aquí"), 5_000)
+        captura("15-lista-con-marcador")
+
+        // Mal escrito también se encuentra.
+        pantalla.onNode(hasSetTextAction()).performTextInput("alelulla")
+        pantalla.onNodeWithText("Quizás buscabas").assertIsDisplayed()
+        captura("16-parecidos")
+        boton("Borrar búsqueda").performClick()
+        pantalla.onNode(hasSetTextAction()).performTextInput("35")
+        captura("17-por-numero")
+        tocar("Salmos 23:1 a 6 (#1)")
+        pantalla.onNodeWithText("35 de 276").assertIsDisplayed()
+    }
+
+    @Test
+    fun elMenuRespondeAlDedo() {
+        abrir()
+        for (nombre in listOf("Favoritos", "Recopilación", "Coritos")) {
+            val pestana = pantalla.onNode(hasText(nombre) and isSelectable())
+            val centro = pestana.fetchSemanticsNode().boundsInWindow.center
+            // Un toque de Android, no uno simulado dentro de la app.
+            val ahora = SystemClock.uptimeMillis()
+            for (accion in listOf(MotionEvent.ACTION_DOWN, MotionEvent.ACTION_UP)) {
+                val toque = MotionEvent.obtain(ahora, SystemClock.uptimeMillis(), accion, centro.x, centro.y, 0)
+                toque.source = InputDevice.SOURCE_TOUCHSCREEN
+                instrumentacion.uiAutomation.injectInputEvent(toque, true)
+            }
+            pantalla.waitForIdle()
+            pestana.assertIsSelected()
+        }
+    }
+
+    @Test
+    fun conAtrasSePasaPorElInicioAntesDeSalir() {
+        abrir()
+        pestana("Recopilación")
+        tocar("Cantando y alabando al Señor")
+        // El menú sigue a la vista dentro del álbum.
+        pantalla.onNode(hasText("Recopilación") and isSelectable()).assertIsSelected().assertIsDisplayed()
+        tocar("ANHELO TRABAJAR POR EL SEÑOR")
+        pantalla.onNodeWithText("1 de 79").assertIsDisplayed()
+        atras()
+        pantalla.onNodeWithText("Año 2011").assertIsDisplayed()
+        atras()
+        pantalla.onNode(hasText("Recopilación") and isSelectable()).assertIsSelected()
+        pestana("Favoritos")
+        atras()
+        pantalla.onNode(hasText("Coritos") and isSelectable()).assertIsSelected()
+
+        // Con algo escrito en el buscador, primero se borra.
+        pantalla.onNode(hasSetTextAction()).performTextInput("zarza")
+        pantalla.onNodeWithText("Génesis 1:1").assertDoesNotExist()
+        atras()
+        pantalla.onNodeWithText("Génesis 1:1").assertIsDisplayed()
+    }
+
+    @Test
+    fun alCambiarDeAnioAvisaYAlVolverMarca() {
+        abrir()
+        pestana("Recopilación")
+        tocar("Cantando y alabando al Señor")
+        tocar("DESDE EL PRONTO AMANECER")
+        pantalla.onNodeWithText("Año 2011").assertIsDisplayed()
+        pantalla.onRoot().performTouchInput { swipeLeft() }
+        pantalla.onNodeWithText("7 de 79").assertIsDisplayed()
+        // En el título y en el aviso, que se va solo.
+        pantalla.onAllNodesWithText("Año 2012").assertCountEquals(2)
+        captura("18-aviso-de-anio")
+        pantalla.waitUntil(6_000) { pantalla.onAllNodesWithText("Año 2012").fetchSemanticsNodes().size == 1 }
+
+        repeat(20) { boton("Siguiente").performClick() }
+        pantalla.onNodeWithText("27 de 79").assertIsDisplayed()
+        atras()
+        pantalla.waitUntilAtLeastOneExists(hasText("Estás aquí"), 5_000)
+        pantalla.onNodeWithText("Estás aquí").assertIsDisplayed()
+        captura("19-lista-por-anio-con-marcador")
+    }
+
+    @Test
+    fun alCerrarElBuscadorSinEscribirSigueEnLaLista() {
+        abrir()
+        pestana("Recopilación")
+        tocar("Cantando y alabando al Señor")
+        pantalla.onNode(hasSetTextAction()).performClick()
+        pantalla.onNode(hasSetTextAction()).assertIsFocused()
+        Thread.sleep(2_000) // Lo que tarda en subir el teclado.
+        pantalla.waitForIdle() // En las pruebas, la pantalla no se entera de nada hasta que se la espera.
+        atrasDeAndroid()
+        pantalla.onNode(hasSetTextAction()).assertIsNotFocused()
+        pantalla.onNodeWithText("Año 2011").assertIsDisplayed()
+        captura("20-lista-sin-buscador")
+        atrasDeAndroid()
+        pantalla.onNode(hasText("Recopilación") and isSelectable()).assertIsSelected()
+    }
+
+    /** El "atrás" de verdad, que primero baja el teclado. */
+    private fun atrasDeAndroid() {
+        instrumentacion.uiAutomation.performGlobalAction(AccessibilityService.GLOBAL_ACTION_BACK)
+        Thread.sleep(1_500)
+        pantalla.waitForIdle()
+    }
+
+    @Test
     fun coroConMarcas() {
         abrir()
-        tocar("Coritos")
         for ((buscar, titulo) in listOf("oro afinado" to "Salmos 19:7 a 10", "la tierra sea removida bis" to "Salmos 46:1 a 3 (#2)")) {
             pantalla.onNode(hasSetTextAction()).performTextInput(buscar)
             tocar(titulo)
@@ -149,6 +312,9 @@ class AppTest {
     fun llegaUnCoritoNuevoSinInstalarNada() {
         servir()
         publicado = conAlbumNuevo("Corito nuevo uno", "Corito nuevo dos")
+        // Como los guarda la app desde la versión 1.0.
+        contexto.getSharedPreferences("coritos", Context.MODE_PRIVATE).edit()
+            .putStringSet("favoritos", setOf("sc-035", "sucre-2026-61")).putString("marcador", "coritos/sc-035").commit()
 
         abrir()
         pantalla.waitUntilAtLeastOneExists(hasText("Se agregaron 2 coritos"), 20_000)
@@ -160,10 +326,18 @@ class AppTest {
         // Sin internet, siguen estando y no se avisa otra vez.
         abrir()
         pantalla.onNodeWithText("Se agregaron 2 coritos").assertDoesNotExist()
-        tocar("Recopilación")
+        pestana("Recopilación")
         tocar("Álbum nuevo")
         pantalla.onNodeWithText("Corito nuevo dos").assertIsDisplayed()
         captura("9-recopilacion-con-coritos")
+        boton("Volver").performClick()
+
+        // Los favoritos y el marcador no se pierden.
+        pestana("Favoritos")
+        pantalla.onNodeWithText("2 coritos").assertIsDisplayed()
+        pantalla.onNodeWithText("Salmos 23:1 a 6 (#1)").assertIsDisplayed()
+        pestana("Coritos")
+        pantalla.onNodeWithText("35. Salmos 23:1 a 6 (#1)").assertIsDisplayed()
     }
 
     @Test
@@ -179,7 +353,6 @@ class AppTest {
         tocar("Entendido")
 
         // Sin tocar nada, llega solo. Mientras se lee una letra, el aviso espera.
-        tocar("Coritos")
         tocar("Génesis 1:1")
         publicado = conAlbumNuevo("Corito nuevo uno", "Corito nuevo dos", "Corito nuevo tres")
         Thread.sleep(25_000)

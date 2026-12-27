@@ -1,32 +1,46 @@
 package com.m2rodri.coritos
 
+import androidx.activity.compose.BackHandler
 import androidx.annotation.DrawableRes
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.isImeVisible
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -40,17 +54,26 @@ import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
@@ -58,29 +81,19 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.drop
+import kotlinx.coroutines.flow.first
 
 @Composable
-fun PantallaInicio(colecciones: List<Coleccion>, alElegir: (Coleccion) -> Unit, alAbrirAcerca: () -> Unit) {
-    Marco(titulo = stringResource(R.string.app_name)) { margen ->
-        Column(
-            Modifier.padding(margen).fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            colecciones.forEach { Tarjeta(it) { alElegir(it) } }
-            TextButton(alAbrirAcerca, Modifier.align(Alignment.CenterHorizontally)) { Text("Acerca de") }
-        }
-    }
-}
-
-@Composable
-private fun Tarjeta(coleccion: Coleccion, alTocar: () -> Unit) {
+private fun TarjetaAlbum(coleccion: Coleccion, alTocar: () -> Unit) {
     Surface(
         onClick = alTocar,
         shape = RoundedCornerShape(20.dp),
@@ -103,69 +116,126 @@ private fun Tarjeta(coleccion: Coleccion, alTocar: () -> Unit) {
 }
 
 @Composable
-fun PantallaAlbumes(seccion: Coleccion, alVolver: () -> Unit, alElegir: (Coleccion) -> Unit) {
-    val albumes = seccion.albumes.orEmpty()
-    Marco(titulo = seccion.nombre, alVolver = alVolver) { margen ->
-        Column(
-            Modifier.padding(margen).fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            albumes.forEach { Tarjeta(it) { alElegir(it) } }
-            if (albumes.isEmpty()) Aviso("Todavía no hay álbumes. Cuando se agreguen, aparecerán aquí solos.")
-        }
-    }
-}
-
-@Composable
-fun PantallaAcerca(cancionero: Cancionero, alVolver: () -> Unit) {
-    Marco(titulo = "Acerca de", alVolver = alVolver) { margen ->
-        Column(Modifier.padding(margen).fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp)) {
-            cancionero.acerca.forEach { Text(conEstilo(it), style = MaterialTheme.typography.bodyLarge) }
-            Text(
-                "\nVersión de la app: ${BuildConfig.VERSION_NAME}\nVersión de los coritos: ${cancionero.version}",
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
+fun ListaAlbumes(albumes: List<Coleccion>, alElegir: (Coleccion) -> Unit) {
+    Column(
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        albumes.forEach { TarjetaAlbum(it) { alElegir(it) } }
+        if (albumes.isEmpty()) Aviso("Todavía no hay álbumes. Cuando se agreguen, aparecerán aquí solos.")
     }
 }
 
 @Composable
 fun PantallaLista(
     coleccion: Coleccion,
-    avisoVacio: String,
+    favoritos: Set<String>,
+    marcada: String?,
     alVolver: () -> Unit,
+    menu: @Composable () -> Unit,
+    encabezado: @Composable () -> Unit,
     alElegir: (Cancion) -> Unit,
 ) {
-    var consulta by rememberSaveable { mutableStateOf("") }
-    var tecladoAbierto by rememberSaveable { mutableStateOf(false) }
-    val visibles = remember(coleccion.canciones, consulta) { coleccion.canciones.filter { it.coincide(consulta) } }
-
-    Marco(
-        titulo = coleccion.nombre,
-        alVolver = alVolver,
-        acciones = {
-            if (coleccion.numerada) {
-                Boton(R.drawable.ic_teclado, "Ir a un número") { tecladoAbierto = true }
-            }
-        },
-    ) { margen ->
-        if (coleccion.canciones.isEmpty()) {
-            Aviso(avisoVacio, Modifier.padding(margen))
-            return@Marco
+    Marco(coleccion.nombre, alVolver = alVolver, barraInferior = menu) { margen ->
+        Column(Modifier.padding(margen).consumeWindowInsets(margen)) {
+            ListaCanciones(coleccion, favoritos, SIN_CORITOS, marcada, encabezado = encabezado, alElegir = alElegir)
         }
-        Column(Modifier.padding(margen).consumeWindowInsets(margen).imePadding()) {
-            Buscador(consulta) { consulta = it }
-            if (visibles.isEmpty()) {
-                Aviso("No se encontró “${consulta.trim()}”.")
-            } else {
-                // Con otra búsqueda, la lista vuelve a empezar desde arriba.
-                key(consulta) {
-                    LazyColumn(Modifier.fillMaxSize(), rememberLazyListState()) {
-                        itemsIndexed(visibles, key = { _, cancion -> cancion.id }) { i, cancion ->
-                            if (cancion.grupo != null && cancion.grupo != visibles.getOrNull(i - 1)?.grupo) {
-                                TituloGrupo(cancion.grupo)
-                            }
-                            Fila(cancion) { alElegir(cancion) }
+    }
+}
+
+const val SIN_CORITOS = "Todavía no hay coritos en esta sección. Cuando se agreguen, aparecerán aquí solos."
+
+/** El buscador y, debajo, las canciones de [coleccion]. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun ListaCanciones(
+    coleccion: Coleccion,
+    favoritos: Set<String>,
+    avisoVacio: String,
+    /** El id de la canción en la que se quedó la persona. */
+    marcada: String?,
+    /** Donde se busca: puede ser más que lo que se lista. */
+    buscarEn: List<Cancion> = coleccion.canciones,
+    /** Va arriba de las canciones mientras no se busca. */
+    encabezado: @Composable () -> Unit,
+    alElegir: (Cancion) -> Unit,
+) {
+    if (coleccion.canciones.isEmpty()) {
+        Aviso(avisoVacio)
+        return
+    }
+    var consulta by rememberSaveable { mutableStateOf("") }
+    var enBuscador by remember { mutableStateOf(false) }
+    // Quitarle el foco al buscador no alcanza: a veces Android se lo devuelve. Por eso se lo lleva la lista.
+    val fueraDelBuscador = remember { FocusRequester() }
+    // Con "atrás" primero se deja el buscador y se vuelve a la lista entera; recién después se sale de ella.
+    BackHandler(enabled = consulta.isNotEmpty() || enBuscador) {
+        consulta = ""
+        fueraDelBuscador.requestFocus()
+    }
+    val hayTeclado = WindowInsets.isImeVisible
+    var habiaTeclado by remember { mutableStateOf(false) }
+    LaunchedEffect(hayTeclado) {
+        // El "atrás" que baja el teclado no llega a la app: se nota porque el teclado se fue.
+        if (habiaTeclado && !hayTeclado) fueraDelBuscador.requestFocus()
+        habiaTeclado = hayTeclado
+    }
+    var tecladoAbierto by rememberSaveable { mutableStateOf(false) }
+    var marcadaVista by rememberSaveable { mutableStateOf(marcada) }
+    val buscado = remember(consulta) { Consulta(consulta) }
+    val buscando = buscado.terminos.isNotEmpty()
+    val donde = if (buscando) buscarEn else coleccion.canciones
+    val hallazgo = remember(donde, buscado) { buscado.buscarEn(donde) }
+    val visibles = hallazgo.canciones
+    val teclado = LocalSoftwareKeyboardController.current
+
+    Column(Modifier.imePadding().focusRequester(fueraDelBuscador).focusable()) {
+        Row(
+            Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Buscador(consulta, Modifier.weight(1f).onFocusChanged { enBuscador = it.isFocused }) { consulta = it }
+            if (coleccion.numerada) {
+                FilledIconButton({ tecladoAbierto = true }, Modifier.size(56.dp)) {
+                    Icon(painterResource(R.drawable.ic_teclado), "Ir a un número")
+                }
+            }
+        }
+        if (visibles.isEmpty()) {
+            Aviso("No se encontró “${consulta.trim()}”.")
+        } else {
+            // Con otra búsqueda, la lista vuelve a empezar desde arriba.
+            key(consulta) {
+                val lista = rememberLazyListState()
+                // Al recorrer los resultados, el teclado deja libre la pantalla.
+                LaunchedEffect(lista.isScrollInProgress) { if (lista.isScrollInProgress) teclado?.hide() }
+                // Al volver de una letra después de pasar a otras, la lista muestra la última.
+                val grupos = remember(visibles, buscando) { if (buscando) listOf(visibles) else porGrupo(visibles) }
+                LaunchedEffect(marcada) {
+                    if (marcada == marcadaVista) return@LaunchedEffect
+                    marcadaVista = marcada
+                    val posicion = visibles.indexOfFirst { it.id == marcada }
+                    if (posicion < 0) return@LaunchedEffect
+                    val vista = snapshotFlow { lista.layoutInfo }.first { it.visibleItemsInfo.isNotEmpty() }
+                    val alto = vista.viewportEndOffset
+                    val seVe = vista.visibleItemsInfo.any {
+                        it.key == marcada && it.offset > alto / 8 && it.offset + it.size <= alto
+                    }
+                    // Antes van el encabezado y los títulos de los grupos. Queda con algunas canciones arriba y abajo.
+                    val titulos = if (buscando) 0 else visibles.take(posicion + 1).map { it.grupo }.tramos()
+                    if (!seVe) lista.scrollToItem(1 + titulos + posicion, -alto / 3)
+                }
+                LazyColumn(Modifier.fillMaxSize(), lista) {
+                    item { if (hallazgo.parecidas) TituloGrupo("Quizás buscabas") else if (!buscando) encabezado() }
+                    grupos.forEach { canciones ->
+                        val grupo = canciones.first().grupo
+                        // Se queda arriba mientras se recorren sus canciones.
+                        if (!buscando && grupo != null) {
+                            stickyHeader(key = "grupo " + canciones.first().id) { TituloGrupo(nombreGrupo(grupo)) }
+                        }
+                        items(canciones, key = { it.id }) { cancion ->
+                            Fila(cancion, buscado, cancion.id in favoritos, cancion.id == marcada) { alElegir(cancion) }
                         }
                     }
                 }
@@ -181,6 +251,22 @@ fun PantallaLista(
     }
 }
 
+/** Cuánto se ve el aviso de que se pasó a otro año. */
+private const val AVISO_GRUPO_MS = 2_500L
+
+/** Las canciones separadas cada vez que cambia el grupo. */
+private fun porGrupo(canciones: List<Cancion>): List<List<Cancion>> {
+    val grupos = mutableListOf<MutableList<Cancion>>()
+    for (cancion in canciones) {
+        if (grupos.isEmpty() || grupos.last().first().grupo != cancion.grupo) grupos += mutableListOf<Cancion>()
+        grupos.last() += cancion
+    }
+    return grupos
+}
+
+/** Cuántos títulos de grupo hay entre estas canciones: uno cada vez que cambia, si tiene. */
+private fun List<String?>.tramos() = filterIndexed { i, grupo -> grupo != null && grupo != getOrNull(i - 1) }.size
+
 @Composable
 private fun TituloGrupo(grupo: String) {
     Surface(color = MaterialTheme.colorScheme.secondaryContainer, modifier = Modifier.fillMaxWidth()) {
@@ -193,9 +279,53 @@ private fun TituloGrupo(grupo: String) {
     }
 }
 
+/** Lleva a la canción en la que se quedó la persona. [libro] es de dónde viene, si no es de la lista que se ve. */
 @Composable
-private fun Fila(cancion: Cancion, alTocar: () -> Unit) {
-    Row(Modifier.clickable(onClick = alTocar), verticalAlignment = Alignment.CenterVertically) {
+fun TarjetaMarcador(cancion: Cancion, libro: String?, alTocar: () -> Unit) {
+    Surface(
+        onClick = alTocar,
+        shape = RoundedCornerShape(16.dp),
+        color = MaterialTheme.colorScheme.secondaryContainer,
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
+    ) {
+        Row(Modifier.padding(horizontal = 16.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+            Icon(painterResource(R.drawable.ic_marcador), null, tint = MaterialTheme.colorScheme.primary)
+            Column(Modifier.padding(start = 12.dp)) {
+                Text("Sigue donde te quedaste", fontSize = 13.sp)
+                Text(cancion.tituloCompleto, fontSize = 17.sp, fontWeight = FontWeight.Medium)
+                if (libro != null) Text("De: $libro", fontSize = 13.sp)
+            }
+        }
+    }
+}
+
+/** [texto] con las palabras buscadas en color. */
+@Composable
+private fun resaltado(texto: String, buscado: Consulta): AnnotatedString {
+    val color = MaterialTheme.colorScheme.primary
+    return remember(texto, buscado, color) {
+        buildAnnotatedString {
+            append(texto)
+            PALABRA.findAll(texto).filter { buscado.incluye(it.value) }.forEach {
+                addStyle(SpanStyle(color = color, fontWeight = FontWeight.Bold), it.range.first, it.range.last + 1)
+            }
+        }
+    }
+}
+
+@Composable
+private fun Fila(cancion: Cancion, buscado: Consulta, esFavorita: Boolean, esMarcada: Boolean, alTocar: () -> Unit) {
+    val color = MaterialTheme.colorScheme.primary
+    Row(
+        Modifier
+            .clickable(onClick = alTocar)
+            .then(
+                if (!esMarcada) Modifier else Modifier.background(color.copy(alpha = 0.14f)).drawBehind {
+                    drawRect(color, size = Size(6.dp.toPx(), size.height))
+                },
+            ),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
         Text(
             cancion.numero?.toString() ?: "♪",
             Modifier.width(64.dp),
@@ -205,18 +335,44 @@ private fun Fila(cancion: Cancion, alTocar: () -> Unit) {
             textAlign = TextAlign.Center,
         )
         Column {
-            Column(
+            Row(
                 Modifier.fillMaxWidth().heightIn(min = 60.dp).padding(top = 10.dp, bottom = 10.dp, end = 16.dp),
-                verticalArrangement = Arrangement.Center,
+                verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text(cancion.titulo, fontSize = 17.sp, fontWeight = FontWeight.Medium)
-                Text(
-                    cancion.primeraLinea,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    fontSize = 14.sp,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
+                Column(Modifier.weight(1f)) {
+                    Text(resaltado(cancion.titulo, buscado), fontSize = 17.sp, fontWeight = FontWeight.Medium)
+                    Text(
+                        resaltado(remember(cancion, buscado) { buscado.lineaDe(cancion) }, buscado),
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        fontSize = 14.sp,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                    // Los resultados van por cercanía, sin los títulos de cada grupo.
+                    if (cancion.grupo != null && buscado.terminos.isNotEmpty()) {
+                        Text(nombreGrupo(cancion.grupo), color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 13.sp)
+                    }
+                    if (esMarcada) {
+                        Row(Modifier.padding(top = 2.dp), verticalAlignment = Alignment.CenterVertically) {
+                            Icon(painterResource(R.drawable.ic_marcador), null, Modifier.size(16.dp), tint = color)
+                            Text(
+                                "Estás aquí",
+                                Modifier.padding(start = 4.dp),
+                                color = color,
+                                fontSize = 14.sp,
+                                fontWeight = FontWeight.Bold,
+                            )
+                        }
+                    }
+                }
+                if (esFavorita) {
+                    Icon(
+                        painterResource(R.drawable.ic_favorito),
+                        "Favorito",
+                        Modifier.padding(start = 8.dp).size(20.dp),
+                        tint = MaterialTheme.colorScheme.primary,
+                    )
+                }
             }
             HorizontalDivider()
         }
@@ -224,17 +380,21 @@ private fun Fila(cancion: Cancion, alTocar: () -> Unit) {
 }
 
 @Composable
-private fun Buscador(consulta: String, alCambiar: (String) -> Unit) {
+private fun Buscador(consulta: String, modifier: Modifier, alCambiar: (String) -> Unit) {
+    val teclado = LocalSoftwareKeyboardController.current
     TextField(
         value = consulta,
         onValueChange = alCambiar,
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
-        placeholder = { Text("Buscar por número o palabra") },
+        modifier = modifier,
+        placeholder = { Text("Número o palabra", maxLines = 1) },
         leadingIcon = { Icon(painterResource(R.drawable.ic_buscar), null) },
         trailingIcon = {
             if (consulta.isNotEmpty()) Boton(R.drawable.ic_cerrar, "Borrar búsqueda") { alCambiar("") }
         },
         singleLine = true,
+        // Sin corrector: cambiaría las palabras en quechua.
+        keyboardOptions = KeyboardOptions(autoCorrectEnabled = false, imeAction = ImeAction.Search),
+        keyboardActions = KeyboardActions(onSearch = { teclado?.hide() }),
         shape = CircleShape,
         colors = TextFieldDefaults.colors(
             focusedIndicatorColor = Color.Transparent,
@@ -297,8 +457,35 @@ fun PantallaCancion(
     // -1 si se abrió desde Favoritos y se le acaba de quitar el corazón.
     val posicion = coleccion.canciones.indexOfFirst { it.id == cancion.id }
 
+    // Cada canción es una página, para pasar a otra deslizando hacia los costados.
+    val paginas by rememberUpdatedState(if (posicion < 0) listOf(cancion) else coleccion.canciones)
+    val alDeslizar by rememberUpdatedState(alIrA)
+    val pagina = rememberPagerState(posicion.coerceAtLeast(0)) { paginas.size }
+    LaunchedEffect(cancion.id, paginas) {
+        if (paginas.getOrNull(pagina.currentPage)?.id != cancion.id) pagina.scrollToPage(posicion.coerceAtLeast(0))
+    }
+    LaunchedEffect(pagina) {
+        snapshotFlow { pagina.currentPage }.drop(1).collect { paginas.getOrNull(it)?.let(alDeslizar) }
+    }
+
+    // Avisa un momento cuando se pasa a otro año.
+    var grupoAnterior by remember { mutableStateOf(cancion.grupo) }
+    var grupoNuevo by remember { mutableStateOf("") }
+    var avisarGrupo by remember { mutableStateOf(false) }
+    LaunchedEffect(cancion.grupo) {
+        val cambio = cancion.grupo != null && grupoAnterior != null && cancion.grupo != grupoAnterior
+        grupoAnterior = cancion.grupo
+        avisarGrupo = cambio
+        if (cambio) {
+            grupoNuevo = nombreGrupo(cancion.grupo.orEmpty())
+            delay(AVISO_GRUPO_MS)
+            avisarGrupo = false
+        }
+    }
+
     Marco(
-        titulo = listOfNotNull(cancion.numero, cancion.titulo).joinToString(". "),
+        titulo = cancion.tituloCompleto,
+        subtitulo = cancion.grupo?.let(::nombreGrupo),
         alVolver = alVolver,
         acciones = {
             if (coleccion.numerada) {
@@ -322,7 +509,8 @@ fun PantallaCancion(
             )
         },
     ) { margen ->
-        key(cancion.id) {
+        HorizontalPager(pagina, key = { paginas.getOrNull(it)?.id ?: it }) { i ->
+            val visible = paginas.getOrNull(i) ?: return@HorizontalPager
             Column(Modifier.padding(margen).fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp)) {
                 Surface(
                     shape = RoundedCornerShape(24.dp),
@@ -337,8 +525,25 @@ fun PantallaCancion(
                             modifier = Modifier.align(Alignment.TopEnd).size(190.dp),
                             tint = MaterialTheme.colorScheme.primary.copy(alpha = 0.08f),
                         )
-                        Letra(cancion.letra, 18.sp * (tamano / 100f), Modifier.padding(20.dp))
+                        Letra(visible.letra, 18.sp * (tamano / 100f), Modifier.padding(20.dp))
                     }
+                }
+            }
+        }
+        Box(Modifier.padding(margen).fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
+            AnimatedVisibility(avisarGrupo, enter = fadeIn(), exit = fadeOut()) {
+                Surface(
+                    shape = CircleShape,
+                    color = MaterialTheme.colorScheme.primary,
+                    shadowElevation = 4.dp,
+                    modifier = Modifier.padding(12.dp),
+                ) {
+                    Text(
+                        grupoNuevo,
+                        Modifier.padding(horizontal = 20.dp, vertical = 10.dp),
+                        fontSize = 17.sp,
+                        fontWeight = FontWeight.Bold,
+                    )
                 }
             }
         }
@@ -439,7 +644,7 @@ private fun BarraCancion(
 }
 
 @Composable
-private fun BotonTamano(texto: String, activo: Boolean, alTocar: () -> Unit) {
+fun BotonTamano(texto: String, activo: Boolean, alTocar: () -> Unit) {
     Surface(
         onClick = alTocar,
         enabled = activo,
@@ -453,8 +658,9 @@ private fun BotonTamano(texto: String, activo: Boolean, alTocar: () -> Unit) {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun Marco(
+fun Marco(
     titulo: String,
+    subtitulo: String? = null,
     alVolver: (() -> Unit)? = null,
     acciones: @Composable () -> Unit = {},
     barraInferior: @Composable () -> Unit = {},
@@ -464,7 +670,24 @@ private fun Marco(
         topBar = {
             TopAppBar(
                 title = {
-                    Text(titulo, maxLines = 2, overflow = TextOverflow.Ellipsis, fontSize = 20.sp, lineHeight = 24.sp)
+                    Column {
+                        Text(
+                            titulo,
+                            maxLines = if (subtitulo == null) 2 else 1,
+                            overflow = TextOverflow.Ellipsis,
+                            fontSize = 20.sp,
+                            lineHeight = 24.sp,
+                        )
+                        if (subtitulo != null) {
+                            Text(
+                                subtitulo,
+                                color = MaterialTheme.colorScheme.primary,
+                                fontSize = 15.sp,
+                                fontWeight = FontWeight.Bold,
+                                lineHeight = 18.sp,
+                            )
+                        }
+                    }
                 },
                 navigationIcon = { alVolver?.let { Boton(R.drawable.ic_atras, "Volver", alTocar = it) } },
                 actions = { acciones() },
@@ -493,7 +716,7 @@ private fun Aviso(texto: String, modifier: Modifier = Modifier) {
     )
 }
 
-private fun conEstilo(linea: String): AnnotatedString = buildAnnotatedString {
+fun conEstilo(linea: String): AnnotatedString = buildAnnotatedString {
     tramos(linea).forEach { tramo ->
         val estilo = SpanStyle(
             fontWeight = if (tramo.negrita) FontWeight.Bold else null,

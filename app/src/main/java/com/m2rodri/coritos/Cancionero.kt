@@ -1,6 +1,5 @@
 package com.m2rodri.coritos
 
-import java.text.Normalizer
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -18,22 +17,20 @@ data class Cancion(
     val grupo: String? = null,
 ) {
     val primeraLinea: String by lazy {
-        letra.firstOrNull { it.contains('\t') }?.let { textoPlano(it.substringAfter('\t')) }.orEmpty()
+        // Las líneas sin tabulador son indicaciones, no letra: solo si no hay otra cosa.
+        letra.sortedByDescending { it.contains('\t') }
+            .map { textoPlano(it.substringAfter('\t')).trim() }
+            .firstOrNull { it.isNotEmpty() }.orEmpty()
     }
 
-    private val textoBusqueda: String by lazy {
-        paraBuscar(titulo + " " + letra.joinToString(" ") { textoPlano(it) })
-    }
+    /** El título con su número, si tiene. */
+    val tituloCompleto: String get() = listOfNotNull(numero, titulo).joinToString(". ")
 
-    /** [consulta] puede ser un número de canción o palabras del título o de la letra. */
-    fun coincide(consulta: String): Boolean {
-        val soloNumero = consulta.trim()
-        if (numero != null && soloNumero.isNotEmpty() && soloNumero.all(Char::isDigit)) {
-            return numero.toString().startsWith(soloNumero)
-        }
-        return textoBusqueda.contains(paraBuscar(consulta))
-    }
+    val indice: IndiceCancion by lazy { IndiceCancion(this) }
 }
+
+/** El nombre de un [grupo] para mostrar: si es un año, lo dice. */
+fun nombreGrupo(grupo: String) = if (grupo.length == 4 && grupo.all(Char::isDigit)) "Año $grupo" else grupo
 
 /** Una lista de canciones, o una sección con álbumes si [albumes] no es `null`. */
 data class Coleccion(
@@ -46,18 +43,33 @@ data class Coleccion(
     val total: Int get() = canciones.size + albumes.orEmpty().sumOf { it.total }
 
     /** Si se puede ir a una canción por su número. */
-    val numerada: Boolean get() = canciones.isNotEmpty() && canciones.all { it.numero != null }
+    val numerada: Boolean get() = canciones.isNotEmpty() && canciones.all { it.numero != null } &&
+        canciones.distinctBy { it.numero }.size == canciones.size
 }
 
 data class Cancionero(
     val version: Int,
     val acerca: List<String>,
     val colecciones: List<Coleccion>,
+    /** La última versión publicada de la app, si se publicó alguna. */
+    val app: VersionApp? = null,
 ) {
     /** Todas las listas, también las que están dentro de una sección con álbumes. */
     val listas: List<Coleccion> = colecciones.flatMap { listOf(it) + it.albumes.orEmpty() }
 
     val canciones: List<Cancion> = listas.flatMap { it.canciones }
+
+    /** Todas las canciones juntas, para buscar, con la lista de la que viene cada una como grupo. */
+    val todas: List<Cancion> = listas.flatMap { lista -> lista.canciones.map { it.copy(grupo = lista.nombre) } }
+
+    /** Deja listo el buscador. Conviene hacerlo antes de que se escriba la primera letra, y fuera de la pantalla. */
+    fun prepararBusqueda() {
+        canciones.forEach { it.indice }
+        todas.forEach { it.indice }
+    }
+
+    /** La lista en la que está una canción. */
+    fun listaDe(cancion: Cancion): Coleccion = listas.first { lista -> lista.canciones.any { it.id == cancion.id } }
 
     /** Las listas con canciones que no estaban en [anterior], solo con esas canciones. */
     fun nuevasDesde(anterior: Cancionero): List<Coleccion> {
@@ -75,12 +87,25 @@ fun leerCancionero(json: String): Cancionero {
     val raiz = JSONObject(json)
     require(raiz.getInt("formato") == FORMATO) { "Formato desconocido" }
     val colecciones = raiz.getJSONArray("colecciones").objetos().map(::leerColeccion)
-    val cancionero = Cancionero(raiz.getInt("version"), raiz.getJSONArray("acerca").textos(), colecciones)
+    val cancionero = Cancionero(
+        version = raiz.getInt("version"),
+        acerca = raiz.getJSONArray("acerca").textos(),
+        colecciones = colecciones,
+        // Un error aquí no puede dejar a nadie sin coritos.
+        app = raiz.optJSONObject("app")?.let { runCatching { leerVersionApp(it) }.getOrNull() },
+    )
     require(cancionero.canciones.isNotEmpty()) { "No hay canciones" }
     val ids = cancionero.canciones.map { it.id } + cancionero.listas.map { "lista " + it.id }
     require(ids.size == ids.toSet().size) { "Hay ids repetidos" }
     return cancionero
 }
+
+private fun leerVersionApp(a: JSONObject) = VersionApp(
+    codigo = a.getInt("codigo"),
+    nombre = a.getString("nombre"),
+    url = a.getString("url"),
+    sha256 = a.getString("sha256"),
+)
 
 private fun leerColeccion(c: JSONObject): Coleccion = Coleccion(
     id = c.getString("id"),
@@ -137,15 +162,3 @@ fun tramos(linea: String): List<Tramo> {
 }
 
 fun textoPlano(linea: String): String = tramos(linea).joinToString("") { it.texto }
-
-private val APOSTROFOS_Y_ORDINALES = Regex("['’‘´`ʼªº°]")
-private val TILDES = Regex("\\p{Mn}+")
-private val SEPARADORES = Regex("[^\\p{L}\\p{Nd}]+")
-
-/** Quita mayúsculas, tildes, apóstrofos y signos, para que se encuentre aunque se escriba distinto. */
-fun paraBuscar(texto: String): String =
-    Normalizer.normalize(texto.replace(APOSTROFOS_Y_ORDINALES, ""), Normalizer.Form.NFD)
-        .replace(TILDES, "")
-        .lowercase()
-        .replace(SEPARADORES, " ")
-        .trim()

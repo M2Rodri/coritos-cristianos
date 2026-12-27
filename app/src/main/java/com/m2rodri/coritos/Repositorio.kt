@@ -51,6 +51,12 @@ class Repositorio(
         Resultado.SinInternet // Se sigue con lo que ya hay.
     }
 
+    /** Lo que hay publicado ahora, sin guardarlo. Es `null` si el archivo está dañado. */
+    fun publicado(): Cancionero? = pedir(fuente.archivo.format(ultimoCommit() ?: RAMA)) { conexion ->
+        if (conexion.responseCode != HTTP_OK) throw IOException("GitHub respondió ${conexion.responseCode}")
+        runCatching { leerCancionero(conexion.texto()) }.getOrNull()
+    }
+
     /**
      * La última versión del repositorio. Con ella se pide el archivo exacto: el de la rama lo guarda
      * GitHub en caché unos 5 minutos. Es `null` si no se pudo saber, y entonces se usa el de la rama.

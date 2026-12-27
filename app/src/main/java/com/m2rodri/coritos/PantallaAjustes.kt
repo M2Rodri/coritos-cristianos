@@ -1,0 +1,104 @@
+package com.m2rodri.coritos
+
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.RadioButton
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+
+@Composable
+fun PantallaAjustes(modelo: CoritosViewModel, cancionero: Cancionero, alVolver: () -> Unit, menu: @Composable () -> Unit) {
+    Marco(titulo = "Ajustes", alVolver = alVolver, barraInferior = menu) { margen ->
+        Column(Modifier.padding(margen).fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom = 24.dp)) {
+            Seccion("Tema")
+            Column(Modifier.selectableGroup()) {
+                Tema.entries.forEach { opcion ->
+                    Row(
+                        Modifier
+                            .fillMaxWidth()
+                            .selectable(opcion == modelo.tema, role = Role.RadioButton) { modelo.cambiarTema(opcion) }
+                            .heightIn(min = 52.dp)
+                            .padding(horizontal = 20.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        RadioButton(selected = opcion == modelo.tema, onClick = null)
+                        Text(opcion.nombre, Modifier.padding(start = 16.dp), fontSize = 17.sp)
+                    }
+                }
+            }
+
+            HorizontalDivider(Modifier.padding(top = 12.dp))
+            Seccion("Tamaño de la letra")
+            Row(Modifier.padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+                BotonTamano("A−", modelo.tamano > CoritosViewModel.TAMANO_MINIMO) {
+                    modelo.cambiarTamano(-CoritosViewModel.PASO_TAMANO)
+                }
+                Text("${modelo.tamano} %", Modifier.padding(horizontal = 12.dp), fontSize = 17.sp)
+                BotonTamano("A+", modelo.tamano < CoritosViewModel.TAMANO_MAXIMO) {
+                    modelo.cambiarTamano(CoritosViewModel.PASO_TAMANO)
+                }
+            }
+            Text(
+                "Así se verá la letra",
+                Modifier.padding(horizontal = 20.dp, vertical = 8.dp),
+                fontSize = 18.sp * (modelo.tamano / 100f),
+                lineHeight = 26.sp * (modelo.tamano / 100f),
+            )
+
+            HorizontalDivider(Modifier.padding(top = 12.dp))
+            Seccion("Actualizaciones")
+            Text(
+                "Los coritos nuevos llegan solos cuando hay internet.",
+                Modifier.padding(horizontal = 20.dp),
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            TarjetaVersion(modelo)
+            OutlinedButton(
+                modelo::refrescar,
+                Modifier.padding(horizontal = 20.dp, vertical = 8.dp),
+                enabled = !modelo.refrescando,
+            ) { Text("Buscar actualizaciones") }
+
+            HorizontalDivider(Modifier.padding(top = 12.dp))
+            Seccion("Acerca de")
+            Column(Modifier.padding(horizontal = 20.dp)) {
+                cancionero.acerca.forEach { Text(conEstilo(it), style = MaterialTheme.typography.bodyLarge) }
+                Text(
+                    "Versión de la app: ${BuildConfig.VERSION_NAME}\nVersión de los coritos: ${cancionero.version}",
+                    Modifier.padding(top = 12.dp),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun Seccion(titulo: String) {
+    Text(
+        titulo,
+        Modifier.padding(start = 20.dp, end = 20.dp, top = 20.dp, bottom = 8.dp).semantics { heading() },
+        color = MaterialTheme.colorScheme.primary,
+        fontWeight = FontWeight.SemiBold,
+        fontSize = 15.sp,
+    )
+}

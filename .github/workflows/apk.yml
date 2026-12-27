@@ -46,7 +46,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        api: [30, 35]
+        api: [30, 31, 35]
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-java@v5
@@ -68,8 +68,13 @@ jobs:
           profile: pixel_5
           disable-animations: true
           script: |
+            adb shell settings put global hide_error_dialogs 1
             ./gradlew connectedDebugAndroidTest
             bash scripts/probar_definitivo.sh
+            python3 scripts/probar_actualizacion.py
+      - name: Mostrar qué falló
+        if: failure()
+        run: grep -rhA 15 "<failure" app/build/outputs/androidTest-results || true
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -77,13 +82,14 @@ jobs:
           path: |
             app/build/outputs/connected_android_test_additional_output
             app/build/reports/androidTests
+            app/build/actualizacion
             app/build/definitivo.png
             app/build/icono.png
 
   # Deja todo en un borrador de "Releases", que solo ve el dueño del repositorio.
   borrador:
     needs: [apk, emulador]
-    if: always()
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     permissions:
       contents: write

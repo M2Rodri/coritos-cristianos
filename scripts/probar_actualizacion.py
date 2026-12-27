@@ -1,0 +1,245 @@
+"""Comprueba en el emulador que la app se actualiza a sí misma.
+
+Instala una versión y publica en un servidor local otras más nuevas: la primera se acepta tocando lo que pregunta
+Android; la segunda, desde Android 12, se tiene que instalar sola al salir. Comprueba que no se pierda lo guardado.
+"""
+import hashlib
+import json
+import os
+import re
+import shutil
+import subprocess
+import tempfile
+import threading
+import time
+import xml.etree.ElementTree as ET
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+
+PAQUETE = "com.m2rodri.coritos.prueba"
+PUERTO = 8123
+SERVIDOR = f"http://127.0.0.1:{PUERTO}"
+CORITO = "Salmos 23:1 a 6 (#1)"
+# Lo que la versión instalada tenía guardado; los favoritos, igual que en la 1.0.
+PREFERENCIAS = """<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <set name="favoritos"><string>sc-035</string></set>
+    <string name="marcador">coritos/sc-035</string>
+</map>
+"""
+# La primera versión que se repartió con actualizador: desde ella tiene que funcionar siempre.
+COMMIT_VIEJO = "00089944350c0f7c3f744b25847554066cb72991"
+SALIDA = Path("app/build/actualizacion")
+# Botones de la app y de Android que llevan a instalar, en el orden en que conviene tocarlos.
+BOTONES = ["Instalar", "Actualizar", "Settings", "Allow from this source", "Update", "Install", "Continue"]
+
+
+def adb(*orden):
+    return subprocess.run(["adb", *orden], capture_output=True, text=True).stdout
+
+
+def compilar(nombre, carpeta=Path("."), **entorno):
+    subprocess.run(["./gradlew", "assembleDebug", "-q"], check=True, cwd=carpeta,
+                   env={**os.environ, "SERVIDOR_PRUEBA": SERVIDOR, **entorno})
+    destino = SALIDA / nombre
+    shutil.copy(carpeta / "app/build/outputs/apk/debug/app-debug.apk", destino)
+    return destino
+
+
+def version_instalada():
+    encontrada = re.search(r"versionCode=(\d+)", adb("shell", "dumpsys", "package", PAQUETE))
+    return int(encontrada[1]) if encontrada else None
+
+
+def captura(nombre):
+    with open(SALIDA / f"{nombre}.png", "wb") as archivo:
+        subprocess.run(["adb", "exec-out", "screencap", "-p"], stdout=archivo)
+
+
+def textos():
+    """Los textos a la vista, con el centro de cada uno."""
+    adb("shell", "uiautomator", "dump", "/sdcard/pantalla.xml")
+    try:
+        raiz = ET.fromstring(adb("shell", "cat", "/sdcard/pantalla.xml"))
+    except ET.ParseError:
+        return {}
+    vistos = {}
+
+    def recorrer(nodo, bordes):
+        # Los textos del menú de abajo no dicen dónde están: se toma el botón que los contiene.
+        propios = list(map(int, re.findall(r"\d+", nodo.get("bounds", ""))))
+        if any(propios):
+            bordes = propios
+        if nodo.get("text"):
+            x1, y1, x2, y2 = bordes
+            vistos[nodo.get("text")] = ((x1 + x2) // 2, (y1 + y2) // 2)
+        for hijo in nodo:
+            recorrer(hijo, bordes)
+
+    recorrer(raiz, [0, 0, 0, 0])
+    return vistos
+
+
+def abrir():
+    adb("shell", "am", "start", "-W", "-n", f"{PAQUETE}/com.m2rodri.coritos.MainActivity")
+
+
+def se_ve(texto):
+    return any(texto in visto for visto in textos())
+
+
+def esperar(condicion, segundos, que):
+    limite = time.time() + segundos
+    while time.time() < limite:
+        if condicion():
+            return
+        time.sleep(1)
+    captura("fallo")
+    print(adb("logcat", "-d", "-s", "Actualizador", "PackageInstaller", "PackageInstallerSession", "PackageManager",
+              "AndroidRuntime", "ActivityTaskManager"))
+    print(adb("shell", "run-as", PAQUETE, "ls", "-lR", "cache/actualizacion", "shared_prefs"))
+    raise SystemExit(f"No ocurrió: {que}")
+
+
+def actualizar_a_mano(codigo):
+    pasos = []
+
+    def paso():
+        if version_instalada() == codigo:
+            return True
+        vistos = textos()
+        boton = next((b for v in BOTONES for b in vistos if b.lower() == v.lower()), None)
+        if boton is None:
+            # El permiso ya está dado, o Android cerró la app al darlo.
+            abrir() if pasos else None
+            return False
+        if boton in pasos and boton.lower() == "allow from this source":
+            # Unos Android vuelven solos al dar el permiso y otros no. Tocarlo otra vez lo quitaría.
+            adb("shell", "input", "keyevent", "BACK")
+            time.sleep(3)
+            return False
+        pasos.append(boton)
+        captura(f"{len(pasos)}-{boton.replace(' ', '_')}")
+        adb("shell", "input", "tap", *map(str, vistos[boton]))
+        time.sleep(5 if boton.lower() == "allow from this source" else 2)
+        return False
+
+    esperar(paso, 180, "actualizarse tocando el aviso")
+    print("Se tocó:", pasos)
+
+
+def comprobar_guardado():
+    abrir()
+    esperar(lambda: se_ve(f"35. {CORITO}"), 40, "abrir la versión nueva con el marcador")
+    captura("actualizada")
+
+    def en_favoritos():
+        vistos = textos()
+        if "1 corito" in vistos:
+            return any(CORITO in visto for visto in vistos)
+        if "Favoritos" in vistos:
+            adb("shell", "input", "tap", *map(str, vistos["Favoritos"]))
+        return False
+
+    esperar(en_favoritos, 20, "conservar los favoritos")
+    captura("actualizada-favoritos")
+    print("Siguen los favoritos y el marcador")
+
+
+def main():
+    shutil.rmtree(SALIDA, ignore_errors=True)
+    SALIDA.mkdir(parents=True)
+    nuevos = {c: compilar(f"{c}.apk", CODIGO_PRUEBA=str(c)).read_bytes() for c in (98, 99)}
+    copia = Path(tempfile.mkdtemp()) / "viejo"
+    subprocess.run(["git", "fetch", "-q", "--depth=1", "origin", COMMIT_VIEJO], check=True)
+    subprocess.run(["git", "worktree", "add", "-q", str(copia), COMMIT_VIEJO], check=True)
+    viejo = compilar("viejo.apk", copia)
+    respuestas = {}
+    empezado, bajado = threading.Event(), threading.Event()
+    demora = [0.5]
+
+    def publicar(codigo):
+        datos = json.loads(Path("contenido/coritos.json").read_text(encoding="utf-8"))
+        datos["version"] += codigo
+        datos["app"] = {"codigo": codigo, "nombre": str(codigo), "url": f"{SERVIDOR}/app.apk",
+                        "sha256": hashlib.sha256(nuevos[codigo]).hexdigest()}
+        respuestas.update({"/archivo": json.dumps(datos).encode(), "/app.apk": nuevos[codigo],
+                           "/ramas": f"003d{codigo:040x} refs/heads/main\n".encode()})
+        empezado.clear()
+        bajado.clear()
+
+    class Servidor(BaseHTTPRequestHandler):
+        def do_GET(self):
+            cuerpo = respuestas.get(self.path) or respuestas["/archivo"]
+            self.send_response(200)
+            self.send_header("Content-Length", str(len(cuerpo)))
+            self.end_headers()
+            if self.path != "/app.apk":
+                self.wfile.write(cuerpo)
+                return
+            # Despacio, para que dé tiempo a salir de la app en medio de la descarga.
+            empezado.set()
+            parte = len(cuerpo) // 20 + 1
+            for i in range(0, len(cuerpo), parte):
+                self.wfile.write(cuerpo[i:i + parte])
+                time.sleep(demora[0])
+            bajado.set()
+
+    publicar(98)
+    threading.Thread(target=ThreadingHTTPServer(("127.0.0.1", PUERTO), Servidor).serve_forever, daemon=True).start()
+    adb("reverse", f"tcp:{PUERTO}", f"tcp:{PUERTO}")
+    adb("uninstall", PAQUETE)
+    subprocess.run(["adb", "install", str(viejo)], check=True)
+    assert version_instalada() < 98
+    subprocess.run(["adb", "shell", f"run-as {PAQUETE} sh -c 'mkdir -p shared_prefs; cat > shared_prefs/coritos.xml'"],
+                   input=PREFERENCIAS, text=True, check=True)
+
+    # La primera vez, Android pide permiso y confirmación.
+    abrir()
+    esperar(bajado.is_set, 60, "bajar el APK nuevo")
+    time.sleep(3)
+    actualizar_a_mano(98)
+    comprobar_guardado()
+
+    # La segunda se publica y se sale de la app en plena descarga: tiene que terminar igual.
+    demora[0] = 2
+    publicar(99)
+    esperar(empezado.is_set, 60, "empezar a bajar la segunda versión")
+    if int(adb("shell", "getprop", "ro.build.version.sdk")) >= 33:
+        # Desde Android 13 hay que permitir las notificaciones.
+        def permitir():
+            vistos = textos()
+            if "Allow" in vistos:
+                captura("permiso-notificaciones")
+                adb("shell", "input", "tap", *map(str, vistos["Allow"]))
+            return "Allow" in vistos
+
+        esperar(permitir, 15, "pedir permiso para notificar")
+    esperar(lambda: any(re.search(r"Bajando la versión 99: \d+ %", visto) for visto in textos()), 15, "mostrar el porcentaje")
+    captura("bajando")
+    adb("shell", "input", "keyevent", "HOME")
+    assert not bajado.is_set()
+    esperar(bajado.is_set, 60, "terminar de bajar en segundo plano")
+    if int(adb("shell", "getprop", "ro.build.version.sdk")) >= 31:
+        esperar(lambda: version_instalada() == 99, 60, "actualizarse sola en segundo plano")
+        print("Se actualizó sola, sin preguntar")
+    else:
+        # Antes de Android 12 siempre hay que confirmar: una notificación avisa que está lista.
+        esperar(lambda: "99 está lista" in adb("shell", "dumpsys", "notification", "--noredact"), 20, "avisar que está lista")
+        empezado.clear()
+        adb("shell", "cmd", "statusbar", "expand-notifications")
+        time.sleep(2)
+        captura("notificacion")
+        toque = next(centro for texto, centro in textos().items() if "99 está lista" in texto)
+        adb("shell", "input", "tap", *map(str, toque))
+        time.sleep(3)
+        assert "Hay una versión nueva de la app" not in textos(), "Volvió a preguntar después de tocar la notificación"
+        actualizar_a_mano(99)
+        assert not empezado.is_set(), "Bajó dos veces la misma versión"
+    comprobar_guardado()
+
+    for apk in SALIDA.glob("*.apk"):
+        apk.unlink()
+
+
+main()
