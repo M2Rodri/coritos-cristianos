@@ -171,7 +171,7 @@ class AppTest {
         boton("Volver").performClick()
         captura("12-inicio-oscuro")
 
-        pestana("Buscar")
+        // Desde el inicio se encuentran también los de los álbumes.
         pantalla.onNode(hasSetTextAction()).performTextInput("contento estoy")
         pantalla.onNodeWithText("KUSIKUNI (Contento Estoy)").assertIsDisplayed()
         captura("13-buscar-en-todos")
@@ -182,6 +182,7 @@ class AppTest {
         app.close()
         abrir()
         captura("14-sigue-oscuro")
+        pantalla.onNodeWithText("De: Cantando y alabando al Señor").assertIsDisplayed()
         boton("Ajustes").performClick()
         pantalla.onNodeWithText("Oscuro").assertIsSelected()
     }
@@ -210,7 +211,7 @@ class AppTest {
     @Test
     fun elMenuRespondeAlDedo() {
         abrir()
-        for (nombre in listOf("Favoritos", "Recopilación", "Coritos", "Buscar")) {
+        for (nombre in listOf("Favoritos", "Recopilación", "Coritos")) {
             val pestana = pantalla.onNode(hasText(nombre) and isSelectable())
             val centro = pestana.fetchSemanticsNode().boundsInWindow.center
             // Un toque de Android, no uno simulado dentro de la app.

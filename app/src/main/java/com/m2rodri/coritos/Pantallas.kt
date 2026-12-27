@@ -65,8 +65,6 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
@@ -153,8 +151,8 @@ fun ListaCanciones(
     avisoVacio: String,
     /** El id de la canción en la que se quedó la persona. */
     marcada: String?,
-    /** Abre el teclado al entrar, para escribir enseguida. */
-    paraBuscar: Boolean = false,
+    /** Donde se busca: puede ser más que lo que se lista. */
+    buscarEn: List<Cancion> = coleccion.canciones,
     /** Va arriba de las canciones mientras no se busca. */
     encabezado: @Composable () -> Unit,
     alElegir: (Cancion) -> Unit,
@@ -180,16 +178,11 @@ fun ListaCanciones(
     }
     var tecladoAbierto by rememberSaveable { mutableStateOf(false) }
     var marcadaVista by rememberSaveable { mutableStateOf(marcada) }
-    var enfocar by rememberSaveable { mutableStateOf(paraBuscar) }
-    val foco = remember { FocusRequester() }
-    LaunchedEffect(Unit) {
-        if (enfocar) foco.requestFocus()
-        enfocar = false
-    }
     val buscado = remember(consulta) { Consulta(consulta) }
-    val hallazgo = remember(coleccion.canciones, buscado) { buscado.buscarEn(coleccion.canciones) }
-    val visibles = hallazgo.canciones
     val buscando = buscado.terminos.isNotEmpty()
+    val donde = if (buscando) buscarEn else coleccion.canciones
+    val hallazgo = remember(donde, buscado) { buscado.buscarEn(donde) }
+    val visibles = hallazgo.canciones
     val teclado = LocalSoftwareKeyboardController.current
 
     Column(Modifier.imePadding()) {
@@ -198,7 +191,7 @@ fun ListaCanciones(
             horizontalArrangement = Arrangement.spacedBy(10.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Buscador(consulta, Modifier.weight(1f).focusRequester(foco).onFocusChanged { enBuscador = it.isFocused }) { consulta = it }
+            Buscador(consulta, Modifier.weight(1f).onFocusChanged { enBuscador = it.isFocused }) { consulta = it }
             if (coleccion.numerada) {
                 FilledIconButton({ tecladoAbierto = true }, Modifier.size(56.dp)) {
                     Icon(painterResource(R.drawable.ic_teclado), "Ir a un número")
@@ -282,9 +275,9 @@ private fun TituloGrupo(grupo: String) {
     }
 }
 
-/** Lleva a la canción en la que se quedó la persona. */
+/** Lleva a la canción en la que se quedó la persona. [libro] es de dónde viene, si no es de la lista que se ve. */
 @Composable
-fun TarjetaMarcador(cancion: Cancion, alTocar: () -> Unit) {
+fun TarjetaMarcador(cancion: Cancion, libro: String?, alTocar: () -> Unit) {
     Surface(
         onClick = alTocar,
         shape = RoundedCornerShape(16.dp),
@@ -296,6 +289,7 @@ fun TarjetaMarcador(cancion: Cancion, alTocar: () -> Unit) {
             Column(Modifier.padding(start = 12.dp)) {
                 Text("Sigue donde te quedaste", fontSize = 13.sp)
                 Text(cancion.tituloCompleto, fontSize = 17.sp, fontWeight = FontWeight.Medium)
+                if (libro != null) Text("De: $libro", fontSize = 13.sp)
             }
         }
     }

@@ -70,8 +70,7 @@ fun AppCoritos(modelo: CoritosViewModel) {
                 } else {
                     Pestana(it, R.drawable.ic_libro, R.drawable.ic_libro_lleno)
                 }
-            } + Pestana(favoritas, R.drawable.ic_favorito_borde, R.drawable.ic_favorito) +
-                Pestana(cancionero.todas, R.drawable.ic_buscar, R.drawable.ic_buscar_lleno)
+            } + Pestana(favoritas, R.drawable.ic_favorito_borde, R.drawable.ic_favorito)
 
             fun coleccion(origen: String) =
                 if (origen == FAVORITOS) favoritas else cancionero.listas.firstOrNull { it.id == origen }
@@ -84,9 +83,10 @@ fun AppCoritos(modelo: CoritosViewModel) {
             @Composable
             fun Marcador() {
                 if (marcada == null) return
-                TarjetaMarcador(marcada) {
+                val suLista = cancionero.listaDe(marcada)
+                TarjetaMarcador(marcada, suLista.nombre.takeIf { suLista != pestanas.first().coleccion && pila.isEmpty() }) {
                     val origen = coleccion(modelo.marcador.orEmpty().substringBefore('/'))
-                    abrirCancion(origen?.takeIf { marcada in it.canciones } ?: cancionero.listaDe(marcada), marcada)
+                    abrirCancion(origen?.takeIf { marcada in it.canciones } ?: suLista, marcada)
                 }
             }
 
@@ -140,7 +140,8 @@ fun AppCoritos(modelo: CoritosViewModel) {
                             },
                         ) {
                             val lista = actual.coleccion
-                            val buscaEnTodas = lista == cancionero.todas
+                            // Desde el inicio se busca en todo, también en los álbumes.
+                            val esInicio = actual == pestanas.first()
                             if (lista.albumes != null) {
                                 ListaAlbumes(lista.albumes) { abrir(LISTA + it.id) }
                             } else {
@@ -153,9 +154,9 @@ fun AppCoritos(modelo: CoritosViewModel) {
                                         SIN_CORITOS
                                     },
                                     marcada = marcada?.id,
-                                    paraBuscar = buscaEnTodas,
-                                    encabezado = { if (actual == pestanas.first()) Marcador() },
-                                ) { abrirCancion(if (buscaEnTodas) cancionero.listaDe(it) else lista, it) }
+                                    buscarEn = if (esInicio) cancionero.todas else lista.canciones,
+                                    encabezado = { if (esInicio) Marcador() },
+                                ) { abrirCancion(if (esInicio) cancionero.listaDe(it) else lista, it) }
                             }
                         }
                     }

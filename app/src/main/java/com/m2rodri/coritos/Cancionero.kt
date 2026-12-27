@@ -59,13 +59,13 @@ data class Cancionero(
 
     val canciones: List<Cancion> = listas.flatMap { it.canciones }
 
-    /** Todas las canciones juntas, agrupadas por la lista de la que vienen. */
-    val todas = Coleccion("todas", "Buscar", listas.flatMap { l -> l.canciones.map { it.copy(grupo = l.nombre) } })
+    /** Todas las canciones juntas, para buscar, con la lista de la que viene cada una como grupo. */
+    val todas: List<Cancion> = listas.flatMap { lista -> lista.canciones.map { it.copy(grupo = lista.nombre) } }
 
     /** Deja listo el buscador. Conviene hacerlo antes de que se escriba la primera letra, y fuera de la pantalla. */
     fun prepararBusqueda() {
         canciones.forEach { it.indice }
-        todas.canciones.forEach { it.indice }
+        todas.forEach { it.indice }
     }
 
     /** La lista en la que está una canción. */
