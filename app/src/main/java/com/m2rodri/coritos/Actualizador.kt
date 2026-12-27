@@ -1,0 +1,119 @@
+package com.m2rodri.coritos
+
+import android.app.PendingIntent
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import android.content.pm.PackageInstaller
+import android.content.pm.PackageInstaller.SessionParams
+import android.os.Build
+import android.widget.Toast
+import java.io.File
+import java.io.IOException
+import java.net.HttpURLConnection
+import java.net.URL
+import java.security.MessageDigest
+
+/** Una versión de la app publicada junto a los coritos. */
+data class VersionApp(
+    /** El `versionCode` del APK. */
+    val codigo: Int,
+    val nombre: String,
+    val url: String,
+    val sha256: String,
+)
+
+/** Deja el APK de [version] en [carpeta] y lo devuelve; si ya estaba, no lo baja otra vez. */
+fun bajarApk(version: VersionApp, carpeta: File): File {
+    val apk = File(carpeta, "app-${version.codigo}.apk")
+    if (apk.exists() && sha256(apk) == version.sha256) return apk
+    carpeta.mkdirs()
+    carpeta.listFiles()?.forEach { it.delete() }
+
+    val temporal = File(carpeta, "bajando.tmp")
+    val conexion = URL(version.url).openConnection() as HttpURLConnection
+    try {
+        conexion.connectTimeout = 10_000
+        conexion.readTimeout = 30_000
+        if (conexion.responseCode != HttpURLConnection.HTTP_OK) throw IOException("No está el APK")
+        conexion.inputStream.use { entrada -> temporal.outputStream().use { entrada.copyTo(it) } }
+    } finally {
+        conexion.disconnect()
+    }
+    if (sha256(temporal) != version.sha256 || !temporal.renameTo(apk)) throw IOException("El APK llegó dañado")
+    return apk
+}
+
+private fun sha256(archivo: File): String =
+    MessageDigest.getInstance("SHA-256").digest(archivo.readBytes()).joinToString("") { "%02x".format(it) }
+
+/**
+ * Instala una versión nueva encima de esta. Android solo la acepta si está firmada con la misma llave.
+ *
+ * Desde Android 12, una app puede actualizarse a sí misma sin preguntar. En los anteriores, o si el
+ * celular no lo permite, Android pide confirmación.
+ */
+class Actualizador(private val contexto: Context) {
+    private val preferencias = contexto.getSharedPreferences("actualizador", Context.MODE_PRIVATE)
+    val carpeta = File(contexto.cacheDir, "actualizacion")
+
+    /** Si para instalar [version] hay que pedírselo a la persona. */
+    fun necesitaPermiso(version: VersionApp): Boolean =
+        Build.VERSION.SDK_INT < Build.VERSION_CODES.S || preferencias.getInt(PREGUNTAR, 0) == version.codigo
+
+    /** Si la instalación [callada] necesita confirmación, no molesta: queda anotado para preguntar después. */
+    fun instalar(apk: File, version: VersionApp, callada: Boolean) {
+        val instalador = contexto.packageManager.packageInstaller
+        instalador.mySessions.forEach { runCatching { instalador.abandonSession(it.sessionId) } }
+        val opciones = SessionParams(SessionParams.MODE_FULL_INSTALL)
+        opciones.setAppPackageName(contexto.packageName)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            opciones.setRequireUserAction(SessionParams.USER_ACTION_NOT_REQUIRED)
+        }
+        val id = instalador.createSession(opciones)
+        instalador.openSession(id).use { sesion ->
+            sesion.openWrite("app", 0, apk.length()).use { salida ->
+                apk.inputStream().use { it.copyTo(salida) }
+                sesion.fsync(salida)
+            }
+            val respuesta = Intent(contexto, RespuestaInstalador::class.java)
+                .putExtra(CALLADA, callada)
+                .putExtra(CODIGO, version.codigo)
+            // Android agrega el resultado a este aviso, por eso tiene que poder modificarse.
+            val mutable = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) PendingIntent.FLAG_MUTABLE else 0
+            val aviso = PendingIntent.getBroadcast(contexto, id, respuesta, PendingIntent.FLAG_UPDATE_CURRENT or mutable)
+            sesion.commit(aviso.intentSender)
+        }
+    }
+
+    fun preguntarLaProximaVez(codigo: Int) = preferencias.edit().putInt(PREGUNTAR, codigo).apply()
+
+    companion object {
+        const val CALLADA = "callada"
+        const val CODIGO = "codigo"
+        private const val PREGUNTAR = "preguntar"
+    }
+}
+
+/** Recibe lo que Android contesta a una instalación pedida por [Actualizador]. */
+class RespuestaInstalador : BroadcastReceiver() {
+    override fun onReceive(contexto: Context, intent: Intent) {
+        val estado = intent.getIntExtra(PackageInstaller.EXTRA_STATUS, PackageInstaller.STATUS_FAILURE)
+        if (estado == PackageInstaller.STATUS_SUCCESS) return
+        val callada = intent.getBooleanExtra(Actualizador.CALLADA, false)
+
+        if (estado == PackageInstaller.STATUS_PENDING_USER_ACTION && !callada) {
+            @Suppress("DEPRECATION") // La forma nueva falla en Android 13.
+            val confirmar = intent.getParcelableExtra<Intent>(Intent.EXTRA_INTENT) ?: return
+            contexto.startActivity(confirmar.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+            return
+        }
+        if (callada) {
+            Actualizador(contexto).preguntarLaProximaVez(intent.getIntExtra(Actualizador.CODIGO, 0))
+            val sesion = intent.getIntExtra(PackageInstaller.EXTRA_SESSION_ID, -1)
+            runCatching { contexto.packageManager.packageInstaller.abandonSession(sesion) }
+        } else if (estado != PackageInstaller.STATUS_FAILURE_ABORTED) {
+            Toast.makeText(contexto, "No se pudo actualizar la app", Toast.LENGTH_LONG).show()
+        }
+    }
+}

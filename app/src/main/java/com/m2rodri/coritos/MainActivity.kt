@@ -2,6 +2,7 @@ package com.m2rodri.coritos
 
 import android.graphics.Color
 import android.os.Bundle
+import android.os.PowerManager
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
@@ -31,6 +32,13 @@ class MainActivity : ComponentActivity() {
                 }
             }
         }
+    }
+
+    override fun onStop() {
+        super.onStop()
+        // Si solo se apagó la pantalla, puede estar en medio de un corito: se espera.
+        val pantallaPrendida = getSystemService(PowerManager::class.java).isInteractive
+        if (pantallaPrendida && !isChangingConfigurations) modelo.alSalir()
     }
 
     private companion object {

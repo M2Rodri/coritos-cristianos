@@ -20,6 +20,15 @@ margen: `*`, `Coro:`, `1.` o nada. `<b>` es negrita e `<i>` es cursiva.
 
 **El repositorio tiene que seguir siendo público y con el mismo nombre**, o los celulares dejan de recibir coritos.
 
+## Cómo se publica una versión nueva de la app
+
+Desde la 1.1, la app también se actualiza sola: baja el APK nuevo y, desde Android 12, lo instala al salir de ella.
+En los anteriores muestra un aviso y Android pide confirmar.
+
+1. Subir `versionCode` y `versionName` en `app/build.gradle.kts`, compilar y firmar con la misma llave de siempre.
+2. `python3 scripts/publicar_app.py ruta/al/firmado.apk`
+3. Llevar los cambios a `main`.
+
 ## Cómo se compila
 
 GitHub compila el APK en cada cambio (pestaña *Actions*, "APK"). En una computadora: `./gradlew assembleDebug`.

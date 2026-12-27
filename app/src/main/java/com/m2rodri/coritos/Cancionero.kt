@@ -53,6 +53,8 @@ data class Cancionero(
     val version: Int,
     val acerca: List<String>,
     val colecciones: List<Coleccion>,
+    /** La última versión publicada de la app, si se publicó alguna. */
+    val app: VersionApp? = null,
 ) {
     /** Todas las listas, también las que están dentro de una sección con álbumes. */
     val listas: List<Coleccion> = colecciones.flatMap { listOf(it) + it.albumes.orEmpty() }
@@ -75,12 +77,25 @@ fun leerCancionero(json: String): Cancionero {
     val raiz = JSONObject(json)
     require(raiz.getInt("formato") == FORMATO) { "Formato desconocido" }
     val colecciones = raiz.getJSONArray("colecciones").objetos().map(::leerColeccion)
-    val cancionero = Cancionero(raiz.getInt("version"), raiz.getJSONArray("acerca").textos(), colecciones)
+    val cancionero = Cancionero(
+        version = raiz.getInt("version"),
+        acerca = raiz.getJSONArray("acerca").textos(),
+        colecciones = colecciones,
+        // Un error aquí no puede dejar a nadie sin coritos.
+        app = raiz.optJSONObject("app")?.let { runCatching { leerVersionApp(it) }.getOrNull() },
+    )
     require(cancionero.canciones.isNotEmpty()) { "No hay canciones" }
     val ids = cancionero.canciones.map { it.id } + cancionero.listas.map { "lista " + it.id }
     require(ids.size == ids.toSet().size) { "Hay ids repetidos" }
     return cancionero
 }
+
+private fun leerVersionApp(a: JSONObject) = VersionApp(
+    codigo = a.getInt("codigo"),
+    nombre = a.getString("nombre"),
+    url = a.getString("url"),
+    sha256 = a.getString("sha256"),
+)
 
 private fun leerColeccion(c: JSONObject): Coleccion = Coleccion(
     id = c.getString("id"),

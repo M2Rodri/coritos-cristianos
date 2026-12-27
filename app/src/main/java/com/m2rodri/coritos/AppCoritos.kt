@@ -116,9 +116,14 @@ fun AppCoritos(modelo: CoritosViewModel) {
         }
     }
 
-    // El aviso espera a que se salga de la letra, para no taparla mientras se canta.
-    if (modelo.novedades.isNotEmpty() && !pila.last().startsWith(CANCION)) {
-        AvisoNovedades(modelo.novedades, modelo::novedadesVistas)
+    // Los avisos esperan a que se salga de la letra, para no taparla mientras se canta.
+    if (!pila.last().startsWith(CANCION)) {
+        val app = modelo.appPorConfirmar
+        if (modelo.novedades.isNotEmpty()) {
+            AvisoNovedades(modelo.novedades, modelo::novedadesVistas)
+        } else if (app != null) {
+            AvisoApp(app, alActualizar = modelo::confirmarApp, alPosponer = modelo::posponerApp)
+        }
     }
 }
 
@@ -147,6 +152,22 @@ private fun Refrescable(modelo: CoritosViewModel, contenido: @Composable BoxScop
             )
         },
         content = contenido,
+    )
+}
+
+@Composable
+private fun AvisoApp(app: VersionApp, alActualizar: () -> Unit, alPosponer: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = alPosponer,
+        confirmButton = { TextButton(alActualizar) { Text("Actualizar") } },
+        dismissButton = { TextButton(alPosponer) { Text("Después") } },
+        title = { Text("Hay una versión nueva de la app") },
+        text = {
+            Text(
+                "Ya está descargada la versión ${app.nombre}. Toca Actualizar y luego acepta lo que pregunte Android. " +
+                    "Tus favoritos no se pierden.",
+            )
+        },
     )
 }
 

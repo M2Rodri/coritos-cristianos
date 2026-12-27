@@ -69,6 +69,7 @@ jobs:
           disable-animations: true
           script: |
             ./gradlew connectedDebugAndroidTest
+            python3 scripts/probar_actualizacion.py
             bash scripts/probar_definitivo.sh
       - uses: actions/upload-artifact@v4
         if: always()
@@ -77,6 +78,7 @@ jobs:
           path: |
             app/build/outputs/connected_android_test_additional_output
             app/build/reports/androidTests
+            app/build/actualizacion
             app/build/definitivo.png
             app/build/icono.png
 
