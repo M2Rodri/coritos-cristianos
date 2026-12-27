@@ -85,7 +85,7 @@ jobs:
   # Deja todo en un borrador de "Releases", que solo ve el dueño del repositorio.
   borrador:
     needs: [apk, emulador]
-    if: always()
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
