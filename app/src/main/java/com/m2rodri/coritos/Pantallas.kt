@@ -1,5 +1,6 @@
 package com.m2rodri.coritos
 
+import androidx.activity.compose.BackHandler
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
@@ -150,6 +151,7 @@ fun ListaCanciones(
         return
     }
     var consulta by rememberSaveable { mutableStateOf("") }
+    BackHandler(enabled = consulta.isNotEmpty()) { consulta = "" }
     var tecladoAbierto by rememberSaveable { mutableStateOf(false) }
     var marcadaVista by rememberSaveable { mutableStateOf(marcada) }
     var enfocar by rememberSaveable { mutableStateOf(paraBuscar) }

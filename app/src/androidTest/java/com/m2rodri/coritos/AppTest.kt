@@ -71,6 +71,12 @@ class AppTest {
 
     private fun pestana(nombre: String) = pantalla.onNode(hasText(nombre) and isSelectable()).performClick()
 
+    /** El botón "atrás" del celular. */
+    private fun atras() {
+        app.onActivity { it.onBackPressedDispatcher.onBackPressed() }
+        pantalla.waitForIdle()
+    }
+
     private fun boton(descripcion: String) = pantalla.onNodeWithContentDescription(descripcion)
 
     private fun captura(nombre: String) {
@@ -192,6 +198,28 @@ class AppTest {
         captura("17-por-numero")
         tocar("Salmos 23:1 a 6 (#1)")
         pantalla.onNodeWithText("35 de 276").assertIsDisplayed()
+    }
+
+    @Test
+    fun conAtrasSePasaPorElInicioAntesDeSalir() {
+        abrir()
+        pestana("Recopilación")
+        tocar("Cantando y alabando al Señor")
+        tocar("ANHELO TRABAJAR POR EL SEÑOR")
+        pantalla.onNodeWithText("1 de 79").assertIsDisplayed()
+        atras()
+        pantalla.onNodeWithText("2011").assertIsDisplayed()
+        atras()
+        pantalla.onNode(hasText("Recopilación") and isSelectable()).assertIsSelected()
+        pestana("Favoritos")
+        atras()
+        pantalla.onNode(hasText("Coritos") and isSelectable()).assertIsSelected()
+
+        // Con algo escrito en el buscador, primero se borra.
+        pantalla.onNode(hasSetTextAction()).performTextInput("zarza")
+        pantalla.onNodeWithText("Génesis 1:1").assertDoesNotExist()
+        atras()
+        pantalla.onNodeWithText("Génesis 1:1").assertIsDisplayed()
     }
 
     @Test
