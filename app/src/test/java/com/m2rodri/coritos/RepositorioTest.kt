@@ -57,7 +57,7 @@ class RepositorioTest {
         val actual = repositorio().cargar()
         val cancion = """{"id":"n1","numero":1,"titulo":"n1","letra":["\tx"]}"""
         val album = """{"id":"nuevo","nombre":"Nuevo","detalle":"2027","canciones":[$cancion]}"""
-        publicado = json(2, "a").removeSuffix("]}") + ""","albumes":[]},{"id":"r","nombre":"R","albumes":[$album]}]}"""
+        publicado = json(2, "a").removeSuffix("]}") + """,{"id":"r","nombre":"R","albumes":[$album]}]}"""
         val nuevo = repositorio().buscarActualizacion(actual)!!
         assertEquals(listOf("Nuevo"), nuevo.nuevasDesde(actual).map { it.nombre })
         assertEquals(1, nuevo.colecciones[1].total)
