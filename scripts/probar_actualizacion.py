@@ -111,15 +111,14 @@ def actualizar_a_mano(codigo):
             abrir() if pasos else None
             return False
         if boton in pasos and boton.lower() == "allow from this source":
-            # Tocarlo otra vez quitaría el permiso.
-            adb("shell", "input", "keyevent", "BACK")
-            return False
+            return False  # Todavía se está cerrando. Tocarlo otra vez quitaría el permiso.
         pasos.append(boton)
         captura(f"{len(pasos)}-{boton.replace(' ', '_')}")
         adb("shell", "input", "tap", *map(str, vistos[boton]))
         time.sleep(2)
         if boton.lower() == "allow from this source":
             adb("shell", "input", "keyevent", "BACK")
+            time.sleep(5)
         return False
 
     esperar(paso, 180, "actualizarse tocando el aviso")
