@@ -139,6 +139,42 @@ class AppTest {
     }
 
     @Test
+    fun temaBusquedaYRecientes() {
+        abrir()
+        boton("Tema blanco u oscuro").performClick()
+        captura("11-elegir-tema")
+        tocar("Oscuro")
+        captura("12-inicio-oscuro")
+
+        tocar("Buscar en todos los coritos")
+        pantalla.onNode(hasSetTextAction()).performTextInput("contento estoy")
+        pantalla.onNodeWithText("KUSIKUNI (Contento Estoy)").assertIsDisplayed()
+        captura("13-buscar-en-todos")
+        tocar("KUSIKUNI (Contento Estoy)")
+        pantalla.onNodeWithText("21 de 79").assertIsDisplayed()
+        Thread.sleep(6_000)
+        boton("Volver").performClick()
+        boton("Volver").performClick()
+
+        boton("Ir a un número").performClick()
+        tocar("7")
+        tocar("Ir")
+        pantalla.onNodeWithText("7 de 276").assertIsDisplayed()
+        Thread.sleep(6_000)
+
+        // El tema y los últimos cantados siguen ahí al cerrar y abrir.
+        app.close()
+        abrir()
+        captura("14-inicio-con-recientes")
+        boton("Tema blanco u oscuro").performClick()
+        tocar("Blanco")
+        captura("15-inicio-blanco-con-recientes")
+        tocar("1° Crónicas 16:31")
+        pantalla.onNodeWithText("7 de 276").assertIsDisplayed()
+        captura("16-letra-blanca")
+    }
+
+    @Test
     fun coroConMarcas() {
         abrir()
         tocar("Coritos")

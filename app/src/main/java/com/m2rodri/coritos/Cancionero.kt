@@ -46,7 +46,8 @@ data class Coleccion(
     val total: Int get() = canciones.size + albumes.orEmpty().sumOf { it.total }
 
     /** Si se puede ir a una canción por su número. */
-    val numerada: Boolean get() = canciones.isNotEmpty() && canciones.all { it.numero != null }
+    val numerada: Boolean get() = canciones.isNotEmpty() && canciones.all { it.numero != null } &&
+        canciones.distinctBy { it.numero }.size == canciones.size
 }
 
 data class Cancionero(
@@ -60,6 +61,12 @@ data class Cancionero(
     val listas: List<Coleccion> = colecciones.flatMap { listOf(it) + it.albumes.orEmpty() }
 
     val canciones: List<Cancion> = listas.flatMap { it.canciones }
+
+    /** Todas las canciones juntas, agrupadas por la lista de la que vienen. */
+    val todas = Coleccion("todas", "Buscar", listas.flatMap { l -> l.canciones.map { it.copy(grupo = l.nombre) } })
+
+    /** La lista en la que está una canción. */
+    fun listaDe(cancion: Cancion): Coleccion = listas.first { lista -> lista.canciones.any { it.id == cancion.id } }
 
     /** Las listas con canciones que no estaban en [anterior], solo con esas canciones. */
     fun nuevasDesde(anterior: Cancionero): List<Coleccion> {

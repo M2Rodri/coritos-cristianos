@@ -32,6 +32,7 @@ import androidx.compose.ui.unit.dp
 
 private const val INICIO = "inicio"
 private const val ACERCA = "acerca"
+private const val BUSCAR = "buscar"
 private const val LISTA = "lista/"
 private const val CANCION = "cancion/"
 private const val FAVORITOS = "favoritos"
@@ -40,7 +41,7 @@ private const val FAVORITOS = "favoritos"
 private fun claveEstado(pantalla: String) = if (pantalla.startsWith(CANCION)) CANCION else pantalla
 
 @Composable
-fun AppCoritos(modelo: CoritosViewModel) {
+fun AppCoritos(modelo: CoritosViewModel, alPintarBarras: (barraSuperiorOscura: Boolean) -> Unit) {
     val cancionero = modelo.cancionero
     // Pantallas abiertas, de la primera a la actual: "inicio", "lista/<origen>", "cancion/<origen>/<id>"...
     var pila by rememberSaveable { mutableStateOf(listOf(INICIO)) }
@@ -57,18 +58,37 @@ fun AppCoritos(modelo: CoritosViewModel) {
         estados.removeState(claveEstado(cerrada))
     }
 
+    val enInicio = pila.last() == INICIO
+    val temaOscuro = modelo.tema.esOscuro()
+    LaunchedEffect(enInicio, temaOscuro) { alPintarBarras(enInicio) }
+
     BackHandler(enabled = pila.size > 1) { volver() }
 
     Surface {
         if (cancionero == null) return@Surface
         Refrescable(modelo) {
-            val favoritas = Coleccion(FAVORITOS, "Favoritos", cancionero.canciones.filter { it.id in modelo.favoritos })
+            val favoritas = Coleccion(
+                FAVORITOS,
+                "Favoritos",
+                cancionero.canciones.filter { it.id in modelo.favoritos },
+                "Los que marcaste con el corazón",
+            )
             fun coleccion(origen: String) =
                 if (origen == FAVORITOS) favoritas else cancionero.listas.firstOrNull { it.id == origen }
+
+            fun abrirCancion(cancion: Cancion) = abrir("$CANCION${cancionero.listaDe(cancion).id}/${cancion.id}")
 
             val pantalla = pila.last()
             estados.SaveableStateProvider(claveEstado(pantalla)) {
                 when {
+                    pantalla == BUSCAR -> PantallaLista(
+                        coleccion = cancionero.todas,
+                        avisoVacio = "",
+                        alVolver = ::volver,
+                        paraBuscar = true,
+                        alElegir = ::abrirCancion,
+                    )
+
                     pantalla == ACERCA -> PantallaAcerca(cancionero, ::volver)
 
                     pantalla.startsWith(LISTA) -> {
@@ -92,7 +112,7 @@ fun AppCoritos(modelo: CoritosViewModel) {
                         val (origen, id) = pantalla.removePrefix(CANCION).split('/', limit = 2)
                         val cancion = cancionero.canciones.firstOrNull { it.id == id }
                         if (cancion == null) {
-                            PantallaLista(Coleccion("", ""), "Este corito ya no está.", ::volver) {}
+                            PantallaLista(Coleccion("", ""), "Este corito ya no está.", ::volver, alElegir = {})
                         } else {
                             PantallaCancion(
                                 cancion = cancion,
@@ -103,13 +123,20 @@ fun AppCoritos(modelo: CoritosViewModel) {
                                 alIrA = { pila = pila.dropLast(1) + "$CANCION$origen/${it.id}" },
                                 alAlternarFavorito = { modelo.alternarFavorito(id) },
                                 alCambiarTamano = modelo::cambiarTamano,
+                                alCantar = { modelo.cantar(id) },
                             )
                         }
                     }
 
                     else -> PantallaInicio(
-                        colecciones = cancionero.colecciones + favoritas,
+                        colecciones = cancionero.colecciones,
+                        favoritas = favoritas,
+                        recientes = modelo.recientes.mapNotNull { id -> cancionero.canciones.find { it.id == id } },
+                        tema = modelo.tema,
+                        alCambiarTema = modelo::cambiarTema,
+                        alBuscar = { abrir(BUSCAR) },
                         alElegir = { abrir(LISTA + it.id) },
+                        alAbrir = ::abrirCancion,
                         alAbrirAcerca = { abrir(ACERCA) },
                     )
                 }

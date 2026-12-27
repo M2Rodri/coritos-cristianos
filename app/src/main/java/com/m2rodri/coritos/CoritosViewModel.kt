@@ -34,6 +34,13 @@ class CoritosViewModel(app: Application) : AndroidViewModel(app) {
     var cancionero by mutableStateOf<Cancionero?>(null)
         private set
 
+    var tema by mutableStateOf(Tema.entries.find { it.name == preferencias.getString(TEMA, null) } ?: Tema.CLARO)
+        private set
+
+    /** Los ids de los últimos coritos cantados, del más nuevo al más viejo. */
+    var recientes by mutableStateOf(preferencias.getString(RECIENTES, null).orEmpty().lines().filter { it.isNotEmpty() })
+        private set
+
     /** Canciones recién llegadas de internet que todavía no se avisaron, por lista. */
     var novedades by mutableStateOf<List<Coleccion>>(emptyList())
         private set
@@ -153,6 +160,16 @@ class CoritosViewModel(app: Application) : AndroidViewModel(app) {
         preferencias.edit().putStringSet(FAVORITOS, favoritos).apply()
     }
 
+    fun cambiarTema(nuevo: Tema) {
+        tema = nuevo
+        preferencias.edit().putString(TEMA, nuevo.name).apply()
+    }
+
+    fun cantar(id: String) {
+        recientes = (listOf(id) + (recientes - id)).take(MAXIMO_RECIENTES)
+        preferencias.edit().putString(RECIENTES, recientes.joinToString("\n")).apply()
+    }
+
     fun cambiarTamano(diferencia: Int) {
         tamano = (tamano + diferencia).coerceIn(TAMANO_MINIMO, TAMANO_MAXIMO)
         preferencias.edit().putInt(TAMANO, tamano).apply()
@@ -163,6 +180,9 @@ class CoritosViewModel(app: Application) : AndroidViewModel(app) {
         const val TAMANO_MAXIMO = 250
         const val PASO_TAMANO = 10
         private const val REINTENTO_APP_MS = 10 * 60_000L
+        private const val MAXIMO_RECIENTES = 5
+        private const val TEMA = "tema"
+        private const val RECIENTES = "recientes"
         private const val FAVORITOS = "favoritos"
         private const val TAMANO = "tamano"
     }

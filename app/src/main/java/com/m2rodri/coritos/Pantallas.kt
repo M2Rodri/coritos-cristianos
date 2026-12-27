@@ -53,9 +53,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
@@ -70,23 +71,11 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.drop
 
 @Composable
-fun PantallaInicio(colecciones: List<Coleccion>, alElegir: (Coleccion) -> Unit, alAbrirAcerca: () -> Unit) {
-    Marco(titulo = stringResource(R.string.app_name)) { margen ->
-        Column(
-            Modifier.padding(margen).fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            colecciones.forEach { Tarjeta(it) { alElegir(it) } }
-            TextButton(alAbrirAcerca, Modifier.align(Alignment.CenterHorizontally)) { Text("Acerca de") }
-        }
-    }
-}
-
-@Composable
-private fun Tarjeta(coleccion: Coleccion, alTocar: () -> Unit) {
+private fun TarjetaAlbum(coleccion: Coleccion, alTocar: () -> Unit) {
     Surface(
         onClick = alTocar,
         shape = RoundedCornerShape(20.dp),
@@ -116,7 +105,7 @@ fun PantallaAlbumes(seccion: Coleccion, alVolver: () -> Unit, alElegir: (Colecci
             Modifier.padding(margen).fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            albumes.forEach { Tarjeta(it) { alElegir(it) } }
+            albumes.forEach { TarjetaAlbum(it) { alElegir(it) } }
             if (albumes.isEmpty()) Aviso("Todavía no hay álbumes. Cuando se agreguen, aparecerán aquí solos.")
         }
     }
@@ -140,10 +129,18 @@ fun PantallaLista(
     coleccion: Coleccion,
     avisoVacio: String,
     alVolver: () -> Unit,
+    /** Abre el teclado al entrar, para escribir enseguida. */
+    paraBuscar: Boolean = false,
     alElegir: (Cancion) -> Unit,
 ) {
     var consulta by rememberSaveable { mutableStateOf("") }
     var tecladoAbierto by rememberSaveable { mutableStateOf(false) }
+    var enfocar by rememberSaveable { mutableStateOf(paraBuscar) }
+    val foco = remember { FocusRequester() }
+    LaunchedEffect(Unit) {
+        if (enfocar) foco.requestFocus()
+        enfocar = false
+    }
     val visibles = remember(coleccion.canciones, consulta) { coleccion.canciones.filter { it.coincide(consulta) } }
 
     Marco(
@@ -160,7 +157,7 @@ fun PantallaLista(
             return@Marco
         }
         Column(Modifier.padding(margen).consumeWindowInsets(margen).imePadding()) {
-            Buscador(consulta) { consulta = it }
+            Buscador(consulta, Modifier.focusRequester(foco)) { consulta = it }
             if (visibles.isEmpty()) {
                 Aviso("No se encontró “${consulta.trim()}”.")
             } else {
@@ -200,7 +197,7 @@ private fun TituloGrupo(grupo: String) {
 }
 
 @Composable
-private fun Fila(cancion: Cancion, alTocar: () -> Unit) {
+fun Fila(cancion: Cancion, alTocar: () -> Unit) {
     Row(Modifier.clickable(onClick = alTocar), verticalAlignment = Alignment.CenterVertically) {
         Text(
             cancion.numero?.toString() ?: "♪",
@@ -230,11 +227,11 @@ private fun Fila(cancion: Cancion, alTocar: () -> Unit) {
 }
 
 @Composable
-private fun Buscador(consulta: String, alCambiar: (String) -> Unit) {
+private fun Buscador(consulta: String, modifier: Modifier, alCambiar: (String) -> Unit) {
     TextField(
         value = consulta,
         onValueChange = alCambiar,
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
+        modifier = modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
         placeholder = { Text("Buscar por número o palabra") },
         leadingIcon = { Icon(painterResource(R.drawable.ic_buscar), null) },
         trailingIcon = {
@@ -250,7 +247,7 @@ private fun Buscador(consulta: String, alCambiar: (String) -> Unit) {
 }
 
 @Composable
-private fun TecladoNumerico(coleccion: Coleccion, alCerrar: () -> Unit, alElegir: (Cancion) -> Unit) {
+fun TecladoNumerico(coleccion: Coleccion, alCerrar: () -> Unit, alElegir: (Cancion) -> Unit) {
     var numero by rememberSaveable { mutableStateOf("") }
     val elegida = coleccion.canciones.firstOrNull { it.numero?.toString() == numero }
     AlertDialog(
@@ -288,6 +285,9 @@ private fun TecladoNumerico(coleccion: Coleccion, alCerrar: () -> Unit, alElegir
     )
 }
 
+/** Lo que hay que quedarse en una canción para que cuente como cantada, y no solo de paso. */
+private const val CANTADO_MS = 5_000L
+
 @Composable
 fun PantallaCancion(
     cancion: Cancion,
@@ -298,7 +298,12 @@ fun PantallaCancion(
     alIrA: (Cancion) -> Unit,
     alAlternarFavorito: () -> Unit,
     alCambiarTamano: (Int) -> Unit,
+    alCantar: () -> Unit,
 ) {
+    LaunchedEffect(cancion.id) {
+        delay(CANTADO_MS)
+        alCantar()
+    }
     var tecladoAbierto by rememberSaveable { mutableStateOf(false) }
     // -1 si se abrió desde Favoritos y se le acaba de quitar el corazón.
     val posicion = coleccion.canciones.indexOfFirst { it.id == cancion.id }

@@ -19,11 +19,13 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge(
-            statusBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),
-            navigationBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),
-        )
-        setContent { TemaCoritos { AppCoritos(modelo) } }
+        enableEdgeToEdge()
+        setContent {
+            val oscuro = modelo.tema.esOscuro()
+            TemaCoritos(oscuro) {
+                AppCoritos(modelo) { barraSuperiorOscura -> pintarBarras(barraSuperiorOscura || oscuro, oscuro) }
+            }
+        }
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 while (true) {
@@ -33,6 +35,13 @@ class MainActivity : ComponentActivity() {
             }
         }
     }
+
+    /** Elige íconos blancos o negros para la hora y la batería, según lo que tengan detrás. */
+    private fun pintarBarras(arribaOscura: Boolean, abajoOscura: Boolean) = enableEdgeToEdge(
+        SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT) { arribaOscura },
+        // Los celulares de antes de Android 8 no tienen íconos negros abajo: necesitan un fondo gris.
+        SystemBarStyle.auto(Color.TRANSPARENT, Color.argb(0x80, 0x1B, 0x1B, 0x1B)) { abajoOscura },
+    )
 
     override fun onStop() {
         super.onStop()
