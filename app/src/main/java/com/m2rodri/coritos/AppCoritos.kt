@@ -28,6 +28,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
@@ -70,8 +71,10 @@ fun AppCoritos(modelo: CoritosViewModel) {
     Surface {
         if (cancionero == null) return@Surface
         Refrescable(modelo) {
-            val favoritas = Coleccion(FAVORITOS, "Favoritos", cancionero.canciones.filter { it.id in modelo.favoritos })
-            val pestanas = cancionero.colecciones.map {
+            val favoritas = remember(cancionero, modelo.favoritos) {
+                Coleccion(FAVORITOS, "Favoritos", cancionero.general.canciones.filter { it.id in modelo.favoritos })
+            }
+            val pestanas = cancionero.secciones.map {
                 if (it.albumes != null) {
                     Pestana(it, R.drawable.ic_album, R.drawable.ic_album_lleno)
                 } else {
@@ -84,16 +87,24 @@ fun AppCoritos(modelo: CoritosViewModel) {
 
             fun abrirCancion(origen: Coleccion, cancion: Cancion) = abrir("$CANCION${origen.id}/${cancion.id}")
 
-            val marcada = modelo.marcador?.substringAfter('/')?.let { id -> cancionero.canciones.find { it.id == id } }
+            /** Una canción que se encontró al buscar puede ser de otro libro. */
+            fun abrirHallada(lista: Coleccion, cancion: Cancion) =
+                abrirCancion(if (lista.canciones.any { it.id == cancion.id }) lista else cancionero.general, cancion)
 
-            /** El acceso para volver a la canción en la que se quedó. */
             @Composable
-            fun Marcador() {
-                if (marcada == null) return
-                val suLista = cancionero.listaDe(marcada)
-                TarjetaMarcador(marcada, suLista.nombre.takeIf { suLista != pestanas.first().coleccion && pila.isEmpty() }) {
-                    val origen = coleccion(modelo.marcador.orEmpty().substringBefore('/'))
-                    abrirCancion(origen?.takeIf { marcada in it.canciones } ?: suLista, marcada)
+            fun otras(lista: Coleccion) = remember(cancionero, lista) {
+                val propias = lista.canciones.mapTo(HashSet()) { it.id }
+                cancionero.general.canciones.filter { it.id !in propias }
+            }
+
+            val marcada = modelo.marcador?.substringAfter('/')
+
+            /** El acceso para volver a la canción en la que se quedó, si está en [lista]. */
+            @Composable
+            fun Marcador(lista: Coleccion, decirLibro: Boolean = false) {
+                val cancion = lista.canciones.find { it.id == marcada } ?: return
+                TarjetaMarcador(cancion, if (decirLibro) cancion.libro ?: lista.nombre else null) {
+                    abrirCancion(lista, cancion)
                 }
             }
 
@@ -118,11 +129,12 @@ fun AppCoritos(modelo: CoritosViewModel) {
                         PantallaLista(
                             coleccion = lista,
                             favoritos = modelo.favoritos,
-                            marcada = marcada?.id,
+                            marcada = marcada,
+                            otras = otras(lista),
                             alVolver = ::volver,
                             menu = menu,
-                            encabezado = { if (marcada in lista.canciones) Marcador() },
-                        ) { abrirCancion(lista, it) }
+                            encabezado = { Marcador(lista) },
+                        ) { abrirHallada(lista, it) }
                     }
 
                     pantalla.startsWith(CANCION) -> {
@@ -154,7 +166,6 @@ fun AppCoritos(modelo: CoritosViewModel) {
                             aviso = { TarjetaVersion(modelo) },
                         ) {
                             val lista = actual.coleccion
-                            // Desde el inicio se busca en todo, también en los álbumes.
                             val esInicio = actual == pestanas.first()
                             if (lista.albumes != null) {
                                 ListaAlbumes(lista.albumes) { abrir(LISTA + it.id) }
@@ -167,10 +178,15 @@ fun AppCoritos(modelo: CoritosViewModel) {
                                     } else {
                                         SIN_CORITOS
                                     },
-                                    marcada = marcada?.id,
-                                    buscarEn = if (esInicio) cancionero.todas else lista.canciones,
-                                    encabezado = { if (esInicio) Marcador() },
-                                ) { abrirCancion(if (esInicio) cancionero.listaDe(it) else lista, it) }
+                                    marcada = marcada,
+                                    otras = otras(lista),
+                                    encabezado = {
+                                        // Se vuelve a la lista en la que estaba, si la canción sigue en ella.
+                                        val origen = coleccion(modelo.marcador.orEmpty().substringBefore('/'))
+                                            ?.takeIf { o -> o.canciones.any { it.id == marcada } }
+                                        if (esInicio) Marcador(origen ?: lista, decirLibro = true)
+                                    },
+                                ) { abrirHallada(lista, it) }
                             }
                         }
                     }

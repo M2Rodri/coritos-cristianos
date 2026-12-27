@@ -34,6 +34,25 @@ class BusquedaTest {
     }
 
     @Test
+    fun `en otros libros, solo si en el album no hay nada`() {
+        val (libro, sucre) = cancionero.libros
+        val otras = cancionero.general.canciones.filter { it.libro != libro.nombre }
+        val enOtro = Consulta("salvawanna").buscarEn(libro.canciones, otras)
+        assertTrue(enOtro.deOtros)
+        assertEquals("Cantando y alabando al Señor, n.º 21", enOtro.canciones.first().origen)
+        val enEste = Consulta("salmo 23").buscarEn(libro.canciones, otras)
+        assertFalse(enEste.deOtros)
+        assertTrue(libro.canciones.containsAll(enEste.canciones))
+        assertFalse(Consulta("salvawanna").buscarEn(sucre.canciones, libro.canciones).deOtros)
+    }
+
+    @Test
+    fun `por el numero de cualquier libro, primero el general`() {
+        val dos = Consulta("7").buscarEn(cancionero.general.canciones).canciones.take(2)
+        assertEquals(listOf(7, 283), dos.map { it.numero })
+    }
+
+    @Test
     fun `por letra, solo lo que empieza asi`() {
         assertEquals(listOf("Génesis 1:1", "Gálatas 2:20"), titulos("g").take(2))
         assertTrue(titulos("sal").first().startsWith("Salmos 1:"))

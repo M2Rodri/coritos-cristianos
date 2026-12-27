@@ -16,6 +16,17 @@ class CancioneroTest {
     }
 
     @Test
+    fun `la lista general tiene todo una vez y cada libro lo suyo`() {
+        val general = cancionero.general
+        assertEquals("coritos", general.id)
+        assertEquals((1..355).toList(), general.canciones.map { it.numero })
+        assertEquals(coritos.map { it.id }, general.canciones.take(276).map { it.id })
+        assertEquals(355, general.canciones.distinctBy { it.id }.size)
+        assertEquals(listOf(276, 79), cancionero.secciones[1].albumes?.map { it.total })
+        assertEquals("Salmos y Cánticos de la Biblia", cancionero.libros.first().nombre)
+    }
+
+    @Test
     fun `en un album, los numeros suben y cada grupo va seguido`() {
         for (album in cancionero.listas) {
             val numeros = album.canciones.mapNotNull { it.numero }

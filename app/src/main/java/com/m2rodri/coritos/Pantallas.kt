@@ -131,6 +131,7 @@ fun PantallaLista(
     coleccion: Coleccion,
     favoritos: Set<String>,
     marcada: String?,
+    otras: List<Cancion>,
     alVolver: () -> Unit,
     menu: @Composable () -> Unit,
     encabezado: @Composable () -> Unit,
@@ -138,7 +139,7 @@ fun PantallaLista(
 ) {
     Marco(coleccion.nombre, alVolver = alVolver, barraInferior = menu) { margen ->
         Column(Modifier.padding(margen).consumeWindowInsets(margen)) {
-            ListaCanciones(coleccion, favoritos, SIN_CORITOS, marcada, encabezado = encabezado, alElegir = alElegir)
+            ListaCanciones(coleccion, favoritos, SIN_CORITOS, marcada, otras, encabezado, alElegir = alElegir)
         }
     }
 }
@@ -154,8 +155,8 @@ fun ListaCanciones(
     avisoVacio: String,
     /** El id de la canción en la que se quedó la persona. */
     marcada: String?,
-    /** Donde se busca: puede ser más que lo que se lista. */
-    buscarEn: List<Cancion> = coleccion.canciones,
+    /** Donde se busca cuando en [coleccion] no hay nada. */
+    otras: List<Cancion>,
     /** Va arriba de las canciones mientras no se busca. */
     encabezado: @Composable () -> Unit,
     alElegir: (Cancion) -> Unit,
@@ -184,8 +185,7 @@ fun ListaCanciones(
     var marcadaVista by rememberSaveable { mutableStateOf(marcada) }
     val buscado = remember(consulta) { Consulta(consulta) }
     val buscando = buscado.terminos.isNotEmpty()
-    val donde = if (buscando) buscarEn else coleccion.canciones
-    val hallazgo = remember(donde, buscado) { buscado.buscarEn(donde) }
+    val hallazgo = remember(coleccion.canciones, otras, buscado) { buscado.buscarEn(coleccion.canciones, otras) }
     val visibles = hallazgo.canciones
     val teclado = LocalSoftwareKeyboardController.current
 
@@ -223,16 +223,25 @@ fun ListaCanciones(
                         it.key == marcada && it.offset > alto / 8 && it.offset + it.size <= alto
                     }
                     // Antes van el encabezado y los títulos de los grupos. Queda con algunas canciones arriba y abajo.
-                    val titulos = if (buscando) 0 else visibles.take(posicion + 1).map { it.grupo }.tramos()
+                    val titulos = if (buscando) 0 else visibles.take(posicion + 1).map { it.seccion }.tramos()
                     if (!seVe) lista.scrollToItem(1 + titulos + posicion, -alto / 3)
                 }
                 LazyColumn(Modifier.fillMaxSize(), lista) {
-                    item { if (hallazgo.parecidas) TituloGrupo("Quizás buscabas") else if (!buscando) encabezado() }
+                    item {
+                        when {
+                            hallazgo.deOtros -> TituloGrupo(
+                                "No está en ${coleccion.nombre}. " +
+                                    if (hallazgo.parecidas) "Quizás buscabas, de otro libro:" else "Se encontró en otro libro:",
+                            )
+                            hallazgo.parecidas -> TituloGrupo("Quizás buscabas")
+                            !buscando -> encabezado()
+                        }
+                    }
                     grupos.forEach { canciones ->
-                        val grupo = canciones.first().grupo
+                        val seccion = canciones.first().seccion
                         // Se queda arriba mientras se recorren sus canciones.
-                        if (!buscando && grupo != null) {
-                            stickyHeader(key = "grupo " + canciones.first().id) { TituloGrupo(nombreGrupo(grupo)) }
+                        if (!buscando && seccion != null) {
+                            stickyHeader(key = "grupo " + canciones.first().id) { TituloGrupo(seccion) }
                         }
                         items(canciones, key = { it.id }) { cancion ->
                             Fila(cancion, buscado, cancion.id in favoritos, cancion.id == marcada) { alElegir(cancion) }
@@ -258,7 +267,7 @@ private const val AVISO_GRUPO_MS = 2_500L
 private fun porGrupo(canciones: List<Cancion>): List<List<Cancion>> {
     val grupos = mutableListOf<MutableList<Cancion>>()
     for (cancion in canciones) {
-        if (grupos.isEmpty() || grupos.last().first().grupo != cancion.grupo) grupos += mutableListOf<Cancion>()
+        if (grupos.isEmpty() || grupos.last().first().seccion != cancion.seccion) grupos += mutableListOf<Cancion>()
         grupos.last() += cancion
     }
     return grupos
@@ -349,8 +358,13 @@ private fun Fila(cancion: Cancion, buscado: Consulta, esFavorita: Boolean, esMar
                         overflow = TextOverflow.Ellipsis,
                     )
                     // Los resultados van por cercanía, sin los títulos de cada grupo.
-                    if (cancion.grupo != null && buscado.terminos.isNotEmpty()) {
-                        Text(nombreGrupo(cancion.grupo), color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 13.sp)
+                    val buscando = buscado.terminos.isNotEmpty()
+                    val datos = listOfNotNull(
+                        cancion.origen?.takeIf { buscando || cancion.numeroEnLibro != cancion.numero },
+                        cancion.grupo?.takeIf { buscando }?.let(::nombreGrupo),
+                    )
+                    if (datos.isNotEmpty()) {
+                        Text(datos.joinToString(" · "), color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 13.sp)
                     }
                     if (esMarcada) {
                         Row(Modifier.padding(top = 2.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -468,16 +482,18 @@ fun PantallaCancion(
         snapshotFlow { pagina.currentPage }.drop(1).collect { paginas.getOrNull(it)?.let(alDeslizar) }
     }
 
-    // Avisa un momento cuando se pasa a otro año.
-    var grupoAnterior by remember { mutableStateOf(cancion.grupo) }
+    // Avisa un momento cuando se pasa a otro año o a otro libro.
+    var anterior by remember { mutableStateOf(cancion) }
     var grupoNuevo by remember { mutableStateOf("") }
     var avisarGrupo by remember { mutableStateOf(false) }
-    LaunchedEffect(cancion.grupo) {
-        val cambio = cancion.grupo != null && grupoAnterior != null && cancion.grupo != grupoAnterior
-        grupoAnterior = cancion.grupo
+    LaunchedEffect(cancion.seccion) {
+        val otroLibro = cancion.libro != anterior.libro
+        val aviso = if (otroLibro) cancion.seccion else cancion.grupo?.let(::nombreGrupo)
+        val cambio = aviso != null && cancion.seccion != anterior.seccion
+        anterior = cancion
         avisarGrupo = cambio
         if (cambio) {
-            grupoNuevo = nombreGrupo(cancion.grupo.orEmpty())
+            grupoNuevo = aviso.orEmpty()
             delay(AVISO_GRUPO_MS)
             avisarGrupo = false
         }
@@ -512,6 +528,14 @@ fun PantallaCancion(
         HorizontalPager(pagina, key = { paginas.getOrNull(it)?.id ?: it }) { i ->
             val visible = paginas.getOrNull(i) ?: return@HorizontalPager
             Column(Modifier.padding(margen).fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp)) {
+                visible.origen?.let {
+                    Text(
+                        it,
+                        Modifier.padding(start = 8.dp, bottom = 8.dp),
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        fontSize = 14.sp,
+                    )
+                }
                 Surface(
                     shape = RoundedCornerShape(24.dp),
                     color = MaterialTheme.colorScheme.surfaceContainerLow,
@@ -543,6 +567,7 @@ fun PantallaCancion(
                         Modifier.padding(horizontal = 20.dp, vertical = 10.dp),
                         fontSize = 17.sp,
                         fontWeight = FontWeight.Bold,
+                        textAlign = TextAlign.Center,
                     )
                 }
             }

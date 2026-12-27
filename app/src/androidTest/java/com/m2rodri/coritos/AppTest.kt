@@ -106,14 +106,14 @@ class AppTest {
         captura("3-busqueda")
         tocar("Éxodo 3:2 a 5")
         pantalla.onNodeWithText("2. Éxodo 3:2 a 5").assertIsDisplayed()
-        pantalla.onNodeWithText("2 de 276").assertIsDisplayed()
+        pantalla.onNodeWithText("2 de 355").assertIsDisplayed()
 
         boton("Agregar a favoritos").performClick()
         boton("Siguiente").performClick()
         pantalla.onNodeWithText("3. Números 6:24 a 26").assertIsDisplayed()
         captura("4-letra")
         pantalla.onRoot().performTouchInput { swipeLeft() }
-        pantalla.onNodeWithText("4 de 276").assertIsDisplayed()
+        pantalla.onNodeWithText("4 de 355").assertIsDisplayed()
         pantalla.onRoot().performTouchInput { swipeRight() }
         pantalla.onNodeWithText("3. Números 6:24 a 26").assertIsDisplayed()
         tocar("A+")
@@ -125,7 +125,7 @@ class AppTest {
         captura("5-teclado")
         boton("Volver").assertExists()
         tocar("Ir")
-        pantalla.onNodeWithText("28 de 276").assertIsDisplayed()
+        pantalla.onNodeWithText("28 de 355").assertIsDisplayed()
 
         // La lista muestra dónde se quedó, aunque estaba más abajo.
         boton("Volver").performClick()
@@ -176,7 +176,9 @@ class AppTest {
         pantalla.onNodeWithText("KUSIKUNI (Contento Estoy)").assertIsDisplayed()
         captura("13-buscar-en-todos")
         tocar("KUSIKUNI (Contento Estoy)")
-        pantalla.onNodeWithText("21 de 79").assertIsDisplayed()
+        pantalla.onNodeWithText("297 de 355").assertIsDisplayed()
+        pantalla.onNodeWithText("Cantando y alabando al Señor, n.º 21").assertIsDisplayed()
+        captura("13b-letra-con-su-libro")
 
         // El tema sigue igual al cerrar y abrir.
         app.close()
@@ -188,11 +190,45 @@ class AppTest {
     }
 
     @Test
+    fun enUnAlbumSeBuscaPrimeroAhiYDespuesEnLosOtros() {
+        abrir()
+        pestana("Recopilación")
+        tocar("Salmos y Cánticos de la Biblia")
+        pantalla.onNodeWithText("Génesis 1:1").assertIsDisplayed()
+        pantalla.onNode(hasSetTextAction()).performTextInput("salvawanna")
+        pantalla.onNodeWithText("No está en Salmos y Cánticos de la Biblia. Se encontró en otro libro:").assertIsDisplayed()
+        pantalla.onNodeWithText("Cantando y alabando al Señor, n.º 21 · Año 2013").assertIsDisplayed()
+        captura("21-encontrado-en-otro-libro")
+        tocar("KUSIKUNI (Contento Estoy)")
+        pantalla.onNodeWithText("297 de 355").assertIsDisplayed()
+        boton("Volver").performClick()
+        boton("Borrar búsqueda").performClick()
+        pantalla.onNode(hasSetTextAction()).performTextInput("zarza")
+        tocar("Éxodo 3:2 a 5")
+        pantalla.onNodeWithText("2 de 276").assertIsDisplayed()
+        boton("Volver").performClick()
+        boton("Volver").performClick()
+
+        // En la lista general, después del último de un libro sigue el primero del otro.
+        pestana("Coritos")
+        boton("Ir a un número").performClick()
+        for (tecla in "276") tocar(tecla.toString())
+        tocar("Ir")
+        boton("Siguiente").performClick()
+        pantalla.onNodeWithText("277 de 355").assertIsDisplayed()
+        pantalla.onNodeWithText("Cantando y alabando al Señor · Año 2011").assertIsDisplayed()
+        captura("22-pasa-a-otro-libro")
+        boton("Volver").performClick()
+        pantalla.waitUntilAtLeastOneExists(hasText("Estás aquí"), 5_000)
+        captura("23-lista-general")
+    }
+
+    @Test
     fun alPasarVariosLaListaMuestraElUltimo() {
         abrir()
         tocar("Génesis 1:1")
         repeat(30) { boton("Siguiente").performClick() }
-        pantalla.onNodeWithText("31 de 276").assertIsDisplayed()
+        pantalla.onNodeWithText("31 de 355").assertIsDisplayed()
         boton("Volver").performClick()
         pantalla.waitUntilAtLeastOneExists(hasText("Estás aquí"), 5_000)
         captura("15-lista-con-marcador")
@@ -205,7 +241,7 @@ class AppTest {
         pantalla.onNode(hasSetTextAction()).performTextInput("35")
         captura("17-por-numero")
         tocar("Salmos 23:1 a 6 (#1)")
-        pantalla.onNodeWithText("35 de 276").assertIsDisplayed()
+        pantalla.onNodeWithText("35 de 355").assertIsDisplayed()
     }
 
     @Test

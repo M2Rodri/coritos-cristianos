@@ -20,6 +20,8 @@
   {
    "id": "coritos",
    "nombre": "Coritos",
+   "libro": "Salmos y Cánticos de la Biblia",
+   "detalle": "Tercera edición, La Plata, Buenos Aires, Argentina, 2009",
    "canciones": [
     {
      "id": "sc-001",
