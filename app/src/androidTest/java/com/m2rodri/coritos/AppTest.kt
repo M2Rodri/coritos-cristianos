@@ -180,6 +180,7 @@ class AppTest {
         captura("13-buscar-en-todos")
         tocar("KUSIKUNI (Contento Estoy)")
         pantalla.onNodeWithText("297 de 355").assertIsDisplayed()
+        pantalla.onNodeWithText("297. KUSIKUNI (Contento Estoy)").assertIsDisplayed()
         pantalla.onNodeWithText("Cantando y alabando al Señor, n.º 21").assertIsDisplayed()
         captura("13b-letra-con-su-libro")
 

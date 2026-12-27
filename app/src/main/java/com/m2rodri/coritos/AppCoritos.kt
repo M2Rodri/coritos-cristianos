@@ -139,7 +139,10 @@ fun AppCoritos(modelo: CoritosViewModel) {
 
                     pantalla.startsWith(CANCION) -> {
                         val (origen, id) = pantalla.removePrefix(CANCION).split('/', limit = 2)
-                        val cancion = cancionero.canciones.firstOrNull { it.id == id }
+                        val lista = coleccion(origen) ?: cancionero.general
+                        // Con el número que tiene en esa lista. Puede faltar si se le acaba de quitar el corazón.
+                        val cancion = lista.canciones.find { it.id == id }
+                            ?: cancionero.general.canciones.find { it.id == id }
                         if (cancion == null) {
                             // Se quitó mientras se la veía.
                             LaunchedEffect(Unit) { volver() }
@@ -147,7 +150,7 @@ fun AppCoritos(modelo: CoritosViewModel) {
                             LaunchedEffect(origen, id) { modelo.marcar(origen, id) }
                             PantallaCancion(
                                 cancion = cancion,
-                                coleccion = coleccion(origen) ?: favoritas,
+                                coleccion = lista,
                                 esFavorita = id in modelo.favoritos,
                                 tamano = modelo.tamano,
                                 alVolver = ::volver,
