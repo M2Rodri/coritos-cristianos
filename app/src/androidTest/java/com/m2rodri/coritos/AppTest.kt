@@ -231,6 +231,8 @@ class AppTest {
         abrir()
         pestana("Recopilación")
         tocar("Cantando y alabando al Señor")
+        // El menú sigue a la vista dentro del álbum.
+        pantalla.onNode(hasText("Recopilación") and isSelectable()).assertIsSelected().assertIsDisplayed()
         tocar("ANHELO TRABAJAR POR EL SEÑOR")
         pantalla.onNodeWithText("1 de 79").assertIsDisplayed()
         atras()

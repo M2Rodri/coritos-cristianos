@@ -132,10 +132,11 @@ fun PantallaLista(
     favoritos: Set<String>,
     marcada: String?,
     alVolver: () -> Unit,
+    menu: @Composable () -> Unit,
     encabezado: @Composable () -> Unit,
     alElegir: (Cancion) -> Unit,
 ) {
-    Marco(coleccion.nombre, alVolver = alVolver) { margen ->
+    Marco(coleccion.nombre, alVolver = alVolver, barraInferior = menu) { margen ->
         Column(Modifier.padding(margen).consumeWindowInsets(margen)) {
             ListaCanciones(coleccion, favoritos, SIN_CORITOS, marcada, encabezado = encabezado, alElegir = alElegir)
         }

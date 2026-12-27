@@ -97,10 +97,20 @@ fun AppCoritos(modelo: CoritosViewModel) {
                 }
             }
 
+            // Las pantallas que se abren desde una sección siguen siendo parte de ella.
+            val seccion = pila.lastOrNull { it.startsWith(PESTANA) }?.removePrefix(PESTANA)
+            val actual = pestanas.find { it.coleccion.id == seccion } ?: pestanas.first()
+            val menu: @Composable () -> Unit = {
+                MenuInferior(pestanas, actual) { elegida ->
+                    // Con "atrás" se vuelve siempre a la primera, y desde ahí se sale.
+                    pila = if (elegida == pestanas.first()) emptyList() else listOf(PESTANA + elegida.coleccion.id)
+                }
+            }
+
             val pantalla = pila.lastOrNull() ?: (PESTANA + pestanas.first().coleccion.id)
             estados.SaveableStateProvider(claveEstado(pantalla)) {
                 when {
-                    pantalla == AJUSTES -> PantallaAjustes(modelo, cancionero, ::volver)
+                    pantalla == AJUSTES -> PantallaAjustes(modelo, cancionero, ::volver, menu)
 
                     pantalla.startsWith(LISTA) -> {
                         val origen = pantalla.removePrefix(LISTA)
@@ -110,6 +120,7 @@ fun AppCoritos(modelo: CoritosViewModel) {
                             favoritos = modelo.favoritos,
                             marcada = marcada?.id,
                             alVolver = ::volver,
+                            menu = menu,
                             encabezado = { if (marcada in lista.canciones) Marcador() },
                         ) { abrirCancion(lista, it) }
                     }
@@ -136,16 +147,11 @@ fun AppCoritos(modelo: CoritosViewModel) {
                     }
 
                     else -> {
-                        val actual = pestanas.find { PESTANA + it.coleccion.id == pantalla } ?: pestanas.first()
                         PantallaPrincipal(
-                            pestanas = pestanas,
                             actual = actual,
+                            menu = menu,
                             alAbrirAjustes = { abrir(AJUSTES) },
                             aviso = { TarjetaVersion(modelo) },
-                            alElegir = { elegida ->
-                                // Con "atrás" se vuelve siempre a la primera, y desde ahí se sale.
-                                pila = if (elegida == pestanas.first()) emptyList() else listOf(PESTANA + elegida.coleccion.id)
-                            },
                         ) {
                             val lista = actual.coleccion
                             // Desde el inicio se busca en todo, también en los álbumes.

@@ -28,44 +28,47 @@ import androidx.compose.ui.unit.sp
 /** Una sección del menú de abajo. [iconoLleno] es el que se ve cuando se está en ella. */
 data class Pestana(val coleccion: Coleccion, @DrawableRes val icono: Int, @DrawableRes val iconoLleno: Int)
 
+/** El menú de abajo, con la sección [actual] marcada. */
+@Composable
+fun MenuInferior(pestanas: List<Pestana>, actual: Pestana, alElegir: (Pestana) -> Unit) {
+    NavigationBar(containerColor = MaterialTheme.colorScheme.surfaceContainer) {
+        pestanas.forEach { pestana ->
+            val elegida = pestana.coleccion.id == actual.coleccion.id
+            NavigationBarItem(
+                selected = elegida,
+                onClick = { alElegir(pestana) },
+                icon = { Icon(painterResource(if (elegida) pestana.iconoLleno else pestana.icono), null) },
+                label = {
+                    Text(
+                        pestana.coleccion.nombre,
+                        fontWeight = if (elegida) FontWeight.Bold else FontWeight.Medium,
+                        maxLines = 1,
+                        softWrap = false,
+                    )
+                },
+                // Bien marcado, para saber de un vistazo en qué sección se está.
+                colors = NavigationBarItemDefaults.colors(
+                    indicatorColor = MaterialTheme.colorScheme.primary,
+                    selectedIconColor = MaterialTheme.colorScheme.onPrimary,
+                    selectedTextColor = MaterialTheme.colorScheme.primary,
+                ),
+            )
+        }
+    }
+}
+
 /** Título, menú de abajo y, en el medio, el [contenido] de la pestaña [actual]. */
 @Composable
 fun PantallaPrincipal(
-    pestanas: List<Pestana>,
     actual: Pestana,
+    menu: @Composable () -> Unit,
     alAbrirAjustes: () -> Unit,
     /** Va debajo del título, por ejemplo cuando hay una versión nueva de la app. */
     aviso: @Composable () -> Unit,
-    alElegir: (Pestana) -> Unit,
     contenido: @Composable () -> Unit,
 ) {
     Scaffold(
-        bottomBar = {
-            NavigationBar(containerColor = MaterialTheme.colorScheme.surfaceContainer) {
-                pestanas.forEach { pestana ->
-                    val elegida = pestana.coleccion.id == actual.coleccion.id
-                    NavigationBarItem(
-                        selected = elegida,
-                        onClick = { alElegir(pestana) },
-                        icon = { Icon(painterResource(if (elegida) pestana.iconoLleno else pestana.icono), null) },
-                        label = {
-                            Text(
-                                pestana.coleccion.nombre,
-                                fontWeight = if (elegida) FontWeight.Bold else FontWeight.Medium,
-                                maxLines = 1,
-                                softWrap = false,
-                            )
-                        },
-                        // Bien marcado, para saber de un vistazo en qué sección se está.
-                        colors = NavigationBarItemDefaults.colors(
-                            indicatorColor = MaterialTheme.colorScheme.primary,
-                            selectedIconColor = MaterialTheme.colorScheme.onPrimary,
-                            selectedTextColor = MaterialTheme.colorScheme.primary,
-                        ),
-                    )
-                }
-            }
-        },
+        bottomBar = menu,
     ) { margen ->
         Column(Modifier.padding(margen).consumeWindowInsets(margen).fillMaxSize()) {
             Row(

@@ -26,8 +26,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 @Composable
-fun PantallaAjustes(modelo: CoritosViewModel, cancionero: Cancionero, alVolver: () -> Unit) {
-    Marco(titulo = "Ajustes", alVolver = alVolver) { margen ->
+fun PantallaAjustes(modelo: CoritosViewModel, cancionero: Cancionero, alVolver: () -> Unit, menu: @Composable () -> Unit) {
+    Marco(titulo = "Ajustes", alVolver = alVolver, barraInferior = menu) { margen ->
         Column(Modifier.padding(margen).fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom = 24.dp)) {
             Seccion("Tema")
             Column(Modifier.selectableGroup()) {
