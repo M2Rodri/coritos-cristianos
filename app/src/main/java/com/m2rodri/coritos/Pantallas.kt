@@ -8,6 +8,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -65,11 +66,12 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.heading
@@ -163,17 +165,18 @@ fun ListaCanciones(
     }
     var consulta by rememberSaveable { mutableStateOf("") }
     var enBuscador by remember { mutableStateOf(false) }
-    val focos = LocalFocusManager.current
+    // Quitarle el foco al buscador no alcanza: a veces Android se lo devuelve. Por eso se lo lleva la lista.
+    val fueraDelBuscador = remember { FocusRequester() }
     // Con "atrás" primero se deja el buscador y se vuelve a la lista entera; recién después se sale de ella.
     BackHandler(enabled = consulta.isNotEmpty() || enBuscador) {
         consulta = ""
-        focos.clearFocus()
+        fueraDelBuscador.requestFocus()
     }
     val hayTeclado = WindowInsets.isImeVisible
     var habiaTeclado by remember { mutableStateOf(false) }
     LaunchedEffect(hayTeclado) {
         // El "atrás" que baja el teclado no llega a la app: se nota porque el teclado se fue.
-        if (habiaTeclado && !hayTeclado) focos.clearFocus()
+        if (habiaTeclado && !hayTeclado) fueraDelBuscador.requestFocus()
         habiaTeclado = hayTeclado
     }
     var tecladoAbierto by rememberSaveable { mutableStateOf(false) }
@@ -185,7 +188,7 @@ fun ListaCanciones(
     val visibles = hallazgo.canciones
     val teclado = LocalSoftwareKeyboardController.current
 
-    Column(Modifier.imePadding()) {
+    Column(Modifier.imePadding().focusRequester(fueraDelBuscador).focusable()) {
         Row(
             Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
             horizontalArrangement = Arrangement.spacedBy(10.dp),
