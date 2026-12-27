@@ -1,0 +1,4284 @@
+{
+ "formato": 1,
+ "version": 1,
+ "acerca": [
+  "<i>\"Sed llenos del Espíritu, hablando entre vosotros con salmos, con himnos y cánticos espirituales, cantando y alabando al Señor en vuestros corazones; dando siempre gracias por todo al Dios y Padre, en el nombre de nuestro Señor Jesucristo.\"</i>",
+  "<i>Efesios 5: 18, 19, 20</i>",
+  "",
+  "<b>Salmos y Cánticos de la Biblia</b>",
+  "Tercera edición:",
+  "La Plata, Buenos Aires, Argentina",
+  "Marzo 2009"
+ ],
+ "colecciones": [
+  {
+   "id": "coritos",
+   "nombre": "Coritos",
+   "canciones": [
+    {
+     "id": "sc-001",
+     "numero": 1,
+     "titulo": "Génesis 1:1",
+     "letra": [
+      "\tEn el principio creó Dios",
+      "*\tLos cielos y la tierra. (bis)",
+      "\tGénesis, uno, uno."
+     ]
+    },
+    {
+     "id": "sc-002",
+     "numero": 2,
+     "titulo": "Éxodo 3:2 a 5",
+     "letra": [
+      "\tAllá en el monte Horeb la zarza ardía,",
+      "\tLa zarza ardía y no se consumía.",
+      "\tMoisés se preguntó por qué la zarza ardía,",
+      "\tLa zarza ardía y no se consumía.",
+      "",
+      "*\tQuita, quita, quita las sandalias de tus pies,",
+      "\tPorque el lugar que pisas santo es. (bis)"
+     ]
+    },
+    {
+     "id": "sc-003",
+     "numero": 3,
+     "titulo": "Números 6:24 a 26",
+     "letra": [
+      "*\tEl Señor te bendiga, (el Señor te bendiga)",
+      "\tY te guarde. (y te guarde)",
+      "\tHaga resplandecer su rostro sobre ti. (bis)",
+      "",
+      "*\tY tenga misericordia. (bis)",
+      "",
+      "*\tEl Señor te muestre (el Señor te muestre)",
+      "\tSu rostro, (su rostro)",
+      "\tTe conceda la paz. (bis)"
+     ]
+    },
+    {
+     "id": "sc-004",
+     "numero": 4,
+     "titulo": "Josué 1:9 (#1)",
+     "letra": [
+      "*\tMira que te mando que te esfuerces",
+      "\tY seas valiente, y seas valiente; (bis)",
+      "",
+      "*\tNo temas ni desmayes, porque Jehová, tu Dios,",
+      "\tEstará contigo donde quiera que vayas. (bis)"
+     ]
+    },
+    {
+     "id": "sc-005",
+     "numero": 5,
+     "titulo": "Josué 1:9 (#2)",
+     "letra": [
+      "\tYo soy quien te manda",
+      "\tQue tengas valor y firmeza;",
+      "\tNo tengas miedo ni te desanimes,",
+      "\tPorque Yo, tu Señor y Dios...",
+      "",
+      "\tEstaré contigo donde quiera que vayas;",
+      "\tPorque Yo, tu Señor y Dios,",
+      "\tEstaré contigo donde quiera que vayas."
+     ]
+    },
+    {
+     "id": "sc-006",
+     "numero": 6,
+     "titulo": "1° Crónicas 16:22 a 24",
+     "letra": [
+      "\tNo toquéis, dijo, a mis ungidos,",
+      "\tNi hagáis mal a mis profetas.",
+      "",
+      "<i>Coro:</i>\t<i>Cantad a Jehová toda la tierra,</i>",
+      "\t<i>Proclamad de día en día su salvación.</i>",
+      "",
+      "\tCantad entre las gentes su gloria,",
+      "\tY en todos los pueblos sus maravillas."
+     ]
+    },
+    {
+     "id": "sc-007",
+     "numero": 7,
+     "titulo": "1° Crónicas 16:31",
+     "letra": [
+      "*\tJehová reina, Jehová reina,",
+      "\tBendito sea el nombre de Dios. (bis)",
+      "",
+      "\tAlégrense los cielos, gócese la tierra,",
+      "\tY digan en las naciones:",
+      "",
+      "\tJehová reina, Jehová reina,",
+      "*\tBendito sea el nombre de Dios. (bis)"
+     ]
+    },
+    {
+     "id": "sc-008",
+     "numero": 8,
+     "titulo": "2° Crónicas 16:9",
+     "letra": [
+      "*\tPorque los ojos de Jehová,",
+      "\tContemplan toda la tierra,",
+      "\tPara mostrar su poder",
+      "\tA favor de los que tienen... (bis)",
+      "",
+      "*\tCorazón perfecto para con Él. (bis)"
+     ]
+    },
+    {
+     "id": "sc-009",
+     "numero": 9,
+     "titulo": "2° Crónicas 20:21",
+     "letra": [
+      "*\tGlorificad al Señor,",
+      "\tPorque su misericordia... (bis)",
+      "",
+      "*\tEs para siempre. Amén. (bis)",
+      "*\tEs para siempre. (bis)",
+      "",
+      "\tEs para siempre. Amén."
+     ]
+    },
+    {
+     "id": "sc-010",
+     "numero": 10,
+     "titulo": "Nehemías 8:10",
+     "letra": [
+      "*\tEl gozo del Señor mi fortaleza es. (3 veces)",
+      "\tSu gozo sin medida Él me da.",
+      "",
+      "\tSi siento ese gozo puedo yo cantar.",
+      "\tSi siento ese gozo puedo yo orar.",
+      "\tSi siento ese gozo puedo yo alabar.",
+      "\tSu gozo sin medida Él me da.",
+      "",
+      "\tÉl me da agua de vida, sed no tengo más. (3 veces)",
+      "\tSu gozo sin medida Él me da."
+     ]
+    },
+    {
+     "id": "sc-011",
+     "numero": 11,
+     "titulo": "Job 42:5,6",
+     "letra": [
+      "\tDe oídas te había oído,",
+      "\tMas ahora mis ojos te ven.",
+      "\tPor tanto me aborrezco,",
+      "\tY me arrepiento",
+      "*\tEn el polvo y ceniza, Señor. (bis)"
+     ]
+    },
+    {
+     "id": "sc-012",
+     "numero": 12,
+     "titulo": "Salmos 1:1 a 3",
+     "letra": [
+      "\tBienaventurado el varón",
+      "\tQue no anduvo en consejo de malos,",
+      "\tNi estuvo en camino de pecadores,",
+      "\tNi en silla de escarnecedores se ha sentado,",
+      "\tSino que en la ley de Jehová",
+      "\tEstá su delicia",
+      "\tY en su ley medita de día y de noche.",
+      "\tSerá como árbol plantado",
+      "\tJunto a corrientes de aguas,",
+      "\tQue da su fruto en su tiempo y su hoja no cae,",
+      "\tY todo lo que hace prosperará."
+     ]
+    },
+    {
+     "id": "sc-013",
+     "numero": 13,
+     "titulo": "Salmos 2:7,8",
+     "letra": [
+      "\tJehová me ha dicho:",
+      "\tMi hijo eres tú;",
+      "*\tYo te engendré hoy. (bis)",
+      "\tJehová me ha dicho:",
+      "\tMi hijo eres tú;",
+      "\tPídeme, y te daré."
+     ]
+    },
+    {
+     "id": "sc-014",
+     "numero": 14,
+     "titulo": "Salmos 3:2 a 6",
+     "letra": [
+      "\tMuchos son los que dicen de mí:",
+      "\t\"Para él no hay salvación en Dios\".",
+      "",
+      "<i>Coro:</i>\t<i>Mas Tú, oh Jehová</i>, eres escudo mío;",
+      "\t<i>Mi gloria, y el que levanta mi cabeza</i>.",
+      "",
+      "\tCon mi voz yo clamé a Jehová,",
+      "\tDesde su santo monte Él me respondió.",
+      "",
+      "\tYo me acosté y dormí,",
+      "\tY desperté, porque Jehová me sustentaba.",
+      "",
+      "\tA diez millares no temeré",
+      "\tQue pusieren sitio contra mí."
+     ]
+    },
+    {
+     "id": "sc-015",
+     "numero": 15,
+     "titulo": "Salmos 5:1 a 3",
+     "letra": [
+      "\tEscucha, Señor, mi oración;",
+      "\tConsidera mis pensamientos.",
+      "\tAtiende a la voz de mi clamor,",
+      "\tMi Rey y mi Dios,",
+      "\tPorque a Ti oraré.",
+      "\tOirás mi voz de mañana;",
+      "",
+      "*\tOh Dios, de mañana",
+      "\tMe presentaré",
+      "\tAnte Ti y esperaré. (bis)"
+     ]
+    },
+    {
+     "id": "sc-016",
+     "numero": 16,
+     "titulo": "Salmos 5:1 a 4",
+     "letra": [
+      "\tEscucha, oh Jehová mis palabras;",
+      "\tConsidera mi gemir,",
+      "\tA la voz de mi clamor atiende,",
+      "\tRey mío y Dios mío, porque a Ti oraré.",
+      "",
+      "*\tOh Jehová,",
+      "\tDe mañana oirás mi voz,",
+      "\tDe mañana me presentaré",
+      "\tDelante de Ti, y esperaré. (FIN)",
+      "",
+      "\tPorque Tú no eres un Dios",
+      "\tQue ame la maldad,",
+      "\tEl malo no habitará junto a Ti. (*)"
+     ]
+    },
+    {
+     "id": "sc-017",
+     "numero": 17,
+     "titulo": "Salmos 5:3",
+     "letra": [
+      "\tOh Señor, de mañana oirás mi voz;",
+      "\tDe mañana me presentaré",
+      "\tDelante de Ti, y esperaré...",
+      "",
+      "\tOh Señor, por la tarde oirás mi voz... (etc.)",
+      "\tOh Señor, por la noche oirás mi voz... (etc.)",
+      "\tOh Señor, todo el día oirás mi voz... (etc.)",
+      "\tOh Señor, todo el día oirás mi voz... (etc.)",
+      "",
+      "*\tDelante de Ti, y esperaré. (3 veces)"
+     ]
+    },
+    {
+     "id": "sc-018",
+     "numero": 18,
+     "titulo": "Salmos 8:1 a 4",
+     "letra": [
+      "*\t¡Oh Jehová, Señor nuestro,",
+      "\tCuán grande es tu nombre",
+      "\tEn toda la tierra! ¡Aleluya! (bis)",
+      "",
+      "*\tDe la boca de los niños",
+      "\tY de los que maman,",
+      "\tFundaste la fortaleza. ¡Aleluya! (bis)",
+      "",
+      "*\tCuando veo tus cielos,",
+      "\tLa luna y las estrellas,",
+      "\tMe pregunto, ¿qué es el hombre? ¡Aleluya! (bis)",
+      "",
+      "*\t¡Aleluya! ¡Gloria sea a Dios!",
+      "\t¡Gloria sea a Dios! ¡Aleluya! (bis)"
+     ]
+    },
+    {
+     "id": "sc-019",
+     "numero": 19,
+     "titulo": "Salmos 8:1 a 9 (#1)",
+     "letra": [
+      "\t¡Jehová, Señor,",
+      "\tCuán excelente es tu nombre en la tierra!",
+      "\t¡Tú pusiste tu gloria encima de los cielos!",
+      "\tDe la boca de los chiquititos, Tú fundaste el poder.",
+      "",
+      "\tCuando veo yo",
+      "\tTus cielos, la obra de tus dedos son,",
+      "\tLa luna y las estrellas Tú formaste ya.",
+      "\t¿Qué es el hombre de la tierra,",
+      "\tQue te ocupes más de él?",
+      "",
+      "\tMandástenos tu Hijo,",
+      "\tPor un poco le hiciste menor que ángeles;",
+      "\tPues con gloria y honra coronástele.",
+      "\tPusiste bajo su dominio, toda criatura ya.",
+      "",
+      "\tOvejas, bueyes, sí,",
+      "\tLas bestias del campo, aves, peces del mar.",
+      "\tY todo lo que pasa por los senderos de él.",
+      "\t¡Oh Jehová, cuán excelente es tu nombre en la tierra!"
+     ]
+    },
+    {
+     "id": "sc-020",
+     "numero": 20,
+     "titulo": "Salmos 8:1 a 9 (#2)",
+     "letra": [
+      "\t¡Oh Jehová, Señor nuestro,",
+      "\tGrande es tu nombre sobre la tierra!",
+      "\tDe los chiquillos, fundaste la fortaleza,",
+      "\tPara detener al vengativo.",
+      "\tCuando veo los cielos, obra de tus dedos,",
+      "\tLa luna y estrellas que formaste,",
+      "\tDigo: ¿Qué es el hombre,",
+      "\tQue hagas memoria de él,",
+      "\tY el hijo del hombre para que lo visites?",
+      "",
+      "\tLe hiciste señor de todo lo creado;",
+      "\tTodo lo pusiste debajo de sus pies:",
+      "\tLas aves de los cielos,",
+      "\tLas bestias y peces del mar.",
+      "\t¡Grande es tu nombre sobre la tierra!"
+     ]
+    },
+    {
+     "id": "sc-021",
+     "numero": 21,
+     "titulo": "Salmos 8:3,4,6 y 9",
+     "letra": [
+      "\tCuando veo los claros cielos,",
+      "\tY lo que es obra de tus dedos,",
+      "*\tDigo: ¿Qué es el hombre",
+      "\tPara que te acuerdes de él? (bis)",
+      "",
+      "\tTodo lo pusiste debajo de sus pies.",
+      "\t¡Todo lo que pasa por las sendas del mar!",
+      "",
+      "*\t¡Oh Jehová, Señor nuestro,",
+      "\tCuán grande es tu nombre",
+      "\tEn toda la tierra!",
+      "\tY en mi corazón… (bis)",
+      "*\tEn mi corazón. (bis)"
+     ]
+    },
+    {
+     "id": "sc-022",
+     "numero": 22,
+     "titulo": "Salmos 9:1,2",
+     "letra": [
+      "\tTe alabaré, oh Jehová,",
+      "*\tCon todo mi corazón. (bis)",
+      "\tTe alabaré, oh Jehová.",
+      "",
+      "\tContaré",
+      "*\tTodas tus maravillas. (bis)",
+      "\tTe alabaré, oh Jehová.",
+      "",
+      "\tMe alegraré",
+      "*\tY me regocijaré. (bis)",
+      "\tTe alabaré, oh Jehová.",
+      "",
+      "\tCantaré a tu nombre,",
+      "*\tOh Altísimo. (bis)",
+      "\tTe alabaré, oh Jehová."
+     ]
+    },
+    {
+     "id": "sc-023",
+     "numero": 23,
+     "titulo": "Salmos 12:6 y 119:162",
+     "letra": [
+      "*\tLas palabras del Señor son palabras limpias,",
+      "\tComo plata refinada en horno de tierra, (bis)",
+      "*\tPurificadas siete veces. (bis)",
+      "",
+      "\tSon palabras limpias,",
+      "\tComo plata refinada en horno de tierra.",
+      "*\tMe regocijo en tu palabra",
+      "\tComo el que halla muchos despojos. (bis)",
+      "",
+      "\tLas palabras del Señor son palabras limpias."
+     ]
+    },
+    {
+     "id": "sc-024",
+     "numero": 24,
+     "titulo": "Salmos 13:3,5 y 6",
+     "letra": [
+      "\tMira, óyeme, Jehová, Dios mío;",
+      "\tAlumbra mis ojos, porque",
+      "\tNo duerma en muerte,",
+      "\tMas yo en tu misericordia he confiado;",
+      "\tAlegraráse mi corazón en tu salud.",
+      "\tCantaré a Jehová",
+      "\tPorque me ha hecho bien."
+     ]
+    },
+    {
+     "id": "sc-025",
+     "numero": 25,
+     "titulo": "Salmos 14:2 y 53:2",
+     "letra": [
+      "\tJehová miró desde los cielos",
+      "\tSobre los hijos de los hombres,",
+      "\tPor ver si había algún entendido,",
+      "\tQue buscara a Dios.",
+      "",
+      "*\tDesde los cielos miró (bis)",
+      "\tSobre los hijos de los hombres,",
+      "\tPor ver si había algún entendido que...",
+      "\tBusque a Dios."
+     ]
+    },
+    {
+     "id": "sc-026",
+     "numero": 26,
+     "titulo": "Salmos 16:1,2",
+     "letra": [
+      "*\tGuárdame, oh Dios,",
+      "\tPorque en Ti he confiado.",
+      "\tOh alma mía, dijiste a Jehová: (bis)",
+      "",
+      "*\t\"Tú eres mi Señor, Tú eres mi Señor;",
+      "\tNo hay para mí bien fuera de Ti.\" (bis)"
+     ]
+    },
+    {
+     "id": "sc-027",
+     "numero": 27,
+     "titulo": "Salmos 16:5 a 8 y 11",
+     "letra": [
+      "<i>Coro:</i>\t<i>Jehová es la porción de mi herencia</i>",
+      "\t<i>Y de mi copa;</i>",
+      "\t<i>Hermosa es la heredad de bendición</i>",
+      "\t<i>Que a mí me toca.</i>",
+      "",
+      "\tBendeciré a Jehová que me aconseja;",
+      "\tY no seré conmovido, porque está a mi diestra. (Coro)",
+      "",
+      "\tMe mostrarás la senda de la vida;",
+      "\tHay plenitud de gozo en tu presencia. (Coro)",
+      "",
+      "\tEn Jehová. (FIN)"
+     ]
+    },
+    {
+     "id": "sc-028",
+     "numero": 28,
+     "titulo": "Salmos 16:7 a 11",
+     "letra": [
+      "\tBendeciré a Jehová que me aconseja;",
+      "\tA Jehová he puesto siempre delante de mí;",
+      "\tPorque está a mi diestra,",
+      "\tNo seré conmovido.",
+      "",
+      "\tAlegróse por tanto mi corazón",
+      "\tY se gozó mi gloria;",
+      "\tTambién mi carne reposará segura,",
+      "\tPorque no dejarás",
+      "\tMi alma en el sepulcro.",
+      "\tMe mostrarás la senda de la vida;",
+      "\tHartura de alegría hay en tu rostro."
+     ]
+    },
+    {
+     "id": "sc-029",
+     "numero": 29,
+     "titulo": "Salmos 18:1,2",
+     "letra": [
+      "\tTe amo, oh Jehová, fortaleza mía.",
+      "\tRoca mía, castillo mío y mi libertador;",
+      "\tDios mío en Ti confiaré;",
+      "*\tMi escudo eres Tú",
+      "\tY la fuerza de mi salvación. (bis)   [roca]"
+     ]
+    },
+    {
+     "id": "sc-030",
+     "numero": 30,
+     "titulo": "Salmos 18:1 y 6",
+     "letra": [
+      "*\tTe amo, oh Jehová, fortaleza mía.",
+      "\tRoca mía y castillo mío. (bis)",
+      "*\tEn mi angustia invoqué a Jehová. (bis)",
+      "*\tRoca mía y castillo mío.",
+      "\tRoca mía es Jehová. (bis)"
+     ]
+    },
+    {
+     "id": "sc-031",
+     "numero": 31,
+     "titulo": "Salmos 19:1,2",
+     "letra": [
+      "*\tLos cielos cuentan la gloria de Dios",
+      "\tY el firmamento anuncia la obra de sus manos. (bis)",
+      "\tUn día emite palabra a otro día",
+      "\tY una noche a otra noche declara sabiduría."
+     ]
+    },
+    {
+     "id": "sc-032",
+     "numero": 32,
+     "titulo": "Salmos 19:1 a 4",
+     "letra": [
+      "\tLos cielos cuentan la gloria de Dios",
+      "\tY el firmamento anuncia la obra de sus manos.",
+      "\tUn día emite palabra a otro día",
+      "\tY una noche a otra noche declara sabiduría.",
+      "",
+      "\tNo hay lenguaje ni palabras ni es oída su voz.",
+      "\tPor toda la tierra salió su voz",
+      "\tY hasta el extremo del mundo sus palabras.",
+      "\tY hasta el extremo salió su voz."
+     ]
+    },
+    {
+     "id": "sc-033",
+     "numero": 33,
+     "titulo": "Salmos 19:7 a 10",
+     "letra": [
+      "\tLa ley de Jehová es perfecta:",
+      "\tQue convierte el alma;",
+      "\tEl testimonio de Jehová es fiel:",
+      "\tQue hace sabio al pequeño.",
+      "",
+      "<i>Coro: *</i>\t<i>Deseables son más que el oro,</i>",
+      "\t<i>Y más que mucho oro afinado;</i>",
+      "\t<i>Y dulces más que la miel,</i>",
+      "\t<i>Que destila del panal. (bis)</i>",
+      "",
+      "\tLos mandamientos de Jehová son rectos:",
+      "\tQue alegran el corazón;",
+      "\tEl precepto de Jehová es puro:",
+      "\tQue alumbra los ojos.",
+      "",
+      "\tEl temor de Jehová es limpio:",
+      "\tQue permanece para siempre;",
+      "\tLos juicios de Jehová son verdad:",
+      "\tTodos justos."
+     ]
+    },
+    {
+     "id": "sc-034",
+     "numero": 34,
+     "titulo": "Salmos 19:14",
+     "letra": [
+      "*\tQue los dichos de mi boca y",
+      "\tLa meditación de mi corazón",
+      "\tSean gratos delante de Ti,",
+      "\tOh Jehová. (FIN)",
+      "\tOh Jehová, oh Jehová,",
+      "\tOh Jehová, oh Jehová. (*)"
+     ]
+    },
+    {
+     "id": "sc-035",
+     "numero": 35,
+     "titulo": "Salmos 23:1 a 6 (#1)",
+     "letra": [
+      "\tJehová es mi pastor, nada me faltará.",
+      "\tEn lugares de delicados pastos",
+      "\tMe hará yacer;   [descansar]",
+      "\tJunto a aguas de reposo me pastoreará.",
+      "\tConfortará mi alma.",
+      "\tGuiaráme por sendas de justicia   [me guiará]",
+      "\tPor amor de su nombre.",
+      "",
+      "\tAunque ande en valle de sombra de muerte,",
+      "\tNo temeré mal alguno,",
+      "\tPorque Tú estarás conmigo;",
+      "\tTu vara y tu cayado me infundirán aliento.",
+      "",
+      "\tAderezarás mesa delante de mí",
+      "\tEn presencia de mis angustiadores;",
+      "\tUngiste mi cabeza con aceite;",
+      "\tMi copa está rebosando.",
+      "\tCiertamente, el bien y la misericordia",
+      "\tMe seguirán todos los días de mi vida,",
+      "*\tY en la casa de Jehová",
+      "\tMoraré por largos días. (bis)"
+     ]
+    },
+    {
+     "id": "sc-036",
+     "numero": 36,
+     "titulo": "Salmos 23:1 a 6 (#2)",
+     "letra": [
+      "<i>Sólo se canta la primera estrofa, reemplazando por \"descansar\" y \"me guiará\". Mientras se repite la primera estrofa, las otras dos se relatan.</i>"
+     ]
+    },
+    {
+     "id": "sc-037",
+     "numero": 37,
+     "titulo": "Salmos 23:1 a 6 (#3)",
+     "letra": [
+      "\tJehová es mi pastor, nada me faltará.",
+      "\tEn delicados pastos me hará yacer;",
+      "\tJunto a aguas de reposo me pastoreará.",
+      "\tConfortará mi alma.",
+      "*\tGuiaráme por sendas de justicia",
+      "\tPor amor de su nombre. (bis)",
+      "",
+      "\tAunque ande en valle de sombra de muerte,",
+      "\tNo temeré mal alguno,",
+      "\tPorque Tú estarás conmigo; tu vara y tu cayado",
+      "\tMe infundirán aliento.",
+      "",
+      "\tAderezarás mesa delante de mí",
+      "\tEn presencia de mis angustiadores;",
+      "\tUngiste mi cabeza con aceite;",
+      "\tMi copa está rebosando.",
+      "\tEl bien y la misericordia me seguirán",
+      "\tTodos los días de mi vida,",
+      "*\tY en la casa de Jehová",
+      "\tMoraré por largos días. (bis)",
+      "*\tPor largos días. (bis)"
+     ]
+    },
+    {
+     "id": "sc-038",
+     "numero": 38,
+     "titulo": "Salmos 24:1 a 5",
+     "letra": [
+      "\tDe Jehová es la tierra y su plenitud,",
+      "\tEl mundo y los que en él habitan.",
+      "\tPorque Él la fundó sobre los mares",
+      "\tY afirmóla sobre los ríos.",
+      "\t¿Quién subirá al monte de Jehová?",
+      "\t¿Y quién estará en su lugar santo?",
+      "\tEl limpio de manos y puro corazón;",
+      "\tEl que no ha elevado su alma a vanidad.",
+      "\tÉl recibirá bendición de Jehová",
+      "\tY justicia del Dios de salud."
+     ]
+    },
+    {
+     "id": "sc-039",
+     "numero": 39,
+     "titulo": "Salmos 24:7 a 10",
+     "letra": [
+      "\t¡Alzad, oh puertas, vuestras cabezas!",
+      "\t¡Y alzaos vosotras, puertas eternas,",
+      "*\tY entrará el Rey de gloria! (bis)",
+      "",
+      "*\t¿Quién es este Rey de gloria? (bis)",
+      "*\t¿Quién es este Rey de gloria? (bis)",
+      "\t¡Jehová el fuerte y valiente,",
+      "\tJehová el poderoso en batalla!",
+      "",
+      "\t¡Alzad, oh puertas, vuestras cabezas!",
+      "\t¡Y alzaos vosotras, puertas eternas,",
+      "*\tY entrará el Rey de gloria! (bis)",
+      "",
+      "*\t¿Quién es este Rey de gloria? (bis)",
+      "*\t¿Quién es este Rey de gloria? (bis)",
+      "\t¡Jehová de los ejércitos!",
+      "\t¡Él es el Rey de la gloria!"
+     ]
+    },
+    {
+     "id": "sc-040",
+     "numero": 40,
+     "titulo": "Salmos 25:1,2 y 34:7",
+     "letra": [
+      "*\tA Ti, oh Jehová, levantaré mi alma. (bis)",
+      "\tDios mío, en Ti confío; no sea yo avergonzado.",
+      "\t¡No se alegren de mí mis enemigos!",
+      "",
+      "*\tA Ti, oh Jehová, levantaré mi alma. (bis)",
+      "\tEl ángel de Jehová acampa en derredor",
+      "\tDe los que le temen y los defiende.",
+      "",
+      "*\tA Ti, oh Jehová, levantaré mi alma. (bis)"
+     ]
+    },
+    {
+     "id": "sc-041",
+     "numero": 41,
+     "titulo": "Salmos 25:1 a 4 y 7",
+     "letra": [
+      "*\tAnte Ti, Señor, mi alma levantaré. (bis)",
+      "",
+      "<i>Coro:</i>\t<i>Oh, mi Dios, (oh, mi Dios)</i>",
+      "\t<i>Confío en Ti, (confío en Ti)</i>",
+      "\t<i>No me dejes temer, ni que mis enemigos</i>",
+      "\t<i>Se burlen de mí.</i>",
+      "",
+      "*\tQuien confía en Ti, (quien confía en Ti)",
+      "\tNo será avergonzado. (no será avergonzado) (bis)",
+      "",
+      "\tMuéstrame Señor, (muéstrame Señor)",
+      "\tCuál es tu camino; (cuál es tu camino)",
+      "\tEnséñame Señor, (enséñame Señor)",
+      "\tA seguir tu sendero. (a seguir tu sendero)",
+      "",
+      "*\tOlvida los pecados, (olvida los pecados)",
+      "\tDe mi juventud. (de mi juventud) (bis)"
+     ]
+    },
+    {
+     "id": "sc-042",
+     "numero": 42,
+     "titulo": "Salmos 26:1,6 y 7",
+     "letra": [
+      "\tLavaré en inocencia mis manos,",
+      "\tY andaré alrededor de tu altar, oh Jehová,",
+      "\tPara exclamar con voz de acción de gracias",
+      "\tY para contar todas tus maravillas.",
+      "",
+      "*\tConfiado he asimismo en Jehová, (bis)",
+      "*\tNo vacilaré... (bis)",
+      "\tNo vacilaré."
+     ]
+    },
+    {
+     "id": "sc-043",
+     "numero": 43,
+     "titulo": "Salmos 27:1 y 3",
+     "letra": [
+      "*\tJehová es mi luz y mi salvación,",
+      "\tJehová es la fortaleza de mi vida. (bis)",
+      "*\t¿A quién temeré? (bis)",
+      "\tJehová es la fortaleza de mi vida.",
+      "",
+      "\tAunque un ejército acampe contra mí,",
+      "\tAcampe contra mí, no temerá mi corazón;",
+      "\tAunque contra mí se levanten guerras,",
+      "\tYo estaré confiado en mi Salvador,",
+      "\tEn mi Salvador."
+     ]
+    },
+    {
+     "id": "sc-044",
+     "numero": 44,
+     "titulo": "Salmos 27:3",
+     "letra": [
+      "*\tAunque un ejército acampe contra mí,",
+      "\tNo temerá mi corazón; (bis)",
+      "*\tAunque contra mí se levante guerra,",
+      "\tYo estaré confiado en mi Jesús. (bis)"
+     ]
+    },
+    {
+     "id": "sc-045",
+     "numero": 45,
+     "titulo": "Salmos 27:4",
+     "letra": [
+      "\tUna cosa he demandado a Jehová,",
+      "*\tEsta buscaré: (bis)",
+      "\tQue esté yo en la casa de Jehová",
+      "\tTodos los días de mi vida,",
+      "*\tPara contemplar la hermosura de Jehová,",
+      "\tY para inquirir en su templo. (bis)"
+     ]
+    },
+    {
+     "id": "sc-046",
+     "numero": 46,
+     "titulo": "Salmos 27:13,14",
+     "letra": [
+      "*\tHubiera yo desmayado,",
+      "\tSi no creyese que he de ver",
+      "\tLa bondad de Dios, la bondad de Dios",
+      "\tEn la tierra de los vivientes. (bis)",
+      "",
+      "\t¡Aguarda a Dios! ¡Esfuérzate",
+      "\tY aliéntese tu corazón!",
+      "\t¡Aguarda a Dios, y esfuérzate!",
+      "\t¡Sí, espera a Dios!"
+     ]
+    },
+    {
+     "id": "sc-047",
+     "numero": 47,
+     "titulo": "Salmos 28:6,7",
+     "letra": [
+      "\t¡Bendito sea Jehová, que oyó la voz",
+      "\tDe mis ruegos! ¡Bendito sea Jehová!",
+      "\tEs mi fortaleza y mi escudo, es Jehová,",
+      "\tY en Él esperó mi corazón...",
+      "",
+      "\tPor lo que se gozó mi corazón,",
+      "\tY con mi cántico le alabaré."
+     ]
+    },
+    {
+     "id": "sc-048",
+     "numero": 48,
+     "titulo": "Salmos 29:1,2 y 11",
+     "letra": [
+      "\tDad a Jehová, oh hijos de fuertes,",
+      "\tDad a Jehová la gloria debida.",
+      "\tJehová dará fortaleza a su pueblo;",
+      "\tBendecirá a su pueblo en paz.",
+      "",
+      "\tDad a Jehová, oh hijos de fuertes,",
+      "\tDad a Jehová la gloria debida."
+     ]
+    },
+    {
+     "id": "sc-049",
+     "numero": 49,
+     "titulo": "Salmos 30:11,12",
+     "letra": [
+      "\tHas cambiado mi lamento en gozo;",
+      "\tMe ceñiste de alegría.",
+      "\tPor tanto, a Ti cantaré, gloria mía,",
+      "\tY no estaré callado.",
+      "\tJehová, Dios mío, te alabaré.",
+      "\t¡Te alabaré para siempre!",
+      "\tHas cambiado mi lamento en gozo;",
+      "*\tJehová, Dios mío, te alabaré. (bis)"
+     ]
+    },
+    {
+     "id": "sc-050",
+     "numero": 50,
+     "titulo": "Salmos 31:1,2",
+     "letra": [
+      "\tEn Ti, oh Jehová, he confiado;",
+      "\tNo sea yo jamás confundido.",
+      "\t¡Líbrame en tu justicia!",
+      "\tInclina a mí tu oído,",
+      "*\tLíbrame pronto. (bis)",
+      "\t¡Séme Tú roca fuerte",
+      "\tY fortaleza para salvarme!"
+     ]
+    },
+    {
+     "id": "sc-051",
+     "numero": 51,
+     "titulo": "Salmos 31:7",
+     "letra": [
+      "*\tMe gozaré y alegraré",
+      "\tEn tu misericordia,",
+      "\tPorque has visto mi aflicción,",
+      "\tHas conocido mi alma...",
+      "\tEn las angustias, Tú has conocido...",
+      "\tMi alma en las angustias. (bis)",
+      "",
+      "\tMe gozaré y alegraré en tu misericordia."
+     ]
+    },
+    {
+     "id": "sc-052",
+     "numero": 52,
+     "titulo": "Salmos 32:7 y 2ª Corintios 12:9,10",
+     "letra": [
+      "*\tTú eres mi protector;",
+      "\tLlenas mi corazón",
+      "\tCon cánticos de liberación;",
+      "\tDe angustias me guardarás.",
+      "\tConfiaré en Ti, confiaré en Ti.",
+      "\tEl débil dirá fuerte soy",
+      "\tCon poder del Señor. (bis)",
+      "\tConfiaré en Ti."
+     ]
+    },
+    {
+     "id": "sc-053",
+     "numero": 53,
+     "titulo": "Salmos 32:10,11",
+     "letra": [
+      "*\tMas el que espera en Jehová,",
+      "\tLo cercará misericordia. (bis)",
+      "*\tAlegraos en Jehová",
+      "\tY gozaos, justos; (bis)",
+      "*\t¡Y cantad todos vosotros",
+      "\tLos rectos de corazón! (bis)"
+     ]
+    },
+    {
+     "id": "sc-054",
+     "numero": 54,
+     "titulo": "Salmos 33:20 a 22",
+     "letra": [
+      "\tNuestra alma esperó a Jehová;",
+      "\tNuestra ayuda y nuestro escudo es Él.",
+      "",
+      "<i>Coro:</i>\t<i>Por tanto en Él se alegrará</i>",
+      "\t<i>Nuestro corazón,</i>",
+      "\t<i>Porque en su santo nombre hemos confiado.</i>",
+      "",
+      "\t¡Sea tu misericordia, oh Jehová,",
+      "\tSobre nosotros, como esperamos en Ti!"
+     ]
+    },
+    {
+     "id": "sc-055",
+     "numero": 55,
+     "titulo": "Salmos 34:1 a 4",
+     "letra": [
+      "\tBendeciré a Jehová en todo tiempo;",
+      "\tSu alabanza en mi boca estará.",
+      "\tEn Jehová se gloriará mi alma;",
+      "\tLo oirán los mansos y se alegrarán.",
+      "",
+      "*\tEngrandeced a Jehová conmigo",
+      "\tY exaltemos a una su nombre.",
+      "\tBusqué a Jehová, y Él me oyó.",
+      "\tY de todos mis temores me libró. (bis)"
+     ]
+    },
+    {
+     "id": "sc-056",
+     "numero": 56,
+     "titulo": "Salmos 34:13",
+     "letra": [
+      "*\tGuarda tu lengua del mal (bis)",
+      "\tY de hablar engaño.",
+      "\tGuarda tu lengua del mal."
+     ]
+    },
+    {
+     "id": "sc-057",
+     "numero": 57,
+     "titulo": "Salmos 37:4,5",
+     "letra": [
+      "*\tOh ven, ven y deléitate en Él, el Señor,",
+      "\tY Él te concederá las peticiones de tu corazón. (bis)",
+      "",
+      "\tConfía sólo en Él, y Él te dará,",
+      "\tEspera sólo en Él, y Él hará,",
+      "",
+      "\tOh ven, ven y deléitate en Él, el Señor,",
+      "\tY Él te concederá las peticiones de tu corazón."
+     ]
+    },
+    {
+     "id": "sc-058",
+     "numero": 58,
+     "titulo": "Salmos 37:5",
+     "letra": [
+      "\tEncomienda a Jehová tu camino,",
+      "*\tY espera en Él... (bis)",
+      "",
+      "\tEncomienda a Jehová tu camino,",
+      "\tY espera en Él, y Él hará."
+     ]
+    },
+    {
+     "id": "sc-059",
+     "numero": 59,
+     "titulo": "Salmos 37:23,24",
+     "letra": [
+      "\tPor Jehová son ordenados",
+      "\tLos pasos del hombre",
+      "\tY Él aprueba su camino.",
+      "\tCuando el hombre cayere,",
+      "\tNo quedará postrado,",
+      "\tPorque Dios lo sostiene con su mano.",
+      "",
+      "\tCon su mano, con su mano.",
+      "\tPorque Dios lo sostiene con su mano."
+     ]
+    },
+    {
+     "id": "sc-060",
+     "numero": 60,
+     "titulo": "Salmos 40:1 a 3",
+     "letra": [
+      "*\tPacientemente esperé a Jehová,",
+      "\tY se inclinó a mí",
+      "\tY oyó mi clamor, (bis)",
+      "",
+      "*\tY me hizo sacar del pozo de",
+      "\tDesesperación,",
+      "\tDel lodo cenagoso, del lodo cenagoso;",
+      "\tPuso mis pies sobre peña",
+      "\tY enderezó mis pasos.",
+      "\tPuso luego en mi boca cántico nuevo,",
+      "\tAlabanza a nuestro Dios.",
+      "\tVerán esto muchos y temerán,",
+      "\tY confiarán en Jehová. (bis)"
+     ]
+    },
+    {
+     "id": "sc-061",
+     "numero": 61,
+     "titulo": "Salmos 40:8",
+     "letra": [
+      "*\tEl hacer tu voluntad, Dios mío,",
+      "\tMe ha agradado, me ha agradado. (bis)",
+      "*\tY tu Ley está en medio de mi corazón,",
+      "\tDe mi corazón, de mi corazón. (bis)"
+     ]
+    },
+    {
+     "id": "sc-062",
+     "numero": 62,
+     "titulo": "Salmos 40:17",
+     "letra": [
+      "\tAunque afligido yo y necesitado,",
+      "\tEl Señor pensará en mí.",
+      "\tMi ayuda y mi libertador eres Tú,",
+      "\t¡Dios mío, no te tardes!",
+      "\tMi ayuda y mi libertador eres Tú."
+     ]
+    },
+    {
+     "id": "sc-063",
+     "numero": 63,
+     "titulo": "Salmos 42:1,2",
+     "letra": [
+      "*\tComo el ciervo brama por las corrientes de las aguas,",
+      "\tAsí clama por Ti, oh Dios, el alma mía. (bis)",
+      "",
+      "*\tMi alma tiene sed de Dios,",
+      "\tTiene sed de Dios, tiene sed de Dios. (bis)"
+     ]
+    },
+    {
+     "id": "sc-064",
+     "numero": 64,
+     "titulo": "Salmos 42:1 a 3",
+     "letra": [
+      "\tTal cual el ciervo brama por límpidas corrientes,",
+      "\tMi corazón ardiente por Ti suspira, oh Dios.",
+      "",
+      "<i>Coro:</i>\t<i>Está sedienta mi alma del agua cristalina,</i>",
+      "\t<i>De la bondad divina mi alma tiene sed.</i>",
+      "",
+      "\tMi pan de día y noche son lágrimas candentes,",
+      "\tDiciéndome la gente: ¿En dónde está tu Dios?"
+     ]
+    },
+    {
+     "id": "sc-065",
+     "numero": 65,
+     "titulo": "Salmos 42:1 a 6 y 8",
+     "letra": [
+      "\tComo el ciervo brama por las aguas,",
+      "\tAsí clama por Ti, oh Dios, el alma mía.",
+      "\t¿Cuándo vendré y me presentaré",
+      "\tDelante de Ti, oh Señor? Tengo sed de Ti.",
+      "",
+      "\tFueron mis lágrimas mi pan de día y noche,",
+      "\tMientras me dicen, Señor: \"¿Dónde está tu Dios?\"",
+      "\tY al recordar todas estas cosas,",
+      "\tMi alma derramo, oh Padre, dentro de mí.",
+      "*\t¿Por qué te abates, oh alma mía,",
+      "\tPor qué te turbas dentro de mí?",
+      "\tEspera en Dios, porque aún...",
+      "\tHe de alabarle,",
+      "\t¡Salvación mía, mi Dios! (FIN)",
+      "",
+      "\tDios mío, mi alma está abatida.",
+      "\tMas confiaré, Señor, en tu misericordia,",
+      "\tPor las noches, mi canto será a Ti,",
+      "\tMi oración será, sí, para Ti. (*)"
+     ]
+    },
+    {
+     "id": "sc-066",
+     "numero": 66,
+     "titulo": "Salmos 42:5",
+     "letra": [
+      "*\tDime oh alma mía, (bis)",
+      "\t¿Por qué te abates dentro de mí?",
+      "\tSabes que tu alabanza",
+      "\tY tu esperanza",
+      "\tEstá en Dios."
+     ]
+    },
+    {
+     "id": "sc-067",
+     "numero": 67,
+     "titulo": "Salmos 46:1,2 (#1)",
+     "letra": [
+      "*\tDios es nuestro amparo y fortaleza,",
+      "\tNuestro pronto auxilio en",
+      "\tLas tribulaciones. (bis)",
+      "*\tPor tanto no temeremos,",
+      "\tAunque la tierra",
+      "\tSea removida. (bis)"
+     ]
+    },
+    {
+     "id": "sc-068",
+     "numero": 68,
+     "titulo": "Salmos 46:1 a 3 (#2)",
+     "letra": [
+      "\tDios es nuestro amparo y fortaleza,",
+      "\tNuestro pronto auxilio en las tribulaciones.",
+      "",
+      "<i>Coro:</i>\t<i>Por tanto, no temeremos,</i>",
+      "<i>*</i>\t<i>Aunque la tierra sea removida (bis)</i>",
+      "\t<i>Y se traspasen los montes al corazón del mar...</i>",
+      "",
+      "\tAunque bramen y se turben sus aguas,",
+      "\tY tiemblen los montes, a causa de su braveza. (Coro)",
+      "",
+      "\tAl corazón del mar...",
+      "\tAl corazón del mar. (FIN)"
+     ]
+    },
+    {
+     "id": "sc-069",
+     "numero": 69,
+     "titulo": "Salmos 46:1 a 3 (#3)",
+     "letra": [
+      "\tDios es nuestro amparo,",
+      "\tNuestro amparo y fortaleza,",
+      "\tNuestro pronto auxilio",
+      "\tEn las tribulaciones.",
+      "",
+      "\tPor tanto, no temeremos,",
+      "\tAunque la tierra sea removida,",
+      "\tLa tierra sea removida y se traspasen los montes",
+      "\tAl corazón del mar;",
+      "\tAunque bramen y se turben sus aguas,",
+      "\tY tiemblen... los montes a causa de",
+      "\tSu braveza."
+     ]
+    },
+    {
+     "id": "sc-070",
+     "numero": 70,
+     "titulo": "Salmos 47:1,2,6 y 7",
+     "letra": [
+      "*\t¡Batid las manos, todos los pueblos!",
+      "\t¡Aclamad a Dios con voces de júbilo! (bis)",
+      "\tPues el Señor, Altísimo y tremendo,",
+      "\tÉl es el Rey grande de toda tierra.",
+      "\tDios es el Rey de toda la tierra.",
+      "\tSalmodiad con armonioso cántico."
+     ]
+    },
+    {
+     "id": "sc-071",
+     "numero": 71,
+     "titulo": "Salmos 47:6,7",
+     "letra": [
+      "\t¡Cantad a Dios, cantad!",
+      "\t¡Cantad a nuestro Rey!",
+      "\tPorque Dios es el Rey",
+      "\tDe toda la tierra.",
+      "\t¡Cantad a Dios, cantad!",
+      "\t¡Cantad a nuestro Rey!",
+      "\t¡Cantad con inteligencia!"
+     ]
+    },
+    {
+     "id": "sc-072",
+     "numero": 72,
+     "titulo": "Salmos 51:1,2 y 7",
+     "letra": [
+      "*\tTen piedad de mí, oh... Dios,",
+      "\tConforme a tu misericordia;",
+      "\tConforme... a la multitud de tus piedades",
+      "\tBorra mis rebeliones. (bis)",
+      "*\t¡Lávame más y más de mi maldad",
+      "\tY límpiame de mi pecado!",
+      "\tY seré más blanco que la nieve, (bis)",
+      "\tOh Señor."
+     ]
+    },
+    {
+     "id": "sc-073",
+     "numero": 73,
+     "titulo": "Salmos 54:4",
+     "letra": [
+      "*\tHe aquí, Dios es el que me ayuda; (bis)",
+      "\tEl Señor está con los",
+      "\tQue sostienen mi vida.",
+      "\tHe aquí, Dios es el que me ayuda."
+     ]
+    },
+    {
+     "id": "sc-074",
+     "numero": 74,
+     "titulo": "Salmos 55:16,17",
+     "letra": [
+      "*\tEn cuanto a mí, yo a mi Dios clamaré,",
+      "\tY Jehová me salvará. (bis)",
+      "*\tTarde, y mañana, y a mediodía",
+      "\tOraré y clamaré. (bis)"
+     ]
+    },
+    {
+     "id": "sc-075",
+     "numero": 75,
+     "titulo": "Salmos 55:22",
+     "letra": [
+      "*\tEcha tu carga sobre el Señor, (bis)",
+      "\tY Él te sustentará, te sustentará;",
+      "",
+      "*\tEcha tu carga sobre el Señor, (bis)",
+      "\tY Él te sustentará;",
+      "\tNo dejará, no dejará...",
+      "\tPara siempre caído al justo, no dejará."
+     ]
+    },
+    {
+     "id": "sc-076",
+     "numero": 76,
+     "titulo": "Salmos 56:3,4",
+     "letra": [
+      "\tEn el día que temo, yo en Ti confío,",
+      "\tEn Ti confío, en Ti confío.",
+      "\tEn el día que temo, yo en Ti confío.",
+      "\tEn Dios alabaré.",
+      "",
+      "\tEn Dios confío y alabaré.",
+      "\tEn Dios confío, en Dios no temeré."
+     ]
+    },
+    {
+     "id": "sc-077",
+     "numero": 77,
+     "titulo": "Salmos 59:16,17",
+     "letra": [
+      "\tYo empero cantaré tu fortaleza, y loaré",
+      "\tDe mañana tu misericordia,",
+      "\tPorque has sido mi amparo y refugio",
+      "\tEn el día de mi angustia.",
+      "",
+      "\tFortaleza mía, a Ti cantaré,",
+      "\tPorque eres Dios de mi amparo;",
+      "\tFortaleza mía, a Ti cantaré,",
+      "\tDios de mi misericordia."
+     ]
+    },
+    {
+     "id": "sc-078",
+     "numero": 78,
+     "titulo": "Salmos 60:4 y 20:5",
+     "letra": [
+      "\tHas dado a los que te temen bandera",
+      "*\tQue alcen por la verdad. (3 veces)",
+      "",
+      "\tNosotros nos alegraremos por tu",
+      "\tSalud, y alzaremos pendón",
+      "*\tEn el nombre de nuestro Dios. (bis)"
+     ]
+    },
+    {
+     "id": "sc-079",
+     "numero": 79,
+     "titulo": "Salmos 61:1 a 3",
+     "letra": [
+      "\tOye mi clamor; atiende mi oración.",
+      "\tDesde el fin de la tierra a Ti yo clamaré.",
+      "",
+      "<i>Coro:</i>\t<i>Y si yo desmayara: A la roca llévame</i>",
+      "<i>*</i>\t<i>Que es más alta que yo. (bis)</i>",
+      "",
+      "\tPorque Tú has sido refugio para mí,",
+      "\tTorre fuerte delante del enemigo."
+     ]
+    },
+    {
+     "id": "sc-080",
+     "numero": 80,
+     "titulo": "Salmos 61:1 a 4",
+     "letra": [
+      "\tOye, oh Dios, mi clamor y mi oración.",
+      "\tDesde el cabo de la tierra clamaré a Ti.",
+      "\tCuando quiera desmayar mi corazón",
+      "\tA la peña me has de conducir.",
+      "",
+      "\tMi refugio has sido, torre de fortaleza,",
+      "\tDel enemigo Tú me guardarás.",
+      "\tEn tu Tabernáculo yo habitaré;",
+      "\tEstaré seguro bajo tus alas."
+     ]
+    },
+    {
+     "id": "sc-081",
+     "numero": 81,
+     "titulo": "Salmos 62:5 a 7",
+     "letra": [
+      "\tAlma mía, en Dios solamente reposa,",
+      "\tPorque de Él es mi esperanza.",
+      "\tÉl solamente es mi roca y mi salvación.",
+      "\tEs mi refugio, no resbalaré.",
+      "",
+      "\tEn Dios está mi salvación",
+      "\tY mi gloria;",
+      "\tEn Dios está mi roca fuerte",
+      "\tY mi refugio.",
+      "",
+      "\tAlma mía, en Dios solamente reposa,",
+      "\tPorque de Él es mi esperanza.",
+      "\tÉl solamente es mi roca y mi salvación.",
+      "*\tEs mi refugio, no resbalaré. (bis)"
+     ]
+    },
+    {
+     "id": "sc-082",
+     "numero": 82,
+     "titulo": "Salmos 63:1",
+     "letra": [
+      "*\t¡Dios, Dios mío eres Tú!",
+      "\t¡De madrugada te buscaré! (bis)",
+      "*\tMi alma tiene sed de Ti, mi carne te anhela",
+      "\tEn tierra seca y árida donde aguas no hay. (bis)"
+     ]
+    },
+    {
+     "id": "sc-083",
+     "numero": 83,
+     "titulo": "Salmos 63:3,4",
+     "letra": [
+      "*\tMejor que vida es tu misericordia, (bis)",
+      "",
+      "<i>Coro:</i>\t<i>Oh Dios, te alabo y bendigo;</i>",
+      "\t<i>Yo debo alzar mis manos ante Ti.</i>",
+      "",
+      "*\tAlzo mis manos ante tu nombre. (bis)"
+     ]
+    },
+    {
+     "id": "sc-084",
+     "numero": 84,
+     "titulo": "Salmos 66:1 a 3 (#1)",
+     "letra": [
+      "*\tAclamad a Dios con alegría,",
+      "\tToda la tierra del Señor. (bis)",
+      "",
+      "*\tCantad la gloria de su nombre;",
+      "\tPoned gloria en su alabanza.",
+      "\tDecid a Dios: ¡Cuán grande es! (bis)"
+     ]
+    },
+    {
+     "id": "sc-085",
+     "numero": 85,
+     "titulo": "Salmos 66:1 a 3 (#2)",
+     "letra": [
+      "\tAclamad a Dios con alegría, toda la tierra.",
+      "\tCantad la gloria de su nombre;",
+      "\tPoned gloria en su alabanza.",
+      "\tDad gloria a su nombre.",
+      "*\tDecid a Dios: ¡Cuán asombrosas son tus obras! (bis)",
+      "\tAclamad a Dios con alegría, toda la tierra."
+     ]
+    },
+    {
+     "id": "sc-086",
+     "numero": 86,
+     "titulo": "Salmos 68:19",
+     "letra": [
+      "\t¡Bendito, bendito el Señor!",
+      "\t¡Cada día nos colma de beneficios!",
+      "\t¡Bendito, bendito el Señor!",
+      "\t¡El Dios de nuestra salud!"
+     ]
+    },
+    {
+     "id": "sc-087",
+     "numero": 87,
+     "titulo": "Salmos 70:4",
+     "letra": [
+      "*\t¡Gócense y alégrense",
+      "\tTodos los que te buscan! (bis)",
+      "*\tY digan los que te aman:",
+      "\t¡Engrandecido sea Dios! (bis)",
+      "*\t¡Aleluya! ¡Aleluya! ¡Gloria a Dios! (bis)"
+     ]
+    },
+    {
+     "id": "sc-088",
+     "numero": 88,
+     "titulo": "Salmos 72:17 a 19 y 6 a 8",
+     "letra": [
+      "\tSu nombre será perpetuado; su nombre continuará;",
+      "\tComo el sol durará su nombre; de todo será bendito.",
+      "\tBendiciones a Jehová, que sólo hace maravillas.",
+      "\tLa tierra llenará de su gloria; cada ojo le verá.",
+      "",
+      "<i>Coro:</i>\t<i>¡Alabad su nombre, nombre del Señor!</i>",
+      "\t<i>¡Para siempre alabadle!</i>",
+      "\t<i>¡Que sólo hace maravillas,</i>",
+      "\t<i>Alabad al Salvador!</i>",
+      "",
+      "\tDescenderá como lluvia, sobre la tierna hierba;",
+      "\tAbunda en sus días justicia, y paz prosperará.",
+      "\tTemerán a Jehová los cabos de la tierra.",
+      "\tDe mar a mar será su dominio, todos lo confesarán."
+     ]
+    },
+    {
+     "id": "sc-089",
+     "numero": 89,
+     "titulo": "Salmos 73:25,26",
+     "letra": [
+      "\t¿A quién tengo yo en los cielos sino a Ti?",
+      "\tY fuera de Ti nada deseo en la tierra.",
+      "",
+      "*\tMi carne desfallece;",
+      "\tMas la roca de mi corazón",
+      "\tY mi porción es Dios para siempre. (bis)",
+      "\tPara siempre."
+     ]
+    },
+    {
+     "id": "sc-090",
+     "numero": 90,
+     "titulo": "Salmos 81:1",
+     "letra": [
+      "*\t¡Cantad con gozo (bis)",
+      "\tA… Dios!",
+      "*\t¡Fortaleza nuestra! (bis)",
+      "\t¡Al Dios de Jacob aclamad con júbilo!"
+     ]
+    },
+    {
+     "id": "sc-091",
+     "numero": 91,
+     "titulo": "Salmos 84:2,3",
+     "letra": [
+      "*\t¡Mi corazón y mi carne",
+      "\tCantan al Dios vivo! (bis)",
+      "",
+      "*\tAun el gorrión halla casa,",
+      "\tY la golondrina nido,",
+      "\tCerca de tus altares,",
+      "\tOh, Jehová de los ejércitos. (bis)",
+      "",
+      "*\t¡Mi corazón y mi carne",
+      "\tCantan al Dios vivo! (bis)"
+     ]
+    },
+    {
+     "id": "sc-092",
+     "numero": 92,
+     "titulo": "Salmos 84:5 a 7, 11 y 12",
+     "letra": [
+      "\t¡Bienaventurado",
+      "\tEl hombre que tiene en Ti sus fuerzas,",
+      "\tEn cuyo corazón están tus caminos!",
+      "",
+      "<i>Coro: *</i>\t<i>Atravesando el valle de lágrimas,</i>",
+      "\t<i>Lo cambian en fuente... (bis)</i>",
+      "\t<i>Cuando la lluvia llena los estanques.</i>",
+      "<i>*</i>\t<i>Irán de poder en poder; verán a Dios en Sión.</i>",
+      "\t<i>Dichoso el hombre que en Ti confía. (bis)</i>",
+      "",
+      "\tSol y escudo es Jehová: gracia y gloria dará.",
+      "\tNo quitará el bien a los que andan en integridad."
+     ]
+    },
+    {
+     "id": "sc-093",
+     "numero": 93,
+     "titulo": "Salmos 84:10",
+     "letra": [
+      "*\tSeñor, Señor, mejor es un día",
+      "\tEn tus atrios que mil fuera de ellos. (bis)",
+      "*\tTe alabaré, te exaltaré, mi Señor. (bis)"
+     ]
+    },
+    {
+     "id": "sc-094",
+     "numero": 94,
+     "titulo": "Salmos 87:1, 99:1 y 9",
+     "letra": [
+      "*\tSu cimiento es en montes de santidad. (3 veces)",
+      "\t¡Jehová reina! Los pueblos temblarán.",
+      "",
+      "\tEnsalzad a Jehová nuestro Dios,",
+      "\tY encorvaos al monte de su santidad.",
+      "*\tSu cimiento es en montes de santidad. (3 veces)",
+      "\t¡Jehová reina! Los pueblos temblarán."
+     ]
+    },
+    {
+     "id": "sc-095",
+     "numero": 95,
+     "titulo": "Salmos 90:1,2",
+     "letra": [
+      "*\tSeñor, Tú nos has sido",
+      "\tRefugio de generación en generación. (bis)",
+      "*\tAntes que naciesen",
+      "\tLos montes y formases",
+      "\tLa tierra y el mundo, desde el siglo",
+      "\tY hasta el siglo, (bis)",
+      "\tTú eres Dios."
+     ]
+    },
+    {
+     "id": "sc-096",
+     "numero": 96,
+     "titulo": "Salmos 91:1,2",
+     "letra": [
+      "*\tEl que habita al abrigo del Altísimo",
+      "\tMorará bajo la sombra del Omnipotente.",
+      "\tY descansará. (bis)",
+      "",
+      "*\tDiré yo a Jehová:",
+      "\t\"Esperanza mía... (3 veces)",
+      "\tY castillo mío\"."
+     ]
+    },
+    {
+     "id": "sc-097",
+     "numero": 97,
+     "titulo": "Salmos 91:1 a 12",
+     "letra": [
+      "\tEl que habita al abrigo del Altísimo",
+      "\tMorará bajo la sombra del Omnipotente.",
+      "\tDiré yo a Jehová:",
+      "\t\"Esperanza mía y castillo mío;",
+      "\tMi Dios, en quien confiaré\".",
+      "*\tÉl te librará del lazo del cazador,",
+      "\tDe la peste destructora. (bis)",
+      "\tCon sus plumas te cubrirá,",
+      "\tY debajo de sus alas estarás seguro;",
+      "\tEscudo y adarga es su verdad.",
+      "\tNo temerás del terror nocturno",
+      "\tNi saeta que vuele de día,",
+      "*\tNi pestilencia que ande en oscuridad,",
+      "\tNi mortandad que en medio del día destruya. (bis)",
+      "",
+      "*\tCaerán a tu lado, a tu lado mil,",
+      "\tY diez mil a tu diestra; (bis)",
+      "*\tMas a ti no llegará, a ti no llegará,",
+      "\tA ti no llegará, a ti no llegará. (bis)",
+      "",
+      "\tCiertamente con tus ojos mirarás y verás",
+      "\tLa recompensa de los impíos.",
+      "\tPorque has puesto a Jehová, que es mi esperanza,",
+      "\tAl Altísimo por tu habitación,",
+      "*\tNo te sobrevendrá mal, no te sobrevendrá mal,",
+      "\tNi plaga tocará tu morada, (bis)",
+      "",
+      "\tPues a sus ángeles mandará acerca de ti,",
+      "\tQue te guarden en todos tus caminos.",
+      "\tEn las manos te llevarán",
+      "\tPara que tu pie no tropiece en piedra.",
+      "*\tÉl te librará del lazo del cazador,",
+      "\tDe la peste destructora. (bis)",
+      "*\tMas a ti no llegará, a ti no llegará,",
+      "\tA ti no llegará, a ti no llegará. (b is)"
+     ]
+    },
+    {
+     "id": "sc-098",
+     "numero": 98,
+     "titulo": "Salmos 91:14,15",
+     "letra": [
+      "\tPor cuanto en Mí ha puesto su amor,",
+      "\tYo también lo libraré;",
+      "\tLe pondré en alto, por cuanto",
+      "\tHa conocido mi nombre.",
+      "\tMe invocará y le responderé;",
+      "\tCon él estaré Yo en la angustia;",
+      "\tY lo libraré y glorificaré.",
+      "",
+      "\tPor cuanto en Mí ha puesto su amor,",
+      "\tYo también lo libraré;",
+      "\tLe pondré en alto, por cuanto",
+      "\tHa conocido mi nombre.",
+      "\tMe invocará y le responderé;",
+      "*\tInvócame el día de angustia;",
+      "\tTe libraré, (te libraré) (bis)",
+      "\tY Tú me glorificarás, Tú me glorificarás.",
+      "",
+      "*\tPor cuanto en Mí ha puesto su amor,",
+      "\tYo también lo libraré. (bis)"
+     ]
+    },
+    {
+     "id": "sc-099",
+     "numero": 99,
+     "titulo": "Salmos 92:1,2",
+     "letra": [
+      "\tBueno es alabarte, oh Jehová,",
+      "\tY cantar salmos a tu nombre;",
+      "*\tAnunciar por la mañana tu misericordia y",
+      "\tTu fidelidad cada noche. (bis)"
+     ]
+    },
+    {
+     "id": "sc-100",
+     "numero": 100,
+     "titulo": "Salmos 93:5, 111:7,8 y 10",
+     "letra": [
+      "\tTus testimonios son muy firmes;",
+      "\tLa santidad conviene a tu casa.",
+      "\tFieles son todos tus mandamientos,",
+      "\tHechos en verdad y en rectitud.",
+      "*\tEl principio de la sabiduría",
+      "\tEs el temor de Jehová. (bis)"
+     ]
+    },
+    {
+     "id": "sc-101",
+     "numero": 101,
+     "titulo": "Salmos 94:18,19",
+     "letra": [
+      "\tCuando yo decía: \"Mi pie resbala\",",
+      "\tTu misericordia, oh Jehová, me sustentaba.",
+      "\tEn la multitud de mis pensamientos,",
+      "*\tDentro de mí tus consolaciones (3 veces)",
+      "\tAlegraban mi alma."
+     ]
+    },
+    {
+     "id": "sc-102",
+     "numero": 102,
+     "titulo": "Salmos 95:6,7",
+     "letra": [
+      "\tVenid, adoremos y postrémonos;",
+      "\tArrodillémonos delante de Jehová,",
+      "\tNuestro hacedor, porque Él es nuestro Dios;",
+      "\tNosotros, el pueblo de su prado",
+      "\tY ovejas de su mano.",
+      "*\tPorque Él es nuestro Dios. (bis)"
+     ]
+    },
+    {
+     "id": "sc-103",
+     "numero": 103,
+     "titulo": "Salmos 96:1,2",
+     "letra": [
+      "\tCantad al Señor cántico nuevo;",
+      "\tCantad al Señor toda la tierra.",
+      "\tCantad al Señor, bendecid su nombre.",
+      "*\tAnunciad de día en día su salvación. (bis)"
+     ]
+    },
+    {
+     "id": "sc-104",
+     "numero": 104,
+     "titulo": "Salmos 96:1 a 4",
+     "letra": [
+      "\tCanten al Señor una canción nueva;",
+      "\tCanten al Señor, habitantes de... toda la tierra;",
+      "\tCanten al Señor, bendigan su nombre;",
+      "\tAnuncien día tras día su salvación.",
+      "",
+      "\tHablen de su gloria y de sus maravillas",
+      "\tAnte todos los pueblos y naciones,",
+      "\tPorque el Señor es grande",
+      "\tY muy digno de alabanza;",
+      "\t¡Más temible que todos los dioses!",
+      "",
+      "\t<i>(Repetir la primera estrofa...)</i>",
+      "",
+      "\tAnuncien día tras día su salvación."
+     ]
+    },
+    {
+     "id": "sc-105",
+     "numero": 105,
+     "titulo": "Salmos 96:1 a 6",
+     "letra": [
+      "\tCantad al Señor un cántico nuevo;",
+      "\tCantad al Señor toda la tierra.",
+      "\tCantad al Señor y bendecid su nombre.",
+      "\tAnunciad su salvación.",
+      "",
+      "<i>Coro: *</i>\t<i>¡Gloria y majestad están delante de Él!</i>",
+      "\t<i>¡Poder y hermosura en su santuario! (bis)</i>",
+      "",
+      "\tProclamad las naciones toda su gloria,",
+      "\tY entre todos pueblos sus maravillas,",
+      "\tPorque grande es el Señor, digno de alabanza;",
+      "\tMás terrible que los falsos dioses."
+     ]
+    },
+    {
+     "id": "sc-106",
+     "numero": 106,
+     "titulo": "Salmos 100:1 a 5",
+     "letra": [
+      "\tCantad alegres a Dios, habitantes de toda la tierra.",
+      "*\tServidle con alegría; (bis)",
+      "\tVenid ante su presencia con regocijo.",
+      "",
+      "*\tReconoced que Jehová es Dios; (bis)",
+      "*\tÉl nos hizo y no nosotros; (bis)",
+      "\tPueblo suyo somos y ovejas de su prado.",
+      "",
+      "*\tEntrad por sus puertas con gratitud, (bis)",
+      "*\tPor sus atrios con alabanza. (bis)",
+      "\t¡Alabadle, y bendecid su nombre!",
+      "",
+      "*\tPorque Jehová es bueno; (bis)",
+      "*\tPara siempre es su misericordia, (bis)",
+      "\tY su verdad por las generaciones."
+     ]
+    },
+    {
+     "id": "sc-107",
+     "numero": 107,
+     "titulo": "Salmos 102:25 a 27",
+     "letra": [
+      "\tTú fundaste la tierra antiguamente,",
+      "\tY los cielos son obra de tus manos.",
+      "",
+      "<i>Coro:</i>\t<i>Ellos perecerán, y Tú permanecerás;</i>",
+      "\t<i>Todos ellos como un vestido</i>",
+      "\t<i>Se envejecerán.</i>",
+      "",
+      "\tMas Tú eres el mismo",
+      "\tY tus años no se acabarán."
+     ]
+    },
+    {
+     "id": "sc-108",
+     "numero": 108,
+     "titulo": "Salmos 103:1 a 4, 21 y 22",
+     "letra": [
+      "\tBendice, alma mía, a Jehová,",
+      "\tBendigan todas entrañas a su santo nombre.",
+      "\tBendice, alma mía, a Jehová,",
+      "\tY no olvides ninguno de sus beneficios.",
+      "\tBendice, alma mía, a Jehová.",
+      "",
+      "\tÉl es quien perdona tus iniquidades,",
+      "\tEl que sana todas tus dolencias,",
+      "\tEl que rescata del hoyo tu vida,",
+      "\tQue te corona de favores y misericordias.",
+      "\tBendice, alma mía, a Jehová.",
+      "",
+      "\t¡Bendecid a Jehová, todos sus ejércitos,",
+      "\tMinistros suyos que hacéis su voluntad!",
+      "\t¡Bendecid a Jehová, todas sus obras,",
+      "\tEn todos los lugares de su señorío!",
+      "\tBendice, alma mía, a Jehová."
+     ]
+    },
+    {
+     "id": "sc-109",
+     "numero": 109,
+     "titulo": "Salmos 104:1",
+     "letra": [
+      "*\t¡Bendice, alma mía, a Jehová! (bis)",
+      "\tJehová, Dios mío,",
+      "\tMucho te has engrandecido;",
+      "",
+      "*\tTe has vestido de gloria y majestad. (bis)",
+      "\tJehová, Dios mío,",
+      "\tMucho te has engrandecido."
+     ]
+    },
+    {
+     "id": "sc-110",
+     "numero": 110,
+     "titulo": "Salmos 104:31,33",
+     "letra": [
+      "\t¡La gloria del Señor para siempre es!",
+      "\t¡Y en sus obras se deleita el Señor!",
+      "\tA Jehová cantaré mientras haya vida en mí;",
+      "\tYo alabaré a mi Dios por la eternidad."
+     ]
+    },
+    {
+     "id": "sc-111",
+     "numero": 111,
+     "titulo": "Salmos 104:33 a 35",
+     "letra": [
+      "\tA Jehová cantaré en mi vida;",
+      "\tY a mi Dios cantaré salmos mientras viva.",
+      "\tDulce será mi meditación en Él;",
+      "\tYo me regocijaré en Jehová.",
+      "*\t¡Bendice, alma mía, a Jehová! (4 veces)"
+     ]
+    },
+    {
+     "id": "sc-112",
+     "numero": 112,
+     "titulo": "Salmos 105:3 a 5",
+     "letra": [
+      "\tAlégrese el corazón de los que buscan a Jehová.",
+      "\t¡Buscad a Jehová, y su fortaleza!",
+      "*\tAlégrese el corazón de los que buscan a Jehová.",
+      "\t¡Buscad siempre su rostro! (FIN)",
+      "",
+      "\tAcordaos las maravillas que hizo,",
+      "\tDe sus prodigios y de los juicios de su boca. (*)"
+     ]
+    },
+    {
+     "id": "sc-113",
+     "numero": 113,
+     "titulo": "Salmos 106:1",
+     "letra": [
+      "*\t¡Aleluya!",
+      "\t¡Alabad a Jehová, (bis)",
+      "*\tPorque Él es bueno,",
+      "\tPorque para siempre es su misericordia! (bis)"
+     ]
+    },
+    {
+     "id": "sc-114",
+     "numero": 114,
+     "titulo": "Salmos 107:1 y 8",
+     "letra": [
+      "*\tAlabad a Jehová, porque Él es bueno,",
+      "\tPorque para siempre es su misericordia. (bis)",
+      "*\t¡Alaben la misericordia de Jehová",
+      "\tY sus maravillas para con los hijos",
+      "\tDe los hombres! (bis)",
+      "\tAlaben, alaben, alaben."
+     ]
+    },
+    {
+     "id": "sc-115",
+     "numero": 115,
+     "titulo": "Salmos 108:12,13 y 109:27",
+     "letra": [
+      "<i>Coro:</i>\t<i>Danos socorro en la angustia;</i>",
+      "\t<i>Danos socorro en la angustia.</i>",
+      "",
+      "\tPorque mentirosa",
+      "\tEs la salud del hombre.",
+      "",
+      "\tY entiendan que ésta es tu mano;",
+      "\tQue Tú, Jehová, has hecho esto.",
+      "",
+      "\tEn Dios haremos proezas",
+      "\tY Él hollará nuestros enemigos."
+     ]
+    },
+    {
+     "id": "sc-116",
+     "numero": 116,
+     "titulo": "Salmos 111:1",
+     "letra": [
+      "*\tAlabaré a Jehová con todo mi corazón... (bis)",
+      "*\tEn la compañía y congregación de los santos. (bis)",
+      "",
+      "*\tAlabaré a Jehová con todo mi corazón... (bis)",
+      "*\tCon todo mi corazón. (bis)"
+     ]
+    },
+    {
+     "id": "sc-117",
+     "numero": 117,
+     "titulo": "Salmos 113:1,2",
+     "letra": [
+      "*\tAlabad, siervos de Jehová,",
+      "\tAlabad el nombre de Jehová.",
+      "\tSea el nombre de Jehová bendito",
+      "\tDesde ahora y para siempre. (bis)",
+      "",
+      "\tSea el nombre de Jehová bendito",
+      "\tDesde ahora y para siempre."
+     ]
+    },
+    {
+     "id": "sc-118",
+     "numero": 118,
+     "titulo": "Salmos 113:1 a 7",
+     "letra": [
+      "\tAlabad a Jehová, los siervos del Señor,",
+      "\tDesde ahora y para siempre,",
+      "\tBendecid al Salvador.",
+      "\tDesde el nacer del sol hasta el anochecer,",
+      "\tSiempre sea alabado",
+      "\tEl nombre de Jehová.",
+      "",
+      "\tAlto más que las naciones es el nombre de Jehová.",
+      "\t¿Quién hay como nuestro Dios",
+      "\tEn su gloria y poder,",
+      "\tQue se humilla a mirar en el cielo y la tierra?",
+      "\tÉl levántanos del polvo",
+      "\tA sentar con Jehová."
+     ]
+    },
+    {
+     "id": "sc-119",
+     "numero": 119,
+     "titulo": "Salmos 116:17",
+     "letra": [
+      "*\tTe ofreceré sacrificio de alabanza",
+      "\tE invocaré el nombre del Señor. (bis)"
+     ]
+    },
+    {
+     "id": "sc-120",
+     "numero": 120,
+     "titulo": "Salmos 117:1,2",
+     "letra": [
+      "\tAlabad a Jehová,",
+      "\tNaciones todas; pueblos todos, alabadle,",
+      "\tPorque ha engrandecido",
+      "\tSobre nosotros su misericordia,",
+      "*\tY la verdad de Jehová",
+      "\tEs para siempre.",
+      "\t¡Aleluya! Amén. (bis)"
+     ]
+    },
+    {
+     "id": "sc-121",
+     "numero": 121,
+     "titulo": "Salmos 118:1",
+     "letra": [
+      "*\tAlabad a Jehová, porque Él es bueno, (bis)",
+      "\tPorque para siempre es su misericordia.",
+      "\tAlabad a Jehová, porque Él es bueno.",
+      "",
+      "*\tAlabad a Jehová, porque Él es bueno, (bis)",
+      "\tPorque para siempre es su misericordia.",
+      "\tAlabad a Jehová, alabad a Jehová, porque Él es bueno."
+     ]
+    },
+    {
+     "id": "sc-122",
+     "numero": 122,
+     "titulo": "Salmos 118:24",
+     "letra": [
+      "\tEste es el día (este es el día)",
+      "\tQue el Señor nos dio; (que el Señor nos dio)",
+      "\tDía de alegría (día de alegría)",
+      "\tY de cántico. (y de cántico)",
+      "",
+      "\tEste es el día que el Señor nos dio;",
+      "\tDía de alegría y de cántico.",
+      "\tEste es el día (este es el día)",
+      "\tQue el Señor nos dio. (que el Señor nos dio)"
+     ]
+    },
+    {
+     "id": "sc-123",
+     "numero": 123,
+     "titulo": "Salmos 118:24,28 y 29",
+     "letra": [
+      "\tEste es el día que hizo Jehová;",
+      "\t¡Nos gozaremos y alegraremos en él!",
+      "\tMi Dios eres Tú, y te alabaré;",
+      "\tDios mío, te exaltaré.",
+      "",
+      "\tAlabad a Jehová, porque Él es bueno,",
+      "*\tPorque para siempre",
+      "\tEs su misericordia. (bis)"
+     ]
+    },
+    {
+     "id": "sc-124",
+     "numero": 124,
+     "titulo": "Salmos 119:9 y 11",
+     "letra": [
+      "\t¿Con qué limpiará el joven su camino?",
+      "*\t¡Con guardar tu palabra! (bis)",
+      "",
+      "*\tEn mi corazón he guardado tus dichos,",
+      "\tPara no pecar contra Ti. (bis)"
+     ]
+    },
+    {
+     "id": "sc-125",
+     "numero": 125,
+     "titulo": "Salmos 119:18 y 12",
+     "letra": [
+      "*\tAbre mis ojos, Señor, (bis)",
+      "\tY yo en tu Ley maravillas veré,",
+      "\tSi Tú me enseñas, Señor."
+     ]
+    },
+    {
+     "id": "sc-126",
+     "numero": 126,
+     "titulo": "Salmos 119:105",
+     "letra": [
+      "\tLámpara es a mis pies tu palabra",
+      "\tY lumbrera a mi camino.",
+      "\tEl Dios de paz siempre me guarda.",
+      "\tLámpara es a mis pies tu palabra."
+     ]
+    },
+    {
+     "id": "sc-127",
+     "numero": 127,
+     "titulo": "Salmos 119:105 y Josué 1:5",
+     "letra": [
+      "*\tLámpara es tu palabra a mis pies",
+      "\tY una luz en mi andar. (bis)",
+      "\tSi siento yo temor, todo mal alrededor,",
+      "\tSiempre estás a mi lado",
+      "\tY nada temeré, contigo venceré,",
+      "\tNo me dejes nunca.",
+      "",
+      "*\tLámpara es tu palabra a mis pies",
+      "\tY una luz en mi andar. (bis)",
+      "\tY una luz en mi andar."
+     ]
+    },
+    {
+     "id": "sc-128",
+     "numero": 128,
+     "titulo": "Salmos 121:1 a 4 (#1)",
+     "letra": [
+      "\tAlzaré mis ojos a los montes.",
+      "\t¿De dónde vendrá mi socorro?",
+      "\tMi socorro viene de Jehová,",
+      "\tQue hizo los cielos y la tierra.",
+      "",
+      "\tNo dará tu pie al resbaladero",
+      "\tNi se dormirá el que te guarda.",
+      "\tHe aquí no se adormecerá   [...ni dormirá]",
+      "\tEl que guarda a Israel."
+     ]
+    },
+    {
+     "id": "sc-129",
+     "numero": 129,
+     "titulo": "Salmos 121:1 a 4 (#2)",
+     "letra": [
+      "<i>Repetir:</i>",
+      "<i>*</i>\t<i>He aquí no se adormecerá ni dormirá</i>",
+      "\t<i>El que guarda a Israel. (bis)</i>"
+     ]
+    },
+    {
+     "id": "sc-130",
+     "numero": 130,
+     "titulo": "Salmos 121:1 a 8 (#3)",
+     "letra": [
+      "<i>Repetir la segunda estrofa.</i>",
+      "\tAlzaré mis ojos a los montes.",
+      "\t¿De dónde vendrá mi socorro?",
+      "\tMi socorro viene de Jehová,",
+      "\tQue hizo los cielos y la tierra.",
+      "\tNo dará tu pie al resbaladero",
+      "\tNi se dormirá el que te guarda.",
+      "\tHe aquí no se adormecerá",
+      "\t[Ni dormirá] El que guarda a Israel.",
+      "",
+      "\tJehová es tu guardador,",
+      "\tJehová es tu sombra a tu mano derecha.",
+      "\tEl sol no te fatigará de día",
+      "\tNi la luna de noche.",
+      "\tJehová te guardará de todo mal,",
+      "\tÉl guardará tu alma.",
+      "\tJehová guardará tu salida y tu entrada",
+      "\tDesde ahora y para siempre."
+     ]
+    },
+    {
+     "id": "sc-131",
+     "numero": 131,
+     "titulo": "Salmos 121:1 a 8 (#4)",
+     "letra": [
+      "<i>Omitir: \"Ni dormirá\".</i>",
+      "<i>Repetir “Desde ahora y para siempre (3 veces)”</i>"
+     ]
+    },
+    {
+     "id": "sc-132",
+     "numero": 132,
+     "titulo": "Salmos 122:1",
+     "letra": [
+      "*\tYo me alegré con los que me decían:",
+      "\t¡A la casa de Jehová iremos! (bis)",
+      "*\tTú irás, yo iré.",
+      "\t¡A la casa de Jehová iremos! (bis)"
+     ]
+    },
+    {
+     "id": "sc-133",
+     "numero": 133,
+     "titulo": "Salmos 122:1,4 y 9",
+     "letra": [
+      "\tYo me alegré con los que me decían:",
+      "\t¡A la casa de Jehová iremos!",
+      "*\tPara alabar el nombre de Jehová. (bis)",
+      "\tPor amor a la casa de Jehová, nuestro Dios,",
+      "*\tBuscaré tu bien. (bis)",
+      "",
+      "*\tPara alabar el nombre de Jehová... (4 veces)",
+      "*\tNuestro Dios. (3 veces)"
+     ]
+    },
+    {
+     "id": "sc-134",
+     "numero": 134,
+     "titulo": "Salmos 123:1 y 141:8",
+     "letra": [
+      "\tA Ti que habitas en los cielos, alcé...",
+      "*\tAlcé mis ojos. (bis)",
+      "\tPor tanto a Ti, oh Jehová, Jehová Señor,",
+      "*\tMiran mis ojos; (bis)",
+      "*\tEn Ti he confiado, (3 veces)",
+      "\tJehová Señor."
+     ]
+    },
+    {
+     "id": "sc-135",
+     "numero": 135,
+     "titulo": "Salmos 125:1,2",
+     "letra": [
+      "\tLos que confían en Jehová",
+      "\tSon como el monte de Sión,",
+      "*\tQue no se deslizará, (bis)",
+      "\tPara siempre estará.",
+      "",
+      "\tComo Jerusalem tiene montes",
+      "\tAlrededor de ella,",
+      "\tAsí Jehová alrededor de su pueblo",
+      "\tPermanecerá."
+     ]
+    },
+    {
+     "id": "sc-136",
+     "numero": 136,
+     "titulo": "Salmos 128:1 y 112:1",
+     "letra": [
+      "*\tBienaventurado (bis)",
+      "\tTodo aquel que teme a Jehová.",
+      "\tBienaventurado el hombre que teme,",
+      "\tEl hombre que teme a Jehová...",
+      "",
+      "*\tY en sus mandamientos (bis)",
+      "\tSe deleita en gran manera.",
+      "\tBienaventurado el hombre que teme,",
+      "\tEl hombre que teme a Jehová."
+     ]
+    },
+    {
+     "id": "sc-137",
+     "numero": 137,
+     "titulo": "Salmos 132:17,18 y 89:28",
+     "letra": [
+      "\tHe prevenido lámpara a mi ungido.",
+      "\tA sus enemigos vestiré de confusión,",
+      "\tMas sobre él florecerá su corona.",
+      "\tMi misericordia siempre le conservaré."
+     ]
+    },
+    {
+     "id": "sc-138",
+     "numero": 138,
+     "titulo": "Salmos 133:1",
+     "letra": [
+      "\t¡Mirad cuán bueno es, cuán delicioso es",
+      "\tHabitando los hermanos juntamente en armonía!",
+      "\tDios es amor. (FIN)",
+      "",
+      "\tSólo a Ti cantaré, te alabaré,",
+      "\tMi buen Jesús.",
+      "\tSólo a Ti adoraré, te exaltaré,",
+      "\tSeñor Jesús.",
+      "",
+      "\t<i>(Repetir todo y luego la primera estrofa...)</i>"
+     ]
+    },
+    {
+     "id": "sc-139",
+     "numero": 139,
+     "titulo": "Salmos 133:1 a 3",
+     "letra": [
+      "\t¡Mirad cuán bueno y cuán delicioso es",
+      "\tHabitar los hermanos juntos en alegría!",
+      "\tEs como el buen óleo sobre la cabeza,",
+      "\tEl cual desciende sobre la barba,",
+      "\tLa barba de Aarón,",
+      "\tY baja hasta el borde de sus vestiduras;",
+      "\tComo el rocío de Hermón,",
+      "\tQue desciende sobre los montes de Sión,",
+      "*\tPorque allí envía Jehová bendición (bis)",
+      "\tY vida eterna, vida eterna."
+     ]
+    },
+    {
+     "id": "sc-140",
+     "numero": 140,
+     "titulo": "Salmos 133:1 y 3",
+     "letra": [
+      "*\t¡Mirad cuán bueno y cuán delicioso es... (bis)",
+      "\tHabitar los hermanos juntos en armonía!",
+      "\tPorque allí envía Jehová bendición",
+      "\tY vida eterna.",
+      "\tPorque allí envía Jehová bendición."
+     ]
+    },
+    {
+     "id": "sc-141",
+     "numero": 141,
+     "titulo": "Salmos 133:1 y 122:1",
+     "letra": [
+      "*\t¡Mirad cuán bueno y cuán delicioso",
+      "\tEs habitar los hermanos juntos! (bis)",
+      "",
+      "<i>Coro: *</i>\t<i>Allí estaré, allí estaré,</i>",
+      "\t<i>Allí estaré, allí estaré.</i>",
+      "\t<i>¡A la casa de Jehová iremos! (bis)</i>",
+      "",
+      "*\tYo me alegré con los que me decían:",
+      "\t¡A la casa de Jehová iremos! (bis)"
+     ]
+    },
+    {
+     "id": "sc-142",
+     "numero": 142,
+     "titulo": "Salmos 134:1,2",
+     "letra": [
+      "\tBendecid al Señor,",
+      "\tTodos los siervos del Señor.",
+      "\tAlzad vuestras manos en el santuario",
+      "\tY bendecid al Señor.",
+      "",
+      "\tBendecid al Señor,",
+      "\tTodos los siervos del Señor.",
+      "\tCantad alabanzas en el santuario,",
+      "\tY bendecid al Señor."
+     ]
+    },
+    {
+     "id": "sc-143",
+     "numero": 143,
+     "titulo": "Salmos 135:5,6",
+     "letra": [
+      "*\tPorque yo sé, (4 veces)",
+      "\tPorque yo sé que Jehová es grande,",
+      "\tY el Señor, (y el Señor)",
+      "\tNuestro Señor, (nuestro Señor)",
+      "\tMayor que todos los dioses.",
+      "\tTodo lo que quiso Jehová,",
+      "\tHa hecho, en los cielos y en la tierra."
+     ]
+    },
+    {
+     "id": "sc-144",
+     "numero": 144,
+     "titulo": "Salmos 136:1,2,3 y 26",
+     "letra": [
+      "*\tAlabad a Jehová, porque Él es bueno, (3 veces)",
+      "\tPorque para siempre es su misericordia.",
+      "",
+      "\tAlabad al Dios de los dioses... (etc.)",
+      "\tAlabad al Señor de los señores... (etc.)",
+      "\tAlabad al Dios de los cielos... (etc.)"
+     ]
+    },
+    {
+     "id": "sc-145",
+     "numero": 145,
+     "titulo": "Salmos 138:4 a 6",
+     "letra": [
+      "*\tTe alabarán, oh Jehová, todos los reyes,",
+      "\tTodos los reyes de la tierra,",
+      "\tPorque han oído los dichos de tu boca.",
+      "\tY cantarán de los caminos de Jehová... (bis)",
+      "",
+      "*\tPorque la gloria de Jehová es grande,",
+      "\tPorque Jehová es excelso en sus caminos,",
+      "\tPorque Jehová atiende al humilde,",
+      "\tMas mira de lejos al altivo. (bis)"
+     ]
+    },
+    {
+     "id": "sc-146",
+     "numero": 146,
+     "titulo": "Salmos 139:13,14",
+     "letra": [
+      "*\tTú me hiciste en el vientre,",
+      "\tEn el vientre de mi madre.",
+      "\tTe alabo, te alabo.",
+      "\tTú me hiciste en mi madre. (bis)",
+      "",
+      "*\tMaravillosas son tus obras.",
+      "\tMaravillosas son tus obras.",
+      "\tTe alabo, te alabo.",
+      "\tTú me hiciste en mi madre. (bis)"
+     ]
+    },
+    {
+     "id": "sc-147",
+     "numero": 147,
+     "titulo": "Salmos 139:14,17 y 18",
+     "letra": [
+      "<i>Coro:</i>\t<i>Te alabaré, porque formidables,</i>",
+      "\t<i>Maravillosas son tus obras;</i>",
+      "\t<i>Estoy maravillado</i>",
+      "\t<i>Y mi alma lo sabe muy bien.</i>",
+      "\t¡Cuán preciosos me son, oh Dios, tus pensamientos!",
+      "\t¡Cuán grande es la suma de ellos! (Coro)",
+      "",
+      "\tSi los enumero, se multiplican más que la arena.",
+      "\tDespierto y aún estoy contigo. (Coro)",
+      "",
+      "\tY mi alma lo sabe muy bien. (FIN)"
+     ]
+    },
+    {
+     "id": "sc-148",
+     "numero": 148,
+     "titulo": "Salmos 143:8 y 10",
+     "letra": [
+      "\tHazme oír por la mañana tu misericordia,",
+      "\tPorque en Ti he confiado, he confiado.",
+      "\tHazme saber el camino por donde ande,",
+      "\tPorque a Ti he elevado mi alma.",
+      "",
+      "*\tEnséñame a hacer tu voluntad,",
+      "\tPorque Tú eres mi Dios. (3 veces)"
+     ]
+    },
+    {
+     "id": "sc-149",
+     "numero": 149,
+     "titulo": "Salmos 143:10,11",
+     "letra": [
+      "\tEnséñame a hacer tu voluntad,",
+      "\tPorque Tú eres mi Dios;",
+      "",
+      "<i>Coro:</i>\t<i>Tu buen espíritu me guíe</i>",
+      "\t<i>A tierra de rectitud.</i>",
+      "",
+      "\tPor tu nombre, oh Jehová,",
+      "\tMe vivificarás;"
+     ]
+    },
+    {
+     "id": "sc-150",
+     "numero": 150,
+     "titulo": "Salmos 145:1,2",
+     "letra": [
+      "*\tTe exaltaré mi Dios, mi Rey, (bis)",
+      "",
+      "<i>Coro: *</i>\t<i>Bendeciré tu nombre eternamente,</i>",
+      "\t<i>Para siempre. Amén. (bis)</i>",
+      "",
+      "\tCada día te bendeciré. (Coro)"
+     ]
+    },
+    {
+     "id": "sc-151",
+     "numero": 151,
+     "titulo": "Salmos 145:1 a 3",
+     "letra": [
+      "\tTe exaltaré, mi Dios, mi Rey,",
+      "\tY bendeciré tu nombre",
+      "\tEternamente y para siempre.",
+      "\tCada día te bendeciré",
+      "\tY alabaré tu nombre",
+      "\tEternamente y para siempre.",
+      "\tGrande es Jehová",
+      "\tY digno de suprema alabanza;",
+      "\tY su grandeza es inescrutable.",
+      "*\tCada día te bendeciré. (3 veces)"
+     ]
+    },
+    {
+     "id": "sc-152",
+     "numero": 152,
+     "titulo": "Salmos 146:1,2 y 147:1",
+     "letra": [
+      "\t¡Alaba, oh alma mía, a Jehová!",
+      "\tAlabaré a Jehová en mi vida;",
+      "\tCantaré salmos a mi Dios",
+      "\tMientras viva.",
+      "\tAlabad a Jehová, porque es bueno",
+      "\tCantar salmos a nuestro Dios,",
+      "\tPorque suave y hermosa es",
+      "\tLa alabanza."
+     ]
+    },
+    {
+     "id": "sc-153",
+     "numero": 153,
+     "titulo": "Salmos 146:5 a 10",
+     "letra": [
+      "<i>Coro: *</i>\t<i>¡Aleluya! ¡Aleluya! (bis)</i>",
+      "",
+      "\tBienaventurado aquel... cuyo ayudador es Dios,",
+      "*\tY su esperanza está",
+      "\tEn Jehová quien es su Dios. (bis)",
+      "",
+      "\tHizo cielo, tierra y mar, y todo lo que en ellos hay;",
+      "*\tVerdad guarda para siempre,",
+      "\tY da pan a los hambrientos. (bis)",
+      "",
+      "\tAbre ojos a los ciegos; y levanta a los caídos;",
+      "*\tJehová ama a los justos;",
+      "\tY liberta a los cautivos. (bis)",
+      "",
+      "\tViuda y huérfano sostiene, y trastorna a los impíos.",
+      "*\tA los extranjeros guarda;",
+      "\tReinará Jehová por siempre. (bis)"
+     ]
+    },
+    {
+     "id": "sc-154",
+     "numero": 154,
+     "titulo": "Salmos 148:12,13, 98:1 y 4",
+     "letra": [
+      "\tLos mancebos y también las doncellas,",
+      "\tAlaben el nombre de Jehová.",
+      "\tLos viejos y los niños,",
+      "\tAlaben el nombre de Jehová.",
+      "",
+      "\tCantad a Jehová canción nueva,",
+      "\tPorque ha hecho maravillas.",
+      "\tCantad alegres a Jehová,",
+      "\tToda la tierra... cantad."
+     ]
+    },
+    {
+     "id": "sc-155",
+     "numero": 155,
+     "titulo": "Salmos 150:6, 148:3,13 y 14",
+     "letra": [
+      "*\tTodo lo que respira",
+      "\tAlabe a Jehová, (bis)",
+      "\tAlábale, sol y luna,",
+      "\tY vosotros todos sus santos,",
+      "*\tAlabad y bendecid",
+      "\tEl nombre de Jehová. (bis)"
+     ]
+    },
+    {
+     "id": "sc-156",
+     "numero": 156,
+     "titulo": "Proverbios 3:5,6",
+     "letra": [
+      "\tFíate de Jehová de todo tu corazón",
+      "*\tY no te apoyes en tu propia prudencia. (bis)",
+      "*\tReconócelo... (3 veces)",
+      "\tEn todos tus caminos",
+      "*\tY Él enderezará... (3 veces)",
+      "\tTus veredas."
+     ]
+    },
+    {
+     "id": "sc-157",
+     "numero": 157,
+     "titulo": "Proverbios 17:17",
+     "letra": [
+      "*\tEn todo tiempo... (3 veces)",
+      "\tAma el amigo,",
+      "*\tY es como un hermano",
+      "\tEn tiempo de angustia. (bis)"
+     ]
+    },
+    {
+     "id": "sc-158",
+     "numero": 158,
+     "titulo": "Proverbios 18:10",
+     "letra": [
+      "*\tTorre fuerte es el nombre del Señor; (bis)",
+      "*\tA Él correrá el justo",
+      "\tY levantado será. (bis)",
+      "\tTorre fuerte es el nombre del Señor."
+     ]
+    },
+    {
+     "id": "sc-159",
+     "numero": 159,
+     "titulo": "Proverbios 22:6",
+     "letra": [
+      "*\tInstruye al niño en su camino, (bis)",
+      "\tY aún cuando fuere viejo,",
+      "\tFuere viejo, no se apartará de él."
+     ]
+    },
+    {
+     "id": "sc-160",
+     "numero": 160,
+     "titulo": "Proverbios 27:1",
+     "letra": [
+      "*\tNo presumas del día de mañana",
+      "\tPues no sabes lo que traerá. (bis)"
+     ]
+    },
+    {
+     "id": "sc-161",
+     "numero": 161,
+     "titulo": "Cantares 8:6",
+     "letra": [
+      "\tPonme como un sello... sobre tu corazón,",
+      "\tComo una marca... sobre tu brazo;",
+      "\tPorque fuerte como la muerte... es el amor",
+      "\tY duros como el seol... de los celos.",
+      "\tSus brasas, son brasas... de fuego,",
+      "\tPotente llama.",
+      "*\tPonme como un sello sobre tu corazón. (bis)"
+     ]
+    },
+    {
+     "id": "sc-162",
+     "numero": 162,
+     "titulo": "Cantares 8:6,7",
+     "letra": [
+      "\tPonme como un sello sobre tu corazón,",
+      "\tComo una marca sobre tu brazo;",
+      "\tPorque fuerte como la muerte",
+      "\tEs el amor,",
+      "\tY las muchas aguas no podrán",
+      "\tApagar el amor",
+      "\tNi aún los ríos lo ahogarán.",
+      "\tPorque sus brasas de fuego,",
+      "\tSon fuerte llama."
+     ]
+    },
+    {
+     "id": "sc-163",
+     "numero": 163,
+     "titulo": "Isaías 9:6 (#1)",
+     "letra": [
+      "*\tSu nombre es Admirable (3 veces)",
+      "\tPadre eterno, Príncipe de Paz.",
+      "",
+      "\tSu nombre es Consejero... (etc.)",
+      "\tSu nombre es Dios fuerte... (etc.)",
+      "",
+      "\tSu nombre es Admirable,",
+      "\tSu nombre es Consejero,",
+      "\tSu nombre es Dios fuerte.",
+      "\tPadre eterno, Príncipe de Paz."
+     ]
+    },
+    {
+     "id": "sc-164",
+     "numero": 164,
+     "titulo": "Isaías 9:6 (#2)",
+     "letra": [
+      "\tPorque un Niño nos es nacido,",
+      "\tUn Hijo nos es dado,",
+      "\tY el principado sobre su hombro.",
+      "\tLlamaráse su nombre \"Admirable Consejero\",",
+      "\t\"Dios Poderoso\", \"Padre eterno\",",
+      "\t\"Príncipe de paz\"."
+     ]
+    },
+    {
+     "id": "sc-165",
+     "numero": 165,
+     "titulo": "Isaías 12:6",
+     "letra": [
+      "*\tRegocíjate y canta,",
+      "\tOh moradora de Sión; (bis)",
+      "*\tPorque grande es,",
+      "\tPorque grande es,",
+      "\tPorque grande es en medio de ti",
+      "\tEl Santo de Israel. (bis)"
+     ]
+    },
+    {
+     "id": "sc-166",
+     "numero": 166,
+     "titulo": "Isaías 40:31",
+     "letra": [
+      "\tLos que esperan en Jehová",
+      "\tTendrán nuevas fuerzas,",
+      "\tAlzarán las alas como águilas,",
+      "\tCorrerán y no se cansarán,",
+      "\tCaminarán, y no se fatigarán.",
+      "\tEnséñales, enséñales... Señor.",
+      "",
+      "\tSi tú esperas en Jehová",
+      "\tTendrás nuevas fuerzas,",
+      "\tAlzarás las alas como águilas,",
+      "\tCorrerás y no te cansarás,",
+      "\tCaminarás, y no te fatigarás.",
+      "\tEnséñale, enséñale... Señor.",
+      "",
+      "\tSi yo espero en Jehová",
+      "\tTendré nuevas fuerzas,",
+      "\tAlzaré las alas como águilas,",
+      "\tCorreré y no me cansaré,",
+      "\tCaminaré, y no me fatigaré.",
+      "\tEnséñame, enséñame... Señor."
+     ]
+    },
+    {
+     "id": "sc-167",
+     "numero": 167,
+     "titulo": "Isaías 41:10 y 13",
+     "letra": [
+      "\tPorque Yo, el Señor, soy tu Dios,",
+      "\tQuien te sostiene de tu mano derecha,",
+      "\tTe sostiene de tu mano derecha",
+      "\tY te dice: No temas.",
+      "\tNo temas, Yo estoy contigo;",
+      "\tNo desmayes, porque Yo soy tu Dios",
+      "\tQue te esfuerzo;",
+      "\tSiempre te ayudaré.",
+      "",
+      "*\tY te sustentaré",
+      "\tCon la diestra de mi justicia.",
+      "\tNo temas, Yo estoy contigo;",
+      "\tNo desmayes,",
+      "\tPues Yo soy tu Dios. (bis)"
+     ]
+    },
+    {
+     "id": "sc-168",
+     "numero": 168,
+     "titulo": "Isaías 41:17 y 43:1",
+     "letra": [
+      "\tSi los pobres buscan las aguas,",
+      "\tY no las hay;",
+      "\tSeca está su lengua de sed.",
+      "\tYo los oiré; Yo, el Dios de Israel,",
+      "\tLos oiré.",
+      "\tSi los pobres buscan las aguas,",
+      "\tY no las hay;",
+      "\tSeca está su lengua de sed.",
+      "\tYo los oiré; no los desampararé,",
+      "\tLos oiré.",
+      "",
+      "*\t¡No temáis! Os he redimido.",
+      "\t¡No temáis!",
+      "\tOs puse nombre, míos sois.",
+      "\tMíos sois. (bis)"
+     ]
+    },
+    {
+     "id": "sc-169",
+     "numero": 169,
+     "titulo": "Isaías 43:1 a 3",
+     "letra": [
+      "\tNo temas, Yo te redimí;",
+      "\tYo te puse un nombre nuevo,",
+      "\tMío eres tú.",
+      "\tCuando pases por las aguas,",
+      "\tYo contigo estaré;",
+      "",
+      "\tY si por los ríos, no te anegarán.",
+      "\tCuando pases por el fuego, no te quemarás",
+      "\tNi la llama arderá en ti.",
+      "*\tPorque soy tu Salvador. (bis)"
+     ]
+    },
+    {
+     "id": "sc-170",
+     "numero": 170,
+     "titulo": "Isaías 43:2,3",
+     "letra": [
+      "\tCuando pases por los ríos",
+      "\tNo te anegarán (no te anegarán)",
+      "\tPorque soy el Santo de Israel",
+      "\tCuando pases por el fuego",
+      "\tNo te quemarás (no te quemarás)",
+      "\tNi la llama arderá en ti.",
+      "",
+      "\tDios por eso te amo",
+      "\tY te seguiré, (y te seguiré)",
+      "\tMi Salvador y Redentor.",
+      "\tDios, toma mi mano,",
+      "\tMente y corazón (mente y corazón)",
+      "*\tGracias, oh Santo de Israel. (bis)"
+     ]
+    },
+    {
+     "id": "sc-171",
+     "numero": 171,
+     "titulo": "Isaías 53:6",
+     "letra": [
+      "\tTodos nosotros nos descarriamos",
+      "*\tComo ovejas, (bis)",
+      "\tCada cual se apartó por su camino;",
+      "\tMás Jehová cargó sobre Él",
+      "*\tEl pecado de todos nosotros. (bis)"
+     ]
+    },
+    {
+     "id": "sc-172",
+     "numero": 172,
+     "titulo": "Isaías 55:1,2",
+     "letra": [
+      "\tA todos los sedientos: ¡Venid a las aguas!",
+      "\tLos que no tienen dinero:",
+      "\t¡Venid, comprad y comed!",
+      "",
+      "<i>Coro: *</i>\t<i>¡Venid, comprad sin dinero,</i>",
+      "\t<i>Sin precio, vino y leche! (bis)</i>",
+      "",
+      "\t¿Por qué gastáis el dinero en lo que no es pan",
+      "\tY vuestro trabajo en lo que no ha de saciar?",
+      "\t¡Oídme atentamente, y comed del bien",
+      "\tY deleitaráse vuestra alma con grosura!"
+     ]
+    },
+    {
+     "id": "sc-173",
+     "numero": 173,
+     "titulo": "Isaías 55:3 y 6",
+     "letra": [
+      "*\tInclinad vuestro oído y venid a Mí;",
+      "\tOid y vivirá vuestra alma. (bis)",
+      "*\t¡Buscad a Jehová... (bis)",
+      "\tMientras que este puede ser hallado,",
+      "*\tLlamadle en tanto... (bis)",
+      "\tQue está cercano!",
+      "\t¡Cercano!"
+     ]
+    },
+    {
+     "id": "sc-174",
+     "numero": 174,
+     "titulo": "Isaías 55:6",
+     "letra": [
+      "\t¡Busca al Señor en cuanto se pueda hallar,",
+      "\tInvoca su nombre en cuanto Él está cerca!",
+      "\tCanta alabanzas al Dios de toda tierra.",
+      "\tDale honra y dale gloria,",
+      "\tVosotros todos sus siervos.",
+      "*\tDale honra y dale gloria. (4 veces)"
+     ]
+    },
+    {
+     "id": "sc-175",
+     "numero": 175,
+     "titulo": "Isaías 58:11",
+     "letra": [
+      "*\tJehová te pastoreará siempre,",
+      "\tY en las sequías saciará tu alma... (bis)",
+      "\tY dará vigor a tus huesos.",
+      "\tY serás...",
+      "\tComo huerto de riego, y",
+      "\tComo manantial de aguas,",
+      "*\tCuyas aguas nunca faltan; (bis)",
+      "\tComo manantial de aguas,",
+      "\tCuyas aguas nunca faltan."
+     ]
+    },
+    {
+     "id": "sc-176",
+     "numero": 176,
+     "titulo": "Jeremías 15:16",
+     "letra": [
+      "\tFueron halladas tus palabras, y yo las comí.",
+      "\tY tu palabra me fue por gozo,",
+      "\tPor gozo y por alegría de mi corazón;",
+      "\tPorque tu nombre se invocó sobre mí,",
+      "\tOh Jehová, Dios de los ejércitos.",
+      "\tPorque tu nombre se invocó sobre mí,",
+      "\tSeñor."
+     ]
+    },
+    {
+     "id": "sc-177",
+     "numero": 177,
+     "titulo": "Jeremías 17:7",
+     "letra": [
+      "*\t¡Bendito el varón que confía en Jehová,",
+      "\tY cuya confianza es Jehová! (bis)",
+      "",
+      "*\t¡Bendito el que confía en Jehová, (bis)",
+      "*\tY cuya confianza es Jehová! (3 veces)",
+      "*\t¡Bendito el que confía en Jehová! (bis)"
+     ]
+    },
+    {
+     "id": "sc-178",
+     "numero": 178,
+     "titulo": "Lamentaciones 3:40,41,22 y 23",
+     "letra": [
+      "\tEscudriñemos nuestros caminos,",
+      "\tY busquemos a Jehová;",
+      "\tLevantemos los corazones al Señor, oh...",
+      "\tLevantemos con las manos a Dios en los cielos;",
+      "\tY volvamos a Jehová, nuestro Dios.",
+      "",
+      "\tPor la bondad de Jehová",
+      "\tNo hemos sido consumidos,",
+      "\tPorque nunca decayó su bondad.",
+      "*\tNuevas son cada mañana; (bis)",
+      "*\tY muy grande es tu fidelidad. (bis)"
+     ]
+    },
+    {
+     "id": "sc-179",
+     "numero": 179,
+     "titulo": "Miqueas 6:8",
+     "letra": [
+      "*\tMe ha mostrado (me ha mostrado)",
+      "\tEl Señor (el Señor)",
+      "\tLo que es bueno y lo que pide de mí: (bis)",
+      "",
+      "*\tHacer justicia, (hacer justicia)",
+      "\tMisericordia (misericordia)",
+      "\tY ser humilde ante Él. (bis)"
+     ]
+    },
+    {
+     "id": "sc-180",
+     "numero": 180,
+     "titulo": "Nahum 1:7",
+     "letra": [
+      "*\tJehová es bueno,",
+      "\tFortaleza en el día de la angustia, (bis)",
+      "",
+      "*\tY conoce a los que en Él confían. (3 veces)",
+      "\tJehová es bueno."
+     ]
+    },
+    {
+     "id": "sc-181",
+     "numero": 181,
+     "titulo": "Habacuc 1:13, 2:14,20 y 3:17 a 19",
+     "letra": [
+      "\tOh Señor, muy limpio eres para no ver el mal,",
+      "\tNi puedes ver la iniquidad.",
+      "\tMas Jehová está en su santo templo:",
+      "\t¡Que callen todos delante de Él!",
+      "",
+      "<i>Coro:</i>\t<i>Oh, la tierra será llena del conocimiento</i>",
+      "\t<i>De la gloria de Jehová,</i>",
+      "\t<i>Como las aguas cubren la mar.</i>",
+      "\t<i>Y buscarán a Jehová.</i>",
+      "",
+      "\tSi la higuera no florece, ni la vid dará uvas,",
+      "\tNi la oliva da su fruto,",
+      "\tAunque ovejas serán quitadas",
+      "\tNi vacas haya en el corral.",
+      "",
+      "\tCon todo, yo me alegraré en mi Dios,",
+      "\tPorque Él es mi salvación:",
+      "\tJehová es mi fortaleza;",
+      "\tÉl me hará andar en alturas."
+     ]
+    },
+    {
+     "id": "sc-182",
+     "numero": 182,
+     "titulo": "Habacuc 2:14",
+     "letra": [
+      "\tComo el agua cubre la mar,",
+      "\tTodo el mundo se ha de llenar",
+      "\tDe la boca de Dios y la gloria del Señor.",
+      "\tComo el agua cubre la mar."
+     ]
+    },
+    {
+     "id": "sc-183",
+     "numero": 183,
+     "titulo": "Habacuc 3:2",
+     "letra": [
+      "*\t¡Oh Jehová, aviva tu obra... (3 veces)",
+      "*\tEn medio de los tiempos... (bis)",
+      "\tHazla conocer!",
+      "*\t¡En medio de los tiempos... (3 veces)",
+      "\tHazla conocer!"
+     ]
+    },
+    {
+     "id": "sc-184",
+     "numero": 184,
+     "titulo": "Habacuc 3:3,4",
+     "letra": [
+      "*\tSu gloria cubrió los cielos,",
+      "\tY la tierra se llenó de su alabanza. (bis)",
+      "\tY el resplandor fue como la luz.",
+      "\tRayos brillantes salían de su mano;",
+      "\tY el resplandor fue como la luz.",
+      "*\tY allí estaba escondido su poder. (bis)"
+     ]
+    },
+    {
+     "id": "sc-185",
+     "numero": 185,
+     "titulo": "Habacuc 3:17,18",
+     "letra": [
+      "\tAunque la higuera no florezca",
+      "\tY ni en las vides haya frutos,",
+      "\tAunque falte el producto del olivo",
+      "\tY los labrados no den mantenimiento,",
+      "\tY las ovejas sean quitadas de la majada",
+      "\tY no haya vacas en los corrales,",
+      "\tCon todo, yo me alegraré en Jehová,",
+      "*\tY me gozaré en el Dios",
+      "\tDe mi salvación. (bis)"
+     ]
+    },
+    {
+     "id": "sc-186",
+     "numero": 186,
+     "titulo": "Sofonías 3:17",
+     "letra": [
+      "\tJehová está en medio de ti. ¡Poderoso!",
+      "\tÉl salvará; se gozará sobre ti con alegría,",
+      "\tCallará de amor, se regocijará sobre ti",
+      "*\tCon cántico. (bis)",
+      "\tJehová está en medio de ti. ¡Poderoso!",
+      "*\t¡Poderosísimo! (3 veces)"
+     ]
+    },
+    {
+     "id": "sc-187",
+     "numero": 187,
+     "titulo": "San Mateo 1:23",
+     "letra": [
+      "\tCristo, nombre sublime,",
+      "\tPrecioso Salvador, lleno de amor,",
+      "\tEs Emmanuel, Dios con nosotros,",
+      "*\tPalabra viva, mi Redentor. (bis)"
+     ]
+    },
+    {
+     "id": "sc-188",
+     "numero": 188,
+     "titulo": "San Mateo 5:1 a 12",
+     "letra": [
+      "\tViendo la multitud, subió al monte y sentándose,",
+      "\tVinieron a Él sus discípulos,",
+      "\tY abriendo su boca, les enseñaba diciendo:",
+      "",
+      "\tBienaventurados los pobres en espíritu,",
+      "\tPorque de ellos es el reino de los cielos.",
+      "\tBienaventurados los que lloran,",
+      "\tPues serán consolados.",
+      "\tBienaventurados los mansos,",
+      "\tPorque heredarán la tierra.",
+      "\tBienaventurados los que tienen hambre y sed",
+      "\tDe justicia, pues serán saciados.",
+      "",
+      "\tY los misericordiosos, porque alcanzarán misericordia.",
+      "\tY los de limpio corazón, pues verán a Dios.",
+      "",
+      "\tBienaventurados los pacificadores,",
+      "\tPorque ellos serán llamados hijos de Dios.",
+      "\tY los que padecen persecución",
+      "\tPor causa de la justicia,",
+      "\tPorque suyo es el reino de los cielos.",
+      "\tBienaventurados sois cuando por mi causa",
+      "\tOs vituperen, y os persigan",
+      "\tY digan toda clase de mal contra vosotros,",
+      "\tPor mi causa.",
+      "",
+      "\tGozaos y alegraos, porque vuestro galardón",
+      "\tEs grande en los cielos,",
+      "\tPorque así persiguieron a los profetas",
+      "\tQue fueron antes de vosotros.",
+      "",
+      "\tBienaventurados los pacificadores,",
+      "\tPorque ellos serán llamados hijos de Dios."
+     ]
+    },
+    {
+     "id": "sc-189",
+     "numero": 189,
+     "titulo": "San Mateo 5:23,24",
+     "letra": [
+      "\tPor lo tanto, si traes tu ofrenda al altar",
+      "\tY allí te acuerdas que tu hermano",
+      "\tTiene algo contra ti,",
+      "\tDeja tu ofrenda allí delante del altar",
+      "\tY ve,",
+      "\tReconcíliate primero con tu hermano,",
+      "\tY entonces ven y ofrece tu ofrenda.",
+      "\tY ven ."
+     ]
+    },
+    {
+     "id": "sc-190",
+     "numero": 190,
+     "titulo": "San Mateo 6:19 a 21",
+     "letra": [
+      "\tNo os hagáis tesoros en la tierra,",
+      "\tDonde la polilla y el orín corrompen,",
+      "",
+      "\tY donde ladrones minan y hurtan;",
+      "\tSino haceos tesoros en el cielo,",
+      "\tDonde ni la polilla",
+      "\tNi el orín corrompen...",
+      "\tY donde ladrones no minan ni hurtan,",
+      "\tPorque donde esté vuestro tesoro,",
+      "\tAllí estará también",
+      "\tVuestro corazón."
+     ]
+    },
+    {
+     "id": "sc-191",
+     "numero": 191,
+     "titulo": "San Mateo 6:25,26 y 34",
+     "letra": [
+      "<i>Coro: *</i>\t<i>No se preocupen de mañana,</i>",
+      "\t<i>Mañana tendrá su propio afán. (bis)</i>",
+      "\tNo se preocupen de su vida,",
+      "\tQué comerán o beberán;",
+      "\t¿No es la vida más importante",
+      "\tQue la comida y la ropa? (Coro)",
+      "",
+      "\tFíjense en las aves,",
+      "\tNo siembran, ni cosechan,",
+      "\tNi recogen en graneros;",
+      "\tEl Padre celestial las alimenta. (Coro)"
+     ]
+    },
+    {
+     "id": "sc-192",
+     "numero": 192,
+     "titulo": "San Mateo 6:33, 4:4 y Juan 14:6",
+     "letra": [
+      "\tBusca primero el reino de Dios,",
+      "\tEl reino y su justicia,",
+      "\tY lo demás añadido será...",
+      "",
+      "<i>Coro:</i>\t<i>¡Aleluya! ¡Aleluya!</i>",
+      "\t<i>¡Aleluya! ¡Aleluya... aleluya!</i>",
+      "\t<i>¡Aleluya! ¡Aleluya!</i>",
+      "",
+      "\tNo sólo de pan el hombre vivirá,",
+      "\tSino de toda palabra",
+      "\tQue sale de la boca de Dios...",
+      "",
+      "\t\"Soy el camino, la vida y la verdad\",",
+      "\tAsí lo dice Jesús,",
+      "\t\"Sólo al Padre se llega por Mí\"..."
+     ]
+    },
+    {
+     "id": "sc-193",
+     "numero": 193,
+     "titulo": "San Mateo 7:7",
+     "letra": [
+      "\tPedid, y se os dará;",
+      "\tBuscad, y hallaréis;",
+      "\tLlamad, y se os abrirá.",
+      "\tPedid, buscad,",
+      "\tLlamad al Señor."
+     ]
+    },
+    {
+     "id": "sc-194",
+     "numero": 194,
+     "titulo": "San Mateo 11:6, Isaías 26:3, Salmos 9:10, 119:165",
+     "letra": [
+      "*\tBienaventurado es el que no halle",
+      "\tTropiezo en Mí. (3 veces)",
+      "",
+      "*\tTú guardarás en completa paz, (3 veces)",
+      "\tEn completa paz,",
+      "*\tTú guardarás en completa paz (3 veces)",
+      "\tA aquel cuyo pensamiento",
+      "\tEn Ti persevera, persevera,",
+      "\tPorque ha confiado en Ti,",
+      "\tConfiado en Ti.",
+      "",
+      "*\tMucha paz tienen los que aman tu Ley, (bis)",
+      "\tY no hay para ellos tropiezo.",
+      "\tEn Ti confiarán los que conocen tu nombre,",
+      "\tTú, oh Señor, no desamparaste",
+      "\tA los que te buscaron.",
+      "\tEn Ti confiarán los que conocen tu nombre,",
+      "\tTú, oh Señor, no los desamparaste.",
+      "*\tTú guardarás en completa paz (3 veces)",
+      "\tA aquel cuyo pensamiento",
+      "*\tEn Ti persevera, persevera,",
+      "\tPorque ha confiado en Ti, (bis)",
+      "*\tConfiado en Ti. (bis)"
+     ]
+    },
+    {
+     "id": "sc-195",
+     "numero": 195,
+     "titulo": "San Mateo 18:20",
+     "letra": [
+      "\tPorque donde están",
+      "\tDos o tres congregados en mi nombre,",
+      "*\tAllí estoy Yo, allí estoy Yo,",
+      "\tAllí estoy Yo en medio de ellos. (bis)"
+     ]
+    },
+    {
+     "id": "sc-196",
+     "numero": 196,
+     "titulo": "San Mateo 19:14",
+     "letra": [
+      "*\tDejad a los niños venir, dejad a los niños venir,",
+      "\tDejad a los niños venir a Mí... (bis)",
+      "\tY no se lo impidáis, no se lo impidáis,",
+      "\tPorque de los tales es el Reino de los cielos."
+     ]
+    },
+    {
+     "id": "sc-197",
+     "numero": 197,
+     "titulo": "San Mateo 22:37 al 39",
+     "letra": [
+      "\tJesús le dijo: (Jesús le dijo)",
+      "\t\"Amarás al Señor tu Dios... (amarás al Señor tu Dios)",
+      "*\tCon todo tu corazón y con toda tu alma,",
+      "\tY con toda tu mente\". (bis)",
+      "",
+      "\tAl que cree el primero (al que cree el primero)",
+      "\tY el grande mandamiento, (y el grande mandamiento)",
+      "*\tEl segundo es semejante:",
+      "\t\"Amarás a tu prójimo como a ti mismo\". (bis)"
+     ]
+    },
+    {
+     "id": "sc-198",
+     "numero": 198,
+     "titulo": "San Mateo 28:18 a 20",
+     "letra": [
+      "\tToda potestad me es dada",
+      "\tEn el cielo y en la tierra.",
+      "\tPor tanto, id y haced discípulos",
+      "\tA todas las naciones,",
+      "\tBautizándolos en el nombre del Padre,",
+      "\tY del Hijo y del Espíritu Santo",
+      "\tEnseñándoles que guarden",
+      "\tTodas las cosas que os he mandado.",
+      "\tY he aquí, Yo estoy con vosotros",
+      "\tTodos los días,",
+      "\tHasta el fin del mundo."
+     ]
+    },
+    {
+     "id": "sc-199",
+     "numero": 199,
+     "titulo": "San Lucas 9:62",
+     "letra": [
+      "\tTú que has puesto tu mano en el arado,",
+      "\tNo vuelvas tu mirada hacia atrás.",
+      "*\tSigue a Cristo como fiel soldado,",
+      "\tAlgún día recompensa tú tendrás. (bis)"
+     ]
+    },
+    {
+     "id": "sc-200",
+     "numero": 200,
+     "titulo": "San Lucas 10:27",
+     "letra": [
+      "*\tAmarás al Señor tu Dios con todo tu corazón, (bis)",
+      "*\tAmarás al Señor tu Dios con toda tu alma; (bis)",
+      "\tAmarás a tu prójimo como a ti mismo.",
+      "\tAmarás al Señor tu Dios con todo tu corazón.",
+      "",
+      "*\tAmarás al Señor tu Dios con toda tu mente. (bis)",
+      "\tAmarás a tu prójimo como a ti mismo.",
+      "\tAmarás al Señor tu Dios con todo tu corazón."
+     ]
+    },
+    {
+     "id": "sc-201",
+     "numero": 201,
+     "titulo": "San Juan 1:1 a 3",
+     "letra": [
+      "\tEn el principio era el Verbo,",
+      "\tY el Verbo era con Dios",
+      "\tY el Verbo era Dios.",
+      "\tEste era en el principio con Dios.",
+      "\tTodas las cosas fueron hechas por medio de Él,",
+      "\tY sin Él no fue hecho nada",
+      "\tDe lo que ha sido hecho."
+     ]
+    },
+    {
+     "id": "sc-202",
+     "numero": 202,
+     "titulo": "San Juan 1:12",
+     "letra": [
+      "\tMas a todos los que le recibieron,",
+      "\tA los que creen en su nombre,",
+      "*\tLes dio el derecho, dio el derecho de ser",
+      "\tHechos hijos de Dios. (bis)"
+     ]
+    },
+    {
+     "id": "sc-203",
+     "numero": 203,
+     "titulo": "San Juan 1:14",
+     "letra": [
+      "\tY aquel Verbo fue hecho carne,",
+      "\tY habitó entre nosotros;",
+      "\tY vimos su gloria,",
+      "\tGloria como del unigénito del Padre.",
+      "\tLleno de gracia y de verdad."
+     ]
+    },
+    {
+     "id": "sc-204",
+     "numero": 204,
+     "titulo": "San Juan 3:16 (#1)",
+     "letra": [
+      "*\tPorque de tal, de tal manera amó,",
+      "\tPorque de tal, Dios al mundo amó, (bis)",
+      "\tQue ha dado a su Hijo unigénito,",
+      "\tPara que todo aquel que en Él cree,",
+      "*\tNo se pierda, mas tenga vida eterna. (bis)"
+     ]
+    },
+    {
+     "id": "sc-205",
+     "numero": 205,
+     "titulo": "San Juan 3:16 (#2)",
+     "letra": [
+      "\tDios al mundo amó,",
+      "\tQue a su Hijo dio,",
+      "\tPara que todo aquel que crea en Él",
+      "\tNo se pierda, mas tenga vida eterna,",
+      "*\tVida eterna. (3 veces)"
+     ]
+    },
+    {
+     "id": "sc-206",
+     "numero": 206,
+     "titulo": "San Juan 3:16, 1ª Juan 4:14, 5:1 y 20",
+     "letra": [
+      "<i>Coro:</i>\t<i>Porque de tal manera amó Dios al mundo,</i>",
+      "\t<i>Que ha dado a su Hijo unigénito,</i>",
+      "\t<i>Para que todo aquel que en Él cree</i>",
+      "\t<i>No se pierda, mas tenga vida eterna.</i>",
+      "",
+      "\tEl Padre ha enviado al Hijo,",
+      "\tEl Salvador del mundo,",
+      "\tTodo aquel que cree que Jesús es el Cristo",
+      "\tEs nacido de Dios;",
+      "\tEste es el verdadero Dios. (Coro)",
+      "",
+      "\tEl Padre ha enviado al Hijo,",
+      "\tEl Salvador del mundo,",
+      "\tTodo aquel que cree que Jesús es el Cristo",
+      "\tEs nacido de Dios;",
+      "\tEste es el Dios y la vida eterna. (Coro)",
+      "",
+      "\tPara que todo aquel que en Él cree",
+      "\tNo se pierda, mas tenga vida eterna. (FIN)"
+     ]
+    },
+    {
+     "id": "sc-207",
+     "numero": 207,
+     "titulo": "San Juan 8:31,32",
+     "letra": [
+      "*\tSi vosotros permanecéis en mi palabra,",
+      "\tSeréis verdaderamente mis discípulos; (bis)",
+      "\tY conoceréis la verdad",
+      "*\tY la verdad os hará libres. (bis)"
+     ]
+    },
+    {
+     "id": "sc-208",
+     "numero": 208,
+     "titulo": "San Juan 13:34",
+     "letra": [
+      "*\tUn mandamiento nuevo tenemos,",
+      "\tDe Jesucristo para nosotros: (bis)",
+      "*\tQue nos amemos, que nos amemos,",
+      "\tQue nos amemos unos a otros. (bis)"
+     ]
+    },
+    {
+     "id": "sc-209",
+     "numero": 209,
+     "titulo": "San Juan 14:3",
+     "letra": [
+      "\tY si me voy y os preparo lugar,",
+      "*\tVendré otra vez, (bis)",
+      "*\tY os tomaré conmigo, (bis)",
+      "\tPara que donde Yo estoy,",
+      "\tTambién vosotros estéis."
+     ]
+    },
+    {
+     "id": "sc-210",
+     "numero": 210,
+     "titulo": "San Juan 14:6",
+     "letra": [
+      "*\tYo soy el camino, verdad y la vida,",
+      "\tEso dijo Jesús. (bis)",
+      "",
+      "\tSin el Señor no hay camino;",
+      "\tSin el Señor no hay verdad;",
+      "\tSin el Señor no hay vida.",
+      "",
+      "\tYo soy el camino, verdad y la vida,",
+      "\tEso dijo Jesús."
+     ]
+    },
+    {
+     "id": "sc-211",
+     "numero": 211,
+     "titulo": "San Juan 14:27, 15:11 y 16:33",
+     "letra": [
+      "*\tLa paz os dejo, mi paz os doy;",
+      "\tYo no os la doy como el mundo la da. (bis)",
+      "*\tEstas cosas os he hablado",
+      "\tPara que mi gozo esté en vosotros,",
+      "\tY vuestro gozo sea cumplido. (bis)",
+      "",
+      "*\tLa paz os dejo, mi paz os doy;",
+      "\tYo no os la doy como el mundo la da. (bis)",
+      "*\tEstas cosas os he hablado",
+      "\tPara que en Mí tengáis paz.",
+      "\tEn el mundo tendréis aflicciones,",
+      "\tPero confiad, Yo he vencido al mundo. (bis)"
+     ]
+    },
+    {
+     "id": "sc-212",
+     "numero": 212,
+     "titulo": "San Juan 15:5",
+     "letra": [
+      "\tYo soy la vid, vosotros las ramas;",
+      "\tEl que permanece en Mí y Yo en él,",
+      "\tEste lleva mucho fruto,",
+      "\tPorque separados de Mí nada podéis hacer."
+     ]
+    },
+    {
+     "id": "sc-213",
+     "numero": 213,
+     "titulo": "San Juan 15:7",
+     "letra": [
+      "*\tSi permanecéis en Mí",
+      "\tY mis palabras permanecen en vosotros, (bis)",
+      "*\tPedid todo lo que queréis y os será hecho. (bis)"
+     ]
+    },
+    {
+     "id": "sc-214",
+     "numero": 214,
+     "titulo": "San Juan 15:8",
+     "letra": [
+      "*\tEn esto es glorificado mi Padre: (bis)",
+      "*\tEn que llevéis mucho fruto",
+      "\tY seáis así mis discípulos. (bis)"
+     ]
+    },
+    {
+     "id": "sc-215",
+     "numero": 215,
+     "titulo": "San Juan 15:13",
+     "letra": [
+      "*\tNadie tiene mayor amor que éste,",
+      "\tQue uno ponga su vida por sus amigos. (bis)"
+     ]
+    },
+    {
+     "id": "sc-216",
+     "numero": 216,
+     "titulo": "Los Hechos 1:11",
+     "letra": [
+      "\tVarones galileos,",
+      "*\t¿Que estáis mirando? (bis)",
+      "\tEste es Cristo, quien sube al cielo,",
+      "\tUn día de las nubes Él volverá",
+      "*\tY a los salvados levantará. (bis)"
+     ]
+    },
+    {
+     "id": "sc-217",
+     "numero": 217,
+     "titulo": "Hechos 4:12",
+     "letra": [
+      "\tSolamente en Cristo, solamente en Él,",
+      "\tLa salvación se encuentra en Él.",
+      "\tNo hay otro nombre dado a los hombres,",
+      "\tSolamente en Cristo, solamente en Él."
+     ]
+    },
+    {
+     "id": "sc-218",
+     "numero": 218,
+     "titulo": "Hechos 16:31",
+     "letra": [
+      "*\tCree en el Señor Jesús (bis)",
+      "\tY salvo serás, salvo serás.",
+      "\tCree en el Señor Jesús."
+     ]
+    },
+    {
+     "id": "sc-219",
+     "numero": 219,
+     "titulo": "Romanos 8:1,2",
+     "letra": [
+      "*\tAhora, pues, digo,",
+      "\tLa condenación no hay... (bis)",
+      "\tPara los que están en Cristo Jesús.",
+      "\tLos que no andan conforme a la carne,",
+      "\tSino conforme al Espíritu,",
+      "*\tConforme al Espíritu. (bis)",
+      "*\tPorque la ley del",
+      "\tEspíritu de vida en Cristo Jesús... (bis)",
+      "\tMe ha librado de la ley...",
+      "*\tDel pecado y de la muerte. (bis)"
+     ]
+    },
+    {
+     "id": "sc-220",
+     "numero": 220,
+     "titulo": "Romanos 8:18",
+     "letra": [
+      "*\tPara mí tengo por cierto que",
+      "\tLas aflicciones del tiempo presente",
+      "\tNo se pueden comparar con la gloria... (bis)",
+      "*\tLa gloria y reino que me dará. (bis)",
+      "\tPara mí tengo por cierto que",
+      "\tLas aflicciones del tiempo presente",
+      "*\tNo se pueden comparar con la gloria. (bis)"
+     ]
+    },
+    {
+     "id": "sc-221",
+     "numero": 221,
+     "titulo": "Romanos 8:35",
+     "letra": [
+      "\t¿Quién nos apartará del amor de Cristo?",
+      "\t¿Quién nos apartará?",
+      "*\t¿Tribulación, angustia o persecución,",
+      "\tHambre o desnudez, peligro o cuchillo? (bis)",
+      "",
+      "\tPorque nada ni nadie lo logrará;",
+      "\tPorque Cristo a mi lado estará;",
+      "\tEs la fuente de vida eterna;",
+      "\tY la roca de la eternidad.",
+      "\tCristo sacia mi alma del bien;",
+      "\tCristo guarda mi vida del mal;",
+      "\tY no puedo dejar de amar;",
+      "\tPorque Él sólo me puede salvar."
+     ]
+    },
+    {
+     "id": "sc-222",
+     "numero": 222,
+     "titulo": "Romanos 8:35,37 (#1)",
+     "letra": [
+      "*\t¿Quién nos separará del amor de Cristo? (bis)",
+      "\t¿Tribulación, o angustia,",
+      "\tPersecución, o hambre,",
+      "\tPeligro, o espada?",
+      "\t¿Quién nos separará?",
+      "",
+      "\tAntes, en todas las cosas",
+      "\tSomos más que vencedores",
+      "\tPor medio de aquel que nos amó.",
+      "\t¿Quién nos separará del amor de Cristo?"
+     ]
+    },
+    {
+     "id": "sc-223",
+     "numero": 223,
+     "titulo": "Romanos 8:35,37 (#2)",
+     "letra": [
+      "*\t¿Quién nos separará del amor de Cristo? (bis)",
+      "\t¿Tribulación, o angustia,",
+      "\tPersecución, o hambre, o desnudez?",
+      "\t¿Quién nos separará del amor de Cristo?",
+      "",
+      "*\t¿Quién nos separará del amor de Cristo? (bis)",
+      "\t¿Tribulación, o angustia,",
+      "\tPeligro, o espada, o desnudez?",
+      "\t¿Quién nos separará del amor de Cristo?",
+      "",
+      "\tAntes, en todas estas cosas",
+      "\tSomos más que vencedores, más que vencedores",
+      "\tPor medio de aquel que nos amó.",
+      "*\t¿Quién nos separará del amor de Cristo? (3 veces)"
+     ]
+    },
+    {
+     "id": "sc-224",
+     "numero": 224,
+     "titulo": "Romanos 10:9,10",
+     "letra": [
+      "\tSi confiesas con tu boca",
+      "\tQue Jesús es el Señor,",
+      "\tY creyeres en tu corazón",
+      "\tQue Dios le levantó de los muertos,",
+      "*\tSerás salvo, serás salvo. (bis)",
+      "*\tPorque con el corazón se cree para justicia,",
+      "\tPero con la boca se confiesa para salvación. (bis)"
+     ]
+    },
+    {
+     "id": "sc-225",
+     "numero": 225,
+     "titulo": "Romanos 12:12,15 y 16",
+     "letra": [
+      "*\tGozosos en la esperanza,",
+      "\tSufridos en la tribulación,",
+      "\tConstantes en la oración. (bis)",
+      "",
+      "*\tGozaos con los que gozan.",
+      "\tUnidos entre vosotros",
+      "\tY firmes en el Señor. (bis)",
+      "",
+      "*\tLlorad con los que lloran.",
+      "\tGuardaos en su gran poder",
+      "\tUnidos para el Señor. (bis)"
+     ]
+    },
+    {
+     "id": "sc-226",
+     "numero": 226,
+     "titulo": "Romanos 12:21",
+     "letra": [
+      "*\tNo seas vencido de lo malo",
+      "\tSino vence con bien el mal.",
+      "\tNo seas vencido de lo malo. (bis)",
+      "\tCon bien, con bien,",
+      "\tVence el mal con el bien."
+     ]
+    },
+    {
+     "id": "sc-227",
+     "numero": 227,
+     "titulo": "Romanos 14:8",
+     "letra": [
+      "\tY si vivimos, para el Señor vivimos;",
+      "\tY si morimos, para el Señor morimos.",
+      "*\tSea que vivamos o que muramos,",
+      "\tSomos del Señor, somos del Señor. (bis)"
+     ]
+    },
+    {
+     "id": "sc-228",
+     "numero": 228,
+     "titulo": "Romanos 16:27",
+     "letra": [
+      "*\tAl único y sabio Dios, sea gloria, (bis)",
+      "*\tGloria mediante Jesucristo",
+      "\tPara siempre. Amén. (bis)"
+     ]
+    },
+    {
+     "id": "sc-229",
+     "numero": 229,
+     "titulo": "1ª Corintios 3:6 a 8",
+     "letra": [
+      "*\tYo planté, Apolos regó;",
+      "\tPero el crecimiento lo da Dios. (bis)",
+      "",
+      "*\tSiembra la palabra, déjala crecer,",
+      "\tCuando venga Cristo, te lo pagará. (bis)"
+     ]
+    },
+    {
+     "id": "sc-230",
+     "numero": 230,
+     "titulo": "1ª Corintios 6:2,3",
+     "letra": [
+      "*\tOh hermanos, ¿no sabéis",
+      "\tQue los santos han de juzgar al mundo? (bis)",
+      "*\tY si el mundo ha de",
+      "\tSer juzgado por vosotros, (bis)",
+      "*\t¿O no sabéis",
+      "\tQue hemos de juzgar a los ángeles? (bis)",
+      "*\t¿Cuánto más, más allá",
+      "\tLas cosas de esta vida? (bis)"
+     ]
+    },
+    {
+     "id": "sc-231",
+     "numero": 231,
+     "titulo": "1ª Corintios 13:1 a 8",
+     "letra": [
+      "\tSi yo conociera",
+      "\tTodos los misterios, los secretos, toda ciencia,",
+      "\tY no tengo amor;",
+      "\tSi yo poseyera",
+      "\tEsa fe capaz de trasladar a los montes,",
+      "\tY no tengo amor,",
+      "\tVengo a ser como un metal que resuena,",
+      "\tUn platillo que hace ruido y nada más.",
+      "\tRuido y nada más.",
+      "\tSi no tengo amor, nada, nada soy.",
+      "",
+      "\tEl amor, el amor... busca siempre el bien.",
+      "\tEl amor, el amor... dice la verdad.",
+      "\tEl amor, el amor... no deja de ser.",
+      "",
+      "\t<i>(Repetir la primera estrofa...)</i>",
+      "",
+      "\tSi no tengo amor, nada, nada soy."
+     ]
+    },
+    {
+     "id": "sc-232",
+     "numero": 232,
+     "titulo": "2ª Corintios 3:17",
+     "letra": [
+      "\tDonde está el Espíritu de Dios",
+      "\tHay libertad, hay libertad;",
+      "\tDonde está el Espíritu de Dios",
+      "\tAllí siempre hay libertad.",
+      "",
+      "*\tLibertad, libertad. (bis)",
+      "\tDonde está el Espíritu de Dios",
+      "\tAllí siempre hay libertad."
+     ]
+    },
+    {
+     "id": "sc-233",
+     "numero": 233,
+     "titulo": "2ª Corintios 4:8 a 10",
+     "letra": [
+      "\tEstamos en todo atribulados,",
+      "\tMas no angustiados;",
+      "\tEn apuros, mas no desesperados;",
+      "",
+      "<i>Coro:</i>\t<i>Perseguidos, mas no desamparados;</i>",
+      "\t<i>Derribados, pero no destruidos.</i>",
+      "\t<i>Llevando en el cuerpo por todas partes</i>",
+      "\t<i>La muerte de Cristo, la muerte de Cristo.</i>",
+      "",
+      "\tEstamos en todo atribulados,",
+      "\tMas no angustiados;",
+      "\tEn apuros, mas no desesperados,",
+      "*\tMas no desesperados; (bis)"
+     ]
+    },
+    {
+     "id": "sc-234",
+     "numero": 234,
+     "titulo": "2ª Corintios 5:14,15",
+     "letra": [
+      "<i>Se relata la primera estrofa.</i>",
+      "\tPorque el amor de Cristo nos constriñe,",
+      "\tPensando esto: Que si uno murió por todos,",
+      "\tLuego todos murieron.",
+      "",
+      "*\tY por todos murió,",
+      "\tPara que los que viven",
+      "\tYa no vivan para sí,",
+      "\tSino para aquel,",
+      "\tPara aquel que murió,",
+      "\tQue murió y resucitó,",
+      "\tQue murió y resucitó por ellos. (bis)"
+     ]
+    },
+    {
+     "id": "sc-235",
+     "numero": 235,
+     "titulo": "2ª Corintios 5:17",
+     "letra": [
+      "\tDe modo que si alguno está en Cristo,",
+      "*\tNueva criatura es: (bis)",
+      "\tLas cosas viejas pasaron;",
+      "*\tHe aquí todas son hechas nuevas. (bis)"
+     ]
+    },
+    {
+     "id": "sc-236",
+     "numero": 236,
+     "titulo": "Gálatas 2:20",
+     "letra": [
+      "\tPara mí el vivir es Cristo,",
+      "\tCrucificado con Él estoy,",
+      "*\tYa no vivo yo, Cristo vive en mí.",
+      "\tPara mí el vivir es Él. (bis)"
+     ]
+    },
+    {
+     "id": "sc-237",
+     "numero": 237,
+     "titulo": "Efesios 1:3",
+     "letra": [
+      "*\tBendito, bendito,",
+      "\tBendito el Dios y Padre del Señor nuestro... (bis)",
+      "*\tJesucristo, el cual nos bendijo... (bis)",
+      "*\tCon toda bendición espiritual",
+      "\tEn lugares celestiales en Cristo. (bis)"
+     ]
+    },
+    {
+     "id": "sc-238",
+     "numero": 238,
+     "titulo": "Efesios 2:8,9",
+     "letra": [
+      "\tPorque por gracia sois salvos",
+      "\tPor medio de la fe;",
+      "\tY esto no de vosotros,",
+      "\tPues es don de Dios.",
+      "\tNo por obras,",
+      "\tPara que nadie se gloríe."
+     ]
+    },
+    {
+     "id": "sc-239",
+     "numero": 239,
+     "titulo": "Efesios 4:30",
+     "letra": [
+      "*\tY no contristéis, y no contristéis",
+      "\tAl Espíritu Santo de Dios, (bis)",
+      "*\tCon el cual fuisteis sellados",
+      "\tPara el día de la redención. (bis)"
+     ]
+    },
+    {
+     "id": "sc-240",
+     "numero": 240,
+     "titulo": "Efesios 6:1",
+     "letra": [
+      "*\tHijos, obedeced en el Señor... (bis)",
+      "\tSus padres, porque es justo.",
+      "\tHijos obedeced",
+      "\tEn el Señor."
+     ]
+    },
+    {
+     "id": "sc-241",
+     "numero": 241,
+     "titulo": "Filipenses 1:21",
+     "letra": [
+      "\tPara mí el vivir es Cristo",
+      "\tY el morir es ganancia.",
+      "\tPara mí el vivir es Cristo",
+      "\tY el morir es ganar.",
+      "",
+      "\tEs mi Rey y mi canción;",
+      "\tEs mi vida, mi alegría;",
+      "\tEs mi fuerza y mi espada;",
+      "\tEs mi paz y mi Señor.",
+      "",
+      "\t<i>(Repetir la primera estrofa...)</i>",
+      "",
+      "\tY el morir es ganar."
+     ]
+    },
+    {
+     "id": "sc-242",
+     "numero": 242,
+     "titulo": "Filipenses 4:4",
+     "letra": [
+      "*\tGozaos en Él siempre. Y otra vez gozaos. (bis)",
+      "*\tGozaos, gozaos, y otra vez gozaos. (bis)"
+     ]
+    },
+    {
+     "id": "sc-243",
+     "numero": 243,
+     "titulo": "Filipenses 4:4,5",
+     "letra": [
+      "*\tGozaos en el Señor siempre.",
+      "\tY otra vez digo: (bis)",
+      "*\t¡Que os gocéis! (bis)",
+      "*\tVuestra gentileza sea conocida",
+      "\tDe todos los hombres. (bis)",
+      "*\tEl Señor cerca está. (4 veces)"
+     ]
+    },
+    {
+     "id": "sc-244",
+     "numero": 244,
+     "titulo": "Filipenses 4:13",
+     "letra": [
+      "*\tTodo lo puedo en Cristo... (3 veces)",
+      "\tPorque Él me fortalece.",
+      "*\tCristo en mi vida florece. (3 veces)",
+      "\tFilipenses, cuatro, trece."
+     ]
+    },
+    {
+     "id": "sc-245",
+     "numero": 245,
+     "titulo": "1ª Tesalonicenses 2:19,20",
+     "letra": [
+      "*\tPorque ¿cuál es nuestra esperanza,",
+      "\tO gozo, o corona de que me gloríe? (bis)",
+      "*\t¿No lo sois vosotros,",
+      "\tDelante de nuestro Señor... (bis)",
+      "*\tJesucristo, en su venida?",
+      "\tVosotros sois nuestra gloria y gozo. (bis)"
+     ]
+    },
+    {
+     "id": "sc-246",
+     "numero": 246,
+     "titulo": "1ª Tesalonicenses 5:16 a 18",
+     "letra": [
+      "\tEstad siempre gozosos.",
+      "\tOrad sin cesar.",
+      "\tDad gracias en todo,",
+      "*\tPorque esta es la voluntad",
+      "\tDe Dios para con vosotros",
+      "\tEn Cristo Jesús. (bis)"
+     ]
+    },
+    {
+     "id": "sc-247",
+     "numero": 247,
+     "titulo": "1ª Timoteo 1:15 (#1)",
+     "letra": [
+      "\tPalabra fiel y digna",
+      "\tDe todo acatamiento:",
+      "\tQue Jesucristo vino",
+      "\tAl mundo para salvar.",
+      "",
+      "\tY por salvarte a ti y a mí.",
+      "\tY por salvarme a mí y a ti.",
+      "\tSu sangre derramó en la cruz",
+      "\tPor salvarte a ti y a mí."
+     ]
+    },
+    {
+     "id": "sc-248",
+     "numero": 248,
+     "titulo": "1ª Timoteo 1:15 (#2)",
+     "letra": [
+      "\tPalabra fiel y digna de ser",
+      "\tRecibida por todos...",
+      "\tKay palabraka cheqamin",
+      "\tAllinta tukuy jap´inankupaj...",
+      "",
+      "\tQue Cristo Jesús vino al mundo para salvar,",
+      "\tPara salvar a los pecadores.",
+      "\tCristo Jesús kay pachaman jamorqa salvanampaj,",
+      "\tSalvanampaj juchasapasta."
+     ]
+    },
+    {
+     "id": "sc-249",
+     "numero": 249,
+     "titulo": "1ª Timoteo 4:12",
+     "letra": [
+      "*\tNinguno tenga en poco tu juventud,",
+      "\tSino sé ejemplo... (bis)",
+      "\tDe los creyentes en palabra, conducta, amor y fe;",
+      "\tDe los creyentes en palabra, espíritu y pureza."
+     ]
+    },
+    {
+     "id": "sc-250",
+     "numero": 250,
+     "titulo": "2ª Timoteo 2:15",
+     "letra": [
+      "*\tProcura con diligencia presentarte a Dios... (bis)",
+      "\tAprobado, como obrero",
+      "\tQue no tiene de qué avergonzarse,",
+      "\tQue traza bien",
+      "\tLa palabra de verdad."
+     ]
+    },
+    {
+     "id": "sc-251",
+     "numero": 251,
+     "titulo": "Hebreos 13:5, Isaías 54:10, 43:19, San Juan 14:18",
+     "letra": [
+      "*\tNo te desampararé, ni te dejaré.",
+      "\tNo te desampararé, ni te dejaré...",
+      "\tLos montes se moverán y los collados temblarán,",
+      "\tPero no se apartará de ti mi misericordia.",
+      "\tNo te dejaré. (bis)",
+      "",
+      "\tAbriré camino en el desierto",
+      "\tY ríos en la soledad.",
+      "\tNo os dejaré huérfanos;",
+      "\tVendré a vosotros.",
+      "",
+      "\tLos montes se moverán y los collados temblarán,",
+      "\tPero no se apartará de ti mi misericordia.",
+      "\tNo te dejaré."
+     ]
+    },
+    {
+     "id": "sc-252",
+     "numero": 252,
+     "titulo": "Santiago 4:10",
+     "letra": [
+      "*\tHumíllense en la presencia del Señor, (bis)",
+      "\tY Él os exaltará alto, muy alto;",
+      "\tY Él os exaltará."
+     ]
+    },
+    {
+     "id": "sc-253",
+     "numero": 253,
+     "titulo": "Santiago 5:7",
+     "letra": [
+      "*\tMirad, hermanos, tened paciencia (bis)",
+      "*\tHasta la venida del Señor,",
+      "\tHasta la venida del Señor Jesús. (bis)",
+      "",
+      "*\tMirad cómo el labrador espera (bis)",
+      "\tEl precioso fruto de la tierra,",
+      "\tAguardando con paciencia hasta que...",
+      "*\tReciba la lluvia temprana y tardía. (bis)"
+     ]
+    },
+    {
+     "id": "sc-254",
+     "numero": 254,
+     "titulo": "1ª Pedro 3:12,13, Romanos 8:31 y 1ª Juan 5:18",
+     "letra": [
+      "*\tLos ojos del Señor están sobre los justos,",
+      "\tSus oídos oyen su oración; (bis)",
+      "*\t¿Quién os podrá hacer daño... (bis)",
+      "\tSi seguís, si vosotros seguís el bien?",
+      "",
+      "*\tSi Dios es por nosotros,",
+      "\t¿Quién contra nosotros? (bis)",
+      "\t¿Quién contra nosotros?",
+      "",
+      "\tAquel que fue engendrado por Dios",
+      "\tLe guardará y el maligno",
+      "\tNo lo tocará.",
+      "",
+      "*\tSi Dios es por nosotros,",
+      "\t¿Quién contra nosotros? (4 veces)",
+      "\t¿Quién contra nosotros?"
+     ]
+    },
+    {
+     "id": "sc-255",
+     "numero": 255,
+     "titulo": "1ª Pedro 5:9 a 11",
+     "letra": [
+      "*\tAún en este mundo tenemos que luchar (bis)",
+      "*\tMas el Dios de toda gracia",
+      "\tQue nos llamó a su gloria... (bis)",
+      "\tEterna en Jesucristo.",
+      "",
+      "*\tDespués que hayáis padecido",
+      "\tUn poco de tiempo (bis)",
+      "*\tÉl mismo perfeccione,",
+      "\tAfirme, fortalezca (bis)",
+      "\tY establezca.",
+      "",
+      "*\tA Él sea la gloria",
+      "\tY el imperio por los siglos... (bis)",
+      "*\tDe los siglos. Amén. (3 veces)",
+      "",
+      "\tAún en este mundo tenemos que luchar."
+     ]
+    },
+    {
+     "id": "sc-256",
+     "numero": 256,
+     "titulo": "1ª Pedro 5:10,11",
+     "letra": [
+      "\tMas el Dios de toda gracia,",
+      "\tQue nos llamó a su gloria eterna,",
+      "\tOs perfeccione y afirme,",
+      "\tFortalezca y establezca.",
+      "\tA Él sea la gloria, y a Él sea el imperio,",
+      "\tPor lo siglos de los siglos.",
+      "\tAmén. Amén. Amén.",
+      "\tY amén."
+     ]
+    },
+    {
+     "id": "sc-257",
+     "numero": 257,
+     "titulo": "1ª Juan 1:7",
+     "letra": [
+      "\tCristo me ha limpiado, yo estoy contento;",
+      "\tCristo me ha limpiado, creo lo que dice Él",
+      "\tEn primera Juan, uno, verso siete.",
+      "\tÉl me ama a mí, y ya limpio soy",
+      "\tEn su sangre."
+     ]
+    },
+    {
+     "id": "sc-258",
+     "numero": 258,
+     "titulo": "1ª Juan 2:1",
+     "letra": [
+      "*\tHermanos míos, estas cosas nos escribió",
+      "\tPara que no pequemos. (bis)",
+      "\tY si alguno hubiera pecado,",
+      "\tAbogado tenemos",
+      "\tPara con el Padre;",
+      "\tY si alguno hubiera pecado,",
+      "\tAbogado tenemos",
+      "\tA Jesucristo, el justo."
+     ]
+    },
+    {
+     "id": "sc-259",
+     "numero": 259,
+     "titulo": "1ª Juan 3:1 (#1)",
+     "letra": [
+      "*\tMirad cuál amor nos ha dado el Padre,",
+      "\tAl hacernos hijos de Dios. (bis)",
+      "*\tPara ser llamados hijos de Dios. (bis)"
+     ]
+    },
+    {
+     "id": "sc-260",
+     "numero": 260,
+     "titulo": "1ª Juan 3:1 (#2)",
+     "letra": [
+      "*\tMirad cuál amor nos ha dado el Padre, (bis)",
+      "*\tPara que seamos llamados hijos de Dios; (bis)",
+      "*\tPor eso el mundo no nos conoce (bis)",
+      "*\tPorque no le conoció a Él. (bis)"
+     ]
+    },
+    {
+     "id": "sc-261",
+     "numero": 261,
+     "titulo": "1ª Juan 3:1 (#3)",
+     "letra": [
+      "*\tMirad qué dicha nos ha dado el Padre,",
+      "\tAl ser llamados hijos de Dios; (bis)",
+      "*\tPor eso el mundo no nos conoce",
+      "\tPorque tampoco le conoce a Él. (bis)"
+     ]
+    },
+    {
+     "id": "sc-262",
+     "numero": 262,
+     "titulo": "1ª Juan 3:16",
+     "letra": [
+      "*\tEn esto conocemos (3 veces)",
+      "\tLo que es amor,",
+      "\tEn que Jesucristo entregó su vida",
+      "*\tPor nosotros. (3 veces)"
+     ]
+    },
+    {
+     "id": "sc-263",
+     "numero": 263,
+     "titulo": "1ª Juan 4:8 y 20",
+     "letra": [
+      "\tDios es amor, (Dios es amor)",
+      "\tLa Biblia lo dice.",
+      "\tDios es amor, (Dios es amor)",
+      "\tPablo lo repite.",
+      "\tDios es amor, (Dios es amor)",
+      "\tNadie lo merece.",
+      "",
+      "\tDice el capítulo cuatro,",
+      "\tVersículo ocho,",
+      "\tPrimera de Juan;",
+      "\tEl que no ama a su hermano,",
+      "\tOfende a Dios",
+      "\tPorque Dios es amor."
+     ]
+    },
+    {
+     "id": "sc-264",
+     "numero": 264,
+     "titulo": "Apocalipsis 1:5,6 (#1)",
+     "letra": [
+      "*\tAl que nos amó, y nos lavó",
+      "\tDe nuestros pecados con su sangre, (bis)",
+      "\tA Él sea gloria e imperio",
+      "\tPor los siglos de los siglos. Amén.",
+      "*\tAl Señor Jesús, nuestro Salvador,",
+      "\tSea gloria para siempre. (bis)",
+      "\tAmen."
+     ]
+    },
+    {
+     "id": "sc-265",
+     "numero": 265,
+     "titulo": "Apocalipsis 1:5,6 (#2)",
+     "letra": [
+      "\tJesucristo, el testigo fiel,",
+      "\tEl primogénito de los muertos",
+      "\tY el príncipe de los reyes de la tierra.",
+      "\tAl que nos amó, y nos limpió del pecado en su sangre",
+      "\tY nos hizo sacerdotes y reyes para Dios,",
+      "\tA Él sea la gloria y el dominio",
+      "\tPara siempre jamás. Amén."
+     ]
+    },
+    {
+     "id": "sc-266",
+     "numero": 266,
+     "titulo": "Apocalipsis 2:10",
+     "letra": [
+      "\t¡Sé fiel hasta la muerte",
+      "\tY Yo te daré la corona de la vida!",
+      "\t¡Sé fiel! ¡Sé fiel!"
+     ]
+    },
+    {
+     "id": "sc-267",
+     "numero": 267,
+     "titulo": "Apocalipsis 3:20",
+     "letra": [
+      "*\tHe aquí, he aquí a la puerta Yo estoy... (bis)",
+      "*\tSi alguno oye mi voz... (bis)",
+      "\tY me abre, abre,",
+      "\tAbre, cierto es que Yo entraré,",
+      "\tEs que entraré."
+     ]
+    },
+    {
+     "id": "sc-268",
+     "numero": 268,
+     "titulo": "Apocalipsis 4:11",
+     "letra": [
+      "\tTú eres digno, Señor y Dios nuestro,",
+      "\tDe recibir la gloria, el honor y el poder,",
+      "\tPorque Tú has creado todas las cosas,",
+      "\tPor tu voluntad existen y han sido creadas."
+     ]
+    },
+    {
+     "id": "sc-269",
+     "numero": 269,
+     "titulo": "Apocalipsis 5:9,10 y 12",
+     "letra": [
+      "\tTú eres digno de tomar",
+      "\tEl libro y romper sus sellos,",
+      "\tPorque fuiste sacrificado,",
+      "\tY con tu sangre nos compraste para Dios,",
+      "\tDe toda raza e idioma, pueblo y nación;",
+      "\tNos has hecho reyes y sacerdotes",
+      "\tPara nuestro Dios...",
+      "",
+      "<i>Coro: *</i>\t<i>Y gobernaremos sobre la tierra,</i>",
+      "\t<i>Sobre la tierra, sobre la tierra. (bis)</i>",
+      "",
+      "\tEl Cordero que fue sacrificado",
+      "\tEs digno de recibir",
+      "\tEl poder, la riqueza y la sabiduría,",
+      "\tEl honor, la gloria y la alabanza."
+     ]
+    },
+    {
+     "id": "sc-270",
+     "numero": 270,
+     "titulo": "Apocalipsis 5:13",
+     "letra": [
+      "*\tAl que está sentado en el trono",
+      "\tY al Cordero de Dios... (bis)",
+      "*\tSea alabanza, la honra, la gloria,",
+      "\tY el poder para siempre. (bis)",
+      "*\tAl que está sentado en el trono",
+      "\tY al Cordero de Dios... (bis)",
+      "*\tSea alabanza, la honra, la gloria,",
+      "\tY el poder para siempre. (3 veces)"
+     ]
+    },
+    {
+     "id": "sc-271",
+     "numero": 271,
+     "titulo": "Apocalipsis 15:3,4 y 14:7",
+     "letra": [
+      "\tGrandes, maravillosas son tus obras,",
+      "\tSeñor Dios Todopoderoso;",
+      "\tJustos y verdaderos son tus caminos,",
+      "*\tRey de los santos. (3 veces)",
+      "",
+      "\t¿Quién no te temerá, oh Señor,",
+      "\tY glorificará tu nombre?",
+      "\tPues solo Tú eres santo;",
+      "\tPor lo cual todas las naciones",
+      "\tVendrán y te adorarán,",
+      "\tY te adorarán.",
+      "*\t¡Aleluya! ¡Amén! (bis)",
+      "",
+      "\t¡Temed a Dios y dadle gloria,",
+      "\tPorque su juicio ha llegado!",
+      "\t¡Y adorad a aquel que hizo",
+      "\tEl cielo y la tierra,",
+      "\tEl mar y las fuentes",
+      "\tDe las aguas.",
+      "*\t¡Aleluya! ¡Amén! (bis)"
+     ]
+    },
+    {
+     "id": "sc-272",
+     "numero": 272,
+     "titulo": "Apocalipsis 17:14",
+     "letra": [
+      "*\tPelearán contra el Cordero,",
+      "\tY el Cordero los vencerá, (bis)",
+      "*\tPorque Él es Señor de Señores... (bis)",
+      "*\tY Rey de Reyes, y Rey de Reyes.",
+      "\t¡Gloria a Dios! (bis)"
+     ]
+    },
+    {
+     "id": "sc-273",
+     "numero": 273,
+     "titulo": "Apocalipsis 19:11,12,16 y 22:5",
+     "letra": [
+      "\t¡Él salió para vencer!",
+      "\tMontado en un caballo blanco,",
+      "\tTrayendo en su cabeza la corona de victoria.",
+      "\tEn su muslo está escrito su nombre:",
+      "\tRey de Reyes, Señor de Señores.",
+      "\tÉl viene, y va a establecer su reino.",
+      "*\t¡Él salió para vencer! (3 veces)",
+      "\t¡Aleluya!"
+     ]
+    },
+    {
+     "id": "sc-274",
+     "numero": 274,
+     "titulo": "Apocalipsis 21:2 a 5, 21 y 25",
+     "letra": [
+      "\tYo, Juan, vi la santa ciudad, la nueva Jerusalén,",
+      "\tDescender del cielo, del cielo de Dios,",
+      "\tDispuesta como una esposa ataviada para su marido.",
+      "*\tVen a ver... (3 veces)",
+      "\tComo desciende, como desciende.",
+      "",
+      "\tY oí una gran voz del cielo, que decía:",
+      "\tHe aquí el tabernáculo de Dios con los hombres.",
+      "\tY Él morará con ellos, y ellos serán su pueblo",
+      "\tY Dios mismo estará con ellos como su Dios.",
+      "",
+      "\tSus calles son de oro,",
+      "\tSus calles son resplandecientes.",
+      "\tSus puertas son, perlas son, perlas son,",
+      "\tPerlas son, y están abiertas, siempre abiertas.",
+      "",
+      "\tEnjugará Dios toda lágrima de los ojos de ellos;",
+      "\tY ya no habrá, no habrá muerte, ni habrá más llantos",
+      "\tNi clamor ni dolor, porque las primeras cosas pasaron.",
+      "*\tTodas las cosas, todas las cosas,",
+      "\tTodas las cosas son nuevas. (bis)",
+      "",
+      "\tEstas palabras, estas palabras",
+      "\tSon fieles y verdaderas.",
+      "\tYo, Juan, vi la santa ciudad, la nueva Jerusalén,",
+      "\tDescender del cielo, del cielo de Dios,",
+      "\tDispuesta como una esposa ataviada para su marido.",
+      "",
+      "*\tVen a ver... (3 veces)",
+      "\tComo desciende.",
+      "*\tSus calles son... (3 veces)",
+      "\tResplandecientes.",
+      "*\tSus puertas son... (bis)",
+      "\tPerlas son, y están abiertas.",
+      "*\tTodas las cosas... (bis)",
+      "*\tNuevas son. (bis)"
+     ]
+    },
+    {
+     "id": "sc-275",
+     "numero": 275,
+     "titulo": "Apocalipsis 22:12 y 14",
+     "letra": [
+      "\t¡He aquí, Yo vengo pronto!",
+      "\tY mi galardón conmigo,",
+      "\tPara recompensar",
+      "\tA cada uno según sea su obra.",
+      "",
+      "\tBienaventurados los que lavan sus ropas",
+      "\tPara tener derecho al árbol de la vida",
+      "*\tY para entrar por las puertas de la ciudad. (bis)"
+     ]
+    },
+    {
+     "id": "sc-276",
+     "numero": 276,
+     "titulo": "FUERA DEL CAMPAMENTO",
+     "letra": [
+      "1.\tSalgamos pues a Él, fuera del real;",
+      "\tHay vituperio fuera del real.",
+      "\tMirando al Señor, alabando en su amor",
+      "\tCelebremos con loor fuera del real.",
+      "",
+      "2.\tVayamos pues a Ti, fuera del real;",
+      "\tConfiándonos así, fuera del real.",
+      "\tAunque haya tempestad evitemos ansiedad,",
+      "\tRecordando tu bondad fuera del real.",
+      "",
+      "3.\tDeseamos serte fieles hasta el fin,",
+      "\tSiguiendo en pos de Ti hasta el fin.",
+      "\tAyúdanos Señor, llénanos de tu amor,",
+      "\tPeleemos sin temor hasta el fin.",
+      "",
+      "4.\tArriba corazón, hasta el fin;",
+      "\tÉl tiene compasión hasta el fin.",
+      "\tBusquemos galardón, gloriosa redención,",
+      "\tDespués del aguijón, dicha por fin.",
+      "",
+      "5.\tCristo es fin de la ley, mi Salvador;",
+      "\tSiempre guarda a su grey, Cristo, el Señor.",
+      "\tMuy pronto volverá, a su pueblo llevará,",
+      "\tDo luz y paz habrá, Cristo, el Señor."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "recopilacion",
+   "nombre": "Recopilación",
+   "canciones": []
+  }
+ ]
+}
