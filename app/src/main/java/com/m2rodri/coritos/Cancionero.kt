@@ -8,6 +8,7 @@ import org.json.JSONObject
  * Lo que va antes de un tabulador es la marca del margen ("*", "Coro:", "1.").
  * El texto admite `<b>` e `<i>`.
  * [grupo] es la parte del álbum a la que pertenece, como el año; las canciones de un grupo van seguidas.
+ * [libro] es el nombre del libro del que viene, solo donde hay canciones de varios; [numeroEnLibro], su número allí.
  */
 data class Cancion(
     val id: String,
@@ -15,6 +16,8 @@ data class Cancion(
     val titulo: String,
     val letra: List<String>,
     val grupo: String? = null,
+    val libro: String? = null,
+    val numeroEnLibro: Int? = null,
 ) {
     val primeraLinea: String by lazy {
         // Las líneas sin tabulador son indicaciones, no letra: solo si no hay otra cosa.
@@ -25,6 +28,14 @@ data class Cancion(
 
     /** El título con su número, si tiene. */
     val tituloCompleto: String get() = listOfNotNull(numero, titulo).joinToString(". ")
+
+    /** El título de la parte de la lista en la que va: el libro, si hay varios, y el año. */
+    val seccion: String? get() = listOfNotNull(libro, grupo?.let(::nombreGrupo)).joinToString(" · ").ifEmpty { null }
+
+    /** De dónde viene, con el número que tiene allí si es otro. */
+    val origen: String? get() = libro?.let { nombre ->
+        listOfNotNull(nombre, numeroEnLibro?.takeIf { it != numero }?.let { "n.º $it" }).joinToString(", ")
+    }
 
     val indice: IndiceCancion by lazy { IndiceCancion(this) }
 }
@@ -39,6 +50,8 @@ data class Coleccion(
     val canciones: List<Cancion> = emptyList(),
     val detalle: String? = null,
     val albumes: List<Coleccion>? = null,
+    /** El título del libro impreso, si la lista se llama de otra manera. */
+    val libro: String? = null,
 ) {
     val total: Int get() = canciones.size + albumes.orEmpty().sumOf { it.total }
 
@@ -54,31 +67,48 @@ data class Cancionero(
     /** La última versión publicada de la app, si se publicó alguna. */
     val app: VersionApp? = null,
 ) {
-    /** Todas las listas, también las que están dentro de una sección con álbumes. */
-    val listas: List<Coleccion> = colecciones.flatMap { listOf(it) + it.albumes.orEmpty() }
+    /** Cada libro con sus propias canciones y sus propios números. Ninguna canción está en dos. */
+    val libros: List<Coleccion> = colecciones.flatMap { it.albumes ?: listOf(it.comoLibro()) }
 
-    val canciones: List<Cancion> = listas.flatMap { it.canciones }
+    val canciones: List<Cancion> = libros.flatMap { it.canciones }
 
-    /** Todas las canciones juntas, para buscar, con la lista de la que viene cada una como grupo. */
-    val todas: List<Cancion> = listas.flatMap { lista -> lista.canciones.map { it.copy(grupo = lista.nombre) } }
+    /**
+     * Las canciones de todos los libros, numeradas de corrido.
+     * Conserva el id de la primera colección, que es el que tienen guardado los marcadores.
+     */
+    val general: Coleccion = colecciones.first().let { primera ->
+        val todas = libros.flatMap { libro -> libro.canciones.map { it.copy(libro = libro.nombre, numeroEnLibro = it.numero) } }
+        Coleccion(primera.id, primera.nombre, todas.mapIndexed { i, cancion -> cancion.copy(numero = i + 1) })
+    }
+
+    /** Lo que se ve en el menú: todas las canciones juntas y, aparte, cada libro como un álbum. */
+    val secciones: List<Coleccion> = run {
+        val conAlbumes = colecciones.filter { it.albumes != null }
+        val sueltos = colecciones.filter { it.albumes == null }.map { it.comoLibro() }
+        listOf(general) + conAlbumes.mapIndexed { i, seccion ->
+            if (i == 0) seccion.copy(albumes = sueltos + seccion.albumes.orEmpty()) else seccion
+        }
+    }
+
+    /** Todas las listas que se pueden abrir. */
+    val listas: List<Coleccion> = secciones.flatMap { listOf(it) + it.albumes.orEmpty() }
 
     /** Deja listo el buscador. Conviene hacerlo antes de que se escriba la primera letra, y fuera de la pantalla. */
     fun prepararBusqueda() {
         canciones.forEach { it.indice }
-        todas.forEach { it.indice }
+        general.canciones.forEach { it.indice }
     }
 
-    /** La lista en la que está una canción. */
-    fun listaDe(cancion: Cancion): Coleccion = listas.first { lista -> lista.canciones.any { it.id == cancion.id } }
-
-    /** Las listas con canciones que no estaban en [anterior], solo con esas canciones. */
+    /** Los libros con canciones que no estaban en [anterior], solo con esas canciones. */
     fun nuevasDesde(anterior: Cancionero): List<Coleccion> {
         val conocidas = anterior.canciones.mapTo(HashSet()) { it.id }
-        return listas
+        return libros
             .map { lista -> lista.copy(canciones = lista.canciones.filter { it.id !in conocidas }) }
             .filter { it.canciones.isNotEmpty() }
     }
 }
+
+private fun Coleccion.comoLibro() = copy(id = "libro-$id", nombre = libro ?: nombre)
 
 private const val FORMATO = 1
 
@@ -90,7 +120,7 @@ fun leerCancionero(json: String): Cancionero {
     val cancionero = Cancionero(
         version = raiz.getInt("version"),
         acerca = raiz.getJSONArray("acerca").textos(),
-        colecciones = colecciones,
+        colecciones = colecciones.also { require(it.isNotEmpty()) { "No hay canciones" } },
         // Un error aquí no puede dejar a nadie sin coritos.
         app = raiz.optJSONObject("app")?.let { runCatching { leerVersionApp(it) }.getOrNull() },
     )
@@ -113,6 +143,7 @@ private fun leerColeccion(c: JSONObject): Coleccion = Coleccion(
     canciones = c.optJSONArray("canciones")?.objetos().orEmpty().map(::leerCancion),
     detalle = if (c.has("detalle")) c.getString("detalle") else null,
     albumes = c.optJSONArray("albumes")?.objetos()?.map(::leerColeccion),
+    libro = if (c.has("libro")) c.getString("libro") else null,
 )
 
 private fun leerCancion(c: JSONObject): Cancion {

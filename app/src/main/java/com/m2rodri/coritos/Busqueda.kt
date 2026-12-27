@@ -5,6 +5,7 @@ import java.text.Normalizer
 /** El texto de una canción, preparado una sola vez para que buscar sea inmediato. */
 class IndiceCancion(cancion: Cancion) {
     val numero = cancion.numero?.toString()
+    val numeroEnLibro = cancion.numeroEnLibro?.toString()
     val grupo = cancion.grupo?.let(::paraBuscar)
 
     // Empiezan con un espacio para buscar " palabra" y encontrar solo comienzos de palabra.
@@ -17,8 +18,11 @@ class IndiceCancion(cancion: Cancion) {
     val sonidos: List<String> by lazy { todo.trim().split(' ').distinct().map(::sonido).distinct() }
 }
 
-/** [parecidas] es `true` si nada coincide de verdad y solo se encontraron canciones con palabras similares. */
-data class Hallazgo(val canciones: List<Cancion>, val parecidas: Boolean = false)
+/**
+ * [parecidas] es `true` si nada coincide de verdad y solo se encontraron canciones con palabras similares;
+ * [deOtros], si en la lista no había nada y son de otros libros.
+ */
+data class Hallazgo(val canciones: List<Cancion>, val parecidas: Boolean = false, val deOtros: Boolean = false)
 
 /** Lo que la persona escribió, ya entendido: un número de canción o palabras en cualquier orden. */
 class Consulta(texto: String) {
@@ -30,13 +34,18 @@ class Consulta(texto: String) {
     val terminos = frase.split(' ').filter { it.isNotEmpty() }
     private val numero = frase.takeIf { it.isNotEmpty() && it.all(Char::isDigit) }?.let { it.trimStart('0').ifEmpty { "0" } }
 
-    /** Las canciones encontradas, primero las que mejor coinciden. */
-    fun buscarEn(canciones: List<Cancion>): Hallazgo {
+    /** Las canciones encontradas, primero las que mejor coinciden. En [otras] busca solo si en [canciones] no hay. */
+    fun buscarEn(canciones: List<Cancion>, otras: List<Cancion> = emptyList()): Hallazgo {
         if (terminos.isEmpty()) return Hallazgo(canciones)
-        val exactas = ordenar(canciones) { puntaje(it.indice) }
-        if (exactas.isNotEmpty() || numero != null) return Hallazgo(exactas)
         val sonidos = terminos.map(::sonido)
-        return Hallazgo(ordenar(canciones) { parecido(it.indice, sonidos) }, parecidas = true)
+        for (parecidas in listOf(false, true)) {
+            if (parecidas && numero != null) break
+            for ((donde, deOtros) in listOf(canciones to false, otras to true)) {
+                val halladas = ordenar(donde) { if (parecidas) parecido(it.indice, sonidos) else puntaje(it.indice) }
+                if (halladas.isNotEmpty()) return Hallazgo(halladas, parecidas, deOtros)
+            }
+        }
+        return Hallazgo(emptyList())
     }
 
     private fun ordenar(canciones: List<Cancion>, puntaje: (Cancion) -> Int?) =
@@ -47,10 +56,11 @@ class Consulta(texto: String) {
 
     private fun puntajeNumero(i: IndiceCancion, numero: String): Int? = when {
         i.numero == numero -> 0
-        i.numero?.startsWith(numero) == true -> 1
-        i.grupo == numero -> 2
-        i.titulo.tienePalabra(numero) -> 3
-        i.todo.tienePalabra(numero) -> 4
+        i.numeroEnLibro == numero -> 1
+        i.numero?.startsWith(numero) == true -> 2
+        i.grupo == numero -> 3
+        i.titulo.tienePalabra(numero) -> 4
+        i.todo.tienePalabra(numero) -> 5
         else -> null
     }
 
