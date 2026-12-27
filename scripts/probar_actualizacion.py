@@ -1,7 +1,7 @@
 """Comprueba en el emulador que la app se actualiza a sí misma.
 
-Instala una versión, publica en un servidor local otra más nueva y espera a que la app la baje y la instale:
-desde Android 12, sola al salir; antes, tocando el aviso y lo que pregunta Android.
+Instala una versión y publica en un servidor local otras más nuevas: la primera se acepta tocando lo que pregunta
+Android; la segunda, desde Android 12, se tiene que instalar sola al salir. Comprueba que no se pierda lo guardado.
 """
 import hashlib
 import json
@@ -18,7 +18,6 @@ from pathlib import Path
 PAQUETE = "com.m2rodri.coritos.prueba"
 PUERTO = 8123
 SERVIDOR = f"http://127.0.0.1:{PUERTO}"
-CODIGO_NUEVO = 99
 CORITO = "Salmos 23:1 a 6 (#1)"
 # Lo que la versión instalada tenía guardado; los favoritos, igual que en la 1.0.
 PREFERENCIAS = """<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
@@ -90,11 +89,11 @@ def esperar(condicion, segundos, que):
     raise SystemExit(f"No ocurrió: {que}")
 
 
-def actualizar_a_mano():
+def actualizar_a_mano(codigo):
     pasos = []
 
     def paso():
-        if version_instalada() == CODIGO_NUEVO:
+        if version_instalada() == codigo:
             return True
         vistos = textos()
         boton = next((b for v in BOTONES for b in vistos if b.lower() == v.lower()), None)
@@ -114,50 +113,7 @@ def actualizar_a_mano():
     print("Se tocó:", pasos)
 
 
-def main():
-    shutil.rmtree(SALIDA, ignore_errors=True)
-    SALIDA.mkdir(parents=True)
-    nuevo = compilar("nuevo.apk", CODIGO_PRUEBA=str(CODIGO_NUEVO)).read_bytes()
-    viejo = compilar("viejo.apk")
-
-    datos = json.loads(Path("contenido/coritos.json").read_text(encoding="utf-8"))
-    datos["version"] += 1
-    datos["app"] = {"codigo": CODIGO_NUEVO, "nombre": "99", "url": f"{SERVIDOR}/app.apk",
-                    "sha256": hashlib.sha256(nuevo).hexdigest()}
-    respuestas = {"/ramas": f"003d{'a' * 40} refs/heads/main\n".encode(), "/app.apk": nuevo}
-    bajado = threading.Event()
-
-    class Servidor(BaseHTTPRequestHandler):
-        def do_GET(self):
-            cuerpo = respuestas.get(self.path) or json.dumps(datos).encode()
-            self.send_response(200)
-            self.send_header("Content-Length", str(len(cuerpo)))
-            self.end_headers()
-            self.wfile.write(cuerpo)
-            if self.path == "/app.apk":
-                bajado.set()
-
-    threading.Thread(target=ThreadingHTTPServer(("127.0.0.1", PUERTO), Servidor).serve_forever, daemon=True).start()
-    adb("reverse", f"tcp:{PUERTO}", f"tcp:{PUERTO}")
-    adb("uninstall", PAQUETE)
-    subprocess.run(["adb", "install", str(viejo)], check=True)
-    assert version_instalada() != CODIGO_NUEVO
-    subprocess.run(["adb", "shell", f"run-as {PAQUETE} sh -c 'mkdir -p shared_prefs; cat > shared_prefs/coritos.xml'"],
-                   input=PREFERENCIAS, text=True, check=True)
-    abrir()
-    esperar(bajado.is_set, 60, "bajar el APK nuevo")
-    time.sleep(5)
-
-    api = int(adb("shell", "getprop", "ro.build.version.sdk"))
-    if api >= 31:
-        captura("antes-de-salir")
-        assert version_instalada() != CODIGO_NUEVO, "Se instaló con la app a la vista"
-        adb("shell", "input", "keyevent", "HOME")
-        esperar(lambda: version_instalada() == CODIGO_NUEVO, 120, "actualizarse sola al salir")
-        print("Se actualizó sola, sin preguntar")
-    else:
-        actualizar_a_mano()
-
+def comprobar_guardado():
     abrir()
     esperar(lambda: se_ve(f"35. {CORITO}"), 40, "abrir la versión nueva con el marcador")
     captura("actualizada")
@@ -166,13 +122,70 @@ def main():
         vistos = textos()
         if "1 corito" in vistos:
             return any(CORITO in visto for visto in vistos)
+        print("A la vista:", vistos)
         if "Favoritos" in vistos:
             adb("shell", "input", "tap", *map(str, vistos["Favoritos"]))
         return False
 
-    esperar(en_favoritos, 40, "conservar los favoritos")
+    esperar(en_favoritos, 20, "conservar los favoritos")
     captura("actualizada-favoritos")
     print("Siguen los favoritos y el marcador")
+
+
+def main():
+    shutil.rmtree(SALIDA, ignore_errors=True)
+    SALIDA.mkdir(parents=True)
+    nuevos = {c: compilar(f"{c}.apk", CODIGO_PRUEBA=str(c)).read_bytes() for c in (98, 99)}
+    viejo = compilar("viejo.apk")
+    respuestas = {}
+    bajado = threading.Event()
+
+    def publicar(codigo):
+        datos = json.loads(Path("contenido/coritos.json").read_text(encoding="utf-8"))
+        datos["version"] += codigo
+        datos["app"] = {"codigo": codigo, "nombre": str(codigo), "url": f"{SERVIDOR}/app.apk",
+                        "sha256": hashlib.sha256(nuevos[codigo]).hexdigest()}
+        respuestas.update({"/archivo": json.dumps(datos).encode(), "/app.apk": nuevos[codigo],
+                           "/ramas": f"003d{codigo:040x} refs/heads/main\n".encode()})
+        bajado.clear()
+
+    class Servidor(BaseHTTPRequestHandler):
+        def do_GET(self):
+            cuerpo = respuestas.get(self.path) or respuestas["/archivo"]
+            self.send_response(200)
+            self.send_header("Content-Length", str(len(cuerpo)))
+            self.end_headers()
+            self.wfile.write(cuerpo)
+            if self.path == "/app.apk":
+                bajado.set()
+
+    publicar(98)
+    threading.Thread(target=ThreadingHTTPServer(("127.0.0.1", PUERTO), Servidor).serve_forever, daemon=True).start()
+    adb("reverse", f"tcp:{PUERTO}", f"tcp:{PUERTO}")
+    adb("uninstall", PAQUETE)
+    subprocess.run(["adb", "install", str(viejo)], check=True)
+    assert version_instalada() < 98
+    subprocess.run(["adb", "shell", f"run-as {PAQUETE} sh -c 'mkdir -p shared_prefs; cat > shared_prefs/coritos.xml'"],
+                   input=PREFERENCIAS, text=True, check=True)
+
+    # La primera vez, Android pide permiso y confirmación.
+    abrir()
+    esperar(bajado.is_set, 60, "bajar el APK nuevo")
+    time.sleep(5)
+    actualizar_a_mano(98)
+    comprobar_guardado()
+
+    # Las siguientes, desde Android 12, se instalan solas al salir.
+    if int(adb("shell", "getprop", "ro.build.version.sdk")) >= 31:
+        publicar(99)
+        esperar(bajado.is_set, 60, "bajar la segunda versión")
+        time.sleep(5)
+        assert version_instalada() == 98, "Se instaló con la app a la vista"
+        adb("shell", "input", "keyevent", "HOME")
+        esperar(lambda: version_instalada() == 99, 120, "actualizarse sola al salir")
+        print("Se actualizó sola, sin preguntar")
+        comprobar_guardado()
+
     for apk in SALIDA.glob("*.apk"):
         apk.unlink()
 

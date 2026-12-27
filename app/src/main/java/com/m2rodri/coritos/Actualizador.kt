@@ -51,8 +51,8 @@ private fun sha256(archivo: File): String =
 /**
  * Instala una versión nueva encima de esta. Android solo la acepta si está firmada con la misma llave.
  *
- * Desde Android 12, una app puede actualizarse a sí misma sin preguntar. En los anteriores, o si el
- * celular no lo permite, Android pide confirmación.
+ * La primera vez, Android pide permiso y confirmación. Después, desde Android 12, se actualiza sin preguntar;
+ * en los anteriores hay que confirmar siempre.
  */
 class Actualizador(private val contexto: Context) {
     private val preferencias = contexto.getSharedPreferences("actualizador", Context.MODE_PRIVATE)
@@ -60,7 +60,8 @@ class Actualizador(private val contexto: Context) {
 
     /** Si para instalar [version] hay que pedírselo a la persona. */
     fun necesitaPermiso(version: VersionApp): Boolean =
-        Build.VERSION.SDK_INT < Build.VERSION_CODES.S || preferencias.getInt(PREGUNTAR, 0) == version.codigo
+        Build.VERSION.SDK_INT < Build.VERSION_CODES.S || !contexto.packageManager.canRequestPackageInstalls() ||
+            preferencias.getInt(PREGUNTAR, 0) == version.codigo
 
     /** Si la instalación [callada] necesita confirmación, no molesta: queda anotado para preguntar después. */
     fun instalar(apk: File, version: VersionApp, callada: Boolean) {
@@ -92,6 +93,9 @@ class Actualizador(private val contexto: Context) {
     companion object {
         const val CALLADA = "callada"
         const val CODIGO = "codigo"
+
+        /** Si, una vez dado el permiso, este Android deja que la app se actualice sin preguntar. */
+        val puedeSola = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
         private const val PREGUNTAR = "preguntar"
     }
 }

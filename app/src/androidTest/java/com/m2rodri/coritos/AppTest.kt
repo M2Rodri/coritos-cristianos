@@ -2,6 +2,9 @@ package com.m2rodri.coritos
 
 import android.content.Context
 import android.graphics.Bitmap
+import android.os.SystemClock
+import android.view.InputDevice
+import android.view.MotionEvent
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsSelected
@@ -198,6 +201,24 @@ class AppTest {
         captura("17-por-numero")
         tocar("Salmos 23:1 a 6 (#1)")
         pantalla.onNodeWithText("35 de 276").assertIsDisplayed()
+    }
+
+    @Test
+    fun elMenuRespondeAlDedo() {
+        abrir()
+        for (nombre in listOf("Favoritos", "Recopilación", "Coritos", "Buscar")) {
+            val pestana = pantalla.onNode(hasText(nombre) and isSelectable())
+            val centro = pestana.fetchSemanticsNode().boundsInWindow.center
+            // Un toque de Android, no uno simulado dentro de la app.
+            val ahora = SystemClock.uptimeMillis()
+            for (accion in listOf(MotionEvent.ACTION_DOWN, MotionEvent.ACTION_UP)) {
+                val toque = MotionEvent.obtain(ahora, SystemClock.uptimeMillis(), accion, centro.x, centro.y, 0)
+                toque.source = InputDevice.SOURCE_TOUCHSCREEN
+                instrumentacion.uiAutomation.injectInputEvent(toque, true)
+            }
+            pantalla.waitForIdle()
+            pestana.assertIsSelected()
+        }
     }
 
     @Test

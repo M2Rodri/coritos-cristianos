@@ -213,7 +213,8 @@ private fun AvisoApp(app: VersionApp, alActualizar: () -> Unit, alPosponer: () -
         text = {
             Text(
                 "Ya está descargada la versión ${app.nombre}. Toca Actualizar y luego acepta lo que pregunte Android. " +
-                    "Tus favoritos no se pierden.",
+                    "Tus favoritos no se pierden." +
+                    if (Actualizador.puedeSola) "\n\nLas próximas versiones se instalarán solas." else "",
             )
         },
     )
