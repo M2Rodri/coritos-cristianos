@@ -61,10 +61,19 @@ def textos():
     except ET.ParseError:
         return {}
     vistos = {}
-    for nodo in raiz.iter("node"):
+
+    def recorrer(nodo, bordes):
+        # Los textos del menú de abajo no dicen dónde están: se toma el botón que los contiene.
+        propios = list(map(int, re.findall(r"\d+", nodo.get("bounds", ""))))
+        if any(propios):
+            bordes = propios
         if nodo.get("text"):
-            x1, y1, x2, y2 = map(int, re.findall(r"\d+", nodo.get("bounds")))
+            x1, y1, x2, y2 = bordes
             vistos[nodo.get("text")] = ((x1 + x2) // 2, (y1 + y2) // 2)
+        for hijo in nodo:
+            recorrer(hijo, bordes)
+
+    recorrer(raiz, [0, 0, 0, 0])
     return vistos
 
 
@@ -122,7 +131,6 @@ def comprobar_guardado():
         vistos = textos()
         if "1 corito" in vistos:
             return any(CORITO in visto for visto in vistos)
-        print("A la vista:", vistos)
         if "Favoritos" in vistos:
             adb("shell", "input", "tap", *map(str, vistos["Favoritos"]))
         return False
