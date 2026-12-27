@@ -12,7 +12,7 @@ android {
     defaultConfig {
         // Provisional. Se puede cambiar hasta que se comparta el primer APK; después, no.
         applicationId = "com.m2rodri.coritos"
-        minSdk = 23
+        minSdk = 24
         targetSdk = 36
         versionCode = 1
         versionName = "0.1"
@@ -48,7 +48,7 @@ android {
     }
 
     // El mismo archivo que la app descarga de GitHub viaja también dentro del APK.
-    sourceSets["main"].assets.srcDir("../contenido")
+    sourceSets["main"].assets.directories += "../contenido"
 }
 
 dependencies {
