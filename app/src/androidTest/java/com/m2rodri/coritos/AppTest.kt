@@ -12,8 +12,11 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.assertIsNotFocused
 import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.isSelectable
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
@@ -212,7 +215,10 @@ class AppTest {
         // En la lista general, después del último de un libro sigue el primero del otro.
         pestana("Coritos")
         boton("Ir a un número").performClick()
-        for (tecla in "276") tocar(tecla.toString())
+        for (tecla in "276") {
+            // Detrás del teclado está la lista, que también tiene números.
+            pantalla.onNode(hasText(tecla.toString()) and hasClickAction() and hasAnyAncestor(isDialog())).performClick()
+        }
         tocar("Ir")
         boton("Siguiente").performClick()
         pantalla.onNodeWithText("277 de 355").assertIsDisplayed()
