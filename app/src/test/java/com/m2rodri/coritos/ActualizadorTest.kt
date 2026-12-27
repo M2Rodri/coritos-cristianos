@@ -35,7 +35,11 @@ class ActualizadorTest {
     @Test
     fun `baja el APK una sola vez`() {
         val version = version("ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad")
-        repeat(2) { assertEquals("abc", bajarApk(version, carpeta.root).readText()) }
+        val avance = mutableListOf<Int>()
+        assertNull(apkBajado(version, carpeta.root))
+        repeat(2) { assertEquals("abc", bajarApk(version, carpeta.root, avance::add).readText()) }
+        assertEquals(100, avance.last())
+        assertEquals("abc", apkBajado(version, carpeta.root)?.readText())
         assertEquals(1, pedidos)
     }
 

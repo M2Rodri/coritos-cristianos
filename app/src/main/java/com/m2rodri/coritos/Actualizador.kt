@@ -24,10 +24,14 @@ data class VersionApp(
     val sha256: String,
 )
 
+/** El APK de [version], si ya se bajó entero a [carpeta]. */
+fun apkBajado(version: VersionApp, carpeta: File): File? =
+    File(carpeta, "app-${version.codigo}.apk").takeIf { it.exists() && sha256(it) == version.sha256 }
+
 /** Deja el APK de [version] en [carpeta] y lo devuelve; si ya estaba, no lo baja otra vez. */
-fun bajarApk(version: VersionApp, carpeta: File): File {
+fun bajarApk(version: VersionApp, carpeta: File, alAvanzar: (porcentaje: Int) -> Unit = {}): File {
+    apkBajado(version, carpeta)?.let { return it }
     val apk = File(carpeta, "app-${version.codigo}.apk")
-    if (apk.exists() && sha256(apk) == version.sha256) return apk
     carpeta.mkdirs()
     carpeta.listFiles()?.forEach { it.delete() }
 
@@ -37,7 +41,20 @@ fun bajarApk(version: VersionApp, carpeta: File): File {
         conexion.connectTimeout = 10_000
         conexion.readTimeout = 30_000
         if (conexion.responseCode != HttpURLConnection.HTTP_OK) throw IOException("No está el APK")
-        conexion.inputStream.use { entrada -> temporal.outputStream().use { entrada.copyTo(it) } }
+        val total = conexion.contentLength
+        conexion.inputStream.use { entrada ->
+            temporal.outputStream().use { salida ->
+                val parte = ByteArray(32 * 1024)
+                var bajado = 0L
+                while (true) {
+                    val leido = entrada.read(parte)
+                    if (leido < 0) break
+                    salida.write(parte, 0, leido)
+                    bajado += leido
+                    if (total > 0) alAvanzar((bajado * 100 / total).toInt())
+                }
+            }
+        }
     } finally {
         conexion.disconnect()
     }
@@ -56,7 +73,7 @@ private fun sha256(archivo: File): String =
  */
 class Actualizador(private val contexto: Context) {
     private val preferencias = contexto.getSharedPreferences("actualizador", Context.MODE_PRIVATE)
-    val carpeta = File(contexto.cacheDir, "actualizacion")
+    val carpeta = File(contexto.filesDir, "actualizacion")
 
     /** Si para instalar [version] hay que pedírselo a la persona. */
     fun necesitaPermiso(version: VersionApp): Boolean =

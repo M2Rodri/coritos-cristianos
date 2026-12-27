@@ -71,6 +71,7 @@ fun PantallaAjustes(modelo: CoritosViewModel, cancionero: Cancionero, alVolver: 
                 Modifier.padding(horizontal = 20.dp),
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
+            TarjetaVersion(modelo)
             OutlinedButton(
                 modelo::refrescar,
                 Modifier.padding(horizontal = 20.dp, vertical = 8.dp),

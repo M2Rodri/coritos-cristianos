@@ -4,13 +4,19 @@ import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -19,6 +25,7 @@ import androidx.compose.material3.pulltorefresh.PullToRefreshDefaults
 import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -134,6 +141,7 @@ fun AppCoritos(modelo: CoritosViewModel) {
                             pestanas = pestanas,
                             actual = actual,
                             alAbrirAjustes = { abrir(AJUSTES) },
+                            aviso = { TarjetaVersion(modelo) },
                             alElegir = { elegida ->
                                 // Con "atrás" se vuelve siempre a la primera, y desde ahí se sale.
                                 pila = if (elegida == pestanas.first()) emptyList() else listOf(PESTANA + elegida.coleccion.id)
@@ -204,16 +212,43 @@ private fun Refrescable(modelo: CoritosViewModel, contenido: @Composable BoxScop
     )
 }
 
+/** Muestra cómo va la descarga de la versión nueva o, si ya está, el botón para instalarla. */
+@Composable
+fun TarjetaVersion(modelo: CoritosViewModel) {
+    val estado by modelo.versionNueva.collectAsState()
+    val version = estado ?: return
+    Surface(
+        shape = RoundedCornerShape(16.dp),
+        color = MaterialTheme.colorScheme.secondaryContainer,
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
+    ) {
+        when (version) {
+            is EstadoVersion.Bajando -> Column(Modifier.padding(16.dp)) {
+                Text("Bajando la versión ${version.version.nombre}: ${version.porcentaje} %")
+                LinearProgressIndicator({ version.porcentaje / 100f }, Modifier.fillMaxWidth().padding(top = 8.dp))
+            }
+
+            is EstadoVersion.Lista -> Row(
+                Modifier.padding(start = 16.dp, end = 8.dp, top = 8.dp, bottom = 8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text("La versión ${version.version.nombre} está lista", Modifier.weight(1f))
+                Button(modelo::confirmarApp) { Text("Instalar") }
+            }
+        }
+    }
+}
+
 @Composable
 private fun AvisoApp(app: VersionApp, alActualizar: () -> Unit, alPosponer: () -> Unit) {
     AlertDialog(
         onDismissRequest = alPosponer,
-        confirmButton = { TextButton(alActualizar) { Text("Actualizar") } },
+        confirmButton = { TextButton(alActualizar) { Text("Instalar") } },
         dismissButton = { TextButton(alPosponer) { Text("Después") } },
         title = { Text("Hay una versión nueva de la app") },
         text = {
             Text(
-                "Ya está descargada la versión ${app.nombre}. Toca Actualizar y luego acepta lo que pregunte Android. " +
+                "Ya está descargada la versión ${app.nombre}. Toca Instalar y luego acepta lo que pregunte Android. " +
                     "Tus favoritos no se pierden." +
                     if (Actualizador.puedeSola) "\n\nLas próximas versiones se instalarán solas." else "",
             )

@@ -34,6 +34,8 @@ fun PantallaPrincipal(
     pestanas: List<Pestana>,
     actual: Pestana,
     alAbrirAjustes: () -> Unit,
+    /** Va debajo del título, por ejemplo cuando hay una versión nueva de la app. */
+    aviso: @Composable () -> Unit,
     alElegir: (Pestana) -> Unit,
     contenido: @Composable () -> Unit,
 ) {
@@ -94,6 +96,7 @@ fun PantallaPrincipal(
                     )
                 }
             }
+            aviso()
             contenido()
         }
     }

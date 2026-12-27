@@ -28,7 +28,7 @@ PREFERENCIAS = """<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
 """
 SALIDA = Path("app/build/actualizacion")
 # Botones de la app y de Android que llevan a instalar, en el orden en que conviene tocarlos.
-BOTONES = ["Actualizar", "Settings", "Allow from this source", "Update", "Install", "Continue"]
+BOTONES = ["Instalar", "Settings", "Allow from this source", "Update", "Install", "Continue"]
 
 
 def adb(*orden):
@@ -149,7 +149,8 @@ def main():
     nuevos = {c: compilar(f"{c}.apk", CODIGO_PRUEBA=str(c)).read_bytes() for c in (98, 99)}
     viejo = compilar("viejo.apk")
     respuestas = {}
-    bajado = threading.Event()
+    empezado, bajado = threading.Event(), threading.Event()
+    demora = [0.5]
 
     def publicar(codigo):
         datos = json.loads(Path("contenido/coritos.json").read_text(encoding="utf-8"))
@@ -158,6 +159,7 @@ def main():
                         "sha256": hashlib.sha256(nuevos[codigo]).hexdigest()}
         respuestas.update({"/archivo": json.dumps(datos).encode(), "/app.apk": nuevos[codigo],
                            "/ramas": f"003d{codigo:040x} refs/heads/main\n".encode()})
+        empezado.clear()
         bajado.clear()
 
     class Servidor(BaseHTTPRequestHandler):
@@ -166,9 +168,16 @@ def main():
             self.send_response(200)
             self.send_header("Content-Length", str(len(cuerpo)))
             self.end_headers()
-            self.wfile.write(cuerpo)
-            if self.path == "/app.apk":
-                bajado.set()
+            if self.path != "/app.apk":
+                self.wfile.write(cuerpo)
+                return
+            # Despacio, para que dé tiempo a salir de la app en medio de la descarga.
+            empezado.set()
+            parte = len(cuerpo) // 20 + 1
+            for i in range(0, len(cuerpo), parte):
+                self.wfile.write(cuerpo[i:i + parte])
+                time.sleep(demora[0])
+            bajado.set()
 
     publicar(98)
     threading.Thread(target=ThreadingHTTPServer(("127.0.0.1", PUERTO), Servidor).serve_forever, daemon=True).start()
@@ -181,21 +190,37 @@ def main():
 
     # La primera vez, Android pide permiso y confirmación.
     abrir()
+    esperar(lambda: any(re.search(r"Bajando la versión 98: \d+ %", visto) for visto in textos()), 60, "mostrar el porcentaje")
+    captura("bajando")
     esperar(bajado.is_set, 60, "bajar el APK nuevo")
-    time.sleep(5)
+    time.sleep(3)
     actualizar_a_mano(98)
     comprobar_guardado()
 
-    # Las siguientes, desde Android 12, se instalan solas al salir.
+    # La segunda se publica y se sale de la app en plena descarga: tiene que terminar igual.
+    demora[0] = 1
+    publicar(99)
+    esperar(empezado.is_set, 60, "empezar a bajar la segunda versión")
+    adb("shell", "input", "keyevent", "HOME")
+    assert not bajado.is_set()
+    esperar(bajado.is_set, 60, "terminar de bajar en segundo plano")
     if int(adb("shell", "getprop", "ro.build.version.sdk")) >= 31:
-        publicar(99)
-        esperar(bajado.is_set, 60, "bajar la segunda versión")
-        time.sleep(5)
-        assert version_instalada() == 98, "Se instaló con la app a la vista"
-        adb("shell", "input", "keyevent", "HOME")
-        esperar(lambda: version_instalada() == 99, 120, "actualizarse sola al salir")
+        esperar(lambda: version_instalada() == 99, 60, "actualizarse sola en segundo plano")
         print("Se actualizó sola, sin preguntar")
-        comprobar_guardado()
+    else:
+        # Antes de Android 12 siempre hay que confirmar: una notificación avisa que está lista.
+        esperar(lambda: "99 está lista" in adb("shell", "dumpsys", "notification", "--noredact"), 20, "avisar que está lista")
+        empezado.clear()
+        adb("shell", "cmd", "statusbar", "expand-notifications")
+        time.sleep(2)
+        captura("notificacion")
+        toque = next(centro for texto, centro in textos().items() if "99 está lista" in texto)
+        adb("shell", "input", "tap", *map(str, toque))
+        time.sleep(3)
+        assert "Hay una versión nueva de la app" not in textos(), "Volvió a preguntar después de tocar la notificación"
+        actualizar_a_mano(99)
+        assert not empezado.is_set(), "Bajó dos veces la misma versión"
+    comprobar_guardado()
 
     for apk in SALIDA.glob("*.apk"):
         apk.unlink()

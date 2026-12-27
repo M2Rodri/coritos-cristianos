@@ -2,7 +2,6 @@ package com.m2rodri.coritos
 
 import android.app.Application
 import android.content.Context
-import android.os.SystemClock
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -26,9 +25,7 @@ class CoritosViewModel(app: Application) : AndroidViewModel(app) {
     }
     private val actualizador = Actualizador(app)
     private var trabajo: Job? = null
-    private var descargaApp: Job? = null
-    private var proximoIntentoApp = 0L
-    private var apk: File? = null
+    private var pospuesta = false
 
     /** `null` mientras se cargan las canciones. */
     var cancionero by mutableStateOf<Cancionero?>(null)
@@ -52,7 +49,10 @@ class CoritosViewModel(app: Application) : AndroidViewModel(app) {
     var tamano by mutableIntStateOf(preferencias.getInt(TAMANO, 100))
         private set
 
-    /** Versión nueva de la app, ya descargada, que hay que ofrecer porque no se puede instalar sola. */
+    /** Cómo va la versión nueva de la app, o `null` si no hay. */
+    val versionNueva = Descarga.estado
+
+    /** Versión nueva, ya descargada, que hay que ofrecer porque no se puede instalar sola. */
     var appPorConfirmar by mutableStateOf<VersionApp?>(null)
         private set
 
@@ -63,6 +63,16 @@ class CoritosViewModel(app: Application) : AndroidViewModel(app) {
     /** Respuesta corta a quien deslizó para refrescar, hasta que se muestra. */
     var mensaje by mutableStateOf<String?>(null)
         private set
+
+    init {
+        val anterior = preferencias.getInt(VERSION, 0)
+        if (anterior in 1 until BuildConfig.VERSION_CODE) mensaje = "La app se actualizó a la versión ${BuildConfig.VERSION_NAME}"
+        if (anterior != BuildConfig.VERSION_CODE) {
+            preferencias.edit().putInt(VERSION, BuildConfig.VERSION_CODE).apply()
+            // Ya no hace falta el APK que se acaba de instalar.
+            actualizador.carpeta.deleteRecursively()
+        }
+    }
 
     /** Carga las canciones la primera vez y busca nuevas. Se repite sola mientras la app está a la vista. */
     fun actualizar() {
@@ -97,7 +107,7 @@ class CoritosViewModel(app: Application) : AndroidViewModel(app) {
             novedades = novedades + resultado.cancionero.nuevasDesde(actual)
             mostrar(resultado.cancionero)
         }
-        if (resultado !is Resultado.SinInternet) prepararApp()
+        prepararApp()
         return resultado
     }
 
@@ -106,50 +116,46 @@ class CoritosViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch(Dispatchers.Default) { nuevo.prepararBusqueda() }
     }
 
-    /** Si hay una versión nueva de la app, la baja sin interrumpir. */
-    private fun prepararApp() {
+    /** Si hay una versión nueva de la app, la baja sin interrumpir; si ya está bajada, la ofrece. */
+    private suspend fun prepararApp() {
         val version = cancionero?.app ?: return
-        if (version.codigo <= BuildConfig.VERSION_CODE || apk != null || descargaApp?.isActive == true) return
-        if (SystemClock.elapsedRealtime() < proximoIntentoApp) return
-        // Si falla, no insiste enseguida, para no gastar datos.
-        proximoIntentoApp = SystemClock.elapsedRealtime() + REINTENTO_APP_MS
-        descargaApp = viewModelScope.launch {
-            apk = withContext(Dispatchers.IO) {
-                try {
-                    bajarApk(version, actualizador.carpeta)
-                } catch (_: IOException) {
-                    null
-                }
-            }
-            if (apk != null && actualizador.necesitaPermiso(version)) appPorConfirmar = version
+        if (version.codigo <= BuildConfig.VERSION_CODE) return
+        val lista = versionNueva.value == EstadoVersion.Lista(version) ||
+            withContext(Dispatchers.IO) { apkBajado(version, actualizador.carpeta) } != null
+        if (!lista) {
+            Descarga.empezar(getApplication(), version)
+            return
         }
+        versionNueva.value = EstadoVersion.Lista(version)
+        if (!pospuesta && actualizador.necesitaPermiso(version)) appPorConfirmar = version
     }
 
     /** Al salir de la app se instala la versión nueva, porque Android la cierra para cambiarla. */
     fun alSalir() {
-        val version = cancionero?.app ?: return
-        if (!actualizador.necesitaPermiso(version)) instalarApp(version, callada = true)
+        val lista = versionNueva.value as? EstadoVersion.Lista ?: return
+        if (!actualizador.necesitaPermiso(lista.version)) instalarApp(lista.version, callada = true)
     }
 
+    /** Instala ya la versión descargada, porque la persona lo pidió. */
     fun confirmarApp() {
-        appPorConfirmar?.let { instalarApp(it, callada = false) }
-        appPorConfirmar = null
+        posponerApp()
+        val lista = versionNueva.value as? EstadoVersion.Lista ?: return
+        instalarApp(lista.version, callada = false)
     }
 
     fun posponerApp() {
+        pospuesta = true
         appPorConfirmar = null
     }
 
     private fun instalarApp(version: VersionApp, callada: Boolean) {
-        val archivo = apk ?: return
+        val apk = File(actualizador.carpeta, "app-${version.codigo}.apk")
         try {
-            actualizador.instalar(archivo, version, callada)
+            actualizador.instalar(apk, version, callada)
         } catch (_: IOException) {
-            // Por ejemplo, sin espacio. Se vuelve a intentar la próxima vez.
+            // Por ejemplo, sin espacio, o porque se borró. Se vuelve a intentar la próxima vez.
+            versionNueva.value = null
         }
-        // Si Android no la dejó instalarse sola, se ofrece apenas se vuelva a la app; si no se aceptó, más tarde.
-        apk = null
-        proximoIntentoApp = if (callada) 0 else SystemClock.elapsedRealtime() + REINTENTO_APP_MS
     }
 
     fun mensajeVisto() {
@@ -184,8 +190,8 @@ class CoritosViewModel(app: Application) : AndroidViewModel(app) {
         const val TAMANO_MINIMO = 70
         const val TAMANO_MAXIMO = 250
         const val PASO_TAMANO = 10
-        private const val REINTENTO_APP_MS = 10 * 60_000L
         private const val TEMA = "tema"
+        private const val VERSION = "version"
         // Estos nombres y los ids de las canciones no pueden cambiar: se perderían los favoritos y el marcador.
         private const val MARCADOR = "marcador"
         private const val FAVORITOS = "favoritos"
