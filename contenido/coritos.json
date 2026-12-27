@@ -1,6 +1,6 @@
 {
  "formato": 1,
- "version": 2,
+ "version": 3,
  "acerca": [
   "<i>\"Sed llenos del Espíritu, hablando entre vosotros con salmos, con himnos y cánticos espirituales, cantando y alabando al Señor en vuestros corazones; dando siempre gracias por todo al Dios y Padre, en el nombre de nuestro Señor Jesucristo.\"</i>",
   "<i>Efesios 5: 18, 19, 20</i>",
@@ -4283,7 +4283,288 @@
      "id": "sucre-2026",
      "nombre": "Cantando y alabando al Señor",
      "detalle": "Conferencias Bíblicas, Asamblea de Sucre, 2026",
-     "canciones": []
+     "canciones": [
+      {
+       "id": "sucre-2026-61",
+       "numero": 61,
+       "titulo": "SALMOS 61",
+       "letra": [
+        "\tOye mi clamor oh Dios_atiende mi oración,",
+        "\tporque tú has sido mi refugio.",
+        "",
+        "\tDesde el cabo de la tierra_clamaré a ti,",
+        "\tcuando mi corazón desmaye.",
+        "",
+        "\t<b>Llévame a la roca más alta que yo</b>",
+        "\t<b>Porque tú has sido mi refugio.</b>",
+        "\t<b>Llévame a la roca más alta que yo</b>",
+        "\t<b>Torre fuerte de mi salvación.</b>"
+       ]
+      },
+      {
+       "id": "sucre-2026-62",
+       "numero": 62,
+       "titulo": "SALMOS 126",
+       "letra": [
+        "//\tLos que con lágrimas sembraron,",
+        "\tCon regocijo segaran <b>//</b> <b><i>2 veces</i></b>",
+        "\t<i>Coro</i>",
+        "<b>//</b>\t<b>Andando irán</b> <i>(varones)</i>",
+        "\t      <b>Andando irán</b> <i>(mujeres)</i>",
+        "\t<b>Llorando irán</b> <i>(varones)</i>",
+        "\t      <b>Llorando irán</b> <i>(mujeres)</i>",
+        "\t<b>Con regocijo volverán</b> <i>(todos)</i> <b>//</b> <b><i>2 veces</i></b>"
+       ]
+      },
+      {
+       "id": "sucre-2026-63",
+       "numero": 63,
+       "titulo": "LOS AFANES DE ESTA VIDA",
+       "letra": [
+        "\tLos afanes de esta vida",
+        "///\tPronto pasaran <b>///</b> <b><i>3 veces</i></b>",
+        "\tLos afanes de esta vida",
+        "\tPronto pasaran, con Dios he de vivir.",
+        "\t<b>Ya no</b> <i>(varones)</i><b>; Ya no</b> <i>(mujeres)</i>",
+        "\t<b>Habrá tristeza</b> <i>(todos)</i>",
+        "\t<b>Ya no</b> <i>(varones)</i><b>; Ya no</b> <i>(mujeres)</i>",
+        "\t<b>Habrá más llanto</b> <i>(todos)</i>",
+        "\t<b>Ya no</b> <i>(varones)</i><b>; Ya no</b> <i>(mujeres)</i>",
+        "\t<b>Habrá más muerte, con Dios he de vivir.</b>"
+       ]
+      },
+      {
+       "id": "sucre-2026-64",
+       "numero": 64,
+       "titulo": "HE AQUÍ YO VENGO PRONTO (Ap.22:12,20)",
+       "letra": [
+        "\tHe aquí yo vengo pronto",
+        "\tY conmigo mi galardón",
+        "\tPara a cada uno",
+        "\tSu obra recompensar.",
+        "",
+        "<b>//</b>\t<b>Ciertamente vengo en breve</b>",
+        "\t<b>Amen, si ven Señor Jesús</b> <b>//</b> <i>2 veces</i>",
+        "",
+        "\t<b>Ven Señor Jesús</b> <i>(varones)</i>",
+        "\t<b>Ven Señor Jesús</b> <i>(mujeres)</i>",
+        "\t<b>Amen, si ven Señor Jesús.</b> <i>(todos)</i>"
+       ]
+      },
+      {
+       "id": "sucre-2026-65",
+       "numero": 65,
+       "titulo": "AL SEÑOR YO LE QUIERO SERVIR",
+       "letra": [
+        "\tAl Señor yo le quiero servir",
+        "\tConsagrando mi vida a El",
+        "\tHasta el día en que tenga que partir",
+        "\tQuiero siempre su nombre adorar",
+        "",
+        "<b>//</b>\t<b>He peleado la batalla Señor,</b>",
+        "\t<b>le diré mi carrera al terminar</b>",
+        "\t<b>Y también he guardado la Fé,</b>",
+        "\t<b>solo espero me vengas a llevar</b> <b>//</b> <i>2 veces</i>"
+       ]
+      },
+      {
+       "id": "sucre-2026-66",
+       "numero": 66,
+       "titulo": "QUÉ GLORIOSO ES ANDAR CON ÉL",
+       "letra": [
+        "\tQué glorioso es andar con Él",
+        "\tQué glorioso es hablar con Él;",
+        "\tÉl mis pasos guiará,",
+        "\tY al fin me llevará.",
+        "\tQué glorioso es andar con Él."
+       ]
+      },
+      {
+       "id": "sucre-2026-67",
+       "numero": 67,
+       "titulo": "EN UNA NUBE BLANCA",
+       "letra": [
+        "\tEn una nube blanca",
+        "\tCristo volverá",
+        "\tCon poder y gloria nos levantará",
+        "",
+        "<b>//</b>\t<b>Cristo vuelve otra vez</b>",
+        "\t<b>Él nos llevará</b> <b>//</b> <i>2 veces</i>",
+        "",
+        "\tAllá en el firmamento aparecerá",
+        "\tHacia el infinito Él nos llevará."
+       ]
+      },
+      {
+       "id": "sucre-2026-68",
+       "numero": 68,
+       "titulo": "QUIERO IR HACIA EL MAS ALLÁ",
+       "letra": [
+        "\tA la luna yo no quiero ir",
+        "\tTampoco quiero ir al sol <b>//</b> <i>2 veces</i>",
+        "",
+        "<b>//</b>\t<b>Pero si quiero ir</b>",
+        "\t<b>Hacia el más allá</b>",
+        "\t<b>Hacia el más allá</b>",
+        "\t<b>Dónde está Jesús</b> <b>//</b> <i>2 veces</i>"
+       ]
+      },
+      {
+       "id": "sucre-2026-69",
+       "numero": 69,
+       "titulo": "YA VIENE CRISTO",
+       "letra": [
+        "\tYa viene Cristo",
+        "\tSeñales hay",
+        "\tAlmas salvadas viene a llevar",
+        "\tLos que no creen se quedarán",
+        "\tLos que creyeron se irán con Él",
+        "",
+        "<b>//</b>\t<b>Me voy con Él</b> <i>(varones)</i>",
+        "\t      <b>Me voy con Él</b> <i>(mujeres)</i>",
+        "\t<b>Me voy con Él</b> <i>(varones)</i>",
+        "\t      <b>Me voy con Él</b> <i>(mujeres)</i>",
+        "\t<b>Yo no me quedo, me voy con Él</b> <i>(todos)</i> <b>//</b> <i>2 veces</i>"
+       ]
+      },
+      {
+       "id": "sucre-2026-70",
+       "numero": 70,
+       "titulo": "SE FIEL HASTA LA MUERTE",
+       "letra": [
+        "\tSe fiel hasta la muerte",
+        "\tY yo te daré",
+        "\tLa corona de la vida",
+        "\tSe fiel; Se fiel."
+       ]
+      },
+      {
+       "id": "sucre-2026-71",
+       "numero": 71,
+       "titulo": "CUANDO VENGA EL SEÑOR",
+       "letra": [
+        "\tCuando venga el Señor",
+        "\tY te pregunté",
+        "\tPor tu talento",
+        "\tQue dirás al Señor",
+        "\tDel talento que Cristo te dio.",
+        "",
+        "\tMultiplícalo, multiplícalo,",
+        "\tMultiplica hermano tu talento;",
+        "\tMultiplícalo, multiplícalo el talento que Cristo te dio."
+       ]
+      },
+      {
+       "id": "sucre-2026-72",
+       "numero": 72,
+       "titulo": "CUANDO JESUCRISTO VENGA",
+       "letra": [
+        "\tCuando Jesucristo venga",
+        "\tAlabanzas cantaré",
+        "",
+        "<b>//</b>\t<b>Porque me ha amado,</b>",
+        "\t<b>Porque me ha Salvado</b>",
+        "\t<b>Maravilloso es Él</b> <b>//</b> <i>2 veces</i>",
+        "",
+        "<b>//</b>\t<b>Maravilloso, maravilloso,</b>",
+        "\t<b>Maravilloso es Él</b> <b>//</b> <i>2 veces</i>"
+       ]
+      },
+      {
+       "id": "sucre-2026-73",
+       "numero": 73,
+       "titulo": "QUÉ ALEGRES LOS CREYENTES",
+       "letra": [
+        "<b>///</b>\t<b>Qué alegres los creyentes.</b> <b>///</b> <b><i>3 veces</i></b>",
+        "\tQue alaban al Señor.",
+        "\tNo habrá más tristeza,",
+        "\tNo habrá más dolor",
+        "\tPara los creyentes;",
+        "\tQue alaban al Señor."
+       ]
+      },
+      {
+       "id": "sucre-2026-74",
+       "numero": 74,
+       "titulo": "LA TRISTEZA",
+       "letra": [
+        "\tLa tristeza puede durar",
+        "\tHasta el anochecer,",
+        "",
+        "<b>//</b>\t<b>Más la alegría viene,</b>",
+        "\t<b>Viene al amanecer.</b> <b>//</b> <b><i>2 veces</i></b>",
+        "",
+        "\tQuiero despertar cantando,",
+        "\tQuiero despertar orando,",
+        "",
+        "<b>//</b>\t<b>Quiero despertar cantando</b>",
+        "\t<b>Y alabando a mi Señor.</b> <b>//</b> <b><i>2 veces</i></b>"
+       ]
+      },
+      {
+       "id": "sucre-2026-75",
+       "numero": 75,
+       "titulo": "SOMOS UN PEQUEÑO PUEBLO",
+       "letra": [
+        "//\tSomos un pequeño pueblo muy feliz <b>//</b> <b><i>2 veces</i></b>",
+        "\tEl Señor es nuestro guía;",
+        "\tÉl nos colma de alegría,",
+        "\tSomos un pequeño pueblo muy feliz."
+       ]
+      },
+      {
+       "id": "sucre-2026-76",
+       "numero": 76,
+       "titulo": "JESÚS ME PASTOREA",
+       "letra": [
+        "//\tJesús me pastorea,",
+        "\tYo voy con Él hasta el fin. <b>//</b> <b><i>2 veces</i></b>",
+        "",
+        "//\tYo voy con Él,",
+        "\tYo voy con Él hasta el fin. <b>//</b> <b><i>2 veces</i></b>",
+        "",
+        "\tJesús me pastorea,",
+        "\tYo voy con Él hasta el fin."
+       ]
+      },
+      {
+       "id": "sucre-2026-77",
+       "numero": 77,
+       "titulo": "HERMANO MÍO",
+       "letra": [
+        "//\tHermano mío nunca desmayes",
+        "\tQue Jesucristo, a tu lado está; <b>//</b> <b><i>2 veces</i></b>",
+        "",
+        "//\tTú seguirás, yo seguiré",
+        "\tY todos seguiremos, a Cristo el Señor. <b>//</b> <b><i>2 veces</i></b>"
+       ]
+      },
+      {
+       "id": "sucre-2026-78",
+       "numero": 78,
+       "titulo": "UNA FAMILIA",
+       "letra": [
+        "\tQué maravilla es tener una familia,",
+        "\tUna familia en Cristo Jesús.",
+        "<b>//</b>\t<b>Una familia unida,</b>",
+        "\t<b>Una familia real;</b>",
+        "\t<b>Una familia que ama,</b>",
+        "\t<b>Una familia celestial.</b> <b>//</b> <i>2 veces</i>"
+       ]
+      },
+      {
+       "id": "sucre-2026-79",
+       "numero": 79,
+       "titulo": "Y SI TODOS TRABAJAMOS",
+       "letra": [
+        "\tY si todos trabajamos, unidos, unidos",
+        "\tY si todos trabajamos, que gozo será;",
+        "\tTu obra es mi obra",
+        "\tNuestra obra es de Dios;",
+        "\tY si todos trabajamos, que gozo será."
+       ]
+      }
+     ]
     }
    ]
   }
