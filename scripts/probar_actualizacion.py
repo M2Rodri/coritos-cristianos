@@ -202,9 +202,19 @@ def main():
     comprobar_guardado()
 
     # La segunda se publica y se sale de la app en plena descarga: tiene que terminar igual.
-    demora[0] = 1
+    demora[0] = 2
     publicar(99)
     esperar(empezado.is_set, 60, "empezar a bajar la segunda versión")
+    if int(adb("shell", "getprop", "ro.build.version.sdk")) >= 33:
+        # Desde Android 13 hay que permitir las notificaciones.
+        def permitir():
+            vistos = textos()
+            if "Allow" in vistos:
+                captura("permiso-notificaciones")
+                adb("shell", "input", "tap", *map(str, vistos["Allow"]))
+            return "Allow" in vistos
+
+        esperar(permitir, 15, "pedir permiso para notificar")
     esperar(lambda: any(re.search(r"Bajando la versión 99: \d+ %", visto) for visto in textos()), 15, "mostrar el porcentaje")
     captura("bajando")
     adb("shell", "input", "keyevent", "HOME")
