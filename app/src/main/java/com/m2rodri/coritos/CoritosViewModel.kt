@@ -13,12 +13,12 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-/** Dirección de donde se bajan las canciones. Los tests la cambian por un servidor local. */
-var urlCoritos: String = BuildConfig.URL_CORITOS
+/** De dónde se bajan las canciones. Los tests lo cambian por un servidor local. */
+var fuente = Fuente(BuildConfig.URL_RAMAS, BuildConfig.URL_CORITOS)
 
 class CoritosViewModel(app: Application) : AndroidViewModel(app) {
     private val preferencias = app.getSharedPreferences("coritos", Context.MODE_PRIVATE)
-    private val repositorio = Repositorio(app.filesDir, urlCoritos) {
+    private val repositorio = Repositorio(app.filesDir, fuente) {
         app.assets.open("coritos.json").use { it.readBytes().decodeToString() }
     }
     private var trabajo: Job? = null
@@ -38,16 +38,52 @@ class CoritosViewModel(app: Application) : AndroidViewModel(app) {
     var tamano by mutableIntStateOf(preferencias.getInt(TAMANO, 100))
         private set
 
-    /** Carga las canciones la primera vez y busca nuevas. Se llama cada vez que se abre la app. */
+    /** `true` mientras gira el círculo de refrescar. */
+    var refrescando by mutableStateOf(false)
+        private set
+
+    /** Respuesta corta a quien deslizó para refrescar, hasta que se muestra. */
+    var mensaje by mutableStateOf<String?>(null)
+        private set
+
+    /** Carga las canciones la primera vez y busca nuevas. Se repite sola mientras la app está a la vista. */
     fun actualizar() {
         if (trabajo?.isActive == true) return
+        trabajo = viewModelScope.launch { buscar() }
+    }
+
+    /** Busca canciones nuevas porque la persona lo pidió, y le dice qué pasó. */
+    fun refrescar() {
+        if (refrescando) return
+        refrescando = true
+        val anterior = trabajo
         trabajo = viewModelScope.launch {
-            val actual = cancionero
-                ?: withContext(Dispatchers.IO) { repositorio.cargar() }.also { cancionero = it }
-            val nuevo = withContext(Dispatchers.IO) { repositorio.buscarActualizacion(actual) } ?: return@launch
-            novedades = novedades + nuevo.nuevasDesde(actual)
-            cancionero = nuevo
+            anterior?.join()
+            // La búsqueda automática pudo encontrarlas un instante antes: por eso se miran las novedades.
+            val resultado = buscar()
+            mensaje = when {
+                novedades.isNotEmpty() -> "Llegaron coritos nuevos"
+                resultado is Resultado.Nuevo -> "Coritos actualizados"
+                resultado is Resultado.SinCambios -> "Ya tienes los últimos coritos"
+                else -> "No hay conexión a internet"
+            }
+            refrescando = false
         }
+    }
+
+    private suspend fun buscar(): Resultado {
+        val actual = cancionero
+            ?: withContext(Dispatchers.IO) { repositorio.cargar() }.also { cancionero = it }
+        val resultado = withContext(Dispatchers.IO) { repositorio.buscarActualizacion(actual) }
+        if (resultado is Resultado.Nuevo) {
+            novedades = novedades + resultado.cancionero.nuevasDesde(actual)
+            cancionero = resultado.cancionero
+        }
+        return resultado
+    }
+
+    fun mensajeVisto() {
+        mensaje = null
     }
 
     fun novedadesVistas() {

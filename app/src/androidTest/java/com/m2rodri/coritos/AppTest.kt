@@ -9,8 +9,11 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeDown
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
@@ -38,11 +41,14 @@ class AppTest {
     private lateinit var app: ActivityScenario<MainActivity>
     private var servidor: ServerSocket? = null
 
+    @Volatile
+    private var publicado = ""
+
     @Before
     fun limpiar() {
         contexto.filesDir.listFiles { it -> it.name.startsWith("coritos") }?.forEach { it.delete() }
         contexto.getSharedPreferences("coritos", Context.MODE_PRIVATE).edit().clear().commit()
-        urlCoritos = "http://127.0.0.1:1/" // Nadie responde: como estar sin internet.
+        fuente = Fuente("http://127.0.0.1:1/", "http://127.0.0.1:1/%s") // Nadie responde: como estar sin internet.
     }
 
     @After
@@ -104,6 +110,14 @@ class AppTest {
         tocar("Recopilación")
         captura("6-recopilacion")
         tocar("Cantando y alabando al Señor")
+        pantalla.onNodeWithText("2011").assertIsDisplayed()
+        pantalla.onNodeWithText("ANHELO TRABAJAR POR EL SEÑOR").assertIsDisplayed()
+        captura("6b-album-por-anio")
+        pantalla.onNode(hasSetTextAction()).performTextInput("salvawanna")
+        pantalla.onNodeWithText("2013").assertIsDisplayed()
+        tocar("KUSIKUNI (Contento Estoy)")
+        captura("6c-letra-del-album")
+        boton("Volver").performClick()
         boton("Volver").performClick()
         boton("Volver").performClick()
 
@@ -133,18 +147,8 @@ class AppTest {
 
     @Test
     fun llegaUnCoritoNuevoSinInstalarNada() {
-        val datos = JSONObject(contexto.assets.open("coritos.json").use { it.readBytes().decodeToString() })
-        datos.put("version", datos.getInt("version") + 1)
-        val nuevos = JSONArray()
-        for ((i, titulo) in listOf("Corito nuevo uno", "Corito nuevo dos").withIndex()) {
-            nuevos.put(
-                JSONObject().put("id", "nuevo-$i").put("numero", i + 1).put("titulo", titulo)
-                    .put("letra", JSONArray().put("\tLetra de prueba")),
-            )
-        }
-        datos.getJSONArray("colecciones").getJSONObject(1).getJSONArray("albumes")
-            .put(JSONObject().put("id", "nuevo").put("nombre", "Álbum nuevo").put("canciones", nuevos))
-        servir(datos.toString())
+        servir()
+        publicado = conAlbumNuevo("Corito nuevo uno", "Corito nuevo dos")
 
         abrir()
         pantalla.waitUntilAtLeastOneExists(hasText("Se agregaron 2 coritos"), 20_000)
@@ -162,16 +166,60 @@ class AppTest {
         captura("9-recopilacion-con-coritos")
     }
 
-    private fun servir(json: String) {
+    @Test
+    fun lleganConLaAppAbiertaYAlRefrescar() {
+        servir()
+        abrir()
+        deslizar()
+        captura("10-refrescar")
+
+        publicado = conAlbumNuevo("Corito nuevo uno")
+        deslizar()
+        pantalla.waitUntilAtLeastOneExists(hasText("Se agregó 1 corito"), 10_000)
+        tocar("Entendido")
+
+        // Sin tocar nada, llega solo. Mientras se lee una letra, el aviso espera.
+        tocar("Coritos")
+        tocar("Génesis 1:1")
+        publicado = conAlbumNuevo("Corito nuevo uno", "Corito nuevo dos", "Corito nuevo tres")
+        Thread.sleep(25_000)
+        pantalla.onNodeWithText("Se agregaron 2 coritos").assertDoesNotExist()
+        boton("Volver").performClick()
+        pantalla.waitUntilAtLeastOneExists(hasText("Se agregaron 2 coritos"), 5_000)
+    }
+
+    private fun deslizar() = pantalla.onRoot().performTouchInput { swipeDown(startY = height * 0.3f, endY = height * 0.8f) }
+
+    /** Los coritos del APK más un álbum con [titulos]. */
+    private fun conAlbumNuevo(vararg titulos: String): String {
+        val datos = JSONObject(contexto.assets.open("coritos.json").use { it.readBytes().decodeToString() })
+        datos.put("version", datos.getInt("version") + titulos.size)
+        val nuevos = JSONArray()
+        for ((i, titulo) in titulos.withIndex()) {
+            nuevos.put(
+                JSONObject().put("id", "nuevo-$i").put("numero", i + 1).put("titulo", titulo)
+                    .put("letra", JSONArray().put("\tLetra de prueba")),
+            )
+        }
+        datos.getJSONArray("colecciones").getJSONObject(1).getJSONArray("albumes")
+            .put(JSONObject().put("id", "nuevo").put("nombre", "Álbum nuevo").put("canciones", nuevos))
+        return datos.toString()
+    }
+
+    /** Hace de GitHub: responde la lista de ramas y el archivo [publicado]. */
+    private fun servir() {
         val socket = ServerSocket(0, 5, InetAddress.getByName("127.0.0.1"))
         servidor = socket
-        urlCoritos = "http://127.0.0.1:${socket.localPort}/coritos.json"
-        val cuerpo = json.toByteArray()
+        publicado = contexto.assets.open("coritos.json").use { it.readBytes().decodeToString() }
+        fuente = "http://127.0.0.1:${socket.localPort}".let { Fuente("$it/ramas", "$it/archivo/%s") }
         thread {
             runCatching {
                 while (true) socket.accept().use { cliente ->
                     val lector = cliente.getInputStream().bufferedReader()
+                    val pideRamas = lector.readLine().contains("/ramas")
                     while (!lector.readLine().isNullOrEmpty()) Unit
+                    val commit = "%040x".format(publicado.hashCode())
+                    val cuerpo = (if (pideRamas) "003d$commit refs/heads/main\n" else publicado).toByteArray()
                     cliente.getOutputStream().run {
                         write("HTTP/1.1 200 OK\r\nContent-Length: ${cuerpo.size}\r\nConnection: close\r\n\r\n".toByteArray())
                         write(cuerpo)

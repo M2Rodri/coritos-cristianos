@@ -8,12 +8,14 @@ import org.json.JSONObject
  * Una canción. Cada elemento de [letra] es una línea; una línea vacía separa estrofas.
  * Lo que va antes de un tabulador es la marca del margen ("*", "Coro:", "1.").
  * El texto admite `<b>` e `<i>`.
+ * [grupo] es la parte del álbum a la que pertenece, como el año; las canciones de un grupo van seguidas.
  */
 data class Cancion(
     val id: String,
     val numero: Int?,
     val titulo: String,
     val letra: List<String>,
+    val grupo: String? = null,
 ) {
     val primeraLinea: String by lazy {
         letra.firstOrNull { it.contains('\t') }?.let { textoPlano(it.substringAfter('\t')) }.orEmpty()
@@ -96,6 +98,7 @@ private fun leerCancion(c: JSONObject): Cancion {
         numero = if (c.has("numero")) c.getInt("numero") else null,
         titulo = c.getString("titulo"),
         letra = letra,
+        grupo = if (c.has("grupo")) c.getString("grupo") else null,
     )
 }
 

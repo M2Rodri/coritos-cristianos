@@ -14,13 +14,18 @@ android {
         applicationId = "com.m2rodri.coritos"
         minSdk = 24
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "1.1"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField(
             "String",
+            "URL_RAMAS",
+            "\"https://github.com/m2rodri/coritos-cristianos.git/info/refs?service=git-upload-pack\"",
+        )
+        buildConfigField(
+            "String",
             "URL_CORITOS",
-            "\"https://raw.githubusercontent.com/m2rodri/coritos-cristianos/main/contenido/coritos.json\"",
+            "\"https://raw.githubusercontent.com/m2rodri/coritos-cristianos/%s/contenido/coritos.json\"",
         )
     }
 

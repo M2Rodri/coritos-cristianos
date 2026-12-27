@@ -1,6 +1,6 @@
 {
  "formato": 1,
- "version": 3,
+ "version": 4,
  "acerca": [
   "<i>\"Sed llenos del Espíritu, hablando entre vosotros con salmos, con himnos y cánticos espirituales, cantando y alabando al Señor en vuestros corazones; dando siempre gracias por todo al Dios y Padre, en el nombre de nuestro Señor Jesucristo.\"</i>",
   "<i>Efesios 5: 18, 19, 20</i>",
@@ -4285,9 +4285,1089 @@
      "detalle": "Conferencias Bíblicas, Asamblea de Sucre, 2026",
      "canciones": [
       {
+       "id": "sucre-2026-01",
+       "numero": 1,
+       "titulo": "ANHELO TRABAJAR POR EL SEÑOR",
+       "grupo": "2011",
+       "letra": [
+        "\tAnhelo trabajar por el Señor",
+        "\tConfiando en su palabra y su amor",
+        "\tQuiero yo cantar y orar y ocupado siempre estar",
+        "\tEn la viña del Señor.",
+        "",
+        "\t<b>Trabajar</b> <i>(solo varones)</i>",
+        "\t      <b>Trabajar</b> <i>(solo mujeres)</i>",
+        "\t<b>Y orar</b> <i>(solo varones)</i>",
+        "\t      <b>Y orar</b> <i>(solo mujeres)</i>",
+        "\t<b>En la viña en la viña del Señor</b>",
+        "\t<b>Si mi anhelo es orar y ocupado siempre estar</b>",
+        "\t<b>En la viña del Señor.</b>",
+        "",
+        "\tAnhelo ser obrero de valor",
+        "\tConfiando en el poder del salvador",
+        "\tEl que quiera trabajar hallara también lugar",
+        "\tEn la viña del Señor."
+       ]
+      },
+      {
+       "id": "sucre-2026-02",
+       "numero": 2,
+       "titulo": "BENDITO SEA EL SEÑOR",
+       "grupo": "2011",
+       "letra": [
+        "//\tBendito sea el Señor<b>//</b> <i>2 veces (1ºvarones luego mujeres)</i>",
+        "//\tPor su grande amor<b>//</b> <i>2 veces (1ºvarones luego mujeres)</i>",
+        "",
+        "//\tBendito sea el Señor<b>//</b> <i>2 veces (1ºvarones luego mujeres)</i>",
+        "//\tPor su poder <b>//</b> <i>2 veces (1ºvarones luego mujeres)</i>",
+        "",
+        "//\tTe alabamos Señor<b>//</b> <i>2 veces (1ºvarones luego mujeres)</i>",
+        "//\tCon sinceridad <b>//</b> <i>2 veces (1ºvarones luego mujeres)</i>",
+        "//\tNos rendimos a Ti <b>//</b> <i>2 veces (1ºvarones luego mujeres)</i>",
+        "//\tCon integridad <b>//</b> <i>2 veces (1ºvarones luego mujeres)</i>"
+       ]
+      },
+      {
+       "id": "sucre-2026-03",
+       "numero": 3,
+       "titulo": "LA MIRADA DE FE",
+       "grupo": "2011",
+       "letra": [
+        "\tUna mirada de fe, una mirada al Señor",
+        "\tEs la que puede salvar al pecador",
+        "",
+        "<b>//</b>\t<b>Y si tú vienes a Cristo Jesús;</b>",
+        "\t<b>Él te perdonara</b>",
+        "\t<b>Porque una mirada de fe;</b>",
+        "\t<b>es la que puede salvar //</b> <i>2 veces</i>"
+       ]
+      },
+      {
+       "id": "sucre-2026-04",
+       "numero": 4,
+       "titulo": "MI CORAZÓN",
+       "grupo": "2011",
+       "letra": [
+        "\tMi corazón <i>(solo varones)</i>",
+        "\t      Mi corazón <i>(solo mujeres)</i>",
+        "\tRebosa de amooooor",
+        "\tPorque mi Dios es un Dios de amor.",
+        "",
+        "\tMi alma esta <i>(solo varones)</i>",
+        "\t      Mi alma esta <i>(solo mujeres)</i>",
+        "\tRepleta de paaaaaz",
+        "\tPorque mi Dios es un Dios de paz",
+        "",
+        "<b>//</b>\t<b>Por eso canto aleluya</b>",
+        "\t<b>Aleluya, aleluya, aleluya, aleluya</b>",
+        "\t<b>Aleluya amen. //</b> <i>2 veces</i>"
+       ]
+      },
+      {
+       "id": "sucre-2026-05",
+       "numero": 5,
+       "titulo": "EN ESTO CONOCEMOS",
+       "grupo": "2011",
+       "letra": [
+        "//\tEn esto conocemos <i>(solo varones)</i>",
+        "\t      En esto conocemos <i>(solo mujeres)</i> <b>//</b> <b><i>2 veces</i></b>",
+        "",
+        "\tLo que es amor <b>//</b> <i>2 veces (1ºvarones luego mujeres)</i>",
+        "\tEn que Jesucristo <b>//</b> <i>2 veces (1ºvarones luego mujeres)</i>",
+        "\tEntrego su vida <b>//</b> <i>2 veces (1ºvarones luego mujeres)</i>",
+        "",
+        "<b>//</b>\t<b>Por nosotros</b> <i>(solo varones)</i>",
+        "\t<b>Por nosotros</b> <i>(solo mujeres)</i> <b>//</b> <i>2 veces</i>",
+        "\t<b>Por nosotros</b> <i>(todos).</i>"
+       ]
+      },
+      {
+       "id": "sucre-2026-06",
+       "numero": 6,
+       "titulo": "DESDE EL PRONTO AMANECER",
+       "grupo": "2011",
+       "letra": [
+        "\tDesde el pronto amanecer",
+        "\tHasta que se ponga el sol",
+        "",
+        "\tAlabad <i>(solo varones)</i>",
+        "\t      Alabad <i>(solo mujeres)</i>",
+        "\tEl nombre de Dios <i>(solo varones)</i>",
+        "\t      El nombre de Dios <i>(solo mujeres)</i>",
+        "",
+        "\tBendito sea el Señor",
+        "\tY su nombre alaben otra vez",
+        "\tTodo el mundo alabad",
+        "",
+        "\tBendito sea el Señor",
+        "\tY su nombre alaben otra vez",
+        "\tToda la eternidad",
+        "",
+        "\t<b>El nombre de Dios</b> <i>(solo varones)</i>",
+        "\t      El nombre de Dios <i>(solo mujeres)</i>",
+        "\t<b>El nombre de Dios</b> <i>(solo varones)</i>",
+        "\t      El nombre de Dios <i>(solo mujeres).</i>"
+       ]
+      },
+      {
+       "id": "sucre-2026-07",
+       "numero": 7,
+       "titulo": "BENDICE ALMA MÍA",
+       "grupo": "2012",
+       "letra": [
+        "\tBendice alma mía al Señor",
+        "\tY bendiga todo mi ser_",
+        "\tSu santo nombre",
+        "<b>//</b>\t<b>Al Señor....</b> <i>(solo varones)</i>",
+        "\t<b>por siempre y siempre</b> <i>(solo mujeres)</i>",
+        "\t<b>Eterno Rey....</b> <i>(solo varones)</i>",
+        "\t<b>por siempre y siempre</b> <i>(solo mujeres)</i>",
+        "\t<b>Al Señor por siempre le bendeciré //</b> <b><i>2 veces.</i></b>"
+       ]
+      },
+      {
+       "id": "sucre-2026-08",
+       "numero": 8,
+       "titulo": "PURO Y SANTO QUIERO SER",
+       "grupo": "2012",
+       "letra": [
+        "\tPuro y santo quiero ser,",
+        "\tTu voluntad obedecer.",
+        "\tCon tu luz enséñame,",
+        "\tCon tu amor transfórmame.",
+        "",
+        "\t<b>Santo, Santo, Santo Dios,</b>",
+        "\t<b>Oh Santo, Santo, Santo Dios.</b>",
+        "",
+        "\tGrande eres pequeño soy,",
+        "\tAlabanzas, Señor te doy.",
+        "\tTú eres rey sobre mi existir,",
+        "\tMi confianza la tengo en ti.",
+        "",
+        "\t<b>Santo, Santo, Santo Dios.</b>",
+        "\t<b>Oh Santo, Santo, Santo Dios.</b>",
+        "",
+        "\tOh Santo, Santo, Santo Dios. <i>(solo varones)</i>",
+        "\t<i>Oh Santo, Santo, Santo Dios. (solo mujeres)</i>",
+        "\tOh Santo, Santo, Santo Dios. <i>(todos).</i>"
+       ]
+      },
+      {
+       "id": "sucre-2026-09",
+       "numero": 9,
+       "titulo": "DESPIERTA MI SER",
+       "grupo": "2012",
+       "letra": [
+        "\tDespierta mi ser para amarte oh Señor,",
+        "\tDespierta mi ser para derramarlo delante de ti_",
+        "\tHazme entender tu amor por mí",
+        "\tY así amarte más, fluyendo de un corazón rendido a Tí."
+       ]
+      },
+      {
+       "id": "sucre-2026-10",
+       "numero": 10,
+       "titulo": "BENDITO SEÑOR",
+       "grupo": "2012",
+       "letra": [
+        "\tBendito Señor<b>//</b> <i>2 veces (1ºvarones luego mujeres)</i>",
+        "\tTe doy mi vida<b>//</b> <i>2 veces (1ºvarones luego mujeres)</i>",
+        "",
+        "\tBendito Señor<b>//</b> <i>2 veces (1ºvarones luego mujeres)</i>",
+        "\tTe doy gracias<b>//</b> <i>2 veces (1ºvarones luego mujeres)</i>",
+        "",
+        "\tQuiero alabarte con todo lo que tengo",
+        "\tBendito Señor por ti <b><i>(solo varones)</i></b>",
+        "\t<i>Bendito Señor por ti</i> <b><i>(solo mujeres)</i></b>",
+        "\tBendito Señor por ti <b><i>(todos).</i></b>",
+        "",
+        "\tGozo de paz y de perdón.",
+        "\tBendito Señor... <b><i>(solo varones)</i></b>",
+        "\t<i>Bendito Señor</i> <b><i>(solo mujeres)</i></b>",
+        "\tTe doy gracias <b><i>(todos).</i></b>"
+       ]
+      },
+      {
+       "id": "sucre-2026-11",
+       "numero": 11,
+       "titulo": "SI ME PREGUNTAN",
+       "grupo": "2012",
+       "letra": [
+        "\tSi me preguntan porque estoy contento",
+        "\tSi me preguntan porque canto así",
+        "",
+        "\t<b>Es porque Cristo me ha lavado con su sangre</b>",
+        "\t<b>Y en una nube blanca volverá por mí //</b> <b><i>2 veces.</i></b>"
+       ]
+      },
+      {
+       "id": "sucre-2026-12",
+       "numero": 12,
+       "titulo": "HAY UN MOTIVO",
+       "grupo": "2012",
+       "letra": [
+        "\tHay un motivo que es de grande gozo",
+        "\tCristo Jesús habita en mí ser.",
+        "",
+        "\t      Porque en mi vida Cristo es mi todo",
+        "\t      Siempre feliz con el seré",
+        "",
+        "\tSi estoy alegre me aumenta el gozo",
+        "\tSi pruebas tengo triunfos me da",
+        "\tSi estoy muy débil me fortalece",
+        "\tLlena mi alma de seguridad."
+       ]
+      },
+      {
+       "id": "sucre-2026-13",
+       "numero": 13,
+       "titulo": "PON TU MANO",
+       "grupo": "2013",
+       "letra": [
+        "\tPon tu mano en la mano del Señor de Galilea,",
+        "\tPon tu mano en la mano del Señor que calma la mar,",
+        "\tMi Jesús te cuida y te guía, noche y día sin cesar.",
+        "\tPon tu mano en la mano del Señor que calma la mar."
+       ]
+      },
+      {
+       "id": "sucre-2026-14",
+       "numero": 14,
+       "titulo": "SI SIENTES COMPASIÓN",
+       "grupo": "2013",
+       "letra": [
+        "\tSi sientes compasión por tus amigos",
+        "\tEntonces háblales de tu Señor <b>//</b><b><i>2 veces</i></b>",
+        "",
+        "\tHáblales de Cristo cuenta a tus amigos",
+        "\tLo que el salvador hizo por ti <b>//</b> <b><i>2 veces</i></b>",
+        "",
+        "\tTestifica, testifica,",
+        "\tTestifica de Cristo por doquier <b>//</b> <b><i>2 veces.</i></b>"
+       ]
+      },
+      {
+       "id": "sucre-2026-15",
+       "numero": 15,
+       "titulo": "LOS QUE ESPERAN EN JEHOVÁ",
+       "grupo": "2013",
+       "letra": [
+        "\tLos que esperan en Jehová",
+        "\tNuevas fuerzas tendrán,",
+        "\tVolaran con poder como el águila,",
+        "\tCorrerán sin desmayarse",
+        "\tAndarán sin fatigarse",
+        "",
+        "<b>//</b>\t<b>Oh Señor enséñame a confiar en ti. //</b><b><i>2 veces</i></b>"
+       ]
+      },
+      {
+       "id": "sucre-2026-16",
+       "numero": 16,
+       "titulo": "JOSUÉ 1:9",
+       "grupo": "2013",
+       "letra": [
+        "\tYo soy quien te manda,",
+        "\tQue tengas valor y firmeza;",
+        "\tNo tengas miedo, ni te desanimes;",
+        "\tPorque Yo, Tu Señor y Dios,",
+        "\tEstaré contigo donde quiera que vayas;",
+        "\tPorque Yo, Tu Señor y Dios,",
+        "\tEstaré contigo donde quiera que vayas."
+       ]
+      },
+      {
+       "id": "sucre-2026-17",
+       "numero": 17,
+       "titulo": "VEN AL SALVADOR",
+       "grupo": "2013",
+       "letra": [
+        "\tVen al salvador",
+        "\tOye hoy su voz <b>//</b><b><i>2 veces</i></b>",
+        "\t<b>Mírale</b> <i>(solo varones)</i>",
+        "\t      <b>Mírale</b> <i>(solo mujeres)</i>",
+        "\t<b>Ven por fe</b> <i>(solo varones)</i>",
+        "\t      <b>Ven por fe</b> <i>(solo mujeres)</i>",
+        "\t<b>Vivirás</b> <i>(solo varones)</i>",
+        "\t      <b>Vivirás</b> <i>(solo mujeres)</i>",
+        "\tPor siempre <i>(2 veces todo)</i>",
+        "\tAmen <i>(Fin).</i>"
+       ]
+      },
+      {
+       "id": "sucre-2026-18",
+       "numero": 18,
+       "titulo": "CUANTO TE ALABO",
+       "grupo": "2013",
+       "letra": [
+        "\tOh cuanto le alabo",
+        "\tOh cuanto le adoro",
+        "\tY siempre le sigo con todo el corazón",
+        "\t<b>Estoy aquí mi Salvador</b>",
+        "\t<b>Yo te alabare ///</b> <b><i>3 veces</i></b>",
+        "\tCon todo el corazón <b>//</b> <b><i>2 veces</i></b>"
+       ]
+      },
+      {
+       "id": "sucre-2026-19",
+       "numero": 19,
+       "titulo": "ESTE ES EL DIA",
+       "grupo": "2013",
+       "letra": [
+        "\tEste es el día que hizo el Señor <b>///</b><b><i>3veces</i></b>",
+        "\t<b>Este es el día, este es el Día</b>",
+        "\t<b>Este es el día que hizo el Señor</b> <i>(solo varones)</i>",
+        "\t<b>Nos gozaremos y alegraremos</b>",
+        "\t<b>Este es el día que hizo el Señor</b> <i>(solo mujeres)</i>"
+       ]
+      },
+      {
+       "id": "sucre-2026-20",
+       "numero": 20,
+       "titulo": "CONTENTO ESTOY",
+       "grupo": "2013",
+       "letra": [
+        "\tContento estoy <b><i>(varones);</i></b> Contento estoy <b><i>(mujeres)</i></b>",
+        "\tEn mi corazón <b><i>(varones);</i></b> En mi corazón <b><i>(mujeres)</i></b>",
+        "\tDe Cristo soy <b><i>(varones);</i></b> De Cristo soy <b><i>(mujeres)</i></b>",
+        "\tEsta es mi canción <b><i>(V);</i></b> Esta es mi canción <b><i>(M)</i></b>",
+        "",
+        "<b>//</b>\t<b>Gloria aleluya, Al salvador.</b>",
+        "\t<b>Al cielo voy</b> <i>(varones);</i> <b>Al cielo voy</b> <i>(mujeres)</i>",
+        "\t<b>Esta es mi canción</b> <i>(V);</i> <b>Esta es mi canción</b> <i>(M)</i> <b>//</b><b><i>2 veces</i></b>"
+       ]
+      },
+      {
+       "id": "sucre-2026-21",
+       "numero": 21,
+       "titulo": "KUSIKUNI (Contento Estoy)",
+       "grupo": "2013",
+       "letra": [
+        "\tKusikuni <b><i>(varones);</i></b> Kusikuni <b><i>(mujeres)</i></b>",
+        "\tSonqoy ukhupi <b><i>(varones);</i></b> Sonqoy ukhupi <b><i>(mujeres)</i></b>",
+        "\tSalvawanña <b><i>(varones);</i></b> Salvawanña <b><i>(mujeres)</i></b>",
+        "\tNispa takini <b><i>(varones);</i></b> Nispa takini <b><i>(mujeres)</i></b>",
+        "",
+        "<b>//</b>\t<b>Gloria aleluya, Salvadorman.</b>",
+        "\t<b>Paywan risaj</b> <i>(varones);</i> <b>Paywan risaj</b> <i>(mujeres)</i>",
+        "\t<b>Nispa takini</b> <i>(V);</i> <b>Nispa takini</b> <i>(M)</i> <b>//</b> <b><i>2 veces</i></b>"
+       ]
+      },
+      {
+       "id": "sucre-2026-22",
+       "numero": 22,
+       "titulo": "ROMANOS 8:32",
+       "grupo": "2013",
+       "letra": [
+        "\t<b>El que no escatimó</b> <i>(V);</i> El que no escatimó <i>(M)</i>",
+        "\t<b>Ni a su propio hijo</b> <i>(V);</i> El que no escatimó <i>(M)</i>",
+        "\t<b>Sino que lo entrego</b> <i>(V);</i> Sino que lo entrego <i>(M)</i>",
+        "\t<b>Por todos nosotros</b> <i>(V);</i> Sino que lo entrego <i>(M)</i>",
+        "",
+        "\t<b>Como no nos dará</b> <i>(V);</i> Como no nos dará <i>(M)</i>",
+        "\t<b>También con él todas las cosas</b> <i>(Varones)</i>",
+        "",
+        "<b>//</b>\t<b>Ciertamente nos dará</b> <i>(Mujeres)</i>",
+        "\t<b>Ciertamente nos dará</b> <i>(Varones)</i>",
+        "\t<b>Ciertamente nos dará</b> <i>(todos)</i> <b>//</b> <b><i>2 veces</i></b>"
+       ]
+      },
+      {
+       "id": "sucre-2026-23",
+       "numero": 23,
+       "titulo": "EFESIOS 6:10",
+       "grupo": "2014",
+       "letra": [
+        "\tPor lo demás hermanos míos fortaleceos en el Señor <b>//</b> <b><i>2 veces</i></b>",
+        "\tY en el poder de su fuerza <b>//</b> <b><i>2 veces</i></b>",
+        "\tFortaleceos en el Señor, Fortaleceos. <b>//</b> <b><i>2 veces</i></b>"
+       ]
+      },
+      {
+       "id": "sucre-2026-24",
+       "numero": 24,
+       "titulo": "SALMOS 106:48",
+       "grupo": "2014",
+       "letra": [
+        "\t<b>Bendito Jehová Dios de Israel //</b> <b><i>2 veces</i></b>",
+        "\tDesde la eternidad, hasta la eternidad",
+        "\tBendito Dios de Israel",
+        "",
+        "\t<b>Y diga todo el pueblo amen //</b> <b><i>2 veces</i></b>",
+        "\tY diga todo el pueblo, Y diga todo el pueblo,",
+        "\tY diga todo el pueblo amen."
+       ]
+      },
+      {
+       "id": "sucre-2026-25",
+       "numero": 25,
+       "titulo": "1ra JUAN 4:7-8",
+       "grupo": "2014",
+       "letra": [
+        "\tAmados amémonos unos a otros,",
+        "\tPorque el amor es de Dios,",
+        "\tY todo el que ama es nacido de Dios_",
+        "\ty conoce a Dios, El que no ama no es de Dios",
+        "\tPorque Dios es amor, Dios es amor",
+        "\tAmados amémonos unos a otros."
+       ]
+      },
+      {
+       "id": "sucre-2026-26",
+       "numero": 26,
+       "titulo": "SALMOS 126: 2-3",
+       "grupo": "2014",
+       "letra": [
+        "\tEstaremos alegres grandes cosas ha hecho el Señor",
+        "\tEstaremos alegres grande es el Señor",
+        "<b>//</b>\t<b>Nuestra boca se llena de alegría y nuestra lengua de alabanza //</b> <b><i>2 veces</i></b>",
+        "\tEstaremos alegres grande es nuestro Dios."
+       ]
+      },
+      {
+       "id": "sucre-2026-27",
+       "numero": 27,
+       "titulo": "EN MI CORAZÓN",
+       "grupo": "2014",
+       "letra": [
+        "<b>//</b>\t<b>En mi corazón hay gozo y hay paz //</b> <b><i>2 veces</i></b>",
+        "\tEn mi corazón, en mi corazón",
+        "\tEn mi corazón hay gozo y hay paz.",
+        "",
+        "<b>//</b>\t<b>En mi corazón yo tengo mucho amor //</b> <b><i>2 veces</i></b>",
+        "\tEn mi corazón, en mi corazón",
+        "\tEn mi corazón yo tengo mucho amor.",
+        "",
+        "<b>//</b>\t<b>En mi corazón hay gozo paz y amor //</b> <b><i>2 veces</i></b>",
+        "\tEn mi corazón, en mi corazón",
+        "\tEn mi corazón hay gozo paz y amor."
+       ]
+      },
+      {
+       "id": "sucre-2026-28",
+       "numero": 28,
+       "titulo": "JEREMÍAS 17:7",
+       "grupo": "2014",
+       "letra": [
+        "//\tBendito el varón que confía en Jehová,",
+        "\tY cuya confianza es Jehová. <b>//</b> <b><i>2 veces</i></b>",
+        "",
+        "//\tBendito el que confía en Jehová. <b>//</b><b><i>3 veces</i></b>",
+        "",
+        "///\tY cuya confianza es Jehová. <b>///</b> <b><i>3 veces.</i></b>"
+       ]
+      },
+      {
+       "id": "sucre-2026-29",
+       "numero": 29,
+       "titulo": "DONDE ESTA EL ESPÍRITU DE DIOS",
+       "grupo": "2014",
+       "letra": [
+        "\tDonde está el Espíritu de Dios",
+        "//\tHay libertad <i>(varones)</i> Hay libertad <i>(mujeres)</i> <b>//</b> <b><i>2 veces</i></b>",
+        "",
+        "\tDonde está el Espíritu de Dios",
+        "\tAllí siempre hay libertad.",
+        "",
+        "\tLibertaad <i>(varones)</i> Libertad <i>(mujeres)</i>",
+        "\tLibertaad <i>(varones)</i> Libertad <i>(mujeres)</i>",
+        "\tLibertaad <i>(varones)</i> Libertad <i>(mujeres)</i>",
+        "\tLibertaad.... <i>(todos)</i>",
+        "",
+        "\tDonde está el Espíritu de Dios",
+        "\tAllí siempre hay libertad."
+       ]
+      },
+      {
+       "id": "sucre-2026-30",
+       "numero": 30,
+       "titulo": "EN LA IGLESIA LA GLORIA ES PARA DIOS",
+       "grupo": "2014",
+       "letra": [
+        "\tEn la iglesia la gloria es para Dios,",
+        "\tEs para Dios <i>(solo varones)</i> Es para Dios <i>(solo mujeres)</i>",
+        "\tEs para Dios <i>(solo varones)</i> Es para Dios <i>(solo mujeres)</i>",
+        "",
+        "\tEn la iglesia la gloria es para Dios",
+        "\tAhora y por la eternidad",
+        "",
+        "\tEs para Dios <i>(solo varones)</i> Es para Dios <i>(solo mujeres)</i>",
+        "\tEs para Dios <i>(solo varones)</i> Es para Dios <i>(solo mujeres)</i>",
+        "\tEs para Dios <i>(solo varones)</i> Es para Dios <i>(solo mujeres)</i>",
+        "\tEs para Dios .... <i>(todos)</i>",
+        "",
+        "\tEn la iglesia la gloria es para Dios",
+        "\tAhora y por la eternidad."
+       ]
+      },
+      {
+       "id": "sucre-2026-31",
+       "numero": 31,
+       "titulo": "UNIDOS EN VERDAD",
+       "grupo": "2014",
+       "letra": [
+        "\tPor nuestro Señor unidos en verdad",
+        "\tLe adoramos con fervor",
+        "\tGozo da vivir unidos por la Fe",
+        "\tSiempre Jesús nos guiara.",
+        "",
+        "\t<b>Vamos al cielo, Jesús nos espera</b>",
+        "\t<b>Hay un lugar para ti.</b> <i>(Para tii)</i>",
+        "\t<b>Contigo yo quiero cantar en el cielo</b>",
+        "\t<b>Vamos mi hermano al hogar.</b>",
+        "",
+        "\tAl Gran capitán habremos de seguir",
+        "\tLa Gran victoria nos dará",
+        "\t¡Sin vacilación, al cielo vamos Si!",
+        "\tQue nadie falte allá."
+       ]
+      },
+      {
+       "id": "sucre-2026-32",
+       "numero": 32,
+       "titulo": "ALABEMOS AL SEÑOR",
+       "grupo": "2015",
+       "letra": [
+        "\tAlabemos al Señor",
+        "\tDios de toda creación",
+        "\tÉl nos dio todo su amor, ¡Aleluya!",
+        "",
+        "<b>/</b>\t<b>Aleluya, aleluya, aleluya. /</b> <i>(solo varones)</i>",
+        "",
+        "<b>/</b>\t<b>Fresca agua el rio nos dio,</b>",
+        "\t<b>El calor del sol nos alumbro,</b>",
+        "\t<b>Y la noche descanso nos dio;/</b> <i>(solo mujeres)</i>",
+        "",
+        "\t<b>Alabemos al Señor, aleluya.</b> <i>(Todos)</i>"
+       ]
+      },
+      {
+       "id": "sucre-2026-33",
+       "numero": 33,
+       "titulo": "DIOS DE AMOR",
+       "grupo": "2015",
+       "letra": [
+        "\tDios de amor;",
+        "\tMe amaste a mí",
+        "\tAllí en la cruz;",
+        "\tMoriste por mí.",
+        "",
+        "<b>//</b>\t<b>Grande es tu nombre; Eterno Emanuel,</b>",
+        "\t<b>Pues Tú creaste los cielos y el mar</b>",
+        "\t<b>Hoy tu gran gozo invade mi ser</b>",
+        "\t<b>Aleluya, aleluya, aleluya, aleluya. //</b> <b><i>2 veces</i></b>"
+       ]
+      },
+      {
+       "id": "sucre-2026-34",
+       "numero": 34,
+       "titulo": "1ra JUAN 4:19",
+       "grupo": "2015",
+       "letra": [
+        "//\tNosotros le amamos a él,",
+        "\tPorque él nos amó primero. <b>//</b> <b><i>2 Veces</i></b>",
+        "",
+        "//\tPorque él nos amó primero. <b>//</b> <b><i>2 Veces</i></b>"
+       ]
+      },
+      {
+       "id": "sucre-2026-35",
+       "numero": 35,
+       "titulo": "OH CRISTO MÍO",
+       "grupo": "2015",
+       "letra": [
+        "\tOh Cristo mío_anhelo agradarte,",
+        "\tTú que has hecho, tanto para mí.",
+        "",
+        "\tHas que mi vida_sea rendida,",
+        "\tlimpia y santa, consagrada a Ti.",
+        "",
+        "<b>//</b>\t<b>Te necesito, yo soy tan débil,</b>",
+        "\t<b>más con tu ayuda puedo yo vencer. //</b> <b><i>2 veces</i></b>"
+       ]
+      },
+      {
+       "id": "sucre-2026-36",
+       "numero": 36,
+       "titulo": "ERES MI TODO",
+       "grupo": "2015",
+       "letra": [
+        "\tTú eres mi fuerza y mi poder,",
+        "\tel gran tesoro que busque,",
+        "\t<i>eres mi todo, oh Dioos.</i>",
+        "",
+        "\tPerla de precio sin igual,",
+        "\tnunca tu amor podre dejar,",
+        "\t<i>eres mi todo, oh Dios.</i>",
+        "",
+        "\t<b>Cristo, Salvador</b>",
+        "\t<b>¡Digno de adorar!</b>",
+        "\t<b>Cristo, Redentor</b>",
+        "\t<b>¡Digno de adorar!</b>",
+        "",
+        "\tDiste tu vida allá en la cruz,",
+        "\tresucitaste, mi Jesús.",
+        "\t<i>Eres mi todo, oh Dioos.</i>",
+        "",
+        "\tEn Sequedad o en tentación,",
+        "\ttú me sostienes mi Señor,",
+        "\t<i>Eres mi todo, oh Dios.</i>"
+       ]
+      },
+      {
+       "id": "sucre-2026-37",
+       "numero": 37,
+       "titulo": "TE QUIERO CANTAR",
+       "grupo": "2015",
+       "letra": [
+        "\tHoy te quiero alabar Señor",
+        "\tHoy te quiero adorar a Ti",
+        "\tY te quiero decir Señor_",
+        "\tQue lo más lindo eres Tú.",
+        "",
+        "\t<b>Quiero que este canto</b>",
+        "\t<b>Suba al cielo en dulce voz</b>",
+        "\t<b>Quiero que este canto</b>",
+        "\t<b>Llegue a ti Señor.</b>",
+        "",
+        "\t<b>Quiero que este canto</b>",
+        "\t<b>Suba al cielo en dulce voz</b>",
+        "\t<b>Quiero que este canto</b>",
+        "\t<b>Llegue a ti.</b>",
+        "",
+        "\tHoy te quiero dar gracias Dios",
+        "\tHoy te quiero yo exaltar",
+        "\tY te quiero decir Señor",
+        "\tQue te amo de corazón."
+       ]
+      },
+      {
+       "id": "sucre-2026-38",
+       "numero": 38,
+       "titulo": "PAZ EN LA TORMENTA",
+       "grupo": "2015",
+       "letra": [
+        "\tPaz en la tormenta",
+        "\tCristo me dará",
+        "\tAunque vengan pruebas",
+        "\tPuedo en El confiar",
+        "\tPorque Él es la roca",
+        "\tDe mi salvación",
+        "//\tPaz en la tormenta",
+        "\tEn Jesús tendré <b>//</b> <b><i>2 veces</i></b>"
+       ]
+      },
+      {
+       "id": "sucre-2026-39",
+       "numero": 39,
+       "titulo": "LA BIENVENIDA",
+       "grupo": "2016",
+       "letra": [
+        "<b>///</b>\t<b>Mi gozo es grande al verte ///</b> <b><i>3 veces</i></b>",
+        "\tMi gozo es grande, grande, grande al verte a ti.",
+        "",
+        "<b>///</b>\t<b>La paz de Dios te deseo ///</b> <b><i>3 veces</i></b>",
+        "\tLa Paz de Dios, de Dios, deseo para Ti.",
+        "",
+        "\tBienvenidos hermanos",
+        "\tBienvenido mi hermano",
+        "\tBienvenida mi hermana",
+        "\tLa bienvenida te damos hoy a ti."
+       ]
+      },
+      {
+       "id": "sucre-2026-40",
+       "numero": 40,
+       "titulo": "TODOS DEBEN DE SABER",
+       "grupo": "2016",
+       "letra": [
+        "\tTodos deben de saber <b><i>(V)</i></b>;Todos deben de saber <b><i>(M)</i></b>",
+        "\tTodos deben de saber <b><i>(V)</i></b>;Todos deben de saber <b><i>(M)</i></b>",
+        "\tQuien es Jesús <b><i>(V)</i></b>; Quien es Jesús <b><i>(M)</i></b>",
+        "",
+        "\tEs Señor de los Señores",
+        "\tNuestro Amado Salvador",
+        "\tEl que viene a recogernos",
+        "\tTodos deben de Saber",
+        "\t<b><i>Todos deben de Saber (Mujeres)</i></b>"
+       ]
+      },
+      {
+       "id": "sucre-2026-41",
+       "numero": 41,
+       "titulo": "BENDICIÓN Y HONRA",
+       "grupo": "2016",
+       "letra": [
+        "\tBendición y honra y gloria sea a Ti,",
+        "\tla gloria sea a ti, la gloria sea a Ti.",
+        "",
+        "\t      Bendición y honra y gloria sea a Ti,",
+        "\t      Por la eternidad.",
+        "",
+        "\tAlabadle, todos adoradle",
+        "\tAlabadle por la eternidad. ¡Aleluya!",
+        "",
+        "\t      Bendición y honra y gloria sea a Ti,",
+        "\t      Por la eternidad."
+       ]
+      },
+      {
+       "id": "sucre-2026-42",
+       "numero": 42,
+       "titulo": "AMARTE SÓLO A TI SEÑOR",
+       "grupo": "2016",
+       "letra": [
+        "<b>///</b>\t<b>Amarte sólo a Ti Señor ///</b> <b><i>3 veces</i></b>",
+        "\tY no mirar atrás.",
+        "",
+        "//\tSeguir tu caminar Señor.",
+        "\tSeguir sin desmayar Señor,",
+        "\tPostrarme ante tu altar Señor,",
+        "\tY no mirar atrás. <b>//</b> <b><i>2 veces</i></b>"
+       ]
+      },
+      {
+       "id": "sucre-2026-43",
+       "numero": 43,
+       "titulo": "HASTA EL FIN",
+       "grupo": "2016",
+       "letra": [
+        "\tArriba corazón hasta el fin,",
+        "\tLuchemos sin temor hasta el fin,",
+        "\tMuy pronto volverá",
+        "\tA su pueblo llamara",
+        "\tDespués del aguijón",
+        "\tDicha sin Fin.",
+        "",
+        "\tDeseamos serte fiel hasta el fin,",
+        "\tSiguiendo en pos de ti hasta el fin,",
+        "\tAunque haya tempestad,",
+        "\tEvitemos ansiedad,",
+        "\tMirando al Señor hasta el Fin."
+       ]
+      },
+      {
+       "id": "sucre-2026-44",
+       "numero": 44,
+       "titulo": "SÓLO EN JESÚS",
+       "grupo": "2017",
+       "letra": [
+        "\tSólo en Jesús esta mi fe,",
+        "\tÉl es mi fortaleza y luz,",
+        "\tNo temeré, seguro estoy,",
+        "\tMi vida yo a Él, le doy.",
+        "",
+        "\t      Ningún poder, ningún temor,",
+        "\t      ni nada me apartará,",
+        "\t      Hasta que Él, venga otra vez,",
+        "\t      En Su Poder me sostendrá."
+       ]
+      },
+      {
+       "id": "sucre-2026-45",
+       "numero": 45,
+       "titulo": "OH!, YO QUIERO ANDAR CON CRISTO",
+       "grupo": "2017",
+       "letra": [
+        "\t<b>CORO</b>",
+        "\t<b>¡Oh, sí, yo quiero, andar con Cristo!</b>",
+        "\t<b>¡Oh, sí, yo quiero, vivir por Cristo!</b>",
+        "\t<b>¡Oh, sí yo quiero morir con Cristo!</b>",
+        "\t<b>Quiero serle un testigo fiel.</b>",
+        "",
+        "\tOh!, yo quiero andar con Cristo.",
+        "\tQuiero oír su tierna voz,",
+        "\tMeditar en su palabra,",
+        "\tSiempre andar de Él en pos;",
+        "\tConsagrar a Él mi vida,",
+        "\tFiel cumplir su voluntad,",
+        "\tY algún día con mi Cristo",
+        "\tGozare la eternidad."
+       ]
+      },
+      {
+       "id": "sucre-2026-46",
+       "numero": 46,
+       "titulo": "VENID EN POS DE MÍ",
+       "grupo": "2017",
+       "letra": [
+        "\tCristo dice:",
+        "\tVenid en pos de mí",
+        "\tSígueme <b><i>(solo varones)</i></b> Sígueme <b><i>(solo mujeres)</i></b>",
+        "\tSígueme <b><i>(solo varones)</i></b> Sígueme <b><i>(solo mujeres)</i></b>",
+        "",
+        "\tSi alguien quiere",
+        "\tVenir en pos de mí",
+        "\tTome su cruz cada día y sígame",
+        "\tSígame <b><i>(solo varones)</i></b> Sígame <b><i>(solo mujeres)</i></b>",
+        "\tSígame <b><i>(solo varones)</i></b> Sígame <b><i>(solo mujeres)</i></b>",
+        "",
+        "\tTome su cruz cada día",
+        "\tY sígame",
+        "\tSi alguien quiere",
+        "\tVenir en pos de mí",
+        "\tTome su cruz cada día y sígame."
+       ]
+      },
+      {
+       "id": "sucre-2026-47",
+       "numero": 47,
+       "titulo": "HAY COSAS QUE NO COMPRENDO",
+       "grupo": "2017",
+       "letra": [
+        "\tHay cosas que, yo no comprendo,",
+        "\tlugares hay donde no iré,",
+        "\tpero yo sé, y es verdad,",
+        "\tJesucristo es real, porque lo siento en mi ser.",
+        "",
+        "//\tJesucristo es real, <b><i>(solo mujeres)</i></b>",
+        "\tEs real en mí <b><i>(solo varones)</i></b>",
+        "\tEs real en mí <b><i>(solo mujeres)</i></b>",
+        "\tÉl me ha salvado con su sangre carmesí;",
+        "\tSu dulce amor es para mí,",
+        "\tJesucristo es real porque lo siento en mi ser<b>//</b><b><i>2 veces</i></b>"
+       ]
+      },
+      {
+       "id": "sucre-2026-48",
+       "numero": 48,
+       "titulo": "ERES DIGNO",
+       "grupo": "2017",
+       "letra": [
+        "//\tTú eres digno <b><i>(varones);</i></b> Tú eres digno <b><i>(mujeres)</i></b>",
+        "\tDe abrir <b><i>(varones);</i></b> De abrir <b><i>(mujeres)</i></b>",
+        "\tLos sellos <b><i>(varones);</i></b> Los sellos <b><i>(mujeres)</i></b>",
+        "\tSeñor <b><i>(varones);</i></b> Señor <b><i>(mujeres)</i></b> <b>//</b> <b><i>2 veces</i></b>",
+        "",
+        "\t<b>Porque fuiste inmolado</b>",
+        "\t<b>Y con tu sangre, nos has comprado</b>",
+        "\t<b>Nos has hecho sacerdotes</b>",
+        "\t<b>Y reinaremos sobre la tierra</b>",
+        "\t<b>Tu eres digno Señor, Gloria a Dios</b>"
+       ]
+      },
+      {
+       "id": "sucre-2026-49",
+       "numero": 49,
+       "titulo": "ALABAD (Salmos 113:1)",
+       "grupo": "2018",
+       "letra": [
+        "\tAlabad, siervos de Jehová,",
+        "\tAlabad el nombre de Jehová.",
+        "\tSea el nombre de Jehová bendito",
+        "\tDesde ahora y para siempre."
+       ]
+      },
+      {
+       "id": "sucre-2026-50",
+       "numero": 50,
+       "titulo": "MARAVILLOSO ES ÉL",
+       "grupo": "2018",
+       "letra": [
+        "\tYo tengo un Dios muy, muy grande",
+        "\tMaravilloso es Él.",
+        "",
+        "//\tSiempre amoroso, Siempre victorioso",
+        "\tMaravilloso es Él <b>//</b> <b><i>Bis</i></b>",
+        "",
+        "\tMaravilloso, Maravilloso, Maravilloso es Él. <b>//</b> <b><i>Bis</i></b>"
+       ]
+      },
+      {
+       "id": "sucre-2026-51",
+       "numero": 51,
+       "titulo": "CRISTO EL REY",
+       "grupo": "2018",
+       "letra": [
+        "//\tTe alabamos",
+        "\tTe adoramos",
+        "\tCristo el Rey. <b>//</b> <b><i>2 veces</i></b>",
+        "",
+        "///\tSi, unidos te seguimos <b>///</b> <b><i>3 veces</i></b>",
+        "\tCristo el Rey."
+       ]
+      },
+      {
+       "id": "sucre-2026-52",
+       "numero": 52,
+       "titulo": "CONFIO EN EL SEÑOR",
+       "grupo": "2018",
+       "letra": [
+        "\tPuedo confiar en el Señor",
+        "\tQue me va guiar",
+        "\tPuedo confiar en el Señor",
+        "\tQue no va fallar.",
+        "",
+        "\t      Si el sol llegara a oscurecer",
+        "\t      Y no brille mas",
+        "\t      Yo igual confió en el Señor",
+        "\t      Que no va fallar.",
+        "",
+        "\tPuedo descansar <b><i>(varones);</i></b> Puedo descansar <b><i>(mujeres)</i></b>",
+        "\tQue mi Señor <b><i>(varones);</i></b> Siempre me guiara <b><i>(mujeres)</i></b>",
+        "",
+        "\t      Si el sol llegara a oscurecer",
+        "\t      Y no brille mas",
+        "\t      Yo igual confió en el Señor",
+        "\t      Que me va guiar."
+       ]
+      },
+      {
+       "id": "sucre-2026-53",
+       "numero": 53,
+       "titulo": "SEAS EXALTADO (Salmos 57:11)",
+       "grupo": "2018",
+       "letra": [
+        "//\tSeas exaltado Dios",
+        "\tSobre los cielos",
+        "\tSobre la tierra tu Gloria este.",
+        "\tExaltado, exaltado",
+        "\tOh Señor. <b>//</b> <i>2 veces</i>"
+       ]
+      },
+      {
+       "id": "sucre-2026-54",
+       "numero": 54,
+       "titulo": "MEJOR QUE VIDA",
+       "grupo": "2018",
+       "letra": [
+        "<b>//</b>\t<b>Mejor que vida, es tu misericordia //</b> <i>2 veces</i>",
+        "\tOh Dios te alabo... y te bendigo.",
+        "\tYo quiero alzar mis manos ante ti.",
+        "",
+        "<b>//</b>\t<b>Alzo mis manos, ante tu nombre//</b> <i>2 veces</i>",
+        "\tOh Dios te alabo... y te bendigo",
+        "\tYo quiero alzar mis manos ante ti."
+       ]
+      },
+      {
+       "id": "sucre-2026-55",
+       "numero": 55,
+       "titulo": "AMO AL SEÑOR (Salmos 116:1-7; 12-14,17)",
+       "grupo": "2019",
+       "letra": [
+        "\tAmo al Señor,",
+        "\tPues ha oído mi voz",
+        "\tSe inclinó a mí",
+        "\tY siempre yo le invocaré",
+        "\tLa muerte me rodeo,",
+        "\tY la angustia me encontró;",
+        "\tEntonces yo invoqué",
+        "\tLibra mi alma oh Señor.",
+        "",
+        "<b><i>Coro:</i></b>\t<b>Clemente y justo es Él,</b>",
+        "\t<b>Piadoso es el Señor</b>",
+        "\t<b>Al humilde guarda Él;</b>",
+        "\t<b>Postrado estaba, y me salvo.</b>",
+        "<b>//</b>\t<b>Mi ser descansa en Él,</b>",
+        "\t<b>Porque el Señor me ha hecho bien//</b> <i>2 veces</i>",
+        "",
+        "\tComo pagare",
+        "\tLo bueno que ha sido el Señor",
+        "\tTomaré su salvación",
+        "\tY su nombre invocaré",
+        "\tDelante de todos",
+        "\tMis promesas pagaré",
+        "\tSacrificio de alabanzas",
+        "\tA su nombre ofreceré."
+       ]
+      },
+      {
+       "id": "sucre-2026-56",
+       "numero": 56,
+       "titulo": "CANTAD A JEHOVÁ (Salmos 96:1-4; 7, 8)",
+       "grupo": "2019",
+       "letra": [
+        "\tCantad a Jehová cántico nuevo;",
+        "\tCantad a Jehová, toda la tierra.",
+        "\tCantad a Jehová, bendecid su Nombre;",
+        "\tPor siempre anunciad su salvación.",
+        "",
+        "\t      Proclamad entre las naciones,",
+        "\t      En todos los pueblos, sus maravillas.",
+        "\t      Porque grande es Él_digno de suprema alabanza",
+        "\t      Temible es Él sobre todo dios.",
+        "",
+        "\tTributad al Señor, oh familias de los pueblos,",
+        "\tDad a Jehová la gloria y el poder.",
+        "\tDad al Señor la honra debida a su nombre;",
+        "\tTraed ofrendas, y venid a sus atrios."
+       ]
+      },
+      {
+       "id": "sucre-2026-57",
+       "numero": 57,
+       "titulo": "OH PROFUNDIDAD (Romanos 11:33,36)",
+       "grupo": "2019",
+       "letra": [
+        "\t¡Oh profundidad de las riquezas",
+        "\tDe la sabiduría y de la ciencia de Dios!",
+        "\t! Cuán insondables son sus juicios,",
+        "\tE inescrutables sus caminos!",
+        "",
+        "\t      Porque de él, Y por él,",
+        "\t      Y para él, son todas las cosas.",
+        "\t      A él sea la gloria por los siglos. Amén."
+       ]
+      },
+      {
+       "id": "sucre-2026-58",
+       "numero": 58,
+       "titulo": "SALMOS 133:1",
+       "grupo": "2019",
+       "letra": [
+        "//\tMirad cuán bueno y cuán delicioso es_",
+        "\thabitar los hermanos juntos <b>//</b> <i>2 veces</i>",
+        "\t<b><i>Coro</i></b>",
+        "<b>//</b>\t<b>En unidad, en unidad;</b>",
+        "\t<b>Habitar, habitar en unidad //</b> <i>2 veces</i>",
+        "",
+        "//\tPorque envía allí el Señor_",
+        "\tbendición y vida eterna <b>//</b> <i>2 veces</i>"
+       ]
+      },
+      {
+       "id": "sucre-2026-59",
+       "numero": 59,
+       "titulo": "ME TOMASTE (Salmos 73:23-26)",
+       "grupo": "2019",
+       "letra": [
+        "\tMe tomaste de la mano derecha.",
+        "\tMe has guiado según tu consejo,",
+        "\tDespués me recibirás en gloria.",
+        "\t¿A quién tengo yo en los cielos sino a ti?",
+        "\t<i>Coro</i>",
+        "\t<b>Y fuera de ti nada deseo en la tierra,</b>",
+        "\t<b>Y fuera de ti nada deseo en la tierra.</b>",
+        "",
+        "\tMi carne y mi corazón desfallecen;",
+        "\tMas la roca de mi corazón",
+        "\tY mi porción es Dios para siempre,",
+        "\tY mi porción es Dios para siempre."
+       ]
+      },
+      {
+       "id": "sucre-2026-60",
+       "numero": 60,
+       "titulo": "DIOS DE TODA GRACIA (1 Pedro 5:10, 11)",
+       "grupo": "2019",
+       "letra": [
+        "\tMás el Dios de toda gracia,",
+        "\tQue nos llamó a su gloria eterna",
+        "\tOs perfeccione y afirme,",
+        "\tFortalezca y establezca.",
+        "\t      A Él sea la gloria",
+        "\t      A Él sea el imperio",
+        "\t      Por los siglos",
+        "\t      De los siglos.",
+        "\t      Amén, amén, amén y amén."
+       ]
+      },
+      {
        "id": "sucre-2026-61",
        "numero": 61,
        "titulo": "SALMOS 61",
+       "grupo": "2026",
        "letra": [
         "\tOye mi clamor oh Dios_atiende mi oración,",
         "\tporque tú has sido mi refugio.",
@@ -4305,6 +5385,7 @@
        "id": "sucre-2026-62",
        "numero": 62,
        "titulo": "SALMOS 126",
+       "grupo": "2026",
        "letra": [
         "//\tLos que con lágrimas sembraron,",
         "\tCon regocijo segaran <b>//</b> <b><i>2 veces</i></b>",
@@ -4320,6 +5401,7 @@
        "id": "sucre-2026-63",
        "numero": 63,
        "titulo": "LOS AFANES DE ESTA VIDA",
+       "grupo": "2026",
        "letra": [
         "\tLos afanes de esta vida",
         "///\tPronto pasaran <b>///</b> <b><i>3 veces</i></b>",
@@ -4337,6 +5419,7 @@
        "id": "sucre-2026-64",
        "numero": 64,
        "titulo": "HE AQUÍ YO VENGO PRONTO (Ap.22:12,20)",
+       "grupo": "2026",
        "letra": [
         "\tHe aquí yo vengo pronto",
         "\tY conmigo mi galardón",
@@ -4355,6 +5438,7 @@
        "id": "sucre-2026-65",
        "numero": 65,
        "titulo": "AL SEÑOR YO LE QUIERO SERVIR",
+       "grupo": "2026",
        "letra": [
         "\tAl Señor yo le quiero servir",
         "\tConsagrando mi vida a El",
@@ -4371,6 +5455,7 @@
        "id": "sucre-2026-66",
        "numero": 66,
        "titulo": "QUÉ GLORIOSO ES ANDAR CON ÉL",
+       "grupo": "2026",
        "letra": [
         "\tQué glorioso es andar con Él",
         "\tQué glorioso es hablar con Él;",
@@ -4383,6 +5468,7 @@
        "id": "sucre-2026-67",
        "numero": 67,
        "titulo": "EN UNA NUBE BLANCA",
+       "grupo": "2026",
        "letra": [
         "\tEn una nube blanca",
         "\tCristo volverá",
@@ -4399,6 +5485,7 @@
        "id": "sucre-2026-68",
        "numero": 68,
        "titulo": "QUIERO IR HACIA EL MAS ALLÁ",
+       "grupo": "2026",
        "letra": [
         "\tA la luna yo no quiero ir",
         "\tTampoco quiero ir al sol <b>//</b> <i>2 veces</i>",
@@ -4413,6 +5500,7 @@
        "id": "sucre-2026-69",
        "numero": 69,
        "titulo": "YA VIENE CRISTO",
+       "grupo": "2026",
        "letra": [
         "\tYa viene Cristo",
         "\tSeñales hay",
@@ -4431,6 +5519,7 @@
        "id": "sucre-2026-70",
        "numero": 70,
        "titulo": "SE FIEL HASTA LA MUERTE",
+       "grupo": "2026",
        "letra": [
         "\tSe fiel hasta la muerte",
         "\tY yo te daré",
@@ -4442,6 +5531,7 @@
        "id": "sucre-2026-71",
        "numero": 71,
        "titulo": "CUANDO VENGA EL SEÑOR",
+       "grupo": "2026",
        "letra": [
         "\tCuando venga el Señor",
         "\tY te pregunté",
@@ -4458,6 +5548,7 @@
        "id": "sucre-2026-72",
        "numero": 72,
        "titulo": "CUANDO JESUCRISTO VENGA",
+       "grupo": "2026",
        "letra": [
         "\tCuando Jesucristo venga",
         "\tAlabanzas cantaré",
@@ -4474,6 +5565,7 @@
        "id": "sucre-2026-73",
        "numero": 73,
        "titulo": "QUÉ ALEGRES LOS CREYENTES",
+       "grupo": "2026",
        "letra": [
         "<b>///</b>\t<b>Qué alegres los creyentes.</b> <b>///</b> <b><i>3 veces</i></b>",
         "\tQue alaban al Señor.",
@@ -4487,6 +5579,7 @@
        "id": "sucre-2026-74",
        "numero": 74,
        "titulo": "LA TRISTEZA",
+       "grupo": "2026",
        "letra": [
         "\tLa tristeza puede durar",
         "\tHasta el anochecer,",
@@ -4505,6 +5598,7 @@
        "id": "sucre-2026-75",
        "numero": 75,
        "titulo": "SOMOS UN PEQUEÑO PUEBLO",
+       "grupo": "2026",
        "letra": [
         "//\tSomos un pequeño pueblo muy feliz <b>//</b> <b><i>2 veces</i></b>",
         "\tEl Señor es nuestro guía;",
@@ -4516,6 +5610,7 @@
        "id": "sucre-2026-76",
        "numero": 76,
        "titulo": "JESÚS ME PASTOREA",
+       "grupo": "2026",
        "letra": [
         "//\tJesús me pastorea,",
         "\tYo voy con Él hasta el fin. <b>//</b> <b><i>2 veces</i></b>",
@@ -4531,6 +5626,7 @@
        "id": "sucre-2026-77",
        "numero": 77,
        "titulo": "HERMANO MÍO",
+       "grupo": "2026",
        "letra": [
         "//\tHermano mío nunca desmayes",
         "\tQue Jesucristo, a tu lado está; <b>//</b> <b><i>2 veces</i></b>",
@@ -4543,6 +5639,7 @@
        "id": "sucre-2026-78",
        "numero": 78,
        "titulo": "UNA FAMILIA",
+       "grupo": "2026",
        "letra": [
         "\tQué maravilla es tener una familia,",
         "\tUna familia en Cristo Jesús.",
@@ -4556,6 +5653,7 @@
        "id": "sucre-2026-79",
        "numero": 79,
        "titulo": "Y SI TODOS TRABAJAMOS",
+       "grupo": "2026",
        "letra": [
         "\tY si todos trabajamos, unidos, unidos",
         "\tY si todos trabajamos, que gozo será;",

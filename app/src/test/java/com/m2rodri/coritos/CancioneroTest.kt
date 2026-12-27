@@ -17,6 +17,17 @@ class CancioneroTest {
     }
 
     @Test
+    fun `en un album, los numeros suben y cada grupo va seguido`() {
+        for (album in cancionero.listas) {
+            val numeros = album.canciones.mapNotNull { it.numero }
+            assertEquals(album.id, numeros.sorted().distinct(), numeros)
+            val grupos = album.canciones.map { it.grupo }
+            val tramos = grupos.filterIndexed { i, grupo -> i == 0 || grupo != grupos[i - 1] }
+            assertEquals(album.id, tramos.distinct(), tramos)
+        }
+    }
+
+    @Test
     fun `las etiquetas de negrita y cursiva estan bien escritas`() {
         for (cancion in cancionero.canciones) for (linea in cancion.letra) {
             assertFalse("${cancion.id}: $linea", textoPlano(linea).contains(Regex("[<>]")))
