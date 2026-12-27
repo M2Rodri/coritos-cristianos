@@ -19,7 +19,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
@@ -51,6 +51,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -159,7 +161,10 @@ fun PantallaLista(
                 // Con otra búsqueda, la lista vuelve a empezar desde arriba.
                 key(consulta) {
                     LazyColumn(Modifier.fillMaxSize(), rememberLazyListState()) {
-                        items(visibles, key = { it.id }) { cancion ->
+                        itemsIndexed(visibles, key = { _, cancion -> cancion.id }) { i, cancion ->
+                            if (cancion.grupo != null && cancion.grupo != visibles.getOrNull(i - 1)?.grupo) {
+                                TituloGrupo(cancion.grupo)
+                            }
                             Fila(cancion) { alElegir(cancion) }
                         }
                     }
@@ -173,6 +178,18 @@ fun PantallaLista(
             tecladoAbierto = false
             alElegir(it)
         }
+    }
+}
+
+@Composable
+private fun TituloGrupo(grupo: String) {
+    Surface(color = MaterialTheme.colorScheme.secondaryContainer, modifier = Modifier.fillMaxWidth()) {
+        Text(
+            grupo,
+            Modifier.padding(horizontal = 24.dp, vertical = 8.dp).semantics { heading() },
+            fontSize = 18.sp,
+            fontWeight = FontWeight.Bold,
+        )
     }
 }
 
