@@ -14,6 +14,8 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeDown
+import androidx.compose.ui.test.swipeLeft
+import androidx.compose.ui.test.swipeRight
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
@@ -94,6 +96,10 @@ class AppTest {
         boton("Siguiente").performClick()
         pantalla.onNodeWithText("3. Números 6:24 a 26").assertIsDisplayed()
         captura("4-letra")
+        pantalla.onRoot().performTouchInput { swipeLeft() }
+        pantalla.onNodeWithText("4 de 276").assertIsDisplayed()
+        pantalla.onRoot().performTouchInput { swipeRight() }
+        pantalla.onNodeWithText("3. Números 6:24 a 26").assertIsDisplayed()
         tocar("A+")
         pantalla.onNodeWithText("110 %").assertIsDisplayed()
 

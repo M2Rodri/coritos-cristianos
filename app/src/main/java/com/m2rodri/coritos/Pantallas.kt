@@ -21,6 +21,8 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -40,12 +42,15 @@ import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -65,6 +70,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import kotlinx.coroutines.flow.drop
 
 @Composable
 fun PantallaInicio(colecciones: List<Coleccion>, alElegir: (Coleccion) -> Unit, alAbrirAcerca: () -> Unit) {
@@ -297,6 +303,17 @@ fun PantallaCancion(
     // -1 si se abrió desde Favoritos y se le acaba de quitar el corazón.
     val posicion = coleccion.canciones.indexOfFirst { it.id == cancion.id }
 
+    // Cada canción es una página, para pasar a otra deslizando hacia los costados.
+    val paginas by rememberUpdatedState(if (posicion < 0) listOf(cancion) else coleccion.canciones)
+    val alDeslizar by rememberUpdatedState(alIrA)
+    val pagina = rememberPagerState(posicion.coerceAtLeast(0)) { paginas.size }
+    LaunchedEffect(cancion.id, paginas) {
+        if (paginas.getOrNull(pagina.currentPage)?.id != cancion.id) pagina.scrollToPage(posicion.coerceAtLeast(0))
+    }
+    LaunchedEffect(pagina) {
+        snapshotFlow { pagina.settledPage }.drop(1).collect { paginas.getOrNull(it)?.let(alDeslizar) }
+    }
+
     Marco(
         titulo = listOfNotNull(cancion.numero, cancion.titulo).joinToString(". "),
         alVolver = alVolver,
@@ -322,7 +339,8 @@ fun PantallaCancion(
             )
         },
     ) { margen ->
-        key(cancion.id) {
+        HorizontalPager(pagina, key = { paginas.getOrNull(it)?.id ?: it }) { i ->
+            val visible = paginas.getOrNull(i) ?: return@HorizontalPager
             Column(Modifier.padding(margen).fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp)) {
                 Surface(
                     shape = RoundedCornerShape(24.dp),
@@ -337,7 +355,7 @@ fun PantallaCancion(
                             modifier = Modifier.align(Alignment.TopEnd).size(190.dp),
                             tint = MaterialTheme.colorScheme.primary.copy(alpha = 0.08f),
                         )
-                        Letra(cancion.letra, 18.sp * (tamano / 100f), Modifier.padding(20.dp))
+                        Letra(visible.letra, 18.sp * (tamano / 100f), Modifier.padding(20.dp))
                     }
                 }
             }

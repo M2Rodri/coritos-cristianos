@@ -36,6 +36,9 @@ private const val LISTA = "lista/"
 private const val CANCION = "cancion/"
 private const val FAVORITOS = "favoritos"
 
+/** Al pasar a la canción siguiente la pantalla es la misma: solo cambia el id. */
+private fun claveEstado(pantalla: String) = if (pantalla.startsWith(CANCION)) CANCION else pantalla
+
 @Composable
 fun AppCoritos(modelo: CoritosViewModel) {
     val cancionero = modelo.cancionero
@@ -51,7 +54,7 @@ fun AppCoritos(modelo: CoritosViewModel) {
         val cerrada = pila.last()
         pila = pila.dropLast(1)
         // Así, al entrar de nuevo, la lista empieza desde arriba.
-        estados.removeState(cerrada)
+        estados.removeState(claveEstado(cerrada))
     }
 
     BackHandler(enabled = pila.size > 1) { volver() }
@@ -64,9 +67,7 @@ fun AppCoritos(modelo: CoritosViewModel) {
                 if (origen == FAVORITOS) favoritas else cancionero.listas.firstOrNull { it.id == origen }
 
             val pantalla = pila.last()
-            // Al pasar a la canción siguiente la pantalla es la misma: solo cambia el id.
-            val clave = if (pantalla.startsWith(CANCION)) CANCION else pantalla
-            estados.SaveableStateProvider(clave) {
+            estados.SaveableStateProvider(claveEstado(pantalla)) {
                 when {
                     pantalla == ACERCA -> PantallaAcerca(cancionero, ::volver)
 
