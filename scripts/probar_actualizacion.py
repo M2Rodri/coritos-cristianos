@@ -111,14 +111,14 @@ def actualizar_a_mano(codigo):
             abrir() if pasos else None
             return False
         if boton in pasos and boton.lower() == "allow from this source":
-            return False  # Todavía se está cerrando. Tocarlo otra vez quitaría el permiso.
+            # Unos Android vuelven solos al dar el permiso y otros no. Tocarlo otra vez lo quitaría.
+            adb("shell", "input", "keyevent", "BACK")
+            time.sleep(3)
+            return False
         pasos.append(boton)
         captura(f"{len(pasos)}-{boton.replace(' ', '_')}")
         adb("shell", "input", "tap", *map(str, vistos[boton]))
-        time.sleep(2)
-        if boton.lower() == "allow from this source":
-            adb("shell", "input", "keyevent", "BACK")
-            time.sleep(5)
+        time.sleep(5 if boton.lower() == "allow from this source" else 2)
         return False
 
     esperar(paso, 180, "actualizarse tocando el aviso")
