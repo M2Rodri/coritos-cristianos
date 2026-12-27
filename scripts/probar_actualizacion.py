@@ -9,6 +9,7 @@ import os
 import re
 import shutil
 import subprocess
+import tempfile
 import threading
 import time
 import xml.etree.ElementTree as ET
@@ -26,20 +27,22 @@ PREFERENCIAS = """<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
     <string name="marcador">coritos/sc-035</string>
 </map>
 """
+# La primera versión que se repartió con actualizador: desde ella tiene que funcionar siempre.
+COMMIT_VIEJO = "00089944350c0f7c3f744b25847554066cb72991"
 SALIDA = Path("app/build/actualizacion")
 # Botones de la app y de Android que llevan a instalar, en el orden en que conviene tocarlos.
-BOTONES = ["Instalar", "Settings", "Allow from this source", "Update", "Install", "Continue"]
+BOTONES = ["Instalar", "Actualizar", "Settings", "Allow from this source", "Update", "Install", "Continue"]
 
 
 def adb(*orden):
     return subprocess.run(["adb", *orden], capture_output=True, text=True).stdout
 
 
-def compilar(nombre, **entorno):
-    subprocess.run(["./gradlew", "assembleDebug", "-q"], check=True,
+def compilar(nombre, carpeta=Path("."), **entorno):
+    subprocess.run(["./gradlew", "assembleDebug", "-q"], check=True, cwd=carpeta,
                    env={**os.environ, "SERVIDOR_PRUEBA": SERVIDOR, **entorno})
     destino = SALIDA / nombre
-    shutil.copy("app/build/outputs/apk/debug/app-debug.apk", destino)
+    shutil.copy(carpeta / "app/build/outputs/apk/debug/app-debug.apk", destino)
     return destino
 
 
@@ -147,7 +150,10 @@ def main():
     shutil.rmtree(SALIDA, ignore_errors=True)
     SALIDA.mkdir(parents=True)
     nuevos = {c: compilar(f"{c}.apk", CODIGO_PRUEBA=str(c)).read_bytes() for c in (98, 99)}
-    viejo = compilar("viejo.apk")
+    copia = Path(tempfile.mkdtemp()) / "viejo"
+    subprocess.run(["git", "fetch", "-q", "--depth=1", "origin", COMMIT_VIEJO], check=True)
+    subprocess.run(["git", "worktree", "add", "-q", str(copia), COMMIT_VIEJO], check=True)
+    viejo = compilar("viejo.apk", copia)
     respuestas = {}
     empezado, bajado = threading.Event(), threading.Event()
     demora = [0.5]
@@ -190,8 +196,6 @@ def main():
 
     # La primera vez, Android pide permiso y confirmación.
     abrir()
-    esperar(lambda: any(re.search(r"Bajando la versión 98: \d+ %", visto) for visto in textos()), 60, "mostrar el porcentaje")
-    captura("bajando")
     esperar(bajado.is_set, 60, "bajar el APK nuevo")
     time.sleep(3)
     actualizar_a_mano(98)
@@ -201,6 +205,8 @@ def main():
     demora[0] = 1
     publicar(99)
     esperar(empezado.is_set, 60, "empezar a bajar la segunda versión")
+    esperar(lambda: any(re.search(r"Bajando la versión 99: \d+ %", visto) for visto in textos()), 15, "mostrar el porcentaje")
+    captura("bajando")
     adb("shell", "input", "keyevent", "HOME")
     assert not bajado.is_set()
     esperar(bajado.is_set, 60, "terminar de bajar en segundo plano")

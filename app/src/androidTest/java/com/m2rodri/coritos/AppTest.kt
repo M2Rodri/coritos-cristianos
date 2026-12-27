@@ -280,6 +280,7 @@ class AppTest {
         pantalla.onNode(hasSetTextAction()).performClick()
         pantalla.onNode(hasSetTextAction()).assertIsFocused()
         Thread.sleep(2_000) // Lo que tarda en subir el teclado.
+        pantalla.waitForIdle() // En las pruebas, la pantalla no se entera de nada hasta que se la espera.
         atrasDeAndroid()
         pantalla.onNode(hasSetTextAction()).assertIsNotFocused()
         pantalla.onNodeWithText("Año 2011").assertIsDisplayed()
