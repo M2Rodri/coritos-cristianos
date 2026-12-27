@@ -10,18 +10,29 @@ android {
     }
 
     defaultConfig {
-        // Provisional. Se puede cambiar hasta que se comparta el primer APK; después, no.
+        // No se cambia nunca: con otro identificador, Android la trataría como otra app.
         applicationId = "com.m2rodri.coritos"
         minSdk = 24
         targetSdk = 36
         versionCode = 1
-        versionName = "0.1"
+        versionName = "1.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField(
             "String",
             "URL_CORITOS",
             "\"https://raw.githubusercontent.com/m2rodri/coritos-cristianos/main/contenido/coritos.json\"",
         )
+    }
+
+    // La llave llega por variables de entorno; sin ellas, el APK definitivo sale sin firmar.
+    val llave = System.getenv("LLAVE_ARCHIVO")
+    if (llave != null) {
+        signingConfigs.create("definitiva") {
+            storeFile = file(llave)
+            storePassword = System.getenv("LLAVE_CLAVE")
+            keyAlias = "coritos"
+            keyPassword = System.getenv("LLAVE_CLAVE")
+        }
     }
 
     buildTypes {
@@ -31,6 +42,7 @@ android {
             versionNameSuffix = "-prueba"
         }
         release {
+            signingConfig = signingConfigs.findByName("definitiva")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))

@@ -27,8 +27,8 @@ class CoritosViewModel(app: Application) : AndroidViewModel(app) {
     var cancionero by mutableStateOf<Cancionero?>(null)
         private set
 
-    /** Canciones recién llegadas de internet que todavía no se avisaron. */
-    var novedades by mutableStateOf<List<Cancion>>(emptyList())
+    /** Canciones recién llegadas de internet que todavía no se avisaron, por lista. */
+    var novedades by mutableStateOf<List<Coleccion>>(emptyList())
         private set
 
     var favoritos by mutableStateOf(preferencias.getStringSet(FAVORITOS, null).orEmpty().toSet())

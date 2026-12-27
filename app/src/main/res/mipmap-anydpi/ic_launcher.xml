@@ -2,7 +2,7 @@
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item>
         <shape android:shape="oval">
-            <solid android:color="@color/icono_fondo" />
+            <solid android:color="#26347A" />
         </shape>
     </item>
     <item android:drawable="@drawable/ic_launcher_foreground" />

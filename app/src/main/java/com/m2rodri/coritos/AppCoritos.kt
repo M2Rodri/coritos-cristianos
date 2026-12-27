@@ -3,6 +3,7 @@ package com.m2rodri.coritos
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
@@ -16,6 +17,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 
 private const val INICIO = "inicio"
@@ -48,7 +50,7 @@ fun AppCoritos(modelo: CoritosViewModel) {
         if (cancionero == null) return@Surface
         val favoritas = Coleccion(FAVORITOS, "Favoritos", cancionero.canciones.filter { it.id in modelo.favoritos })
         fun coleccion(origen: String) =
-            if (origen == FAVORITOS) favoritas else cancionero.colecciones.firstOrNull { it.id == origen }
+            if (origen == FAVORITOS) favoritas else cancionero.listas.firstOrNull { it.id == origen }
 
         val pantalla = pila.last()
         // Al pasar a la canción siguiente la pantalla es la misma: solo cambia el id.
@@ -59,8 +61,11 @@ fun AppCoritos(modelo: CoritosViewModel) {
 
                 pantalla.startsWith(LISTA) -> {
                     val origen = pantalla.removePrefix(LISTA)
-                    PantallaLista(
-                        coleccion = coleccion(origen) ?: Coleccion(origen, "", emptyList()),
+                    val lista = coleccion(origen) ?: Coleccion(origen, "")
+                    if (lista.albumes != null) {
+                        PantallaAlbumes(lista, ::volver) { abrir(LISTA + it.id) }
+                    } else PantallaLista(
+                        coleccion = lista,
                         avisoVacio = if (origen == FAVORITOS) {
                             "Toca el corazón de un corito para guardarlo aquí."
                         } else {
@@ -75,7 +80,7 @@ fun AppCoritos(modelo: CoritosViewModel) {
                     val (origen, id) = pantalla.removePrefix(CANCION).split('/', limit = 2)
                     val cancion = cancionero.canciones.firstOrNull { it.id == id }
                     if (cancion == null) {
-                        PantallaLista(Coleccion("", "", emptyList()), "Este corito ya no está.", ::volver) {}
+                        PantallaLista(Coleccion("", ""), "Este corito ya no está.", ::volver) {}
                     } else {
                         PantallaCancion(
                             cancion = cancion,
@@ -103,16 +108,20 @@ fun AppCoritos(modelo: CoritosViewModel) {
 }
 
 @Composable
-private fun AvisoNovedades(nuevas: List<Cancion>, alCerrar: () -> Unit) {
+private fun AvisoNovedades(nuevas: List<Coleccion>, alCerrar: () -> Unit) {
+    val total = nuevas.sumOf { it.canciones.size }
     AlertDialog(
         onDismissRequest = alCerrar,
         confirmButton = { TextButton(alCerrar) { Text("Entendido") } },
         title = {
-            Text(if (nuevas.size == 1) "Se agregó 1 corito" else "Se agregaron ${nuevas.size} coritos")
+            Text(if (total == 1) "Se agregó 1 corito" else "Se agregaron $total coritos")
         },
         text = {
             Column(Modifier.heightIn(max = 320.dp).verticalScroll(rememberScrollState())) {
-                nuevas.forEach { Text("• ${it.titulo}") }
+                nuevas.forEach { lista ->
+                    Text(lista.nombre, Modifier.padding(top = 8.dp), fontWeight = FontWeight.Bold)
+                    lista.canciones.forEach { Text("• ${it.titulo}") }
+                }
             }
         },
     )

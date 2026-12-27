@@ -4278,7 +4278,14 @@
   {
    "id": "recopilacion",
    "nombre": "Recopilación",
-   "canciones": []
+   "albumes": [
+    {
+     "id": "sucre-2026",
+     "nombre": "Cantando y alabando al Señor",
+     "detalle": "Conferencias Bíblicas, Asamblea de Sucre, 2026",
+     "canciones": []
+    }
+   ]
   }
  ]
 }

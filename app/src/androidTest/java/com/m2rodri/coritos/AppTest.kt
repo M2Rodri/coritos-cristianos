@@ -103,6 +103,8 @@ class AppTest {
         boton("Volver").performClick()
         tocar("Recopilación")
         captura("6-recopilacion")
+        tocar("Cantando y alabando al Señor")
+        boton("Volver").performClick()
         boton("Volver").performClick()
 
         // Favoritos y tamaño siguen ahí al cerrar y abrir.
@@ -133,13 +135,15 @@ class AppTest {
     fun llegaUnCoritoNuevoSinInstalarNada() {
         val datos = JSONObject(contexto.assets.open("coritos.json").use { it.readBytes().decodeToString() })
         datos.put("version", datos.getInt("version") + 1)
-        val recopilacion = datos.getJSONArray("colecciones").getJSONObject(1).getJSONArray("canciones")
-        for (titulo in listOf("Corito nuevo uno", "Corito nuevo dos")) {
-            recopilacion.put(
-                JSONObject().put("id", titulo).put("titulo", titulo).put("grupo", "Conferencia de prueba")
+        val nuevos = JSONArray()
+        for ((i, titulo) in listOf("Corito nuevo uno", "Corito nuevo dos").withIndex()) {
+            nuevos.put(
+                JSONObject().put("id", "nuevo-$i").put("numero", i + 1).put("titulo", titulo)
                     .put("letra", JSONArray().put("\tLetra de prueba")),
             )
         }
+        datos.getJSONArray("colecciones").getJSONObject(1).getJSONArray("albumes")
+            .put(JSONObject().put("id", "nuevo").put("nombre", "Álbum nuevo").put("canciones", nuevos))
         servir(datos.toString())
 
         abrir()
@@ -153,6 +157,7 @@ class AppTest {
         abrir()
         pantalla.onNodeWithText("Se agregaron 2 coritos").assertDoesNotExist()
         tocar("Recopilación")
+        tocar("Álbum nuevo")
         pantalla.onNodeWithText("Corito nuevo dos").assertIsDisplayed()
         captura("9-recopilacion-con-coritos")
     }

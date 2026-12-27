@@ -19,7 +19,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
@@ -71,25 +71,45 @@ fun PantallaInicio(colecciones: List<Coleccion>, alElegir: (Coleccion) -> Unit, 
             Modifier.padding(margen).fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            colecciones.forEach { coleccion ->
-                Surface(
-                    onClick = { alElegir(coleccion) },
-                    shape = RoundedCornerShape(20.dp),
-                    color = MaterialTheme.colorScheme.surfaceContainer,
-                    modifier = Modifier.fillMaxWidth(),
-                ) {
-                    Row(Modifier.padding(24.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Text(coleccion.nombre, Modifier.weight(1f), style = MaterialTheme.typography.titleLarge)
-                        Text(
-                            coleccion.canciones.size.toString(),
-                            color = MaterialTheme.colorScheme.primary,
-                            style = MaterialTheme.typography.titleLarge,
-                            fontWeight = FontWeight.Bold,
-                        )
-                    }
-                }
-            }
+            colecciones.forEach { Tarjeta(it) { alElegir(it) } }
             TextButton(alAbrirAcerca, Modifier.align(Alignment.CenterHorizontally)) { Text("Acerca de") }
+        }
+    }
+}
+
+@Composable
+private fun Tarjeta(coleccion: Coleccion, alTocar: () -> Unit) {
+    Surface(
+        onClick = alTocar,
+        shape = RoundedCornerShape(20.dp),
+        color = MaterialTheme.colorScheme.surfaceContainer,
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Row(Modifier.padding(24.dp), verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f).padding(end = 12.dp)) {
+                Text(coleccion.nombre, style = MaterialTheme.typography.titleLarge)
+                coleccion.detalle?.let { Text(it, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+            }
+            Text(
+                coleccion.total.toString(),
+                color = MaterialTheme.colorScheme.primary,
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.Bold,
+            )
+        }
+    }
+}
+
+@Composable
+fun PantallaAlbumes(seccion: Coleccion, alVolver: () -> Unit, alElegir: (Coleccion) -> Unit) {
+    val albumes = seccion.albumes.orEmpty()
+    Marco(titulo = seccion.nombre, alVolver = alVolver) { margen ->
+        Column(
+            Modifier.padding(margen).fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            albumes.forEach { Tarjeta(it) { alElegir(it) } }
+            if (albumes.isEmpty()) Aviso("Todavía no hay álbumes. Cuando se agreguen, aparecerán aquí solos.")
         }
     }
 }
@@ -122,8 +142,7 @@ fun PantallaLista(
         titulo = coleccion.nombre,
         alVolver = alVolver,
         acciones = {
-            // En Favoritos podrían mezclarse canciones con y sin número.
-            if (coleccion.canciones.isNotEmpty() && coleccion.canciones.all { it.numero != null }) {
+            if (coleccion.numerada) {
                 Boton(R.drawable.ic_teclado, "Ir a un número") { tecladoAbierto = true }
             }
         },
@@ -140,15 +159,7 @@ fun PantallaLista(
                 // Con otra búsqueda, la lista vuelve a empezar desde arriba.
                 key(consulta) {
                     LazyColumn(Modifier.fillMaxSize(), rememberLazyListState()) {
-                        itemsIndexed(visibles, key = { _, cancion -> cancion.id }) { i, cancion ->
-                            if (cancion.grupo != null && cancion.grupo != visibles.getOrNull(i - 1)?.grupo) {
-                                Text(
-                                    cancion.grupo,
-                                    Modifier.padding(start = 16.dp, top = 20.dp, bottom = 4.dp),
-                                    color = MaterialTheme.colorScheme.primary,
-                                    style = MaterialTheme.typography.titleMedium,
-                                )
-                            }
+                        items(visibles, key = { it.id }) { cancion ->
                             Fila(cancion) { alElegir(cancion) }
                         }
                     }
@@ -273,7 +284,7 @@ fun PantallaCancion(
         titulo = listOfNotNull(cancion.numero, cancion.titulo).joinToString(". "),
         alVolver = alVolver,
         acciones = {
-            if (coleccion.canciones.isNotEmpty() && coleccion.canciones.all { it.numero != null }) {
+            if (coleccion.numerada) {
                 Boton(R.drawable.ic_teclado, "Ir a un número") { tecladoAbierto = true }
             }
             Boton(

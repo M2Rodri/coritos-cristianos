@@ -44,12 +44,23 @@ class RepositorioTest {
         publicado = json(2, "a", "b", "c")
         val actual = repositorio().cargar()
         val nuevo = repositorio().buscarActualizacion(actual)!!
-        assertEquals(listOf("b", "c"), nuevo.nuevasDesde(actual).map { it.titulo })
+        assertEquals(listOf("b", "c"), nuevo.nuevasDesde(actual).single().canciones.map { it.titulo })
 
         servidor.stop(0)
         val sinInternet = repositorio()
         assertEquals(nuevo, sinInternet.cargar())
         assertNull(sinInternet.buscarActualizacion(nuevo))
+    }
+
+    @Test
+    fun `puede llegar un album entero que el APK no conocia`() {
+        val actual = repositorio().cargar()
+        val cancion = """{"id":"n1","numero":1,"titulo":"n1","letra":["\tx"]}"""
+        val album = """{"id":"nuevo","nombre":"Nuevo","detalle":"2027","canciones":[$cancion]}"""
+        publicado = json(2, "a").removeSuffix("]}") + ""","albumes":[]},{"id":"r","nombre":"R","albumes":[$album]}]}"""
+        val nuevo = repositorio().buscarActualizacion(actual)!!
+        assertEquals(listOf("Nuevo"), nuevo.nuevasDesde(actual).map { it.nombre })
+        assertEquals(1, nuevo.colecciones[1].total)
     }
 
     @Test

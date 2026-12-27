@@ -13,7 +13,6 @@ data class Cancion(
     val id: String,
     val numero: Int?,
     val titulo: String,
-    val grupo: String?,
     val letra: List<String>,
 ) {
     val primeraLinea: String by lazy {
@@ -34,8 +33,18 @@ data class Cancion(
     }
 }
 
-data class Coleccion(val id: String, val nombre: String, val canciones: List<Cancion>) {
-    val numerada: Boolean get() = canciones.any { it.numero != null }
+/** Una lista de canciones, o una sección con álbumes si [albumes] no es `null`. */
+data class Coleccion(
+    val id: String,
+    val nombre: String,
+    val canciones: List<Cancion> = emptyList(),
+    val detalle: String? = null,
+    val albumes: List<Coleccion>? = null,
+) {
+    val total: Int get() = canciones.size + albumes.orEmpty().sumOf { it.total }
+
+    /** Si se puede ir a una canción por su número. */
+    val numerada: Boolean get() = canciones.isNotEmpty() && canciones.all { it.numero != null }
 }
 
 data class Cancionero(
@@ -43,12 +52,17 @@ data class Cancionero(
     val acerca: List<String>,
     val colecciones: List<Coleccion>,
 ) {
-    val canciones: List<Cancion> get() = colecciones.flatMap { it.canciones }
+    /** Todas las listas, también las que están dentro de una sección con álbumes. */
+    val listas: List<Coleccion> = colecciones.flatMap { listOf(it) + it.albumes.orEmpty() }
 
-    /** Canciones que están aquí y no estaban en [anterior]. */
-    fun nuevasDesde(anterior: Cancionero): List<Cancion> {
+    val canciones: List<Cancion> = listas.flatMap { it.canciones }
+
+    /** Las listas con canciones que no estaban en [anterior], solo con esas canciones. */
+    fun nuevasDesde(anterior: Cancionero): List<Coleccion> {
         val conocidas = anterior.canciones.mapTo(HashSet()) { it.id }
-        return canciones.filter { it.id !in conocidas }
+        return listas
+            .map { lista -> lista.copy(canciones = lista.canciones.filter { it.id !in conocidas }) }
+            .filter { it.canciones.isNotEmpty() }
     }
 }
 
@@ -58,19 +72,21 @@ private const val FORMATO = 1
 fun leerCancionero(json: String): Cancionero {
     val raiz = JSONObject(json)
     require(raiz.getInt("formato") == FORMATO) { "Formato desconocido" }
-    val colecciones = raiz.getJSONArray("colecciones").objetos().map { c ->
-        Coleccion(
-            id = c.getString("id"),
-            nombre = c.getString("nombre"),
-            canciones = c.getJSONArray("canciones").objetos().map(::leerCancion),
-        )
-    }
+    val colecciones = raiz.getJSONArray("colecciones").objetos().map(::leerColeccion)
     val cancionero = Cancionero(raiz.getInt("version"), raiz.getJSONArray("acerca").textos(), colecciones)
     require(cancionero.canciones.isNotEmpty()) { "No hay canciones" }
-    val ids = cancionero.canciones.map { it.id }
+    val ids = cancionero.canciones.map { it.id } + cancionero.listas.map { "lista " + it.id }
     require(ids.size == ids.toSet().size) { "Hay ids repetidos" }
     return cancionero
 }
+
+private fun leerColeccion(c: JSONObject): Coleccion = Coleccion(
+    id = c.getString("id"),
+    nombre = c.getString("nombre"),
+    canciones = c.optJSONArray("canciones")?.objetos().orEmpty().map(::leerCancion),
+    detalle = if (c.has("detalle")) c.getString("detalle") else null,
+    albumes = c.optJSONArray("albumes")?.objetos()?.map(::leerColeccion),
+)
 
 private fun leerCancion(c: JSONObject): Cancion {
     val letra = c.getJSONArray("letra").textos()
@@ -79,7 +95,6 @@ private fun leerCancion(c: JSONObject): Cancion {
         id = c.getString("id"),
         numero = if (c.has("numero")) c.getInt("numero") else null,
         titulo = c.getString("titulo"),
-        grupo = if (c.has("grupo")) c.getString("grupo") else null,
         letra = letra,
     )
 }

@@ -8,7 +8,8 @@ Funciona sin internet. Cuando hay conexión, baja sola los coritos nuevos, sin i
 Todo está en [`contenido/coritos.json`](contenido/coritos.json). Ese archivo va dentro del APK y es también
 el que la app descarga de la rama `main`.
 
-1. Agregar la canción en `coritos` (con `numero`) o en `recopilacion` (sin número; `grupo` es opcional y sirve de título de álbum).
+1. Agregar la canción en `coritos` (con `numero`) o en un álbum de `recopilacion`.
+   También se puede agregar un álbum entero en `albumes`: aparece solo, sin instalar otro APK.
 2. Subir en 1 el número de `version` del principio. Sin eso, los celulares no la toman.
 3. Al llegar a `main`, la app la recibe la próxima vez que se abra con internet (puede tardar unos 5 minutos).
 
@@ -24,4 +25,4 @@ margen: `*`, `Coro:`, `1.` o nada. `<b>` es negrita e `<i>` es cursiva.
 GitHub compila el APK en cada cambio (pestaña *Actions*, "APK"). En una computadora: `./gradlew assembleDebug`.
 
 El nombre de la app está en `app/src/main/res/values/strings.xml`.
-Las llaves de firma nunca se suben a este repositorio.
+GitHub compila el APK definitivo sin firmar. La llave de firma la guarda el dueño de la app y nunca se sube aquí.
