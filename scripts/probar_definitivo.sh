@@ -16,6 +16,10 @@ for _ in $(seq 20); do
   adb shell uiautomator dump /sdcard/pantalla.xml > /dev/null 2>&1 || true
   if adb shell cat /sdcard/pantalla.xml | grep -q Recopilación; then
     adb exec-out screencap -p > app/build/definitivo.png
+    # La ficha de la app en Ajustes muestra el ícono tal como lo dibuja Android.
+    adb shell am start -a android.settings.APPLICATION_DETAILS_SETTINGS -d package:com.m2rodri.coritos
+    sleep 5
+    adb exec-out screencap -p > app/build/icono.png
     exit 0
   fi
 done

@@ -78,6 +78,7 @@ jobs:
             app/build/outputs/connected_android_test_additional_output
             app/build/reports/androidTests
             app/build/definitivo.png
+            app/build/icono.png
 
   # Deja todo en un borrador de "Releases", que solo ve el dueño del repositorio.
   borrador:
