@@ -5,7 +5,9 @@ plugins {
 
 android {
     namespace = "com.m2rodri.coritos"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) { minorApiLevel = 2 }
+    }
 
     defaultConfig {
         // Provisional. Se puede cambiar hasta que se comparta el primer APK; después, no.
