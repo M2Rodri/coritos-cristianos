@@ -19,6 +19,14 @@ PAQUETE = "com.m2rodri.coritos.prueba"
 PUERTO = 8123
 SERVIDOR = f"http://127.0.0.1:{PUERTO}"
 CODIGO_NUEVO = 99
+CORITO = "Salmos 23:1 a 6 (#1)"
+# Lo que la versión instalada tenía guardado; los favoritos, igual que en la 1.0.
+PREFERENCIAS = """<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <set name="favoritos"><string>sc-035</string></set>
+    <string name="marcador">coritos/sc-035</string>
+</map>
+"""
 SALIDA = Path("app/build/actualizacion")
 # Botones de la app y de Android que llevan a instalar, en el orden en que conviene tocarlos.
 BOTONES = ["Actualizar", "Settings", "Allow from this source", "Update", "Install", "Continue"]
@@ -63,6 +71,10 @@ def textos():
 
 def abrir():
     adb("shell", "am", "start", "-W", "-n", f"{PAQUETE}/com.m2rodri.coritos.MainActivity")
+
+
+def se_ve(texto):
+    return any(texto in visto for visto in textos())
 
 
 def esperar(condicion, segundos, que):
@@ -128,6 +140,8 @@ def main():
     adb("uninstall", PAQUETE)
     subprocess.run(["adb", "install", str(viejo)], check=True)
     assert version_instalada() != CODIGO_NUEVO
+    subprocess.run(["adb", "shell", f"run-as {PAQUETE} sh -c 'mkdir -p shared_prefs; cat > shared_prefs/coritos.xml'"],
+                   input=PREFERENCIAS, text=True, check=True)
     abrir()
     esperar(bajado.is_set, 60, "bajar el APK nuevo")
     time.sleep(5)
@@ -143,8 +157,12 @@ def main():
         actualizar_a_mano()
 
     abrir()
-    esperar(lambda: "Recopilación" in textos(), 40, "abrir la versión nueva")
+    esperar(lambda: se_ve(f"35. {CORITO}"), 40, "abrir la versión nueva con el marcador")
     captura("actualizada")
+    adb("shell", "input", "tap", *map(str, next(centro for texto, centro in textos().items() if "Favoritos" in texto)))
+    esperar(lambda: se_ve("1 corito") and se_ve(CORITO), 20, "conservar los favoritos")
+    captura("actualizada-favoritos")
+    print("Siguen los favoritos y el marcador")
     for apk in SALIDA.glob("*.apk"):
         apk.unlink()
 

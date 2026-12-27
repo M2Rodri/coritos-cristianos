@@ -37,8 +37,8 @@ class CoritosViewModel(app: Application) : AndroidViewModel(app) {
     var tema by mutableStateOf(Tema.entries.find { it.name == preferencias.getString(TEMA, null) } ?: Tema.CLARO)
         private set
 
-    /** Los ids de los últimos coritos cantados, del más nuevo al más viejo. */
-    var recientes by mutableStateOf(preferencias.getString(RECIENTES, null).orEmpty().lines().filter { it.isNotEmpty() })
+    /** Dónde se quedó la persona: la lista y la última canción que abrió, como "<lista>/<canción>". */
+    var marcador by mutableStateOf(preferencias.getString(MARCADOR, null))
         private set
 
     /** Canciones recién llegadas de internet que todavía no se avisaron, por lista. */
@@ -91,14 +91,19 @@ class CoritosViewModel(app: Application) : AndroidViewModel(app) {
 
     private suspend fun buscar(): Resultado {
         val actual = cancionero
-            ?: withContext(Dispatchers.IO) { repositorio.cargar() }.also { cancionero = it }
+            ?: withContext(Dispatchers.IO) { repositorio.cargar() }.also(::mostrar)
         val resultado = withContext(Dispatchers.IO) { repositorio.buscarActualizacion(actual) }
         if (resultado is Resultado.Nuevo) {
             novedades = novedades + resultado.cancionero.nuevasDesde(actual)
-            cancionero = resultado.cancionero
+            mostrar(resultado.cancionero)
         }
         if (resultado !is Resultado.SinInternet) prepararApp()
         return resultado
+    }
+
+    private fun mostrar(nuevo: Cancionero) {
+        cancionero = nuevo
+        viewModelScope.launch(Dispatchers.Default) { nuevo.prepararBusqueda() }
     }
 
     /** Si hay una versión nueva de la app, la baja sin interrumpir. */
@@ -160,14 +165,14 @@ class CoritosViewModel(app: Application) : AndroidViewModel(app) {
         preferencias.edit().putStringSet(FAVORITOS, favoritos).apply()
     }
 
+    fun marcar(lista: String, cancion: String) {
+        marcador = "$lista/$cancion"
+        preferencias.edit().putString(MARCADOR, marcador).apply()
+    }
+
     fun cambiarTema(nuevo: Tema) {
         tema = nuevo
         preferencias.edit().putString(TEMA, nuevo.name).apply()
-    }
-
-    fun cantar(id: String) {
-        recientes = (listOf(id) + (recientes - id)).take(MAXIMO_RECIENTES)
-        preferencias.edit().putString(RECIENTES, recientes.joinToString("\n")).apply()
     }
 
     fun cambiarTamano(diferencia: Int) {
@@ -180,9 +185,9 @@ class CoritosViewModel(app: Application) : AndroidViewModel(app) {
         const val TAMANO_MAXIMO = 250
         const val PASO_TAMANO = 10
         private const val REINTENTO_APP_MS = 10 * 60_000L
-        private const val MAXIMO_RECIENTES = 5
         private const val TEMA = "tema"
-        private const val RECIENTES = "recientes"
+        // Estos nombres y los ids de las canciones no pueden cambiar: se perderían los favoritos y el marcador.
+        private const val MARCADOR = "marcador"
         private const val FAVORITOS = "favoritos"
         private const val TAMANO = "tamano"
     }

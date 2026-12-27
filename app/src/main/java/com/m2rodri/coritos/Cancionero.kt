@@ -1,6 +1,5 @@
 package com.m2rodri.coritos
 
-import java.text.Normalizer
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -18,21 +17,16 @@ data class Cancion(
     val grupo: String? = null,
 ) {
     val primeraLinea: String by lazy {
-        letra.firstOrNull { it.contains('\t') }?.let { textoPlano(it.substringAfter('\t')) }.orEmpty()
+        // Las líneas sin tabulador son indicaciones, no letra: solo si no hay otra cosa.
+        letra.sortedByDescending { it.contains('\t') }
+            .map { textoPlano(it.substringAfter('\t')).trim() }
+            .firstOrNull { it.isNotEmpty() }.orEmpty()
     }
 
-    private val textoBusqueda: String by lazy {
-        paraBuscar(titulo + " " + letra.joinToString(" ") { textoPlano(it) })
-    }
+    /** El título con su número, si tiene. */
+    val tituloCompleto: String get() = listOfNotNull(numero, titulo).joinToString(". ")
 
-    /** [consulta] puede ser un número de canción o palabras del título o de la letra. */
-    fun coincide(consulta: String): Boolean {
-        val soloNumero = consulta.trim()
-        if (numero != null && soloNumero.isNotEmpty() && soloNumero.all(Char::isDigit)) {
-            return numero.toString().startsWith(soloNumero)
-        }
-        return textoBusqueda.contains(paraBuscar(consulta))
-    }
+    val indice: IndiceCancion by lazy { IndiceCancion(this) }
 }
 
 /** Una lista de canciones, o una sección con álbumes si [albumes] no es `null`. */
@@ -64,6 +58,12 @@ data class Cancionero(
 
     /** Todas las canciones juntas, agrupadas por la lista de la que vienen. */
     val todas = Coleccion("todas", "Buscar", listas.flatMap { l -> l.canciones.map { it.copy(grupo = l.nombre) } })
+
+    /** Deja listo el buscador. Conviene hacerlo antes de que se escriba la primera letra, y fuera de la pantalla. */
+    fun prepararBusqueda() {
+        canciones.forEach { it.indice }
+        todas.canciones.forEach { it.indice }
+    }
 
     /** La lista en la que está una canción. */
     fun listaDe(cancion: Cancion): Coleccion = listas.first { lista -> lista.canciones.any { it.id == cancion.id } }
@@ -159,15 +159,3 @@ fun tramos(linea: String): List<Tramo> {
 }
 
 fun textoPlano(linea: String): String = tramos(linea).joinToString("") { it.texto }
-
-private val APOSTROFOS_Y_ORDINALES = Regex("['’‘´`ʼªº°]")
-private val TILDES = Regex("\\p{Mn}+")
-private val SEPARADORES = Regex("[^\\p{L}\\p{Nd}]+")
-
-/** Quita mayúsculas, tildes, apóstrofos y signos, para que se encuentre aunque se escriba distinto. */
-fun paraBuscar(texto: String): String =
-    Normalizer.normalize(texto.replace(APOSTROFOS_Y_ORDINALES, ""), Normalizer.Form.NFD)
-        .replace(TILDES, "")
-        .lowercase()
-        .replace(SEPARADORES, " ")
-        .trim()

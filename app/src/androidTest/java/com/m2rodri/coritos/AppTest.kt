@@ -4,8 +4,11 @@ import android.content.Context
 import android.graphics.Bitmap
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isSelectable
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
@@ -66,6 +69,8 @@ class AppTest {
 
     private fun tocar(texto: String) = pantalla.onNodeWithText(texto).performClick()
 
+    private fun pestana(nombre: String) = pantalla.onNode(hasText(nombre) and isSelectable()).performClick()
+
     private fun boton(descripcion: String) = pantalla.onNodeWithContentDescription(descripcion)
 
     private fun captura(nombre: String) {
@@ -80,10 +85,8 @@ class AppTest {
     @Test
     fun usoNormalSinInternet() {
         abrir()
-        captura("1-inicio")
-        tocar("Coritos")
         pantalla.onNodeWithText("Génesis 1:1").assertIsDisplayed()
-        captura("2-lista")
+        captura("1-inicio")
 
         pantalla.onNode(hasSetTextAction()).performTextInput("zarza ardia")
         pantalla.onNodeWithText("Génesis 1:1").assertDoesNotExist()
@@ -111,9 +114,10 @@ class AppTest {
         tocar("Ir")
         pantalla.onNodeWithText("28 de 276").assertIsDisplayed()
 
+        // La lista muestra dónde se quedó, aunque estaba más abajo.
         boton("Volver").performClick()
-        boton("Volver").performClick()
-        tocar("Recopilación")
+        boton("Borrar búsqueda").performClick()
+        pestana("Recopilación")
         captura("6-recopilacion")
         tocar("Cantando y alabando al Señor")
         pantalla.onNodeWithText("2011").assertIsDisplayed()
@@ -125,12 +129,17 @@ class AppTest {
         captura("6c-letra-del-album")
         boton("Volver").performClick()
         boton("Volver").performClick()
-        boton("Volver").performClick()
 
         // Favoritos y tamaño siguen ahí al cerrar y abrir.
         app.close()
         abrir()
-        tocar("Favoritos")
+        pantalla.onNodeWithText("21. KUSIKUNI (Contento Estoy)").assertIsDisplayed()
+        captura("6e-marcador")
+        tocar("Sigue donde te quedaste")
+        pantalla.onNodeWithText("21 de 79").assertIsDisplayed()
+        boton("Volver").performClick()
+        pestana("Favoritos")
+        captura("6d-favoritos")
         tocar("Éxodo 3:2 a 5")
         pantalla.onNodeWithText("1 de 1").assertIsDisplayed()
         pantalla.onNodeWithText("110 %").assertIsDisplayed()
@@ -139,45 +148,55 @@ class AppTest {
     }
 
     @Test
-    fun temaBusquedaYRecientes() {
+    fun ajustesYBuscarEnTodos() {
         abrir()
-        boton("Tema blanco u oscuro").performClick()
-        captura("11-elegir-tema")
+        boton("Ajustes").performClick()
+        pantalla.onNodeWithText("Blanco").assertIsSelected()
+        captura("11-ajustes")
         tocar("Oscuro")
+        captura("11b-ajustes-oscuro")
+        boton("Volver").performClick()
         captura("12-inicio-oscuro")
 
-        tocar("Buscar en todos los coritos")
+        pestana("Buscar")
         pantalla.onNode(hasSetTextAction()).performTextInput("contento estoy")
         pantalla.onNodeWithText("KUSIKUNI (Contento Estoy)").assertIsDisplayed()
         captura("13-buscar-en-todos")
         tocar("KUSIKUNI (Contento Estoy)")
         pantalla.onNodeWithText("21 de 79").assertIsDisplayed()
-        Thread.sleep(6_000)
-        boton("Volver").performClick()
-        boton("Volver").performClick()
 
-        boton("Ir a un número").performClick()
-        tocar("7")
-        tocar("Ir")
-        pantalla.onNodeWithText("7 de 276").assertIsDisplayed()
-        Thread.sleep(6_000)
-
-        // El tema y los últimos cantados siguen ahí al cerrar y abrir.
+        // El tema sigue igual al cerrar y abrir.
         app.close()
         abrir()
-        captura("14-inicio-con-recientes")
-        boton("Tema blanco u oscuro").performClick()
-        tocar("Blanco")
-        captura("15-inicio-blanco-con-recientes")
-        tocar("1° Crónicas 16:31")
-        pantalla.onNodeWithText("7 de 276").assertIsDisplayed()
-        captura("16-letra-blanca")
+        captura("14-sigue-oscuro")
+        boton("Ajustes").performClick()
+        pantalla.onNodeWithText("Oscuro").assertIsSelected()
+    }
+
+    @Test
+    fun alPasarVariosLaListaMuestraElUltimo() {
+        abrir()
+        tocar("Génesis 1:1")
+        repeat(30) { boton("Siguiente").performClick() }
+        pantalla.onNodeWithText("31 de 276").assertIsDisplayed()
+        boton("Volver").performClick()
+        pantalla.waitUntilAtLeastOneExists(hasContentDescription("Te quedaste aquí"), 5_000)
+        captura("15-lista-con-marcador")
+
+        // Mal escrito también se encuentra.
+        pantalla.onNode(hasSetTextAction()).performTextInput("alelulla")
+        pantalla.onNodeWithText("Quizás buscabas").assertIsDisplayed()
+        captura("16-parecidos")
+        boton("Borrar búsqueda").performClick()
+        pantalla.onNode(hasSetTextAction()).performTextInput("35")
+        captura("17-por-numero")
+        tocar("Salmos 23:1 a 6 (#1)")
+        pantalla.onNodeWithText("35 de 276").assertIsDisplayed()
     }
 
     @Test
     fun coroConMarcas() {
         abrir()
-        tocar("Coritos")
         for ((buscar, titulo) in listOf("oro afinado" to "Salmos 19:7 a 10", "la tierra sea removida bis" to "Salmos 46:1 a 3 (#2)")) {
             pantalla.onNode(hasSetTextAction()).performTextInput(buscar)
             tocar(titulo)
@@ -191,6 +210,9 @@ class AppTest {
     fun llegaUnCoritoNuevoSinInstalarNada() {
         servir()
         publicado = conAlbumNuevo("Corito nuevo uno", "Corito nuevo dos")
+        // Como los guarda la app desde la versión 1.0.
+        contexto.getSharedPreferences("coritos", Context.MODE_PRIVATE).edit()
+            .putStringSet("favoritos", setOf("sc-035", "sucre-2026-61")).putString("marcador", "coritos/sc-035").commit()
 
         abrir()
         pantalla.waitUntilAtLeastOneExists(hasText("Se agregaron 2 coritos"), 20_000)
@@ -202,10 +224,18 @@ class AppTest {
         // Sin internet, siguen estando y no se avisa otra vez.
         abrir()
         pantalla.onNodeWithText("Se agregaron 2 coritos").assertDoesNotExist()
-        tocar("Recopilación")
+        pestana("Recopilación")
         tocar("Álbum nuevo")
         pantalla.onNodeWithText("Corito nuevo dos").assertIsDisplayed()
         captura("9-recopilacion-con-coritos")
+        boton("Volver").performClick()
+
+        // Los favoritos y el marcador no se pierden.
+        pestana("Favoritos")
+        pantalla.onNodeWithText("2 coritos").assertIsDisplayed()
+        pantalla.onNodeWithText("Salmos 23:1 a 6 (#1)").assertIsDisplayed()
+        pestana("Coritos")
+        pantalla.onNodeWithText("35. Salmos 23:1 a 6 (#1)").assertIsDisplayed()
     }
 
     @Test
@@ -221,7 +251,6 @@ class AppTest {
         tocar("Entendido")
 
         // Sin tocar nada, llega solo. Mientras se lee una letra, el aviso espera.
-        tocar("Coritos")
         tocar("Génesis 1:1")
         publicado = conAlbumNuevo("Corito nuevo uno", "Corito nuevo dos", "Corito nuevo tres")
         Thread.sleep(25_000)

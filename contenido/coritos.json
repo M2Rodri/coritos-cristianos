@@ -1,6 +1,6 @@
 {
  "formato": 1,
- "version": 5,
+ "version": 4,
  "acerca": [
   "<i>\"Sed llenos del Espíritu, hablando entre vosotros con salmos, con himnos y cánticos espirituales, cantando y alabando al Señor en vuestros corazones; dando siempre gracias por todo al Dios y Padre, en el nombre de nuestro Señor Jesucristo.\"</i>",
   "<i>Efesios 5: 18, 19, 20</i>",
@@ -14,7 +14,6 @@
   {
    "id": "coritos",
    "nombre": "Coritos",
-   "detalle": "Salmos y Cánticos",
    "canciones": [
     {
      "id": "sc-001",
@@ -4279,7 +4278,6 @@
   {
    "id": "recopilacion",
    "nombre": "Recopilación",
-   "detalle": "Álbumes y conferencias",
    "albumes": [
     {
      "id": "sucre-2026",

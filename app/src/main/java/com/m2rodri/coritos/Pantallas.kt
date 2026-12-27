@@ -26,9 +26,12 @@ import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -56,6 +59,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -64,15 +69,15 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.drop
+import kotlinx.coroutines.flow.first
 
 @Composable
 private fun TarjetaAlbum(coleccion: Coleccion, alTocar: () -> Unit) {
@@ -98,78 +103,104 @@ private fun TarjetaAlbum(coleccion: Coleccion, alTocar: () -> Unit) {
 }
 
 @Composable
-fun PantallaAlbumes(seccion: Coleccion, alVolver: () -> Unit, alElegir: (Coleccion) -> Unit) {
-    val albumes = seccion.albumes.orEmpty()
-    Marco(titulo = seccion.nombre, alVolver = alVolver) { margen ->
-        Column(
-            Modifier.padding(margen).fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            albumes.forEach { TarjetaAlbum(it) { alElegir(it) } }
-            if (albumes.isEmpty()) Aviso("Todavía no hay álbumes. Cuando se agreguen, aparecerán aquí solos.")
-        }
-    }
-}
-
-@Composable
-fun PantallaAcerca(cancionero: Cancionero, alVolver: () -> Unit) {
-    Marco(titulo = "Acerca de", alVolver = alVolver) { margen ->
-        Column(Modifier.padding(margen).fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp)) {
-            cancionero.acerca.forEach { Text(conEstilo(it), style = MaterialTheme.typography.bodyLarge) }
-            Text(
-                "\nVersión de la app: ${BuildConfig.VERSION_NAME}\nVersión de los coritos: ${cancionero.version}",
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
+fun ListaAlbumes(albumes: List<Coleccion>, alElegir: (Coleccion) -> Unit) {
+    Column(
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        albumes.forEach { TarjetaAlbum(it) { alElegir(it) } }
+        if (albumes.isEmpty()) Aviso("Todavía no hay álbumes. Cuando se agreguen, aparecerán aquí solos.")
     }
 }
 
 @Composable
 fun PantallaLista(
     coleccion: Coleccion,
-    avisoVacio: String,
+    favoritos: Set<String>,
+    marcada: String?,
     alVolver: () -> Unit,
-    /** Abre el teclado al entrar, para escribir enseguida. */
-    paraBuscar: Boolean = false,
+    encabezado: @Composable () -> Unit,
     alElegir: (Cancion) -> Unit,
 ) {
+    Marco(coleccion.nombre, alVolver) { margen ->
+        Column(Modifier.padding(margen).consumeWindowInsets(margen)) {
+            ListaCanciones(coleccion, favoritos, SIN_CORITOS, marcada, encabezado = encabezado, alElegir = alElegir)
+        }
+    }
+}
+
+const val SIN_CORITOS = "Todavía no hay coritos en esta sección. Cuando se agreguen, aparecerán aquí solos."
+
+/** El buscador y, debajo, las canciones de [coleccion]. */
+@Composable
+fun ListaCanciones(
+    coleccion: Coleccion,
+    favoritos: Set<String>,
+    avisoVacio: String,
+    /** El id de la canción en la que se quedó la persona. */
+    marcada: String?,
+    /** Abre el teclado al entrar, para escribir enseguida. */
+    paraBuscar: Boolean = false,
+    /** Va arriba de las canciones mientras no se busca. */
+    encabezado: @Composable () -> Unit,
+    alElegir: (Cancion) -> Unit,
+) {
+    if (coleccion.canciones.isEmpty()) {
+        Aviso(avisoVacio)
+        return
+    }
     var consulta by rememberSaveable { mutableStateOf("") }
     var tecladoAbierto by rememberSaveable { mutableStateOf(false) }
+    var marcadaVista by rememberSaveable { mutableStateOf(marcada) }
     var enfocar by rememberSaveable { mutableStateOf(paraBuscar) }
     val foco = remember { FocusRequester() }
     LaunchedEffect(Unit) {
         if (enfocar) foco.requestFocus()
         enfocar = false
     }
-    val visibles = remember(coleccion.canciones, consulta) { coleccion.canciones.filter { it.coincide(consulta) } }
+    val buscado = remember(consulta) { Consulta(consulta) }
+    val hallazgo = remember(coleccion.canciones, buscado) { buscado.buscarEn(coleccion.canciones) }
+    val visibles = hallazgo.canciones
+    val buscando = buscado.terminos.isNotEmpty()
+    val teclado = LocalSoftwareKeyboardController.current
 
-    Marco(
-        titulo = coleccion.nombre,
-        alVolver = alVolver,
-        acciones = {
+    Column(Modifier.imePadding()) {
+        Row(
+            Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Buscador(consulta, Modifier.weight(1f).focusRequester(foco)) { consulta = it }
             if (coleccion.numerada) {
-                Boton(R.drawable.ic_teclado, "Ir a un número") { tecladoAbierto = true }
+                FilledIconButton({ tecladoAbierto = true }, Modifier.size(56.dp)) {
+                    Icon(painterResource(R.drawable.ic_teclado), "Ir a un número")
+                }
             }
-        },
-    ) { margen ->
-        if (coleccion.canciones.isEmpty()) {
-            Aviso(avisoVacio, Modifier.padding(margen))
-            return@Marco
         }
-        Column(Modifier.padding(margen).consumeWindowInsets(margen).imePadding()) {
-            Buscador(consulta, Modifier.focusRequester(foco)) { consulta = it }
-            if (visibles.isEmpty()) {
-                Aviso("No se encontró “${consulta.trim()}”.")
-            } else {
-                // Con otra búsqueda, la lista vuelve a empezar desde arriba.
-                key(consulta) {
-                    LazyColumn(Modifier.fillMaxSize(), rememberLazyListState()) {
-                        itemsIndexed(visibles, key = { _, cancion -> cancion.id }) { i, cancion ->
-                            if (cancion.grupo != null && cancion.grupo != visibles.getOrNull(i - 1)?.grupo) {
-                                TituloGrupo(cancion.grupo)
-                            }
-                            Fila(cancion) { alElegir(cancion) }
+        if (visibles.isEmpty()) {
+            Aviso("No se encontró “${consulta.trim()}”.")
+        } else {
+            // Con otra búsqueda, la lista vuelve a empezar desde arriba.
+            key(consulta) {
+                val lista = rememberLazyListState()
+                // Al recorrer los resultados, el teclado deja libre la pantalla.
+                LaunchedEffect(lista.isScrollInProgress) { if (lista.isScrollInProgress) teclado?.hide() }
+                // Al volver de una letra después de pasar a otras, la lista muestra la última.
+                LaunchedEffect(marcada) {
+                    if (marcada == marcadaVista) return@LaunchedEffect
+                    marcadaVista = marcada
+                    val posicion = visibles.indexOfFirst { it.id == marcada }
+                    val aLaVista = snapshotFlow { lista.layoutInfo.visibleItemsInfo }.first { it.isNotEmpty() }
+                    // Se suma 1 por el encabezado.
+                    if (posicion >= 0 && aLaVista.none { it.key == marcada }) lista.scrollToItem(posicion + 1)
+                }
+                LazyColumn(Modifier.fillMaxSize(), lista) {
+                    item { if (hallazgo.parecidas) TituloGrupo("Quizás buscabas") else if (!buscando) encabezado() }
+                    itemsIndexed(visibles, key = { _, cancion -> cancion.id }) { i, cancion ->
+                        if (!buscando && cancion.grupo != null && cancion.grupo != visibles.getOrNull(i - 1)?.grupo) {
+                            TituloGrupo(cancion.grupo)
                         }
+                        Fila(cancion, buscado, cancion.id in favoritos, cancion.id == marcada) { alElegir(cancion) }
                     }
                 }
             }
@@ -196,8 +227,41 @@ private fun TituloGrupo(grupo: String) {
     }
 }
 
+/** Lleva a la canción en la que se quedó la persona. */
 @Composable
-fun Fila(cancion: Cancion, alTocar: () -> Unit) {
+fun TarjetaMarcador(cancion: Cancion, alTocar: () -> Unit) {
+    Surface(
+        onClick = alTocar,
+        shape = RoundedCornerShape(16.dp),
+        color = MaterialTheme.colorScheme.secondaryContainer,
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
+    ) {
+        Row(Modifier.padding(horizontal = 16.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+            Icon(painterResource(R.drawable.ic_marcador), null, tint = MaterialTheme.colorScheme.primary)
+            Column(Modifier.padding(start = 12.dp)) {
+                Text("Sigue donde te quedaste", fontSize = 13.sp)
+                Text(cancion.tituloCompleto, fontSize = 17.sp, fontWeight = FontWeight.Medium)
+            }
+        }
+    }
+}
+
+/** [texto] con las palabras buscadas en color. */
+@Composable
+private fun resaltado(texto: String, buscado: Consulta): AnnotatedString {
+    val color = MaterialTheme.colorScheme.primary
+    return remember(texto, buscado, color) {
+        buildAnnotatedString {
+            append(texto)
+            PALABRA.findAll(texto).filter { buscado.incluye(it.value) }.forEach {
+                addStyle(SpanStyle(color = color, fontWeight = FontWeight.Bold), it.range.first, it.range.last + 1)
+            }
+        }
+    }
+}
+
+@Composable
+private fun Fila(cancion: Cancion, buscado: Consulta, esFavorita: Boolean, esMarcada: Boolean, alTocar: () -> Unit) {
     Row(Modifier.clickable(onClick = alTocar), verticalAlignment = Alignment.CenterVertically) {
         Text(
             cancion.numero?.toString() ?: "♪",
@@ -208,18 +272,40 @@ fun Fila(cancion: Cancion, alTocar: () -> Unit) {
             textAlign = TextAlign.Center,
         )
         Column {
-            Column(
+            Row(
                 Modifier.fillMaxWidth().heightIn(min = 60.dp).padding(top = 10.dp, bottom = 10.dp, end = 16.dp),
-                verticalArrangement = Arrangement.Center,
+                verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text(cancion.titulo, fontSize = 17.sp, fontWeight = FontWeight.Medium)
-                Text(
-                    cancion.primeraLinea,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    fontSize = 14.sp,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
+                Column(Modifier.weight(1f)) {
+                    Text(resaltado(cancion.titulo, buscado), fontSize = 17.sp, fontWeight = FontWeight.Medium)
+                    Text(
+                        resaltado(remember(cancion, buscado) { buscado.lineaDe(cancion) }, buscado),
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        fontSize = 14.sp,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                    // Los resultados van por cercanía, sin los títulos de cada grupo.
+                    if (cancion.grupo != null && buscado.terminos.isNotEmpty()) {
+                        Text(cancion.grupo, color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 13.sp)
+                    }
+                }
+                if (esMarcada) {
+                    Icon(
+                        painterResource(R.drawable.ic_marcador),
+                        "Te quedaste aquí",
+                        Modifier.padding(start = 8.dp).size(20.dp),
+                        tint = MaterialTheme.colorScheme.primary,
+                    )
+                }
+                if (esFavorita) {
+                    Icon(
+                        painterResource(R.drawable.ic_favorito),
+                        "Favorito",
+                        Modifier.padding(start = 8.dp).size(20.dp),
+                        tint = MaterialTheme.colorScheme.primary,
+                    )
+                }
             }
             HorizontalDivider()
         }
@@ -228,16 +314,20 @@ fun Fila(cancion: Cancion, alTocar: () -> Unit) {
 
 @Composable
 private fun Buscador(consulta: String, modifier: Modifier, alCambiar: (String) -> Unit) {
+    val teclado = LocalSoftwareKeyboardController.current
     TextField(
         value = consulta,
         onValueChange = alCambiar,
-        modifier = modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
-        placeholder = { Text("Buscar por número o palabra") },
+        modifier = modifier,
+        placeholder = { Text("Número o palabra", maxLines = 1) },
         leadingIcon = { Icon(painterResource(R.drawable.ic_buscar), null) },
         trailingIcon = {
             if (consulta.isNotEmpty()) Boton(R.drawable.ic_cerrar, "Borrar búsqueda") { alCambiar("") }
         },
         singleLine = true,
+        // Sin corrector: cambiaría las palabras en quechua.
+        keyboardOptions = KeyboardOptions(autoCorrectEnabled = false, imeAction = ImeAction.Search),
+        keyboardActions = KeyboardActions(onSearch = { teclado?.hide() }),
         shape = CircleShape,
         colors = TextFieldDefaults.colors(
             focusedIndicatorColor = Color.Transparent,
@@ -247,7 +337,7 @@ private fun Buscador(consulta: String, modifier: Modifier, alCambiar: (String) -
 }
 
 @Composable
-fun TecladoNumerico(coleccion: Coleccion, alCerrar: () -> Unit, alElegir: (Cancion) -> Unit) {
+private fun TecladoNumerico(coleccion: Coleccion, alCerrar: () -> Unit, alElegir: (Cancion) -> Unit) {
     var numero by rememberSaveable { mutableStateOf("") }
     val elegida = coleccion.canciones.firstOrNull { it.numero?.toString() == numero }
     AlertDialog(
@@ -285,9 +375,6 @@ fun TecladoNumerico(coleccion: Coleccion, alCerrar: () -> Unit, alElegir: (Canci
     )
 }
 
-/** Lo que hay que quedarse en una canción para que cuente como cantada, y no solo de paso. */
-private const val CANTADO_MS = 5_000L
-
 @Composable
 fun PantallaCancion(
     cancion: Cancion,
@@ -298,12 +385,7 @@ fun PantallaCancion(
     alIrA: (Cancion) -> Unit,
     alAlternarFavorito: () -> Unit,
     alCambiarTamano: (Int) -> Unit,
-    alCantar: () -> Unit,
 ) {
-    LaunchedEffect(cancion.id) {
-        delay(CANTADO_MS)
-        alCantar()
-    }
     var tecladoAbierto by rememberSaveable { mutableStateOf(false) }
     // -1 si se abrió desde Favoritos y se le acaba de quitar el corazón.
     val posicion = coleccion.canciones.indexOfFirst { it.id == cancion.id }
@@ -320,7 +402,7 @@ fun PantallaCancion(
     }
 
     Marco(
-        titulo = listOfNotNull(cancion.numero, cancion.titulo).joinToString(". "),
+        titulo = cancion.tituloCompleto,
         alVolver = alVolver,
         acciones = {
             if (coleccion.numerada) {
@@ -462,7 +544,7 @@ private fun BarraCancion(
 }
 
 @Composable
-private fun BotonTamano(texto: String, activo: Boolean, alTocar: () -> Unit) {
+fun BotonTamano(texto: String, activo: Boolean, alTocar: () -> Unit) {
     Surface(
         onClick = alTocar,
         enabled = activo,
@@ -476,7 +558,7 @@ private fun BotonTamano(texto: String, activo: Boolean, alTocar: () -> Unit) {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun Marco(
+fun Marco(
     titulo: String,
     alVolver: (() -> Unit)? = null,
     acciones: @Composable () -> Unit = {},
@@ -516,7 +598,7 @@ private fun Aviso(texto: String, modifier: Modifier = Modifier) {
     )
 }
 
-private fun conEstilo(linea: String): AnnotatedString = buildAnnotatedString {
+fun conEstilo(linea: String): AnnotatedString = buildAnnotatedString {
     tramos(linea).forEach { tramo ->
         val estilo = SpanStyle(
             fontWeight = if (tramo.negrita) FontWeight.Bold else null,
