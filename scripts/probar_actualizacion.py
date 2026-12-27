@@ -110,6 +110,10 @@ def actualizar_a_mano(codigo):
             # El permiso ya está dado, o Android cerró la app al darlo.
             abrir() if pasos else None
             return False
+        if boton in pasos and boton.lower() == "allow from this source":
+            # Tocarlo otra vez quitaría el permiso.
+            adb("shell", "input", "keyevent", "BACK")
+            return False
         pasos.append(boton)
         captura(f"{len(pasos)}-{boton.replace(' ', '_')}")
         adb("shell", "input", "tap", *map(str, vistos[boton]))
