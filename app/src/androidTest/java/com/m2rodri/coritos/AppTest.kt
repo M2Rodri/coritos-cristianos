@@ -24,6 +24,7 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeDown
@@ -169,8 +170,15 @@ class AppTest {
         boton("Ajustes").performClick()
         pantalla.onNodeWithText("Blanco").assertIsSelected()
         captura("11-ajustes")
+        pantalla.onNodeWithText("Acerca de la app").performScrollTo().performClick()
+        pantalla.onNodeWithText("Versión ${BuildConfig.VERSION_NAME}").assertIsDisplayed()
+        captura("24-acerca")
+        boton("Volver").performClick()
         tocar("Oscuro")
         captura("11b-ajustes-oscuro")
+        pantalla.onNodeWithText("Acerca de la app").performScrollTo().performClick()
+        captura("24b-acerca-oscuro")
+        boton("Volver").performClick()
         boton("Volver").performClick()
         captura("12-inicio-oscuro")
 

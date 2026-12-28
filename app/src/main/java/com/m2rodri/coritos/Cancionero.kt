@@ -60,12 +60,17 @@ data class Coleccion(
         canciones.distinctBy { it.numero }.size == canciones.size
 }
 
+/** Una tarjeta de "Acerca de la app". El texto admite `<b>` e `<i>`. */
+data class Ficha(val titulo: String?, val texto: List<String>, val centrada: Boolean)
+
 data class Cancionero(
     val version: Int,
     val acerca: List<String>,
     val colecciones: List<Coleccion>,
     /** La última versión publicada de la app, si se publicó alguna. */
     val app: VersionApp? = null,
+    /** Lo que dice "Acerca de la app"; si falta, se muestra [acerca]. */
+    val presentacion: List<Ficha> = emptyList(),
 ) {
     /** Cada libro con sus propias canciones y sus propios números. Ninguna canción está en dos. */
     val libros: List<Coleccion> = colecciones.flatMap { it.albumes ?: listOf(it.comoLibro()) }
@@ -123,12 +128,19 @@ fun leerCancionero(json: String): Cancionero {
         colecciones = colecciones.also { require(it.isNotEmpty()) { "No hay canciones" } },
         // Un error aquí no puede dejar a nadie sin coritos.
         app = raiz.optJSONObject("app")?.let { runCatching { leerVersionApp(it) }.getOrNull() },
+        presentacion = runCatching { raiz.optJSONArray("presentacion")?.objetos()?.map(::leerFicha) }.getOrNull().orEmpty(),
     )
     require(cancionero.canciones.isNotEmpty()) { "No hay canciones" }
     val ids = cancionero.canciones.map { it.id } + cancionero.listas.map { "lista " + it.id }
     require(ids.size == ids.toSet().size) { "Hay ids repetidos" }
     return cancionero
 }
+
+private fun leerFicha(f: JSONObject) = Ficha(
+    titulo = if (f.has("titulo")) f.getString("titulo") else null,
+    texto = f.getJSONArray("texto").textos(),
+    centrada = f.optBoolean("centrada"),
+)
 
 private fun leerVersionApp(a: JSONObject) = VersionApp(
     codigo = a.getInt("codigo"),

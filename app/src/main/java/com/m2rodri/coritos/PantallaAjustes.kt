@@ -1,5 +1,6 @@
 package com.m2rodri.coritos
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -11,6 +12,7 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.RadioButton
@@ -18,6 +20,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -26,7 +29,12 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 @Composable
-fun PantallaAjustes(modelo: CoritosViewModel, cancionero: Cancionero, alVolver: () -> Unit, menu: @Composable () -> Unit) {
+fun PantallaAjustes(
+    modelo: CoritosViewModel,
+    alAbrirAcerca: () -> Unit,
+    alVolver: () -> Unit,
+    menu: @Composable () -> Unit,
+) {
     Marco(titulo = "Ajustes", alVolver = alVolver, barraInferior = menu) { margen ->
         Column(Modifier.padding(margen).fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom = 24.dp)) {
             Seccion("Tema")
@@ -79,21 +87,19 @@ fun PantallaAjustes(modelo: CoritosViewModel, cancionero: Cancionero, alVolver: 
             ) { Text("Buscar actualizaciones") }
 
             HorizontalDivider(Modifier.padding(top = 12.dp))
-            Seccion("Acerca de")
-            Column(Modifier.padding(horizontal = 20.dp)) {
-                cancionero.acerca.forEach { Text(conEstilo(it), style = MaterialTheme.typography.bodyLarge) }
-                Text(
-                    "Versión de la app: ${BuildConfig.VERSION_NAME}\nVersión de los coritos: ${cancionero.version}",
-                    Modifier.padding(top = 12.dp),
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
+            Row(
+                Modifier.fillMaxWidth().clickable(onClick = alAbrirAcerca).padding(horizontal = 20.dp, vertical = 20.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text("Acerca de la app", Modifier.weight(1f), fontSize = 17.sp, fontWeight = FontWeight.Medium)
+                Icon(painterResource(R.drawable.ic_siguiente), null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
     }
 }
 
 @Composable
-private fun Seccion(titulo: String) {
+fun Seccion(titulo: String) {
     Text(
         titulo,
         Modifier.padding(start = 20.dp, end = 20.dp, top = 20.dp, bottom = 8.dp).semantics { heading() },
