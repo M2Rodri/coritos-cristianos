@@ -2,12 +2,16 @@ package com.m2rodri.coritos
 
 import android.content.pm.PackageInstaller
 import com.sun.net.httpserver.HttpServer
+import java.io.File
 import java.io.IOException
 import java.net.InetSocketAddress
+import java.security.MessageDigest
 import org.junit.After
+import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertThrows
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
@@ -45,9 +49,44 @@ class ActualizadorTest {
     }
 
     @Test
+    fun `si se corta internet sigue desde donde quedo`() {
+        val entero = ByteArray(300_000) { (it * 7 / 3).toByte() }
+        val desde = mutableListOf<Int>()
+        var cortes = 2
+        servidor.createContext("/cortado.apk") { pedido ->
+            val inicio = pedido.requestHeaders.getFirst("Range")?.removeSurrounding("bytes=", "-")?.toInt() ?: 0
+            desde += inicio
+            val resto = entero.copyOfRange(inicio, entero.size)
+            if (inicio > 0) pedido.responseHeaders.add("Content-Range", "bytes $inicio-${entero.size - 1}/${entero.size}")
+            pedido.sendResponseHeaders(if (inicio > 0) 206 else 200, resto.size.toLong())
+            pedido.responseBody.write(resto, 0, if (cortes-- > 0) 100_000 else resto.size)
+            pedido.responseBody.flush()
+            pedido.close()
+        }
+        val huella = MessageDigest.getInstance("SHA-256").digest(entero).joinToString("") { "%02x".format(it) }
+        val version = version(huella).copy(url = "http://127.0.0.1:${servidor.address.port}/cortado.apk")
+        val avance = mutableListOf<Int>()
+        assertArrayEquals(entero, bajarApk(version, carpeta.root, avance::add).readBytes())
+        assertEquals(3, desde.size)
+        assertTrue("$desde", desde[0] == 0 && desde[1] > 0 && desde[2] > desde[1])
+        // El porcentaje nunca vuelve atrás.
+        assertEquals(avance.sorted(), avance)
+        assertEquals(100, avance.last())
+    }
+
+    @Test
+    fun `sin internet avisa y conserva lo que ya bajo`() {
+        val version = version("0".repeat(64)).copy(url = "http://127.0.0.1:1/app.apk")
+        val parcial = File(carpeta.root, "bajando-${version.sha256}.tmp").apply { writeText("ab") }
+        assertThrows(IOException::class.java) { bajarApk(version, carpeta.root) }
+        assertEquals("ab", parcial.readText())
+    }
+
+    @Test
     fun `rechaza un APK danado`() {
         assertThrows(IOException::class.java) { bajarApk(version("0".repeat(64)), carpeta.root) }
-        assertEquals(emptyList<String>(), carpeta.root.list()!!.filter { it.endsWith(".apk") })
+        // No queda nada: la próxima vez se baja todo otra vez.
+        assertEquals(emptyList<String>(), carpeta.root.list()!!.toList())
     }
 
     @Test

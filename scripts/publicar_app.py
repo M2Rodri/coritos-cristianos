@@ -1,6 +1,6 @@
 """Prepara la publicación de una versión nueva de la app: python3 scripts/publicar_app.py ruta/al/firmado.apk
 
-Copia el APK a apk/ y lo anota en contenido/coritos.json. Al llegar a main, las apps instaladas lo bajan solas.
+Copia el APK a apk/, junto al publicado antes, y lo anota en contenido/coritos.json. Al llegar a main, las apps instaladas lo bajan solas.
 Necesita aapt (viene con el SDK de Android).
 """
 import hashlib
@@ -25,8 +25,11 @@ if int(codigo) <= datos.get("app", {}).get("codigo", 0):
 
 carpeta = Path("apk")
 carpeta.mkdir(exist_ok=True)
+# Queda también el que estaba publicado: hay celulares que tardan en enterarse del nuevo y todavía lo están bajando.
+publicado = datos.get("app", {}).get("url", "").rsplit("/", 1)[-1]
 for anterior in carpeta.glob("*.apk"):
-    anterior.unlink()
+    if anterior.name != publicado:
+        anterior.unlink()
 # El nombre cambia en cada versión para que nadie reciba uno viejo de la caché de GitHub.
 archivo = carpeta / f"coritos-{codigo}.apk"
 archivo.write_bytes(apk)

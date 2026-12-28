@@ -279,16 +279,22 @@ fun TarjetaVersion(modelo: CoritosViewModel) {
             }
 
             is EstadoVersion.Lista -> Column(Modifier.padding(start = 16.dp, end = 8.dp, top = 8.dp, bottom = 8.dp)) {
+                // Si Android deja instalarla sin preguntar, no hace falta tocar nada.
+                val sola = version.problema == null && modelo.seInstalaSola(version.version)
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
-                        if (version.instalando) {
-                            "Instalando actualización…"
-                        } else {
-                            "La versión ${version.version.nombre} está lista"
+                        when {
+                            version.instalando -> "Instalando actualización…"
+                            sola -> "Actualización lista. Se instalará sola al salir de la app."
+                            else -> "La versión ${version.version.nombre} está lista"
                         },
                         Modifier.weight(1f).padding(top = 8.dp, bottom = 8.dp, end = 8.dp),
                     )
-                    if (!version.instalando) Button(modelo::confirmarApp) { Text("Instalar") }
+                    when {
+                        version.instalando -> {}
+                        sola -> TextButton(modelo::confirmarApp) { Text("Instalar ahora") }
+                        else -> Button(modelo::confirmarApp) { Text("Instalar") }
+                    }
                 }
                 if (version.instalando) {
                     LinearProgressIndicator(Modifier.fillMaxWidth().padding(top = 4.dp, end = 8.dp, bottom = 8.dp))
