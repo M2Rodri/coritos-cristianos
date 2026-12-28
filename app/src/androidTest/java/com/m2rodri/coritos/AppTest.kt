@@ -485,6 +485,10 @@ class AppTest {
         abrir()
         deslizar()
         captura("10-refrescar")
+        // Mientras refresca, no hace caso si se desliza otra vez. Al terminar anota qué versión del repositorio revisó.
+        val marca = File(contexto.filesDir, "coritos.marca")
+        pantalla.waitUntil(20_000) { marca.exists() && marca.readText().startsWith(commit()) }
+        Thread.sleep(500)
 
         publicado = conAlbumNuevo("Corito nuevo uno")
         deslizar()
@@ -529,6 +533,8 @@ class AppTest {
         return texto.replaceFirst("{\n", "{\n \"firma\": \"$firma\",\n")
     }
 
+    private fun commit() = "%040x".format(publicado.hashCode())
+
     /** Hace de GitHub: responde la lista de ramas y el archivo [publicado]. */
     private fun servir() {
         val socket = ServerSocket(0, 5, InetAddress.getByName("127.0.0.1"))
@@ -541,8 +547,7 @@ class AppTest {
                     val lector = cliente.getInputStream().bufferedReader()
                     val pideRamas = lector.readLine().contains("/ramas")
                     while (!lector.readLine().isNullOrEmpty()) Unit
-                    val commit = "%040x".format(publicado.hashCode())
-                    val cuerpo = (if (pideRamas) "003d$commit refs/heads/main\n" else firmado(publicado)).toByteArray()
+                    val cuerpo = (if (pideRamas) "003d${commit()} refs/heads/main\n" else firmado(publicado)).toByteArray()
                     cliente.getOutputStream().run {
                         write("HTTP/1.1 200 OK\r\nContent-Length: ${cuerpo.size}\r\nConnection: close\r\n\r\n".toByteArray())
                         write(cuerpo)
