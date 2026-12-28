@@ -384,7 +384,7 @@ private fun Fila(cancion: Cancion, buscado: Consulta, esFavorita: Boolean, esMar
                     // Los resultados van por cercanía, sin los títulos de cada grupo.
                     val buscando = buscado.terminos.isNotEmpty()
                     val datos = listOfNotNull(
-                        cancion.origen?.takeIf { buscando || cancion.numeroEnLibro != cancion.numero },
+                        cancion.origen?.takeIf { buscando || cancion.decirLibro },
                         cancion.grupo?.takeIf { buscando }?.let(::nombreGrupo),
                     )
                     if (datos.isNotEmpty()) {
@@ -512,7 +512,9 @@ fun PantallaCancion(
     var avisarGrupo by remember { mutableStateOf(false) }
     LaunchedEffect(cancion.seccion) {
         val otroLibro = cancion.libro != anterior.libro
-        val aviso = if (otroLibro) cancion.seccion else cancion.grupo?.let(::nombreGrupo)
+        // En el mismo libro basta con decir el año.
+        val aviso = cancion.grupo?.let(::nombreGrupo)?.takeIf { !otroLibro && cancion.seccion?.endsWith(it) == true }
+            ?: cancion.seccion
         val cambio = aviso != null && cancion.seccion != anterior.seccion
         anterior = cancion
         avisarGrupo = cambio

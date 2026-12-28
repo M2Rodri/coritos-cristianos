@@ -9,6 +9,7 @@ import org.json.JSONObject
  * El texto admite `<b>` e `<i>`.
  * [grupo] es la parte del álbum a la que pertenece, como el año; las canciones de un grupo van seguidas.
  * [libro] es el nombre del libro del que viene, solo donde hay canciones de varios; [numeroEnLibro], su número allí.
+ * [seccion] es el título de la parte de la lista en la que va, si tiene. [decirLibro], si la lista muestra debajo el libro.
  */
 data class Cancion(
     val id: String,
@@ -18,6 +19,8 @@ data class Cancion(
     val grupo: String? = null,
     val libro: String? = null,
     val numeroEnLibro: Int? = null,
+    val seccion: String? = grupo?.let(::nombreGrupo),
+    val decirLibro: Boolean = false,
 ) {
     val primeraLinea: String by lazy {
         // Las líneas sin tabulador son indicaciones, no letra: solo si no hay otra cosa.
@@ -29,16 +32,18 @@ data class Cancion(
     /** El título con su número, si tiene. */
     val tituloCompleto: String get() = listOfNotNull(numero, titulo).joinToString(". ")
 
-    /** El título de la parte de la lista en la que va: el libro, si hay varios, y el año. */
-    val seccion: String? get() = listOfNotNull(libro, grupo?.let(::nombreGrupo)).joinToString(" · ").ifEmpty { null }
-
-    /** De dónde viene, con el número que tiene allí si es otro. */
+    /** De dónde viene, con el número que tiene allí. */
     val origen: String? get() = libro?.let { nombre ->
-        listOfNotNull(nombre, numeroEnLibro?.takeIf { it != numero }?.let { "n.º $it" }).joinToString(", ")
+        listOfNotNull(nombre, numeroEnLibro?.let { "n.º $it" }).joinToString(", ")
     }
+
+    /** Con qué letra empieza el título, sin contar números ni signos: "1ª Corintios" va en la C. */
+    val inicial: String? get() = paraBuscar(titulo.replace(ORDINAL_INICIAL, "")).firstOrNull(Char::isLetter)?.uppercase()
 
     val indice: IndiceCancion by lazy { IndiceCancion(this) }
 }
+
+private val ORDINAL_INICIAL = Regex("^\\d(ª|°|ra|da)\\s")
 
 /** El nombre de un [grupo] para mostrar: si es un año, lo dice. */
 fun nombreGrupo(grupo: String) = if (grupo.length == 4 && grupo.all(Char::isDigit)) "Año $grupo" else grupo
@@ -63,6 +68,21 @@ data class Coleccion(
 /** Una tarjeta de "Acerca de la app". El texto admite `<b>` e `<i>`. */
 data class Ficha(val titulo: String?, val texto: List<String>, val centrada: Boolean)
 
+/** Qué títulos separan la lista general. */
+enum class Titulos { NINGUNO, LIBRO, LETRA }
+
+/**
+ * Cómo se ve la lista general. Viene en el archivo de coritos, para poder cambiarla sin instalar otra versión de la app.
+ * [orden] son los ids; las canciones que falten van al final. Con [libro], debajo de cada una dice de qué libro viene.
+ * Con [numerosDelLibro], cada una lleva el número de su libro en vez de 1, 2, 3.
+ */
+data class FormaDeLista(
+    val orden: List<String> = emptyList(),
+    val titulos: Titulos = Titulos.LIBRO,
+    val libro: Boolean = false,
+    val numerosDelLibro: Boolean = false,
+)
+
 data class Cancionero(
     val version: Int,
     val acerca: List<String>,
@@ -71,11 +91,7 @@ data class Cancionero(
     val app: VersionApp? = null,
     /** Lo que dice "Acerca de la app"; si falta, se muestra [acerca]. */
     val presentacion: List<Ficha> = emptyList(),
-    /**
-     * Los ids en el orden de la lista general. Las canciones que no están aquí van al final.
-     * Sirve para que al agregar una canción en un libro no cambien los números que la gente ya conoce.
-     */
-    val orden: List<String> = emptyList(),
+    val lista: FormaDeLista = FormaDeLista(),
 ) {
     /** Cada libro con sus propias canciones y sus propios números. Ninguna canción está en dos. */
     val libros: List<Coleccion> = colecciones.flatMap { it.albumes ?: listOf(it.comoLibro()) }
@@ -83,14 +99,24 @@ data class Cancionero(
     val canciones: List<Cancion> = libros.flatMap { it.canciones }
 
     /**
-     * Las canciones de todos los libros, numeradas de corrido.
+     * Las canciones de todos los libros, como dice [lista].
      * Conserva el id de la primera colección, que es el que tienen guardado los marcadores.
      */
     val general: Coleccion = colecciones.first().let { primera ->
-        val todas = libros.flatMap { libro -> libro.canciones.map { it.copy(libro = libro.nombre, numeroEnLibro = it.numero) } }
-        val lugar = orden.withIndex().associate { (i, id) -> id to i }
+        val todas = libros.flatMap { libro ->
+            libro.canciones.map {
+                val seccion = when (lista.titulos) {
+                    Titulos.NINGUNO -> null
+                    Titulos.LIBRO -> listOfNotNull(libro.nombre, it.seccion).joinToString(" · ")
+                    Titulos.LETRA -> it.inicial
+                }
+                it.copy(libro = libro.nombre, numeroEnLibro = it.numero, seccion = seccion, decirLibro = lista.libro)
+            }
+        }
+        val lugar = lista.orden.withIndex().associate { (i, id) -> id to i }
         val ordenadas = todas.sortedBy { lugar[it.id] ?: Int.MAX_VALUE }
-        Coleccion(primera.id, primera.nombre, ordenadas.mapIndexed { i, cancion -> cancion.copy(numero = i + 1) })
+        val numeradas = if (lista.numerosDelLibro) ordenadas else ordenadas.mapIndexed { i, cancion -> cancion.copy(numero = i + 1) }
+        Coleccion(primera.id, primera.nombre, numeradas)
     }
 
     /** Lo que se ve en el menú: todas las canciones juntas y, aparte, cada libro como un álbum. */
@@ -136,13 +162,20 @@ fun leerCancionero(json: String): Cancionero {
         // Un error aquí no puede dejar a nadie sin coritos.
         app = raiz.optJSONObject("app")?.let { runCatching { leerVersionApp(it) }.getOrNull() },
         presentacion = runCatching { raiz.optJSONArray("presentacion")?.objetos()?.map(::leerFicha) }.getOrNull().orEmpty(),
-        orden = raiz.optJSONArray("orden")?.textos().orEmpty(),
+        lista = runCatching { raiz.optJSONObject("lista")?.let(::leerForma) }.getOrNull() ?: FormaDeLista(),
     )
     require(cancionero.canciones.isNotEmpty()) { "No hay canciones" }
     val ids = cancionero.canciones.map { it.id } + cancionero.listas.map { "lista " + it.id }
     require(ids.size == ids.toSet().size) { "Hay ids repetidos" }
     return cancionero
 }
+
+private fun leerForma(l: JSONObject) = FormaDeLista(
+    orden = l.optJSONArray("orden")?.textos().orEmpty(),
+    titulos = Titulos.entries.find { it.name.equals(l.optString("titulos"), ignoreCase = true) } ?: Titulos.LIBRO,
+    libro = l.optBoolean("libro"),
+    numerosDelLibro = l.optString("numeros") == "libro",
+)
 
 private fun leerFicha(f: JSONObject) = Ficha(
     titulo = if (f.has("titulo")) f.getString("titulo") else null,

@@ -43,7 +43,7 @@ fun PantallaAcerca(cancionero: Cancionero, alVolver: () -> Unit, menu: @Composab
                 fontWeight = FontWeight.Bold,
             )
             Text(
-                "Versión ${BuildConfig.VERSION_NAME}",
+                "Versión ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})",
                 Modifier.padding(top = 4.dp, bottom = 8.dp),
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
