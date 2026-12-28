@@ -5,13 +5,12 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- Encogido para que ningún celular lo recorte, y un poco arriba, sobre el tejido del fondo. -->
+    <!-- Encogido para que ningún celular lo recorte. -->
     <group
         android:pivotX="54"
         android:pivotY="53.5"
-        android:scaleX="0.76"
-        android:scaleY="0.76"
-        android:translateY="-4">
+        android:scaleX="0.8"
+        android:scaleY="0.8">
         <path
             android:fillColor="#FFC9A45C"
             android:pathData="M54,85.5C46,79.5 35,78 25,79.5V54.5h58V79.5C73,78 62,79.5 54,85.5z" />
