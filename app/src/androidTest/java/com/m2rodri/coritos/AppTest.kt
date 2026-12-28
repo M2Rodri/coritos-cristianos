@@ -11,6 +11,7 @@ import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.assertIsNotFocused
+import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasClickAction
@@ -97,6 +98,12 @@ class AppTest {
     private fun tocar(texto: String) = pantalla.onNodeWithText(texto).performClick()
 
     private fun pestana(nombre: String) = pantalla.onNode(hasText(nombre) and isSelectable()).performClick()
+
+    private fun ningunaPestana() {
+        for (nombre in listOf("Coritos", "Recopilación", "Favoritos")) {
+            pantalla.onNode(hasText(nombre) and isSelectable()).assertIsNotSelected()
+        }
+    }
 
     /** El botón "atrás" del celular. */
     private fun atras() {
@@ -190,9 +197,16 @@ class AppTest {
         abrir()
         boton("Ajustes").performClick()
         pantalla.onNodeWithText("Blanco").assertIsSelected()
+        // En Ajustes no se está en ninguna sección, y desde ahí se puede ir a cualquiera.
+        ningunaPestana()
+        pestana("Coritos")
+        pantalla.onNode(hasText("Coritos") and isSelectable()).assertIsSelected()
+        pantalla.onNodeWithText("Blanco").assertDoesNotExist()
+        boton("Ajustes").performClick()
         captura("11-ajustes")
         pantalla.onNodeWithText("Acerca de la app").performScrollTo().performClick()
-        pantalla.onNodeWithText("Versión ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})").assertIsDisplayed()
+        pantalla.onNodeWithText("Versión ${BuildConfig.VERSION_NAME}").assertIsDisplayed()
+        ningunaPestana()
         captura("24-acerca")
         // El dedo llega hasta el final de la última tarjeta, sin que la tape el menú.
         pantalla.onRoot().performTouchInput { swipeUp(startY = height * 0.7f, endY = height * 0.2f) }

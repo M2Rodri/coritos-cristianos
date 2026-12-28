@@ -28,12 +28,12 @@ import androidx.compose.ui.unit.sp
 /** Una sección del menú de abajo. [iconoLleno] es el que se ve cuando se está en ella. */
 data class Pestana(val coleccion: Coleccion, @DrawableRes val icono: Int, @DrawableRes val iconoLleno: Int)
 
-/** El menú de abajo, con la sección [actual] marcada. */
+/** El menú de abajo, con la sección [actual] marcada, si se está en alguna. */
 @Composable
-fun MenuInferior(pestanas: List<Pestana>, actual: Pestana, alElegir: (Pestana) -> Unit) {
+fun MenuInferior(pestanas: List<Pestana>, actual: Pestana?, alElegir: (Pestana) -> Unit) {
     NavigationBar(containerColor = MaterialTheme.colorScheme.surfaceContainer) {
         pestanas.forEach { pestana ->
-            val elegida = pestana.coleccion.id == actual.coleccion.id
+            val elegida = pestana.coleccion.id == actual?.coleccion?.id
             NavigationBarItem(
                 selected = elegida,
                 onClick = { alElegir(pestana) },
