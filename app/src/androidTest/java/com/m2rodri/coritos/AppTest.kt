@@ -348,7 +348,8 @@ class AppTest {
         pestana("Quechua")
         // Se entra directo a los himnos, con el tono debajo de cada título.
         pantalla.onNodeWithText("Himnario quechua").assertIsDisplayed()
-        pantalla.onNodeWithText("${himnos.size} himnos y ${coritos.size} coritos").assertIsDisplayed()
+        // Arriba solo dice cuántos hay de lo que se está viendo.
+        pantalla.onNodeWithText("${himnos.size} himnos").assertIsDisplayed()
         pantalla.onNodeWithText(himnos[0].titulo).assertIsDisplayed()
         pantalla.onNodeWithText(himnos[1].tono!!).assertIsDisplayed()
         captura("30-himnos-quechua")
@@ -368,6 +369,8 @@ class AppTest {
         // Arriba se pasa a los coritos.
         pantalla.onNode(hasText("Coritos") and isSelectable() and hasAnySibling(hasText("Himnos"))).performClick()
         pantalla.onNodeWithText(coritos[0].titulo).assertIsDisplayed()
+        pantalla.onNodeWithText("${coritos.size} coritos").assertIsDisplayed()
+        pantalla.onNodeWithText("${himnos.size} himnos").assertDoesNotExist()
         captura("32-coritos-quechua")
         tocar(coritos[2].titulo)
         pantalla.onNodeWithText("3 de ${coritos.size}").assertIsDisplayed()
@@ -375,6 +378,7 @@ class AppTest {
         // Al volver sigue en los coritos.
         boton("Volver").performClick()
         pantalla.onNodeWithText(coritos[2].titulo).assertIsDisplayed()
+        pantalla.onNodeWithText("${coritos.size} coritos").assertIsDisplayed()
 
         // Desde ahí se encuentran también los demás.
         pantalla.onNode(hasSetTextAction()).performTextInput("zarza ardia")

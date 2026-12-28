@@ -93,6 +93,8 @@ fun MenuInferior(pestanas: List<Pestana>, actual: Pestana?, alElegir: (Pestana) 
 @Composable
 fun PantallaPrincipal(
     actual: Pestana,
+    /** Cuántas canciones tiene lo que se está viendo. */
+    cuantas: String,
     menu: @Composable () -> Unit,
     alAbrirAjustes: () -> Unit,
     /** Va debajo del título, por ejemplo cuando hay una versión nueva de la app. */
@@ -117,7 +119,7 @@ fun PantallaPrincipal(
                         lineHeight = 34.sp,
                     )
                     Text(
-                        actual.coleccion.cuantas,
+                        cuantas,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         fontSize = 14.sp,
                     )
