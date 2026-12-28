@@ -15,6 +15,7 @@ import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isDialog
@@ -26,6 +27,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeDown
@@ -294,6 +296,8 @@ class AppTest {
         boton("Borrar búsqueda").performClick()
         pantalla.onNode(hasSetTextAction()).performTextInput("35")
         captura("17-por-numero")
+        // Cada libro tiene un 35, y el teclado puede tapar los últimos.
+        pantalla.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Salmos 23:1 a 6 (#1)"))
         tocar("Salmos 23:1 a 6 (#1)")
         pantalla.onNodeWithText("${numero("Salmos 23:1 a 6 (#1)")} de $total").assertIsDisplayed()
     }
@@ -457,8 +461,9 @@ class AppTest {
         abrir()
         pantalla.waitUntilAtLeastOneExists(hasText("Se agregaron 3 coritos"), 20_000)
         tocar("Entendido")
-        pantalla.onNodeWithText("${leerCancionero(publicado).general.total} coritos").assertIsDisplayed()
-        pantalla.onNodeWithText("${numero("Salmos 23:1 a 6 (#1)")}. Título corregido").assertIsDisplayed()
+        val cambiada = leerCancionero(publicado).general
+        pantalla.onNodeWithText("${cambiada.total} coritos").assertIsDisplayed()
+        pantalla.onNodeWithText("${cambiada.canciones.first { it.id == "sc-035" }.numero}. Título corregido").assertIsDisplayed()
         // También cambia cómo se ve la lista.
         pantalla.onNodeWithText("A").assertIsDisplayed()
         pantalla.onNodeWithText(general.first().origen!!).assertDoesNotExist()
@@ -480,6 +485,10 @@ class AppTest {
         abrir()
         deslizar()
         captura("10-refrescar")
+        // Mientras refresca, no hace caso si se desliza otra vez. Al terminar anota qué versión del repositorio revisó.
+        val marca = File(contexto.filesDir, "coritos.marca")
+        pantalla.waitUntil(20_000) { marca.exists() && marca.readText().startsWith(commit()) }
+        Thread.sleep(500)
 
         publicado = conAlbumNuevo("Corito nuevo uno")
         deslizar()
@@ -524,6 +533,8 @@ class AppTest {
         return texto.replaceFirst("{\n", "{\n \"firma\": \"$firma\",\n")
     }
 
+    private fun commit() = "%040x".format(publicado.hashCode())
+
     /** Hace de GitHub: responde la lista de ramas y el archivo [publicado]. */
     private fun servir() {
         val socket = ServerSocket(0, 5, InetAddress.getByName("127.0.0.1"))
@@ -536,8 +547,7 @@ class AppTest {
                     val lector = cliente.getInputStream().bufferedReader()
                     val pideRamas = lector.readLine().contains("/ramas")
                     while (!lector.readLine().isNullOrEmpty()) Unit
-                    val commit = "%040x".format(publicado.hashCode())
-                    val cuerpo = (if (pideRamas) "003d$commit refs/heads/main\n" else firmado(publicado)).toByteArray()
+                    val cuerpo = (if (pideRamas) "003d${commit()} refs/heads/main\n" else firmado(publicado)).toByteArray()
                     cliente.getOutputStream().run {
                         write("HTTP/1.1 200 OK\r\nContent-Length: ${cuerpo.size}\r\nConnection: close\r\n\r\n".toByteArray())
                         write(cuerpo)

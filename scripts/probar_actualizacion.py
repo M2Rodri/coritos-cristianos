@@ -33,7 +33,8 @@ PREFERENCIAS = """<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
 COMMIT_VIEJO = "00089944350c0f7c3f744b25847554066cb72991"
 SALIDA = Path("app/build/actualizacion")
 # Botones de la app y de Android que llevan a instalar, en el orden en que conviene tocarlos.
-BOTONES = ["Instalar", "Actualizar", "Settings", "Allow from this source", "Update", "Install", "Continue"]
+# "Entendido" cierra el aviso de coritos nuevos, que sale antes que el de la versión nueva.
+BOTONES = ["Entendido", "Instalar", "Actualizar", "Settings", "Allow from this source", "Update", "Install", "Continue"]
 
 
 def adb(*orden):
