@@ -11,6 +11,7 @@ import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.assertIsNotFocused
+import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasClickAction
@@ -66,7 +67,9 @@ class AppTest {
     private val incluido by lazy { contexto.assets.open("coritos.json").use { it.readBytes().decodeToString() } }
 
     // Los totales cambian cuando se agregan coritos.
-    private val total by lazy { leerCancionero(incluido).general.total }
+    private val general by lazy { leerCancionero(incluido).general.canciones }
+    private val total by lazy { general.size }
+    private val primero by lazy { general.first().titulo }
     private val deSucre by lazy { leerCancionero(incluido).libros.first { it.id == "sucre-2026" }.total }
 
     private val llaves = KeyPairGenerator.getInstance("EC").apply { initialize(256) }.generateKeyPair()
@@ -89,9 +92,18 @@ class AppTest {
         pantalla.waitUntilAtLeastOneExists(hasText("Coritos"), 20_000)
     }
 
+    /** El número de un corito en la lista general. */
+    private fun numero(titulo: String) = general.first { it.titulo == titulo }.numero!!
+
     private fun tocar(texto: String) = pantalla.onNodeWithText(texto).performClick()
 
     private fun pestana(nombre: String) = pantalla.onNode(hasText(nombre) and isSelectable()).performClick()
+
+    private fun ningunaPestana() {
+        for (nombre in listOf("Coritos", "Recopilación", "Favoritos")) {
+            pantalla.onNode(hasText(nombre) and isSelectable()).assertIsNotSelected()
+        }
+    }
 
     /** El botón "atrás" del celular. */
     private fun atras() {
@@ -113,24 +125,26 @@ class AppTest {
     @Test
     fun usoNormalSinInternet() {
         abrir()
-        pantalla.onNodeWithText("Génesis 1:1").assertIsDisplayed()
+        pantalla.onNodeWithText(primero).assertIsDisplayed()
+        pantalla.onNodeWithText(general.first().origen!!).assertIsDisplayed()
         captura("1-inicio")
 
         pantalla.onNode(hasSetTextAction()).performTextInput("zarza ardia")
-        pantalla.onNodeWithText("Génesis 1:1").assertDoesNotExist()
+        pantalla.onNodeWithText(primero).assertDoesNotExist()
         captura("3-busqueda")
         tocar("Éxodo 3:2 a 5")
-        pantalla.onNodeWithText("2. Éxodo 3:2 a 5").assertIsDisplayed()
-        pantalla.onNodeWithText("2 de $total").assertIsDisplayed()
+        val exodo = numero("Éxodo 3:2 a 5")
+        pantalla.onNodeWithText("$exodo. Éxodo 3:2 a 5").assertIsDisplayed()
+        pantalla.onNodeWithText("$exodo de $total").assertIsDisplayed()
 
         boton("Agregar a favoritos").performClick()
         boton("Siguiente").performClick()
-        pantalla.onNodeWithText("3. Números 6:24 a 26").assertIsDisplayed()
+        pantalla.onNodeWithText(general[exodo].tituloCompleto).assertIsDisplayed()
         captura("4-letra")
         pantalla.onRoot().performTouchInput { swipeLeft() }
-        pantalla.onNodeWithText("4 de $total").assertIsDisplayed()
+        pantalla.onNodeWithText("${exodo + 2} de $total").assertIsDisplayed()
         pantalla.onRoot().performTouchInput { swipeRight() }
-        pantalla.onNodeWithText("3. Números 6:24 a 26").assertIsDisplayed()
+        pantalla.onNodeWithText(general[exodo].tituloCompleto).assertIsDisplayed()
         tocar("A+")
         pantalla.onNodeWithText("110 %").assertIsDisplayed()
 
@@ -148,7 +162,7 @@ class AppTest {
         pestana("Recopilación")
         captura("6-recopilacion")
         tocar("Más coritos")
-        if (leerCancionero(incluido).libros.last().total == 0) pantalla.onNodeWithText(SIN_CORITOS).assertIsDisplayed()
+        if (leerCancionero(incluido).libros.first { it.id == "nuevos" }.total == 0) pantalla.onNodeWithText(SIN_CORITOS).assertIsDisplayed()
         boton("Volver").performClick()
         tocar("Cantando y alabando al Señor")
         pantalla.onNodeWithText("Año 2011").assertIsDisplayed()
@@ -175,7 +189,7 @@ class AppTest {
         pantalla.onNodeWithText("1 de 1").assertIsDisplayed()
         pantalla.onNodeWithText("110 %").assertIsDisplayed()
         boton("Quitar de favoritos").performClick()
-        pantalla.onNodeWithText("2. Éxodo 3:2 a 5").assertIsDisplayed()
+        pantalla.onNodeWithText("$exodo. Éxodo 3:2 a 5").assertIsDisplayed()
     }
 
     @Test
@@ -183,9 +197,16 @@ class AppTest {
         abrir()
         boton("Ajustes").performClick()
         pantalla.onNodeWithText("Blanco").assertIsSelected()
+        // En Ajustes no se está en ninguna sección, y desde ahí se puede ir a cualquiera.
+        ningunaPestana()
+        pestana("Coritos")
+        pantalla.onNode(hasText("Coritos") and isSelectable()).assertIsSelected()
+        pantalla.onNodeWithText("Blanco").assertDoesNotExist()
+        boton("Ajustes").performClick()
         captura("11-ajustes")
         pantalla.onNodeWithText("Acerca de la app").performScrollTo().performClick()
         pantalla.onNodeWithText("Versión ${BuildConfig.VERSION_NAME}").assertIsDisplayed()
+        ningunaPestana()
         captura("24-acerca")
         // El dedo llega hasta el final de la última tarjeta, sin que la tape el menú.
         pantalla.onRoot().performTouchInput { swipeUp(startY = height * 0.7f, endY = height * 0.2f) }
@@ -205,8 +226,8 @@ class AppTest {
         pantalla.onNodeWithText("KUSIKUNI (Contento Estoy)").assertIsDisplayed()
         captura("13-buscar-en-todos")
         tocar("KUSIKUNI (Contento Estoy)")
-        pantalla.onNodeWithText("297 de $total").assertIsDisplayed()
-        pantalla.onNodeWithText("297. KUSIKUNI (Contento Estoy)").assertIsDisplayed()
+        pantalla.onNodeWithText("${numero("KUSIKUNI (Contento Estoy)")} de $total").assertIsDisplayed()
+        pantalla.onNodeWithText("${numero("KUSIKUNI (Contento Estoy)")}. KUSIKUNI (Contento Estoy)").assertIsDisplayed()
         pantalla.onNodeWithText("Cantando y alabando al Señor, n.º 21").assertIsDisplayed()
         captura("13b-letra-con-su-libro")
 
@@ -230,7 +251,7 @@ class AppTest {
         pantalla.onNodeWithText("Cantando y alabando al Señor, n.º 21 · Año 2013").assertIsDisplayed()
         captura("21-encontrado-en-otro-libro")
         tocar("KUSIKUNI (Contento Estoy)")
-        pantalla.onNodeWithText("297 de $total").assertIsDisplayed()
+        pantalla.onNodeWithText("${numero("KUSIKUNI (Contento Estoy)")} de $total").assertIsDisplayed()
         boton("Volver").performClick()
         boton("Borrar búsqueda").performClick()
         pantalla.onNode(hasSetTextAction()).performTextInput("zarza")
@@ -239,7 +260,7 @@ class AppTest {
         boton("Volver").performClick()
         boton("Volver").performClick()
 
-        // En la lista general, después del último de un libro sigue el primero del otro.
+        // En la lista general van mezclados de la A a la Z, y cada uno dice de qué libro es.
         pestana("Coritos")
         boton("Ir a un número").performClick()
         for (tecla in "276") {
@@ -249,8 +270,8 @@ class AppTest {
         tocar("Ir")
         boton("Siguiente").performClick()
         pantalla.onNodeWithText("277 de $total").assertIsDisplayed()
-        pantalla.onNodeWithText("Cantando y alabando al Señor · Año 2011").assertIsDisplayed()
-        captura("22-pasa-a-otro-libro")
+        pantalla.onNodeWithText(general[276].origen!!).assertIsDisplayed()
+        captura("22-siguiente-en-la-general")
         boton("Volver").performClick()
         pantalla.waitUntilAtLeastOneExists(hasText("Estás aquí"), 5_000)
         captura("23-lista-general")
@@ -259,7 +280,7 @@ class AppTest {
     @Test
     fun alPasarVariosLaListaMuestraElUltimo() {
         abrir()
-        tocar("Génesis 1:1")
+        tocar(primero)
         repeat(30) { boton("Siguiente").performClick() }
         pantalla.onNodeWithText("31 de $total").assertIsDisplayed()
         boton("Volver").performClick()
@@ -274,7 +295,7 @@ class AppTest {
         pantalla.onNode(hasSetTextAction()).performTextInput("35")
         captura("17-por-numero")
         tocar("Salmos 23:1 a 6 (#1)")
-        pantalla.onNodeWithText("35 de $total").assertIsDisplayed()
+        pantalla.onNodeWithText("${numero("Salmos 23:1 a 6 (#1)")} de $total").assertIsDisplayed()
     }
 
     @Test
@@ -314,9 +335,9 @@ class AppTest {
 
         // Con algo escrito en el buscador, primero se borra.
         pantalla.onNode(hasSetTextAction()).performTextInput("zarza")
-        pantalla.onNodeWithText("Génesis 1:1").assertDoesNotExist()
+        pantalla.onNodeWithText(primero).assertDoesNotExist()
         atras()
-        pantalla.onNodeWithText("Génesis 1:1").assertIsDisplayed()
+        pantalla.onNodeWithText(primero).assertIsDisplayed()
     }
 
     @Test
@@ -406,7 +427,7 @@ class AppTest {
         pantalla.onNodeWithText("2 coritos").assertIsDisplayed()
         pantalla.onNodeWithText("Salmos 23:1 a 6 (#1)").assertIsDisplayed()
         pestana("Coritos")
-        pantalla.onNodeWithText("35. Salmos 23:1 a 6 (#1)").assertIsDisplayed()
+        pantalla.onNodeWithText("${numero("Salmos 23:1 a 6 (#1)")}. Salmos 23:1 a 6 (#1)").assertIsDisplayed()
     }
 
     @Test
@@ -416,17 +437,19 @@ class AppTest {
         datos.put("version", datos.getInt("version") + 1)
         val libro = datos.getJSONArray("colecciones").getJSONObject(0)
         val albumes = datos.getJSONArray("colecciones").getJSONObject(1).getJSONArray("albumes")
+        fun album(id: String) = (0 until albumes.length()).map(albumes::getJSONObject).first { it.getString("id") == id }
         fun nueva(id: String, numero: Int, titulo: String) = JSONObject().put("id", id).put("numero", numero)
             .put("titulo", titulo).put("letra", JSONArray().put("\tLetra de prueba"))
         // Uno corregido, uno nuevo en cada álbum que ya está, un álbum entero, y otros nombres y otro orden.
         libro.getJSONArray("canciones").getJSONObject(34).put("titulo", "Título corregido")
-        albumes.getJSONObject(0).put("nombre", "Sucre").getJSONArray("canciones").put(nueva("prueba-1", deSucre + 1, "Corito de Sucre"))
-        albumes.getJSONObject(1).put("nombre", "Recién llegados")
+        album("sucre-2026").put("nombre", "Sucre").getJSONArray("canciones").put(nueva("prueba-1", deSucre + 1, "Corito de Sucre"))
+        album("nuevos").put("nombre", "Recién llegados")
             .put("canciones", JSONArray().put(nueva("prueba-2", 1, "Primero nuevo")))
         val otro = JSONObject().put("id", "otro").put("nombre", "Otro libro")
             .put("canciones", JSONArray().put(nueva("prueba-3", 1, "Corito de otro libro")))
         datos.getJSONArray("colecciones").getJSONObject(1)
-            .put("albumes", JSONArray().put(otro).put(albumes.getJSONObject(1)).put(albumes.getJSONObject(0)))
+            .put("albumes", JSONArray().put(otro).put(album("nuevos")).put(album("sucre-2026")))
+        datos.getJSONObject("lista").put("titulos", "letra").put("libro", false)
         publicado = datos.toString()
         contexto.getSharedPreferences("coritos", Context.MODE_PRIVATE).edit()
             .putStringSet("favoritos", setOf("sc-035", "sucre-2026-61")).putString("marcador", "coritos/sc-035").commit()
@@ -435,7 +458,11 @@ class AppTest {
         pantalla.waitUntilAtLeastOneExists(hasText("Se agregaron 3 coritos"), 20_000)
         tocar("Entendido")
         pantalla.onNodeWithText("${leerCancionero(publicado).general.total} coritos").assertIsDisplayed()
-        pantalla.onNodeWithText("35. Título corregido").assertIsDisplayed()
+        pantalla.onNodeWithText("${numero("Salmos 23:1 a 6 (#1)")}. Título corregido").assertIsDisplayed()
+        // También cambia cómo se ve la lista.
+        pantalla.onNodeWithText("A").assertIsDisplayed()
+        pantalla.onNodeWithText(general.first().origen!!).assertDoesNotExist()
+        captura("26-lista-con-letras")
         pestana("Favoritos")
         pantalla.onNodeWithText("2 coritos").assertIsDisplayed()
         pantalla.onNodeWithText("Título corregido").assertIsDisplayed()
@@ -460,7 +487,7 @@ class AppTest {
         tocar("Entendido")
 
         // Sin tocar nada, llega solo. Mientras se lee una letra, el aviso espera.
-        tocar("Génesis 1:1")
+        tocar(primero)
         publicado = conAlbumNuevo("Corito nuevo uno", "Corito nuevo dos", "Corito nuevo tres")
         Thread.sleep(25_000)
         pantalla.onNodeWithText("Se agregaron 2 coritos").assertDoesNotExist()

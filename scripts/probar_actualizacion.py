@@ -132,7 +132,7 @@ def actualizar_a_mano(codigo):
 
 def comprobar_guardado():
     abrir()
-    esperar(lambda: se_ve(f"35. {CORITO}"), 40, "abrir la versión nueva con el marcador")
+    esperar(lambda: se_ve(f". {CORITO}"), 40, "abrir la versión nueva con el marcador")
     captura("actualizada")
 
     def en_favoritos():

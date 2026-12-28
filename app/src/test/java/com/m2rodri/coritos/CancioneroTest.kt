@@ -31,21 +31,38 @@ class CancioneroTest {
         val general = cancionero.general
         assertEquals("coritos", general.id)
         assertEquals((1..cancionero.canciones.size).toList(), general.canciones.map { it.numero })
-        assertEquals(coritos.map { it.id }, general.canciones.take(276).map { it.id })
         assertEquals(cancionero.canciones.map { it.id }.toSet(), general.canciones.map { it.id }.toSet())
         assertEquals(cancionero.canciones.size, cancionero.secciones[1].total)
         assertEquals("Salmos y Cánticos de la Biblia", cancionero.libros.first().nombre)
     }
 
     @Test
-    fun `se puede agregar en un libro sin cambiar los numeros de la lista general`() {
-        fun leer(orden: String) = leerCancionero(
-            """{"formato":1,"version":1,"acerca":[],$orden"colecciones":[
-                {"id":"c","nombre":"C","canciones":[{"id":"a","titulo":"a","letra":["x"]},{"id":"nueva","titulo":"n","letra":["x"]}]},
-                {"id":"r","nombre":"R","albumes":[{"id":"s","nombre":"S","canciones":[{"id":"b","titulo":"b","letra":["x"]}]}]}]}""",
-        ).general.canciones.map { it.id }
-        assertEquals(listOf("a", "nueva", "b"), leer(""))
-        assertEquals(listOf("a", "b", "nueva"), leer(""""orden":["a","b"],"""))
+    fun `la lista publicada va de la A a la Z y dice de que libro es cada uno`() {
+        val general = cancionero.general.canciones
+        assertEquals("Falta: python3 scripts/ordenar.py", general.map { it.id }.toSet(), cancionero.lista.orden.toSet())
+        assertEquals(general.size, cancionero.lista.orden.size)
+        val iniciales = general.map { it.inicial!! }
+        assertEquals("Falta: python3 scripts/ordenar.py", iniciales.sorted(), iniciales)
+        assertTrue(general.all { it.seccion == null && it.decirLibro })
+        assertEquals("Salmos y Cánticos de la Biblia, n.º 35", general.first { it.id == "sc-035" }.origen)
+        assertEquals("Año 2011", cancionero.libros[1].canciones.first().seccion)
+    }
+
+    @Test
+    fun `el orden, los titulos y los numeros de la lista se cambian desde el archivo`() {
+        fun leer(lista: String) = leerCancionero(
+            """{"formato":1,"version":1,"acerca":[],$lista"colecciones":[
+                {"id":"c","nombre":"C","canciones":[{"id":"a","numero":1,"titulo":"1ª Zeta","letra":["x"]},{"id":"b","numero":2,"titulo":"¡Época!","letra":["x"]}]},
+                {"id":"r","nombre":"R","albumes":[{"id":"s","nombre":"S","canciones":[{"id":"d","numero":1,"titulo":"d","grupo":"2011","letra":["x"]}]}]}]}""",
+        ).general
+        fun Coleccion.ver() = canciones.map { "${it.numero} ${it.id} ${it.seccion}" }
+        val comoAntes = listOf("1 a C", "2 b C", "3 d S · Año 2011")
+        assertEquals(comoAntes, leer("").ver())
+        assertEquals(comoAntes, leer(""""lista":{"titulos":"algo que no existe","orden":[]},""").ver())
+        assertEquals(listOf("1 d D", "2 b E", "3 a Z"), leer(""""lista":{"titulos":"letra","orden":["d","b"]},""").ver())
+        val delLibro = leer(""""lista":{"titulos":"ninguno","numeros":"libro","orden":["d","a","b"]},""")
+        assertEquals(listOf("1 d null", "1 a null", "2 b null"), delLibro.ver())
+        assertFalse(delLibro.numerada)
     }
 
     @Test
@@ -55,7 +72,7 @@ class CancioneroTest {
 
     @Test
     fun `en un album, los numeros suben y cada grupo va seguido`() {
-        for (album in cancionero.listas) {
+        for (album in cancionero.libros) {
             val numeros = album.canciones.mapNotNull { it.numero }
             assertEquals(album.id, numeros.sorted().distinct(), numeros)
             val grupos = album.canciones.map { it.grupo }

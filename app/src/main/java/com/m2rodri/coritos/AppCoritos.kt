@@ -114,7 +114,8 @@ fun AppCoritos(modelo: CoritosViewModel) {
             val seccion = pila.lastOrNull { it.startsWith(PESTANA) }?.removePrefix(PESTANA)
             val actual = pestanas.find { it.coleccion.id == seccion } ?: pestanas.first()
             val menu: @Composable () -> Unit = {
-                MenuInferior(pestanas, actual) { elegida ->
+                // Ajustes y "Acerca de la app" no son parte de ninguna sección.
+                MenuInferior(pestanas, actual.takeIf { AJUSTES !in pila }) { elegida ->
                     // Con "atrás" se vuelve siempre a la primera, y desde ahí se sale.
                     pila = if (elegida == pestanas.first()) emptyList() else listOf(PESTANA + elegida.coleccion.id)
                 }

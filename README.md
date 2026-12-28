@@ -9,15 +9,22 @@ Todo está en [`contenido/coritos.json`](contenido/coritos.json). Ese archivo va
 el que la app descarga de la rama `main`.
 
 1. Agregar la canción en `coritos` (con `numero`) o en un álbum de `recopilacion`. Con `grupo` (por ejemplo, el año), la lista del álbum se separa con ese título. Las que se recopilan de a poco van en el álbum `nuevos`.
-   Los números de la lista general siguen el orden del archivo: si se agrega una canción que no va al final de todo, antes hay que poner en `orden` los ids en el orden actual, para que no cambien los números que la gente ya conoce.
+   Después, `python3 scripts/ordenar.py` pone la lista general de la A a la Z y la numera 1, 2, 3. Los libros conservan su orden y sus números.
    También se puede agregar un álbum entero en `albumes`: aparece solo, sin instalar otro APK.
 2. Subir en 1 el número de `version` del principio. Sin eso, los celulares no la toman.
 3. Firmar, siempre al final: `python3 scripts/firmar.py ruta/a/la/llave.pem`. Sin la firma, los celulares ignoran el archivo.
 4. Al llegar a `main`, la app la recibe al abrirla con internet, cada 15 a 20 minutos si sigue abierta, o al instante deslizando hacia abajo. La caché de GitHub puede demorarla unos 5 minutos.
 
 Antes de unir un cambio, GitHub revisa que el archivo se pueda leer, que esté firmado, que no haya ids repetidos ni números
-repetidos o salteados, que no falte ninguna canción y que no cambien los números de la lista general.
+repetidos o salteados, que no falte ninguna canción y que la lista general vaya de la A a la Z.
 Si aun así llega un archivo que no sirve, la app lo ignora y sigue con el último bueno.
+
+Cómo se ve la lista general también se cambia aquí, en `lista`, sin instalar otra versión:
+
+- `orden`: los ids en orden. Los que falten van al final.
+- `titulos`: qué títulos separan la lista: `ninguno`, `letra` (A, B, C) o `libro`.
+- `libro`: con `true`, debajo de cada corito dice su libro y su número allí.
+- `numeros`: con `"libro"`, cada corito lleva el número de su libro en vez de 1, 2, 3.
 
 Cada `id` es único y no se cambia nunca: con él se recuerdan los favoritos y se sabe qué canción es nueva.
 

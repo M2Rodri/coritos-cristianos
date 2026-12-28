@@ -48,8 +48,9 @@ class BusquedaTest {
 
     @Test
     fun `por el numero de cualquier libro, primero el general`() {
-        val dos = Consulta("7").buscarEn(cancionero.general.canciones).canciones.take(2)
-        assertEquals(listOf(7, 283), dos.map { it.numero })
+        val (general, enLibro, enOtro) = Consulta("7").buscarEn(cancionero.general.canciones).canciones
+        assertEquals(7, general.numero)
+        assertEquals(listOf(7, 7), listOf(enLibro.numeroEnLibro, enOtro.numeroEnLibro))
     }
 
     @Test
