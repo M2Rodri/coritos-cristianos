@@ -136,6 +136,9 @@ class AppTest {
         boton("Borrar búsqueda").performClick()
         pestana("Recopilación")
         captura("6-recopilacion")
+        tocar("Coritos nuevos")
+        pantalla.onNodeWithText(SIN_CORITOS).assertIsDisplayed()
+        boton("Volver").performClick()
         tocar("Cantando y alabando al Señor")
         pantalla.onNodeWithText("Año 2011").assertIsDisplayed()
         pantalla.onNodeWithText("ANHELO TRABAJAR POR EL SEÑOR").assertIsDisplayed()
@@ -378,7 +381,7 @@ class AppTest {
         abrir()
         pantalla.onNodeWithText("Se agregaron 2 coritos").assertDoesNotExist()
         pestana("Recopilación")
-        tocar("Álbum nuevo")
+        pantalla.onNodeWithText("Álbum nuevo").performScrollTo().performClick()
         pantalla.onNodeWithText("Corito nuevo dos").assertIsDisplayed()
         captura("9-recopilacion-con-coritos")
         boton("Volver").performClick()
@@ -389,6 +392,43 @@ class AppTest {
         pantalla.onNodeWithText("Salmos 23:1 a 6 (#1)").assertIsDisplayed()
         pestana("Coritos")
         pantalla.onNodeWithText("35. Salmos 23:1 a 6 (#1)").assertIsDisplayed()
+    }
+
+    @Test
+    fun elContenidoCambiaSinInstalarNada() {
+        servir()
+        val datos = JSONObject(publicado)
+        datos.put("version", datos.getInt("version") + 1)
+        val libro = datos.getJSONArray("colecciones").getJSONObject(0)
+        val albumes = datos.getJSONArray("colecciones").getJSONObject(1).getJSONArray("albumes")
+        fun nueva(id: String, numero: Int, titulo: String) = JSONObject().put("id", id).put("numero", numero)
+            .put("titulo", titulo).put("letra", JSONArray().put("\tLetra de prueba"))
+        // Uno corregido, uno nuevo en cada álbum que ya está, un álbum entero, y otros nombres y otro orden.
+        libro.getJSONArray("canciones").getJSONObject(34).put("titulo", "Título corregido")
+        albumes.getJSONObject(0).put("nombre", "Sucre").getJSONArray("canciones").put(nueva("sucre-80", 80, "Corito de Sucre"))
+        albumes.getJSONObject(1).put("nombre", "Recién llegados").getJSONArray("canciones").put(nueva("n-1", 1, "Primero nuevo"))
+        val otro = JSONObject().put("id", "otro").put("nombre", "Otro libro")
+            .put("canciones", JSONArray().put(nueva("o-1", 1, "Corito de otro libro")))
+        datos.getJSONArray("colecciones").getJSONObject(1)
+            .put("albumes", JSONArray().put(otro).put(albumes.getJSONObject(1)).put(albumes.getJSONObject(0)))
+        publicado = datos.toString()
+        contexto.getSharedPreferences("coritos", Context.MODE_PRIVATE).edit()
+            .putStringSet("favoritos", setOf("sc-035", "sucre-2026-61")).putString("marcador", "coritos/sc-035").commit()
+
+        abrir()
+        pantalla.waitUntilAtLeastOneExists(hasText("Se agregaron 3 coritos"), 20_000)
+        tocar("Entendido")
+        pantalla.onNodeWithText("358 coritos").assertIsDisplayed()
+        pantalla.onNodeWithText("35. Título corregido").assertIsDisplayed()
+        pestana("Favoritos")
+        pantalla.onNodeWithText("2 coritos").assertIsDisplayed()
+        pantalla.onNodeWithText("Título corregido").assertIsDisplayed()
+        pestana("Recopilación")
+        for (nombre in listOf("Sucre", "Otro libro")) pantalla.onNodeWithText(nombre).assertExists()
+        captura("25-contenido-cambiado")
+        pantalla.onNodeWithText("Recién llegados").performScrollTo().performClick()
+        tocar("Primero nuevo")
+        pantalla.onNodeWithText("1 de 1").assertIsDisplayed()
     }
 
     @Test

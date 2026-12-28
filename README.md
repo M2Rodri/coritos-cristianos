@@ -8,7 +8,8 @@ Funciona sin internet. Cuando hay conexión, baja sola los coritos nuevos, sin i
 Todo está en [`contenido/coritos.json`](contenido/coritos.json). Ese archivo va dentro del APK y es también
 el que la app descarga de la rama `main`.
 
-1. Agregar la canción en `coritos` (con `numero`) o en un álbum de `recopilacion`. Con `grupo` (por ejemplo, el año), la lista del álbum se separa con ese título.
+1. Agregar la canción en `coritos` (con `numero`) o en un álbum de `recopilacion`. Con `grupo` (por ejemplo, el año), la lista del álbum se separa con ese título. Las que se recopilan de a poco van en el álbum `nuevos`.
+   Los números de la lista general siguen el orden del archivo: si se agrega una canción que no va al final de todo, antes hay que poner en `orden` los ids en el orden actual, para que no cambien los números que la gente ya conoce.
    También se puede agregar un álbum entero en `albumes`: aparece solo, sin instalar otro APK.
 2. Subir en 1 el número de `version` del principio. Sin eso, los celulares no la toman.
 3. Al llegar a `main`, la app la recibe la próxima vez que se abra con internet (desde la 1.1, en segundos si ya está abierta; la 1.0 puede tardar 5 minutos).

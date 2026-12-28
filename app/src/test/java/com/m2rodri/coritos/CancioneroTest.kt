@@ -22,8 +22,24 @@ class CancioneroTest {
         assertEquals((1..355).toList(), general.canciones.map { it.numero })
         assertEquals(coritos.map { it.id }, general.canciones.take(276).map { it.id })
         assertEquals(355, general.canciones.distinctBy { it.id }.size)
-        assertEquals(listOf(276, 79), cancionero.secciones[1].albumes?.map { it.total })
+        assertEquals(listOf(276, 79, 0), cancionero.secciones[1].albumes?.map { it.total })
         assertEquals("Salmos y Cánticos de la Biblia", cancionero.libros.first().nombre)
+    }
+
+    @Test
+    fun `se puede agregar en un libro sin cambiar los numeros de la lista general`() {
+        fun leer(orden: String) = leerCancionero(
+            """{"formato":1,"version":1,"acerca":[],$orden"colecciones":[
+                {"id":"c","nombre":"C","canciones":[{"id":"a","titulo":"a","letra":["x"]},{"id":"nueva","titulo":"n","letra":["x"]}]},
+                {"id":"r","nombre":"R","albumes":[{"id":"s","nombre":"S","canciones":[{"id":"b","titulo":"b","letra":["x"]}]}]}]}""",
+        ).general.canciones.map { it.id }
+        assertEquals(listOf("a", "nueva", "b"), leer(""))
+        assertEquals(listOf("a", "b", "nueva"), leer(""""orden":["a","b"],"""))
+    }
+
+    @Test
+    fun `Acerca de la app dice de quien es`() {
+        assertEquals(listOf("Los coritos", null, "Esta aplicación"), cancionero.presentacion.map { it.titulo })
     }
 
     @Test

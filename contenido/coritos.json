@@ -1,6 +1,6 @@
 {
  "formato": 1,
- "version": 9,
+ "version": 10,
  "acerca": [
   "<i>\"Sed llenos del Espíritu, hablando entre vosotros con salmos, con himnos y cánticos espirituales, cantando y alabando al Señor en vuestros corazones; dando siempre gracias por todo al Dios y Padre, en el nombre de nuestro Señor Jesucristo.\"</i>",
   "<i>Efesios 5: 18, 19, 20</i>",
@@ -16,6 +16,29 @@
   "url": "https://raw.githubusercontent.com/m2rodri/coritos-cristianos/main/apk/coritos-7.apk",
   "sha256": "822fbe96aefbdc58363b2887c4a80797c4a2b69fc12d1c8407fc4f5568a04d23"
  },
+ "presentacion": [
+  {
+   "titulo": "Los coritos",
+   "texto": [
+    "Coritos que cantamos en nuestras asambleas, reunidos en un solo lugar."
+   ]
+  },
+  {
+   "texto": [
+    "<i>\"Cantando y alabando al Señor en vuestros corazones.\"</i>",
+    "Efesios 5:19"
+   ],
+   "centrada": true
+  },
+  {
+   "titulo": "Esta aplicación",
+   "texto": [
+    "<b>Desarrollada por el hermano Rodrigo Mamani.</b>",
+    "MrxRodri · 2026",
+    "Para que tengas siempre a mano una alabanza al Señor, aun sin internet."
+   ]
+  }
+ ],
  "colecciones": [
   {
    "id": "coritos",
@@ -5671,6 +5694,12 @@
        ]
       }
      ]
+    },
+    {
+     "id": "nuevos",
+     "nombre": "Coritos nuevos",
+     "detalle": "Aquí van llegando solos los que se agregan",
+     "canciones": []
     }
    ]
   }
