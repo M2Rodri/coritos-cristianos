@@ -114,7 +114,7 @@ class CancioneroTest {
 
     @Test
     fun `la bienvenida viene en el archivo, y una incompleta no molesta`() {
-        assertEquals("Empezar", cancionero.bienvenida?.boton)
+        assertEquals("Entrar", cancionero.bienvenida?.boton)
         val sinTitulo = """{"formato":1,"version":1,"acerca":[],"bienvenida":{"id":"1"},
             "colecciones":[{"id":"c","nombre":"C","canciones":[{"id":"a","titulo":"a","letra":["x"]}]}]}"""
         assertEquals(null, leerCancionero(sinTitulo).bienvenida)

@@ -1,5 +1,5 @@
 {
- "firma": "3045022100e7850859331a90cfe0c2165453ef9c89c828c8884b3bb12ce012676b23047d6b02207e52202137c2862da209f2a3dd6a1d8028b5ca2d6bed3ffe1b6ef9f1cd6313d8",
+ "firma": "304502205b64180500c79ec5e5a7863b8416e010693f12aff80701cc8e6e25384e1befe40221008d39a2275210af7f9d1d4c9edbe73fe54fb67246b4cf343f30f48756661c5b93",
  "formato": 1,
  "version": 18,
  "acerca": [
@@ -19,12 +19,13 @@
  },
  "bienvenida": {
   "id": "1",
-  "titulo": "¡Bienvenidos!",
+  "titulo": "¡Dios te bendiga!",
   "texto": [
-   "Aquí encontrarás coritos e himnos en español y quechua para alabar al Señor, aun sin internet.",
-   "Que sea de bendición para ti y tu asamblea."
+   "Gracias por usar Coritos Taquiycuna. Que cada canto sea para la gloria del Señor.",
+   "<i>\"Cantando y alabando al Señor en vuestros corazones.\"</i>",
+   "Efesios 5:19"
   ],
-  "boton": "Empezar"
+  "boton": "Entrar"
  },
  "presentacion": [
   {

@@ -15,7 +15,7 @@ for _ in $(seq 20); do
   sleep 2
   adb shell uiautomator dump /sdcard/pantalla.xml > /dev/null 2>&1 || true
   # Recién instalada, primero sale la bienvenida.
-  if adb shell cat /sdcard/pantalla.xml | grep -qE 'Recopilación|Empezar'; then
+  if adb shell cat /sdcard/pantalla.xml | grep -qE 'Recopilación|Entrar'; then
     adb exec-out screencap -p > app/build/definitivo.png
     # La ficha de la app en Ajustes muestra el ícono tal como lo dibuja Android.
     adb shell am start -a android.settings.APPLICATION_DETAILS_SETTINGS -d package:com.m2rodri.coritos
