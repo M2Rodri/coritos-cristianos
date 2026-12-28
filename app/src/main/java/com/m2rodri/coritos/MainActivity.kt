@@ -7,6 +7,7 @@ import android.graphics.Color
 import android.os.Build
 import android.os.Bundle
 import android.os.PowerManager
+import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
@@ -17,6 +18,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
@@ -42,6 +44,19 @@ class MainActivity : ComponentActivity() {
             if (checkSelfPermission(permiso) != PackageManager.PERMISSION_GRANTED && !pedido.getBoolean(permiso, false)) {
                 pedido.edit().putBoolean(permiso, true).apply()
                 requestPermissions(arrayOf(permiso), 0)
+            }
+        }
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                Descarga.porConfirmar.filterNotNull().collect { confirmar ->
+                    Descarga.porConfirmar.value = null
+                    try {
+                        startActivity(confirmar)
+                    } catch (e: RuntimeException) {
+                        Log.w("Actualizador", "No se pudo abrir la confirmación", e)
+                        Descarga.noSeInstalo("No se pudo abrir la pantalla de Android para instalar.")
+                    }
+                }
             }
         }
         lifecycleScope.launch {

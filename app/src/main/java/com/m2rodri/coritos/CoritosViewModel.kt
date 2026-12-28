@@ -2,6 +2,7 @@ package com.m2rodri.coritos
 
 import android.app.Application
 import android.content.Context
+import android.util.Log
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -9,9 +10,9 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import java.io.File
-import java.io.IOException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -25,6 +26,7 @@ class CoritosViewModel(app: Application) : AndroidViewModel(app) {
     }
     private val actualizador = Actualizador(app)
     private var trabajo: Job? = null
+    private var espera: Job? = null
     private var pospuesta = false
 
     /** `null` mientras se cargan las canciones. */
@@ -120,27 +122,38 @@ class CoritosViewModel(app: Application) : AndroidViewModel(app) {
     private suspend fun prepararApp() {
         val version = cancionero?.app ?: return
         if (version.codigo <= BuildConfig.VERSION_CODE) return
-        val lista = versionNueva.value == EstadoVersion.Lista(version) ||
-            withContext(Dispatchers.IO) { apkBajado(version, actualizador.carpeta) } != null
-        if (!lista) {
-            Descarga.empezar(getApplication(), version)
-            return
+        val estado = versionNueva.value
+        if (estado !is EstadoVersion.Lista || estado.version != version) {
+            if (withContext(Dispatchers.IO) { apkBajado(version, actualizador.carpeta) } == null) {
+                Descarga.empezar(getApplication(), version)
+                return
+            }
+            versionNueva.value = EstadoVersion.Lista(version)
         }
-        versionNueva.value = EstadoVersion.Lista(version)
         if (!pospuesta && actualizador.necesitaPermiso(version)) appPorConfirmar = version
     }
 
     /** Al salir de la app se instala la versión nueva, porque Android la cierra para cambiarla. */
     fun alSalir() {
         val lista = versionNueva.value as? EstadoVersion.Lista ?: return
-        if (!actualizador.necesitaPermiso(lista.version)) instalarApp(lista.version, callada = true)
+        // Si la persona ya tocó "Instalar", empezar otra vez cancelaría la que está confirmando.
+        if (!lista.instalando && !actualizador.necesitaPermiso(lista.version)) instalarApp(lista.version, callada = true)
     }
 
     /** Instala ya la versión descargada, porque la persona lo pidió. */
     fun confirmarApp() {
         posponerApp()
         val lista = versionNueva.value as? EstadoVersion.Lista ?: return
+        if (lista.instalando) return
+        versionNueva.value = lista.copy(instalando = true, problema = null)
         instalarApp(lista.version, callada = false)
+        espera?.cancel()
+        espera = viewModelScope.launch {
+            delay(ESPERA_MS)
+            if ((versionNueva.value as? EstadoVersion.Lista)?.instalando == true) {
+                Descarga.noSeInstalo("Android todavía no contestó.")
+            }
+        }
     }
 
     fun posponerApp() {
@@ -152,9 +165,10 @@ class CoritosViewModel(app: Application) : AndroidViewModel(app) {
         val apk = File(actualizador.carpeta, "app-${version.codigo}.apk")
         try {
             actualizador.instalar(apk, version, callada)
-        } catch (_: IOException) {
-            // Por ejemplo, sin espacio, o porque se borró. Se vuelve a intentar la próxima vez.
-            versionNueva.value = null
+        } catch (e: Exception) {
+            Log.w("Actualizador", "No se pudo pedir la instalación", e)
+            // Si se borró el archivo, se baja otra vez.
+            if (!apk.exists()) versionNueva.value = null else Descarga.noSeInstalo("No se pudo preparar la instalación. ($e)")
         }
     }
 
@@ -190,6 +204,8 @@ class CoritosViewModel(app: Application) : AndroidViewModel(app) {
         const val TAMANO_MINIMO = 70
         const val TAMANO_MAXIMO = 250
         const val PASO_TAMANO = 10
+        /** Cuánto se espera a que se confirme la instalación antes de ofrecer otra salida. */
+        private const val ESPERA_MS = 60_000L
         private const val TEMA = "tema"
         private const val VERSION = "version"
         // Estos nombres y los ids de las canciones no pueden cambiar: se perderían los favoritos y el marcador.

@@ -35,6 +35,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 
@@ -253,12 +254,23 @@ fun TarjetaVersion(modelo: CoritosViewModel) {
                 LinearProgressIndicator({ version.porcentaje / 100f }, Modifier.fillMaxWidth().padding(top = 8.dp))
             }
 
-            is EstadoVersion.Lista -> Row(
-                Modifier.padding(start = 16.dp, end = 8.dp, top = 8.dp, bottom = 8.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text("La versión ${version.version.nombre} está lista", Modifier.weight(1f))
-                Button(modelo::confirmarApp) { Text("Instalar") }
+            is EstadoVersion.Lista -> Column(Modifier.padding(start = 16.dp, end = 8.dp, top = 8.dp, bottom = 8.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        if (version.instalando) {
+                            "Instalando la versión ${version.version.nombre}… Acepta lo que pregunte Android."
+                        } else {
+                            "La versión ${version.version.nombre} está lista"
+                        },
+                        Modifier.weight(1f).padding(end = 8.dp),
+                    )
+                    Button(modelo::confirmarApp, enabled = !version.instalando) { Text("Instalar") }
+                }
+                version.problema?.let { problema ->
+                    val navegador = LocalUriHandler.current
+                    Text("No se instaló. $problema", Modifier.padding(top = 4.dp, end = 8.dp))
+                    TextButton({ runCatching { navegador.openUri(version.version.url) } }) { Text("Bajarla con el navegador") }
+                }
             }
         }
     }
@@ -274,8 +286,7 @@ private fun AvisoApp(app: VersionApp, alActualizar: () -> Unit, alPosponer: () -
         text = {
             Text(
                 "Ya está descargada la versión ${app.nombre}. Toca Instalar y luego acepta lo que pregunte Android. " +
-                    "Tus favoritos no se pierden." +
-                    if (Actualizador.puedeSola) "\n\nLas próximas versiones se instalarán solas." else "",
+                    "Tus favoritos no se pierden.",
             )
         },
     )

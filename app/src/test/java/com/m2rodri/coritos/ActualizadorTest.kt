@@ -1,5 +1,6 @@
 package com.m2rodri.coritos
 
+import android.content.pm.PackageInstaller
 import com.sun.net.httpserver.HttpServer
 import java.io.IOException
 import java.net.InetSocketAddress
@@ -47,6 +48,17 @@ class ActualizadorTest {
     fun `rechaza un APK danado`() {
         assertThrows(IOException::class.java) { bajarApk(version("0".repeat(64)), carpeta.root) }
         assertEquals(emptyList<String>(), carpeta.root.list()!!.filter { it.endsWith(".apk") })
+    }
+
+    @Test
+    fun `dice por que no se instalo`() {
+        val rechazada = problemaAlInstalar(PackageInstaller.STATUS_FAILURE_ABORTED, "INSTALL_FAILED_VERIFICATION_FAILURE: x")
+        assertEquals(
+            "Play Protect, la seguridad de Google, no la dejó instalar. (3: INSTALL_FAILED_VERIFICATION_FAILURE: x)",
+            rechazada,
+        )
+        assertEquals("Se canceló la instalación. (3)", problemaAlInstalar(PackageInstaller.STATUS_FAILURE_ABORTED, null))
+        assertEquals("Android no la dejó instalar. (1)", problemaAlInstalar(PackageInstaller.STATUS_FAILURE, ""))
     }
 
     @Test
