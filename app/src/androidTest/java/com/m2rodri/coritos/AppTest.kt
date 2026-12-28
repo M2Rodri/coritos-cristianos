@@ -187,8 +187,9 @@ class AppTest {
         pantalla.onNodeWithText("Acerca de la app").performScrollTo().performClick()
         pantalla.onNodeWithText("Versión ${BuildConfig.VERSION_NAME}").assertIsDisplayed()
         captura("24-acerca")
-        pantalla.onNodeWithText("MrxRodri", substring = true).performScrollTo().assertIsDisplayed()
-        pantalla.onRoot().performTouchInput { swipeUp() }
+        // El dedo llega hasta el final de la última tarjeta, sin que la tape el menú.
+        pantalla.onRoot().performTouchInput { swipeUp(startY = height * 0.7f, endY = height * 0.2f) }
+        pantalla.onNodeWithText("sin internet", substring = true).assertIsDisplayed()
         captura("24c-acerca-abajo")
         boton("Volver").performClick()
         tocar("Oscuro")
