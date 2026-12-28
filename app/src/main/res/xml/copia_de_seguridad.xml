@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Al cambiar de celular solo se llevan los favoritos, el marcador y los ajustes: lo demás se baja y se comprueba otra vez. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <include domain="sharedpref" path="coritos.xml" />
+    </cloud-backup>
+    <device-transfer>
+        <include domain="sharedpref" path="coritos.xml" />
+    </device-transfer>
+</data-extraction-rules>

@@ -30,12 +30,15 @@ import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeDown
 import androidx.compose.ui.test.swipeLeft
 import androidx.compose.ui.test.swipeRight
+import androidx.compose.ui.test.swipeUp
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import java.io.File
 import java.net.InetAddress
 import java.net.ServerSocket
+import java.security.KeyPairGenerator
+import java.security.Signature
 import kotlin.concurrent.thread
 import org.json.JSONArray
 import org.json.JSONObject
@@ -60,11 +63,19 @@ class AppTest {
     @Volatile
     private var publicado = ""
 
+    private val incluido by lazy { contexto.assets.open("coritos.json").use { it.readBytes().decodeToString() } }
+
+    // Los totales cambian cuando se agregan coritos.
+    private val total by lazy { leerCancionero(incluido).general.total }
+    private val deSucre by lazy { leerCancionero(incluido).libros.first { it.id == "sucre-2026" }.total }
+
+    private val llaves = KeyPairGenerator.getInstance("EC").apply { initialize(256) }.generateKeyPair()
+
     @Before
     fun limpiar() {
         contexto.filesDir.listFiles { it -> it.name.startsWith("coritos") }?.forEach { it.delete() }
         contexto.getSharedPreferences("coritos", Context.MODE_PRIVATE).edit().clear().commit()
-        fuente = Fuente("http://127.0.0.1:1/", "http://127.0.0.1:1/%s") // Nadie responde: como estar sin internet.
+        fuente = Fuente("http://127.0.0.1:1/", "http://127.0.0.1:1/%s", "http://127.0.0.1:1/", llaves.public) // Nadie responde: como estar sin internet.
     }
 
     @After
@@ -110,14 +121,14 @@ class AppTest {
         captura("3-busqueda")
         tocar("Éxodo 3:2 a 5")
         pantalla.onNodeWithText("2. Éxodo 3:2 a 5").assertIsDisplayed()
-        pantalla.onNodeWithText("2 de 355").assertIsDisplayed()
+        pantalla.onNodeWithText("2 de $total").assertIsDisplayed()
 
         boton("Agregar a favoritos").performClick()
         boton("Siguiente").performClick()
         pantalla.onNodeWithText("3. Números 6:24 a 26").assertIsDisplayed()
         captura("4-letra")
         pantalla.onRoot().performTouchInput { swipeLeft() }
-        pantalla.onNodeWithText("4 de 355").assertIsDisplayed()
+        pantalla.onNodeWithText("4 de $total").assertIsDisplayed()
         pantalla.onRoot().performTouchInput { swipeRight() }
         pantalla.onNodeWithText("3. Números 6:24 a 26").assertIsDisplayed()
         tocar("A+")
@@ -129,15 +140,15 @@ class AppTest {
         captura("5-teclado")
         boton("Volver").assertExists()
         tocar("Ir")
-        pantalla.onNodeWithText("28 de 355").assertIsDisplayed()
+        pantalla.onNodeWithText("28 de $total").assertIsDisplayed()
 
         // La lista muestra dónde se quedó, aunque estaba más abajo.
         boton("Volver").performClick()
         boton("Borrar búsqueda").performClick()
         pestana("Recopilación")
         captura("6-recopilacion")
-        tocar("Coritos nuevos")
-        pantalla.onNodeWithText(SIN_CORITOS).assertIsDisplayed()
+        tocar("Más coritos")
+        if (leerCancionero(incluido).libros.last().total == 0) pantalla.onNodeWithText(SIN_CORITOS).assertIsDisplayed()
         boton("Volver").performClick()
         tocar("Cantando y alabando al Señor")
         pantalla.onNodeWithText("Año 2011").assertIsDisplayed()
@@ -156,7 +167,7 @@ class AppTest {
         pantalla.onNodeWithText("21. KUSIKUNI (Contento Estoy)").assertIsDisplayed()
         captura("6e-marcador")
         tocar("Sigue donde te quedaste")
-        pantalla.onNodeWithText("21 de 79").assertIsDisplayed()
+        pantalla.onNodeWithText("21 de $deSucre").assertIsDisplayed()
         boton("Volver").performClick()
         pestana("Favoritos")
         captura("6d-favoritos")
@@ -176,6 +187,9 @@ class AppTest {
         pantalla.onNodeWithText("Acerca de la app").performScrollTo().performClick()
         pantalla.onNodeWithText("Versión ${BuildConfig.VERSION_NAME}").assertIsDisplayed()
         captura("24-acerca")
+        pantalla.onNodeWithText("MrxRodri", substring = true).performScrollTo().assertIsDisplayed()
+        pantalla.onRoot().performTouchInput { swipeUp() }
+        captura("24c-acerca-abajo")
         boton("Volver").performClick()
         tocar("Oscuro")
         captura("11b-ajustes-oscuro")
@@ -190,7 +204,7 @@ class AppTest {
         pantalla.onNodeWithText("KUSIKUNI (Contento Estoy)").assertIsDisplayed()
         captura("13-buscar-en-todos")
         tocar("KUSIKUNI (Contento Estoy)")
-        pantalla.onNodeWithText("297 de 355").assertIsDisplayed()
+        pantalla.onNodeWithText("297 de $total").assertIsDisplayed()
         pantalla.onNodeWithText("297. KUSIKUNI (Contento Estoy)").assertIsDisplayed()
         pantalla.onNodeWithText("Cantando y alabando al Señor, n.º 21").assertIsDisplayed()
         captura("13b-letra-con-su-libro")
@@ -215,7 +229,7 @@ class AppTest {
         pantalla.onNodeWithText("Cantando y alabando al Señor, n.º 21 · Año 2013").assertIsDisplayed()
         captura("21-encontrado-en-otro-libro")
         tocar("KUSIKUNI (Contento Estoy)")
-        pantalla.onNodeWithText("297 de 355").assertIsDisplayed()
+        pantalla.onNodeWithText("297 de $total").assertIsDisplayed()
         boton("Volver").performClick()
         boton("Borrar búsqueda").performClick()
         pantalla.onNode(hasSetTextAction()).performTextInput("zarza")
@@ -233,7 +247,7 @@ class AppTest {
         }
         tocar("Ir")
         boton("Siguiente").performClick()
-        pantalla.onNodeWithText("277 de 355").assertIsDisplayed()
+        pantalla.onNodeWithText("277 de $total").assertIsDisplayed()
         pantalla.onNodeWithText("Cantando y alabando al Señor · Año 2011").assertIsDisplayed()
         captura("22-pasa-a-otro-libro")
         boton("Volver").performClick()
@@ -246,7 +260,7 @@ class AppTest {
         abrir()
         tocar("Génesis 1:1")
         repeat(30) { boton("Siguiente").performClick() }
-        pantalla.onNodeWithText("31 de 355").assertIsDisplayed()
+        pantalla.onNodeWithText("31 de $total").assertIsDisplayed()
         boton("Volver").performClick()
         pantalla.waitUntilAtLeastOneExists(hasText("Estás aquí"), 5_000)
         captura("15-lista-con-marcador")
@@ -259,7 +273,7 @@ class AppTest {
         pantalla.onNode(hasSetTextAction()).performTextInput("35")
         captura("17-por-numero")
         tocar("Salmos 23:1 a 6 (#1)")
-        pantalla.onNodeWithText("35 de 355").assertIsDisplayed()
+        pantalla.onNodeWithText("35 de $total").assertIsDisplayed()
     }
 
     @Test
@@ -288,7 +302,7 @@ class AppTest {
         // El menú sigue a la vista dentro del álbum.
         pantalla.onNode(hasText("Recopilación") and isSelectable()).assertIsSelected().assertIsDisplayed()
         tocar("ANHELO TRABAJAR POR EL SEÑOR")
-        pantalla.onNodeWithText("1 de 79").assertIsDisplayed()
+        pantalla.onNodeWithText("1 de $deSucre").assertIsDisplayed()
         atras()
         pantalla.onNodeWithText("Año 2011").assertIsDisplayed()
         atras()
@@ -312,14 +326,14 @@ class AppTest {
         tocar("DESDE EL PRONTO AMANECER")
         pantalla.onNodeWithText("Año 2011").assertIsDisplayed()
         pantalla.onRoot().performTouchInput { swipeLeft() }
-        pantalla.onNodeWithText("7 de 79").assertIsDisplayed()
+        pantalla.onNodeWithText("7 de $deSucre").assertIsDisplayed()
         // En el título y en el aviso, que se va solo.
         pantalla.onAllNodesWithText("Año 2012").assertCountEquals(2)
         captura("18-aviso-de-anio")
         pantalla.waitUntil(6_000) { pantalla.onAllNodesWithText("Año 2012").fetchSemanticsNodes().size == 1 }
 
         repeat(20) { boton("Siguiente").performClick() }
-        pantalla.onNodeWithText("27 de 79").assertIsDisplayed()
+        pantalla.onNodeWithText("27 de $deSucre").assertIsDisplayed()
         atras()
         pantalla.waitUntilAtLeastOneExists(hasText("Estás aquí"), 5_000)
         pantalla.onNodeWithText("Estás aquí").assertIsDisplayed()
@@ -405,10 +419,11 @@ class AppTest {
             .put("titulo", titulo).put("letra", JSONArray().put("\tLetra de prueba"))
         // Uno corregido, uno nuevo en cada álbum que ya está, un álbum entero, y otros nombres y otro orden.
         libro.getJSONArray("canciones").getJSONObject(34).put("titulo", "Título corregido")
-        albumes.getJSONObject(0).put("nombre", "Sucre").getJSONArray("canciones").put(nueva("sucre-80", 80, "Corito de Sucre"))
-        albumes.getJSONObject(1).put("nombre", "Recién llegados").getJSONArray("canciones").put(nueva("n-1", 1, "Primero nuevo"))
+        albumes.getJSONObject(0).put("nombre", "Sucre").getJSONArray("canciones").put(nueva("prueba-1", deSucre + 1, "Corito de Sucre"))
+        albumes.getJSONObject(1).put("nombre", "Recién llegados")
+            .put("canciones", JSONArray().put(nueva("prueba-2", 1, "Primero nuevo")))
         val otro = JSONObject().put("id", "otro").put("nombre", "Otro libro")
-            .put("canciones", JSONArray().put(nueva("o-1", 1, "Corito de otro libro")))
+            .put("canciones", JSONArray().put(nueva("prueba-3", 1, "Corito de otro libro")))
         datos.getJSONArray("colecciones").getJSONObject(1)
             .put("albumes", JSONArray().put(otro).put(albumes.getJSONObject(1)).put(albumes.getJSONObject(0)))
         publicado = datos.toString()
@@ -418,7 +433,7 @@ class AppTest {
         abrir()
         pantalla.waitUntilAtLeastOneExists(hasText("Se agregaron 3 coritos"), 20_000)
         tocar("Entendido")
-        pantalla.onNodeWithText("358 coritos").assertIsDisplayed()
+        pantalla.onNodeWithText("${leerCancionero(publicado).general.total} coritos").assertIsDisplayed()
         pantalla.onNodeWithText("35. Título corregido").assertIsDisplayed()
         pestana("Favoritos")
         pantalla.onNodeWithText("2 coritos").assertIsDisplayed()
@@ -456,7 +471,7 @@ class AppTest {
 
     /** Los coritos del APK más un álbum con [titulos]. */
     private fun conAlbumNuevo(vararg titulos: String): String {
-        val datos = JSONObject(contexto.assets.open("coritos.json").use { it.readBytes().decodeToString() })
+        val datos = JSONObject(incluido)
         datos.put("version", datos.getInt("version") + titulos.size)
         val nuevos = JSONArray()
         for ((i, titulo) in titulos.withIndex()) {
@@ -470,12 +485,23 @@ class AppTest {
         return datos.toString()
     }
 
+    /** [json] con la firma en la segunda línea, como lo deja scripts/firmar.py. */
+    private fun firmado(json: String): String {
+        val texto = json.replaceFirst(Regex("\\{\\s*(\"firma\":\\s*\"[^\"]*\",)?"), "{\n")
+        val firma = Signature.getInstance("SHA256withECDSA").run {
+            initSign(llaves.private)
+            update(texto.toByteArray())
+            sign()
+        }.joinToString("") { "%02x".format(it) }
+        return texto.replaceFirst("{\n", "{\n \"firma\": \"$firma\",\n")
+    }
+
     /** Hace de GitHub: responde la lista de ramas y el archivo [publicado]. */
     private fun servir() {
         val socket = ServerSocket(0, 5, InetAddress.getByName("127.0.0.1"))
         servidor = socket
-        publicado = contexto.assets.open("coritos.json").use { it.readBytes().decodeToString() }
-        fuente = "http://127.0.0.1:${socket.localPort}".let { Fuente("$it/ramas", "$it/archivo/%s") }
+        publicado = incluido
+        fuente = "http://127.0.0.1:${socket.localPort}".let { Fuente("$it/ramas", "$it/archivo/%s", "$it/respaldo", llaves.public) }
         thread {
             runCatching {
                 while (true) socket.accept().use { cliente ->
@@ -483,7 +509,7 @@ class AppTest {
                     val pideRamas = lector.readLine().contains("/ramas")
                     while (!lector.readLine().isNullOrEmpty()) Unit
                     val commit = "%040x".format(publicado.hashCode())
-                    val cuerpo = (if (pideRamas) "003d$commit refs/heads/main\n" else publicado).toByteArray()
+                    val cuerpo = (if (pideRamas) "003d$commit refs/heads/main\n" else firmado(publicado)).toByteArray()
                     cliente.getOutputStream().run {
                         write("HTTP/1.1 200 OK\r\nContent-Length: ${cuerpo.size}\r\nConnection: close\r\n\r\n".toByteArray())
                         write(cuerpo)

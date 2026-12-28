@@ -19,6 +19,7 @@ paquete, codigo, nombre = re.search(r"name='(.+?)' versionCode='(\d+)' versionNa
 if paquete != "com.m2rodri.coritos":
     sys.exit(f"Ese APK no es el definitivo: {paquete}")
 datos = json.loads(CORITOS.read_text(encoding="utf-8"))
+datos.pop("firma", None)  # Ya no vale: hay que firmar de nuevo.
 if int(codigo) <= datos.get("app", {}).get("codigo", 0):
     sys.exit("Ya se publicó esa versión o una más nueva: sube versionCode en app/build.gradle.kts.")
 
@@ -34,4 +35,5 @@ app = {"codigo": int(codigo), "nombre": nombre, "url": f"{URL}/{archivo.name}", 
 colecciones = datos.pop("colecciones")
 datos |= {"version": datos["version"] + 1, "app": app, "colecciones": colecciones}
 CORITOS.write_text(json.dumps(datos, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-print("Listo para subir:", archivo, app)
+print("Listo:", archivo, app)
+print("Falta firmar los coritos: python3 scripts/firmar.py ruta/a/la/llave.pem")

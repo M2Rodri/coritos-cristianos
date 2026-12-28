@@ -1,4 +1,5 @@
 {
+ "firma": "3045022051e9e332b3f391ce0e4c4d73abfc02d278bfc129e5009e011dba894be289bd37022100d700c7db27f75c781240cc0b1fe6c7a5be944cee3fc91d9cb8fe87aaec0065c6",
  "formato": 1,
  "version": 10,
  "acerca": [
@@ -5697,7 +5698,7 @@
     },
     {
      "id": "nuevos",
-     "nombre": "Coritos nuevos",
+     "nombre": "Más coritos",
      "detalle": "Aquí van llegando solos los que se agregan",
      "canciones": []
     }
