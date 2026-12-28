@@ -61,6 +61,7 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableLongStateOf
@@ -384,6 +385,9 @@ private fun resaltado(texto: String, buscado: Consulta): AnnotatedString {
     }
 }
 
+/** Si las listas muestran cómo empieza cada canción además del libro. */
+val LocalListaCompleta = compositionLocalOf { false }
+
 @Composable
 private fun Fila(cancion: Cancion, buscado: Consulta, esFavorita: Boolean, esMarcada: Boolean, alTocar: () -> Unit) {
     val color = MaterialTheme.colorScheme.primary
@@ -419,7 +423,7 @@ private fun Fila(cancion: Cancion, buscado: Consulta, esFavorita: Boolean, esMar
                         cancion.grupo?.takeIf { buscando }?.let(::nombreGrupo),
                     )
                     // Sin buscar va un solo renglón, para que entren más: el libro o, dentro de un libro, el tono o el comienzo.
-                    if (buscando || datos.isEmpty()) {
+                    if (buscando || datos.isEmpty() || LocalListaCompleta.current) {
                         Text(
                             resaltado(
                                 remember(cancion, buscado) { cancion.tono.takeIf { !buscando } ?: buscado.lineaDe(cancion) },
@@ -614,7 +618,7 @@ fun PantallaCancion(
                     )
                 }
                 val letra = 18.sp * (tamano / 100f)
-                if (visible.aparte) {
+                if (visible.comoHimnario) {
                     HojaConAudio(visible, letra)
                 } else {
                     Surface(
@@ -664,17 +668,11 @@ fun PantallaCancion(
     }
 }
 
-/** Un canto en quechua: el audio y el tono arriba, la letra centrada y el autor abajo. */
+/** Una canción de un himnario: el audio y el tono arriba, la letra centrada y el autor abajo. */
 @Composable
 private fun ColumnScope.HojaConAudio(cancion: Cancion, letra: TextUnit) {
     val suave = MaterialTheme.colorScheme.onSurfaceVariant
-    // Todavía no hay ninguna grabación.
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        Surface(shape = CircleShape, color = MaterialTheme.colorScheme.surfaceContainerHighest) {
-            Icon(painterResource(R.drawable.ic_reproducir), null, Modifier.padding(6.dp).size(24.dp), tint = suave)
-        }
-        Text("Audio no disponible", Modifier.padding(start = 14.dp), color = suave, fontWeight = FontWeight.Medium)
-    }
+    BarraAudio(cancion.audio)
     cancion.tonos.forEach { Text(it, Modifier.padding(top = 8.dp), color = suave, fontSize = 14.sp, lineHeight = 18.sp) }
     HorizontalDivider(Modifier.padding(top = 12.dp, bottom = 16.dp))
     Letra(cancion.soloLetra, letra, Modifier.align(Alignment.CenterHorizontally).width(IntrinsicSize.Max))

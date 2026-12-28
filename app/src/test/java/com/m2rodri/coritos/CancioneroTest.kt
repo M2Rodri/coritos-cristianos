@@ -67,8 +67,8 @@ class CancioneroTest {
         assertEquals("H. y C. 477" to null, himnos.canciones[129].let { it.tono to it.autor })
         assertEquals(null to "M. A. H.", himnos.canciones[44].let { it.tono to it.autor })
         assertEquals(2, coritos.canciones.first { it.id == "quechua-70" }.tonos.size)
-        assertTrue((himnos.canciones + coritos.canciones).all { it.aparte && it.soloLetra.none { linea -> "<i>" in linea } })
-        assertTrue(cancionero.general.canciones.none { it.aparte })
+        assertTrue((himnos.canciones + coritos.canciones).all { it.comoHimnario && it.audio == null && it.soloLetra.none { linea -> "<i>" in linea } })
+        assertTrue(cancionero.general.canciones.none { it.comoHimnario })
         assertEquals("Coro:\tWalejmin chay p’unchay,", himnos.canciones[50].letra.first { "Coro:" in it })
 
         val id = himnos.canciones[2].id
@@ -92,6 +92,24 @@ class CancioneroTest {
         val delLibro = leer(""""lista":{"titulos":"ninguno","numeros":"libro","orden":["d","a","b"]},""")
         assertEquals(listOf("1 d null", "1 a null", "2 b null"), delLibro.ver())
         assertFalse(delLibro.numerada)
+    }
+
+    @Test
+    fun `el diseno, los iconos y los audios se cambian desde el archivo`() {
+        val leido = leerCancionero(
+            """{"formato":1,"version":1,"acerca":[],"lista":{"completa":true},"colecciones":[
+                {"id":"c","nombre":"C","diseno":"himnario","icono":{"dibujo":"M1,1h9","lleno":"M1,1h9v9z"},
+                 "canciones":[{"id":"a","titulo":"a","audio":"https://x/a.mp3","letra":["x"]}]},
+                {"id":"r","nombre":"R","icono":{"dibujo":"M1,1h9"},"albumes":[{"id":"s","nombre":"S","canciones":[{"id":"b","titulo":"b","letra":["x"]}]}]},
+                {"id":"q","nombre":"Q","aparte":true,"albumes":[
+                 {"id":"h","nombre":"H","canciones":[{"id":"d","titulo":"d","letra":["x"]}]},
+                 {"id":"k","nombre":"K","diseno":"hoja","canciones":[{"id":"e","titulo":"e","letra":["x"]}]}]}]}""",
+        )
+        assertTrue(leido.lista.completa && !cancionero.lista.completa)
+        assertEquals(listOf("a", "d"), leido.todas.filter { it.comoHimnario }.map { it.id })
+        assertEquals("https://x/a.mp3", leido.general.canciones.first().audio)
+        // Un icono incompleto no deja a nadie sin coritos.
+        assertEquals(listOf(Icono("M1,1h9", "M1,1h9v9z"), null, null), leido.secciones.map { it.icono })
     }
 
     @Test

@@ -28,6 +28,14 @@ Cómo se ve la lista general también se cambia aquí, en `lista`, sin instalar 
 - `titulos`: qué títulos separan la lista: `ninguno`, `letra` (A, B, C) o `libro`.
 - `libro`: con `true`, debajo de cada corito dice su libro y su número allí.
 - `numeros`: con `"libro"`, cada corito lleva el número de su libro en vez de 1, 2, 3.
+- `completa`: con `true`, todas las listas muestran además cómo empieza cada corito y son menos compactas.
+
+Desde la compilación 11 también se cambia sin instalar nada:
+
+- `diseno`, en un libro o una sección: con `"himnario"`, sus letras se ven con el audio y el tono arriba y el autor abajo; con `"hoja"`,
+  en un recuadro. Las secciones `aparte` van como himnario si no dicen otra cosa.
+- `icono`, en una sección: `{"dibujo": "M...", "lleno": "M..."}`, el de su botón del menú, con trazos de SVG de 24 x 24.
+- `audio`, en una canción: la dirección `https` de su grabación. Aparece el botón para escucharla.
 
 Cada `id` es único y no se cambia nunca: con él se recuerdan los favoritos y se sabe qué canción es nueva.
 
