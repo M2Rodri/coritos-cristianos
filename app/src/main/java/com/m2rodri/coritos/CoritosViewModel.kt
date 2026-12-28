@@ -99,9 +99,9 @@ class CoritosViewModel(app: Application) : AndroidViewModel(app) {
             mensaje = when {
                 novedades.isNotEmpty() -> "Llegaron coritos nuevos"
                 resultado is Resultado.Nuevo -> "Coritos actualizados"
-                resultado is Resultado.SinCambios && hayVersionNueva() -> "Hay una versión nueva de la app"
-                resultado is Resultado.SinCambios -> "La app y los coritos están al día"
-                else -> "No hay conexión a internet"
+                resultado is Resultado.SinCambios && hayVersionNueva() -> "Nueva versión disponible"
+                resultado is Resultado.SinCambios -> "La aplicación está actualizada"
+                else -> "Sin conexión a internet"
             }
             refrescando = false
         }
