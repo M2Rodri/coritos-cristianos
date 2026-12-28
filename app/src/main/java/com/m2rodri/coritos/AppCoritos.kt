@@ -258,13 +258,20 @@ fun TarjetaVersion(modelo: CoritosViewModel) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
                         if (version.instalando) {
-                            "Instalando la versión ${version.version.nombre}… Acepta lo que pregunte Android."
+                            "Instalando la versión ${version.version.nombre}…"
                         } else {
                             "La versión ${version.version.nombre} está lista"
                         },
                         Modifier.weight(1f).padding(end = 8.dp),
                     )
                     Button(modelo::confirmarApp, enabled = !version.instalando) { Text("Instalar") }
+                }
+                if (version.instalando) {
+                    Text(
+                        "Google puede tardar unos minutos en revisarla. Espera aquí y acepta lo que pregunte.",
+                        Modifier.padding(top = 4.dp, end = 8.dp),
+                    )
+                    LinearProgressIndicator(Modifier.fillMaxWidth().padding(top = 12.dp, end = 8.dp, bottom = 8.dp))
                 }
                 version.problema?.let { problema ->
                     val navegador = LocalUriHandler.current

@@ -80,13 +80,28 @@ class Actualizador(private val contexto: Context) {
             preferencias.getInt(PREGUNTAR, 0) == version.codigo
 
     /**
+     * Si Android todavía está con una instalación: revisándola, o esperando que se acepte.
+     * Empezar otra la cancelaría, aunque la persona ya la haya aceptado en Play Protect.
+     */
+    fun enCurso(): Boolean {
+        val id = preferencias.getInt(SESION, -1)
+        val hace = System.currentTimeMillis() - preferencias.getLong(EMPEZADA, 0)
+        return hace in 0 until MAXIMO_EN_CURSO_MS && contexto.packageManager.packageInstaller.mySessions.any { it.sessionId == id }
+    }
+
+    /** Si [sesion] es la última que se empezó, y no una anterior que se canceló. */
+    fun esLaUltima(sesion: Int) = sesion == preferencias.getInt(SESION, -1)
+
+    fun terminada() = preferencias.edit().remove(SESION).apply()
+
+    /**
      * Si la instalación [callada] necesita confirmación, no molesta: queda anotado para preguntar después.
      * Si no es callada, Android siempre muestra su pantalla: sin ella, Play Protect puede rechazarla sin decir nada.
      */
     fun instalar(apk: File, version: VersionApp, callada: Boolean) {
         val instalador = contexto.packageManager.packageInstaller
         // Android también avisa que se canceló cada intento anterior: eso ya no le interesa a nadie.
-        Descarga.sesion = -1
+        terminada()
         instalador.mySessions.forEach { runCatching { instalador.abandonSession(it.sessionId) } }
         val opciones = SessionParams(SessionParams.MODE_FULL_INSTALL)
         opciones.setAppPackageName(contexto.packageName)
@@ -96,7 +111,7 @@ class Actualizador(private val contexto: Context) {
             )
         }
         val id = instalador.createSession(opciones)
-        Descarga.sesion = id
+        preferencias.edit().putInt(SESION, id).putLong(EMPEZADA, System.currentTimeMillis()).apply()
         instalador.openSession(id).use { sesion ->
             sesion.openWrite("app", 0, apk.length()).use { salida ->
                 apk.inputStream().use { it.copyTo(salida) }
@@ -118,6 +133,9 @@ class Actualizador(private val contexto: Context) {
         const val CALLADA = "callada"
         const val CODIGO = "codigo"
         private const val PREGUNTAR = "preguntar"
+        private const val SESION = "sesion"
+        private const val EMPEZADA = "empezada"
+        private const val MAXIMO_EN_CURSO_MS = 10 * 60_000L
     }
 }
 
@@ -147,12 +165,14 @@ class RespuestaInstalador : BroadcastReceiver() {
         }
         val sesion = intent.getIntExtra(PackageInstaller.EXTRA_SESSION_ID, -1)
         // Que falte confirmar no es un problema: se pregunta la próxima vez.
-        if (estado != PackageInstaller.STATUS_PENDING_USER_ACTION && sesion == Descarga.sesion) {
+        val actualizador = Actualizador(contexto)
+        val esLaUltima = actualizador.esLaUltima(sesion)
+        if (esLaUltima) actualizador.terminada()
+        if (estado != PackageInstaller.STATUS_PENDING_USER_ACTION && esLaUltima) {
             Descarga.noSeInstalo(problemaAlInstalar(estado, intent.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE)))
         }
         if (callada) {
-            Actualizador(contexto).preguntarLaProximaVez(intent.getIntExtra(Actualizador.CODIGO, 0))
-            if (sesion == Descarga.sesion) Descarga.sesion = -1
+            if (esLaUltima) actualizador.preguntarLaProximaVez(intent.getIntExtra(Actualizador.CODIGO, 0))
             runCatching { contexto.packageManager.packageInstaller.abandonSession(sesion) }
         }
     }

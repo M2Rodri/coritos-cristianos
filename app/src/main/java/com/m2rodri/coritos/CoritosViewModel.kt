@@ -128,16 +128,18 @@ class CoritosViewModel(app: Application) : AndroidViewModel(app) {
                 Descarga.empezar(getApplication(), version)
                 return
             }
-            versionNueva.value = EstadoVersion.Lista(version)
+            val enCurso = actualizador.enCurso()
+            versionNueva.value = EstadoVersion.Lista(version, instalando = enCurso)
+            if (enCurso) esperarRespuesta()
         }
-        if (!pospuesta && actualizador.necesitaPermiso(version)) appPorConfirmar = version
+        if (!pospuesta && !actualizador.enCurso() && actualizador.necesitaPermiso(version)) appPorConfirmar = version
     }
 
     /** Al salir de la app se instala la versión nueva, porque Android la cierra para cambiarla. */
     fun alSalir() {
         val lista = versionNueva.value as? EstadoVersion.Lista ?: return
-        // Si la persona ya tocó "Instalar", empezar otra vez cancelaría la que está confirmando.
-        if (!lista.instalando && !actualizador.necesitaPermiso(lista.version)) instalarApp(lista.version, callada = true)
+        // La pantalla de Play Protect también cuenta como salir: no hay que empezar otra vez.
+        if (!actualizador.enCurso() && !actualizador.necesitaPermiso(lista.version)) instalarApp(lista.version, callada = true)
     }
 
     /** Instala ya la versión descargada, porque la persona lo pidió. */
@@ -147,6 +149,10 @@ class CoritosViewModel(app: Application) : AndroidViewModel(app) {
         if (lista.instalando) return
         versionNueva.value = lista.copy(instalando = true, problema = null)
         instalarApp(lista.version, callada = false)
+        esperarRespuesta()
+    }
+
+    private fun esperarRespuesta() {
         espera?.cancel()
         espera = viewModelScope.launch {
             delay(ESPERA_MS)
@@ -204,8 +210,8 @@ class CoritosViewModel(app: Application) : AndroidViewModel(app) {
         const val TAMANO_MINIMO = 70
         const val TAMANO_MAXIMO = 250
         const val PASO_TAMANO = 10
-        /** Cuánto se espera a que se confirme la instalación antes de ofrecer otra salida. */
-        private const val ESPERA_MS = 60_000L
+        /** Cuánto se espera antes de ofrecer otra salida. Play Protect puede tardar más de un minuto en revisar. */
+        private const val ESPERA_MS = 4 * 60_000L
         private const val TEMA = "tema"
         private const val VERSION = "version"
         // Estos nombres y los ids de las canciones no pueden cambiar: se perderían los favoritos y el marcador.

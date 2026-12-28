@@ -51,10 +51,6 @@ object Descarga {
     /** La pantalla de Android para confirmar la instalación. La abre la app, porque desde atrás no siempre se puede. */
     val porConfirmar = MutableStateFlow<Intent?>(null)
 
-    /** La instalación que está en curso, para no confundirla con una anterior que se canceló. */
-    @Volatile
-    var sesion = -1
-
     fun noSeInstalo(problema: String) = estado.update {
         if (it is EstadoVersion.Lista) it.copy(instalando = false, problema = problema) else it
     }
@@ -143,7 +139,7 @@ class TrabajoActualizar : JobService() {
         when {
             Descarga.appALaVista -> NotificationManagerCompat.from(this).cancel(AVISO)
             actualizador.necesitaPermiso(version) -> avisar("La versión ${version.nombre} está lista. Toca para instalar")
-            else -> {
+            !actualizador.enCurso() -> {
                 NotificationManagerCompat.from(this).cancel(AVISO)
                 actualizador.instalar(apk, version, callada = true)
             }
