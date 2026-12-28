@@ -89,9 +89,8 @@ data class Coleccion(
     /** "Himnos". */
     val clase: String get() = "${cada.replaceFirstChar(Char::uppercase)}s"
 
-    /** "1 corito", "188 himnos y 71 coritos". */
-    val cuantas: String get() = albumes?.takeIf { aparte }?.joinToString(" y ") { it.cuantas }
-        ?: if (total == 1) "1 $cada" else "$total ${cada}s"
+    /** "1 corito", "188 himnos". */
+    val cuantas: String get() = if (total == 1) "1 $cada" else "$total ${cada}s"
 
     val total: Int get() = canciones.size + albumes.orEmpty().sumOf { it.total }
 

@@ -141,20 +141,19 @@ fun ListaAlbumes(albumes: List<Coleccion>, alElegir: (Coleccion) -> Unit) {
     }
 }
 
-/** La lista de uno de los [libros] y, arriba, los botones para pasar a otro. Cada una recuerda por dónde iba. */
+/** La lista del [libro] elegido entre los [libros] y, arriba, los botones para pasar a otro. Cada una recuerda por dónde iba. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun Libros(libros: List<Coleccion>, lista: @Composable (Coleccion) -> Unit) {
-    var elegido by rememberSaveable { mutableStateOf("") }
+fun Libros(libros: List<Coleccion>, libro: Coleccion?, alElegir: (Coleccion) -> Unit, lista: @Composable (Coleccion) -> Unit) {
     val estados = rememberSaveableStateHolder()
-    val libro = libros.find { it.id == elegido } ?: libros.firstOrNull() ?: return Aviso(SIN_CORITOS)
+    if (libro == null) return Aviso(SIN_CORITOS)
     Column {
         if (libros.size > 1) {
             SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp)) {
                 libros.forEachIndexed { i, opcion ->
                     SegmentedButton(
                         selected = opcion.id == libro.id,
-                        onClick = { elegido = opcion.id },
+                        onClick = { alElegir(opcion) },
                         shape = SegmentedButtonDefaults.itemShape(i, libros.size),
                         colors = SegmentedButtonDefaults.colors(
                             activeContainerColor = MaterialTheme.colorScheme.primary,

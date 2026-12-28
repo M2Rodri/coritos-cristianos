@@ -173,8 +173,12 @@ fun AppCoritos(modelo: CoritosViewModel) {
                         }
 
                         else -> {
+                            val libros = actual.coleccion.takeIf { it.aparte }?.albumes.orEmpty()
+                            var elegido by rememberSaveable { mutableStateOf("") }
+                            val abierto = libros.find { it.id == elegido } ?: libros.firstOrNull()
                             PantallaPrincipal(
                                 actual = actual,
+                                cuantas = (abierto ?: actual.coleccion).cuantas,
                                 menu = menu,
                                 alAbrirAjustes = { abrir(AJUSTES) },
                                 aviso = { TarjetaVersion(modelo) },
@@ -182,7 +186,7 @@ fun AppCoritos(modelo: CoritosViewModel) {
                                 val lista = actual.coleccion
                                 val esInicio = actual == pestanas.first()
                                 if (lista.aparte) {
-                                    Libros(lista.albumes.orEmpty()) { libro ->
+                                    Libros(libros, abierto, { elegido = it.id }) { libro ->
                                         ListaCanciones(libro, modelo.favoritos, SIN_CORITOS, marcada, otras(libro), {}) {
                                             abrirHallada(libro, it)
                                         }

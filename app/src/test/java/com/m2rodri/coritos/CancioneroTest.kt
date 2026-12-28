@@ -57,9 +57,9 @@ class CancioneroTest {
         assertEquals(listOf("Coritos", "Recopilación", "Quechua"), cancionero.secciones.map { it.nombre })
         val seccion = cancionero.secciones.last()
         assertEquals("Himnario quechua", seccion.titulo)
-        assertEquals("188 himnos y 71 coritos", seccion.cuantas)
         val (himnos, coritos) = seccion.albumes!!
         assertEquals(listOf("Himnos", "Coritos"), listOf(himnos.clase, coritos.clase))
+        assertEquals(listOf("188 himnos", "71 coritos"), listOf(himnos.cuantas, coritos.cuantas))
         assertTrue(himnos.numerada && coritos.numerada)
         assertEquals("Tono: Mensajes 834", coritos.canciones[5].tono)
         // El tono va arriba, el autor abajo y la letra queda sola.
