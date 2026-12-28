@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Coritos Cristianos</title>
+  <meta name="description" content="Descarga la app para celulares Android. Funciona sin internet.">
+  <meta property="og:title" content="Coritos Cristianos">
+  <meta property="og:description" content="Descarga la app para celulares Android. Funciona sin internet.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{DIRECCION}}">
+  <meta property="og:image" content="{{DIRECCION}}icono.png">
+  <link rel="icon" href="icono.png">
+  <link rel="apple-touch-icon" href="icono.png">
+  <link rel="stylesheet" href="estilo.css">
+  <script src="celular.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <img src="icono.png" alt="" width="104" height="104">
+      <h1>Coritos Cristianos</h1>
+      <p>Coritos que cantamos en nuestras asambleas, reunidos en un solo lugar.</p>
+    </header>
+
+    <!-- Si no se pudo reconocer el celular, se ve la parte de Android. -->
+    <section class="iphone aviso">
+      <h2>Aún no está disponible para <span class="equipo">iPhone</span></h2>
+      <p>Por ahora, la app funciona solo en celulares Android.</p>
+      <p>Cuando haya una versión para <span class="equipo">iPhone</span>, la encontrarás en este mismo enlace.</p>
+    </section>
+
+    <section class="otro aviso">
+      <h2>Ábrela en tu celular</h2>
+      <p>La app es para celulares Android. Abre este mismo enlace en tu celular para instalarla.</p>
+      <p>Aún no está disponible para iPhone.</p>
+    </section>
+
+    <section class="integrado aviso">
+      <h2>Ábrela en tu navegador</h2>
+      <p>Desde aquí no se puede descargar. Toca los tres puntos de arriba y elige abrir en Chrome o en el navegador.</p>
+    </section>
+
+    <section class="android">
+      <a class="boton" href="Coritos-Cristianos.apk" download>Descargar para Android</a>
+      <p class="datos">Versión {{VERSION}} · {{TAMANO}} · Android 7 o más nuevo</p>
+      <h2>Cómo se instala</h2>
+      <ol>
+        <li>Toca <b>Descargar</b>. Si el celular pregunta, acepta la descarga.</li>
+        <li>Abre el archivo desde el aviso de descarga o desde la carpeta <b>Descargas</b>.</li>
+        <li>Si pide permiso para instalar apps, actívalo y vuelve atrás.</li>
+        <li>Toca <b>Instalar</b>. Si aparece Play Protect, acepta y espera un momento.</li>
+      </ol>
+      <p class="datos">Funciona sin internet. Los coritos nuevos llegan solos.</p>
+    </section>
+  </main>
+</body>
+</html>
