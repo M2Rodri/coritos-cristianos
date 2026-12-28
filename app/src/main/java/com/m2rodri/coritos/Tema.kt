@@ -10,7 +10,7 @@ import androidx.compose.ui.graphics.Color
 enum class Tema(val nombre: String) {
     CLARO("Blanco"),
     OSCURO("Oscuro"),
-    AUTOMATICO("Automático, como el celular"),
+    AUTOMATICO("Automático"),
 }
 
 @Composable
