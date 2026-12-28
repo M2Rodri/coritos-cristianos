@@ -3,7 +3,7 @@
 Se usa después de agregar o renombrar coritos y antes de firmar. Solo cambia `lista.orden`: los libros no se tocan.
 "1ª Corintios" va en la C, y "Salmos 9" antes que "Salmos 23".
 Los de una sección con `aparte`, como los de quechua, van al final y en su orden: la app los muestra aparte,
-y en la 1.0, que los mezcla, así los demás coritos conservan los mismos números.
+y en las compilaciones anteriores a la 10, que los mezclan, así los demás coritos conservan los mismos números.
 """
 import json
 import re

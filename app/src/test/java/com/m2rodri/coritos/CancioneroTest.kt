@@ -42,7 +42,7 @@ class CancioneroTest {
     @Test
     fun `la lista publicada va de la A a la Z y dice de que libro es cada uno`() {
         val general = cancionero.general.canciones
-        // El himnario quechua va al final: en la 1.0, que lo mezcla, los demás tienen así los mismos números.
+        // El himnario quechua va al final: en las compilaciones anteriores a la 10, que lo mezclan, los demás tienen así los mismos números.
         val quechua = cancionero.colecciones.first { it.aparte }.albumes!!.flatMap { it.canciones }
         assertEquals("Falta: python3 scripts/ordenar.py", (general + quechua).map { it.id }, cancionero.lista.orden)
         val iniciales = general.map { it.inicial!! }
