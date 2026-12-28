@@ -1,5 +1,6 @@
 package com.m2rodri.coritos
 
+import android.os.SystemClock
 import androidx.activity.compose.BackHandler
 import androidx.annotation.DrawableRes
 import androidx.compose.animation.AnimatedVisibility
@@ -57,6 +58,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
@@ -64,6 +66,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.focus.FocusRequester
@@ -71,6 +74,11 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onPreInterceptKeyBeforeSoftKeyboard
+import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.painterResource
@@ -147,7 +155,7 @@ fun PantallaLista(
 const val SIN_CORITOS = "Todavía no hay coritos en esta sección. Cuando se agreguen, aparecerán aquí solos."
 
 /** El buscador y, debajo, las canciones de [coleccion]. */
-@OptIn(ExperimentalLayoutApi::class)
+@OptIn(ExperimentalLayoutApi::class, ExperimentalComposeUiApi::class)
 @Composable
 fun ListaCanciones(
     coleccion: Coleccion,
@@ -176,10 +184,13 @@ fun ListaCanciones(
     }
     val hayTeclado = WindowInsets.isImeVisible
     var habiaTeclado by remember { mutableStateOf(false) }
-    LaunchedEffect(hayTeclado) {
-        // El "atrás" que baja el teclado no llega a la app: se nota porque el teclado se fue.
-        if (habiaTeclado && !hayTeclado) fueraDelBuscador.requestFocus()
+    var cerradoEn by remember { mutableLongStateOf(0) }
+    LaunchedEffect(hayTeclado, enBuscador) {
+        // El teclado también se baja sin pasar por la app: se nota porque se fue.
+        if (habiaTeclado && !hayTeclado) cerradoEn = SystemClock.uptimeMillis()
         habiaTeclado = hayTeclado
+        // Si Android le devuelve el cursor al buscador recién cerrado, se lo quita otra vez.
+        if (enBuscador && !hayTeclado && SystemClock.uptimeMillis() - cerradoEn < 500) fueraDelBuscador.requestFocus()
     }
     var tecladoAbierto by rememberSaveable { mutableStateOf(false) }
     var marcadaVista by rememberSaveable { mutableStateOf(marcada) }
@@ -195,7 +206,20 @@ fun ListaCanciones(
             horizontalArrangement = Arrangement.spacedBy(10.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Buscador(consulta, Modifier.weight(1f).onFocusChanged { enBuscador = it.isFocused }) { consulta = it }
+            Buscador(
+                consulta,
+                Modifier.weight(1f)
+                    .onFocusChanged { enBuscador = it.isFocused }
+                    // El "atrás" que baja el teclado: de una vez deja el buscador sin cursor.
+                    .onPreInterceptKeyBeforeSoftKeyboard { tecla ->
+                        val esAtras = tecla.key == Key.Back && hayTeclado
+                        if (esAtras && tecla.type == KeyEventType.KeyUp) {
+                            teclado?.hide()
+                            fueraDelBuscador.requestFocus()
+                        }
+                        esAtras
+                    },
+            ) { consulta = it }
             if (coleccion.numerada) {
                 FilledIconButton({ tecladoAbierto = true }, Modifier.size(56.dp)) {
                     Icon(painterResource(R.drawable.ic_teclado), "Ir a un número")

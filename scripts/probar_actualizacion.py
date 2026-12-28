@@ -258,6 +258,23 @@ def main():
     esperar(cancelar, 90, "decir que se canceló")
     captura("tercera-cancelada")
     assert version_instalada() == 99
+
+    # Salir en medio, como cuando se abre la pantalla de Play Protect, no cancela la instalación.
+    def pide_confirmar():
+        vistos = {texto.lower(): centro for texto, centro in textos().items()}
+        if "instalar" in vistos and "cancel" not in vistos:
+            adb("shell", "input", "tap", *map(str, vistos["instalar"]))
+            time.sleep(2)
+        return "cancel" in vistos
+
+    esperar(pide_confirmar, 40, "volver a pedir confirmación")
+    for _ in range(2):
+        adb("shell", "input", "keyevent", "HOME")
+        time.sleep(3)
+        abrir()
+        time.sleep(3)
+    captura("tercera-al-volver")
+    esperar(lambda: any(t.lower() == "cancel" for t in textos()), 10, "seguir con la misma instalación al volver")
     actualizar_a_mano(100)
     comprobar_guardado()
 
