@@ -25,6 +25,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
@@ -35,7 +36,7 @@ fun PantallaAcerca(cancionero: Cancionero, alVolver: () -> Unit, menu: @Composab
             Modifier.padding(margen).fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom = 24.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Icono(Modifier.padding(top = 28.dp, bottom = 16.dp))
+            IconoApp(104.dp, Modifier.padding(top = 28.dp, bottom = 16.dp))
             Text(
                 stringResource(R.string.app_name),
                 Modifier.semantics { heading() },
@@ -54,9 +55,8 @@ fun PantallaAcerca(cancionero: Cancionero, alVolver: () -> Unit, menu: @Composab
 
 /** El icono de la app, como se ve en el inicio del celular. */
 @Composable
-private fun Icono(modifier: Modifier) {
-    val lado = 104.dp
-    Box(modifier.size(lado).clip(RoundedCornerShape(24.dp)), contentAlignment = Alignment.Center) {
+fun IconoApp(lado: Dp, modifier: Modifier = Modifier) {
+    Box(modifier.size(lado).clip(RoundedCornerShape(23)), contentAlignment = Alignment.Center) {
         // De los 108 puntos que mide cada capa, Android muestra los 72 del medio.
         for (capa in listOf(R.drawable.ic_launcher_background, R.drawable.ic_launcher_foreground)) {
             Image(painterResource(capa), null, Modifier.requiredSize(lado * 1.5f))

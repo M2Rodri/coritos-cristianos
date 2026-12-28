@@ -13,7 +13,9 @@ import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -59,6 +61,7 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableLongStateOf
@@ -382,6 +385,9 @@ private fun resaltado(texto: String, buscado: Consulta): AnnotatedString {
     }
 }
 
+/** Si las listas muestran cómo empieza cada canción además del libro. */
+val LocalListaCompleta = compositionLocalOf { false }
+
 @Composable
 private fun Fila(cancion: Cancion, buscado: Consulta, esFavorita: Boolean, esMarcada: Boolean, alTocar: () -> Unit) {
     val color = MaterialTheme.colorScheme.primary
@@ -397,38 +403,46 @@ private fun Fila(cancion: Cancion, buscado: Consulta, esFavorita: Boolean, esMar
     ) {
         Text(
             cancion.numero?.toString() ?: "♪",
-            Modifier.width(64.dp),
+            Modifier.width(56.dp),
             color = MaterialTheme.colorScheme.primary,
-            fontSize = 20.sp,
+            fontSize = 18.sp,
             fontWeight = FontWeight.Bold,
             textAlign = TextAlign.Center,
         )
         Column {
             Row(
-                Modifier.fillMaxWidth().heightIn(min = 60.dp).padding(top = 10.dp, bottom = 10.dp, end = 16.dp),
+                Modifier.fillMaxWidth().heightIn(min = 48.dp).padding(top = 6.dp, bottom = 6.dp, end = 16.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Column(Modifier.weight(1f)) {
-                    Text(resaltado(cancion.titulo, buscado), fontSize = 17.sp, fontWeight = FontWeight.Medium)
+                    Text(resaltado(cancion.titulo, buscado), fontSize = 16.sp, lineHeight = 20.sp, fontWeight = FontWeight.Medium)
                     val buscando = buscado.terminos.isNotEmpty()
-                    Text(
-                        // Sin buscar, el tono dice más que el comienzo, que suele ser igual al título.
-                        resaltado(
-                            remember(cancion, buscado) { cancion.tono.takeIf { !buscando } ?: buscado.lineaDe(cancion) },
-                            buscado,
-                        ),
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        fontSize = 14.sp,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
                     // Los resultados van por cercanía, sin los títulos de cada grupo.
                     val datos = listOfNotNull(
                         cancion.origen?.takeIf { buscando || cancion.decirLibro },
                         cancion.grupo?.takeIf { buscando }?.let(::nombreGrupo),
                     )
+                    // Sin buscar va un solo renglón, para que entren más: el libro o, dentro de un libro, el tono o el comienzo.
+                    if (buscando || datos.isEmpty() || LocalListaCompleta.current) {
+                        Text(
+                            resaltado(
+                                remember(cancion, buscado) { cancion.tono.takeIf { !buscando } ?: buscado.lineaDe(cancion) },
+                                buscado,
+                            ),
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            fontSize = 13.sp,
+                            lineHeight = 17.sp,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
                     if (datos.isNotEmpty()) {
-                        Text(datos.joinToString(" · "), color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 13.sp)
+                        Text(
+                            datos.joinToString(" · "),
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            fontSize = 13.sp,
+                            lineHeight = 17.sp,
+                        )
                     }
                     if (esMarcada) {
                         Row(Modifier.padding(top = 2.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -437,7 +451,8 @@ private fun Fila(cancion: Cancion, buscado: Consulta, esFavorita: Boolean, esMar
                                 "Estás aquí",
                                 Modifier.padding(start = 4.dp),
                                 color = color,
-                                fontSize = 14.sp,
+                                fontSize = 13.sp,
+                                lineHeight = 17.sp,
                                 fontWeight = FontWeight.Bold,
                             )
                         }
@@ -602,20 +617,25 @@ fun PantallaCancion(
                         fontSize = 14.sp,
                     )
                 }
-                Surface(
-                    shape = RoundedCornerShape(24.dp),
-                    color = MaterialTheme.colorScheme.surfaceContainerLow,
-                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-                    modifier = Modifier.fillMaxWidth(),
-                ) {
-                    Box {
-                        Icon(
-                            painterResource(R.drawable.hojas),
-                            contentDescription = null,
-                            modifier = Modifier.align(Alignment.TopEnd).size(190.dp),
-                            tint = MaterialTheme.colorScheme.primary.copy(alpha = 0.08f),
-                        )
-                        Letra(visible.letra, 18.sp * (tamano / 100f), Modifier.padding(20.dp))
+                val letra = 18.sp * (tamano / 100f)
+                if (visible.comoHimnario) {
+                    HojaConAudio(visible, letra)
+                } else {
+                    Surface(
+                        shape = RoundedCornerShape(24.dp),
+                        color = MaterialTheme.colorScheme.surfaceContainerLow,
+                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        Box {
+                            Icon(
+                                painterResource(R.drawable.hojas),
+                                contentDescription = null,
+                                modifier = Modifier.align(Alignment.TopEnd).size(190.dp),
+                                tint = MaterialTheme.colorScheme.primary.copy(alpha = 0.08f),
+                            )
+                            Letra(visible.letra, letra, Modifier.padding(20.dp))
+                        }
                     }
                 }
             }
@@ -645,6 +665,25 @@ fun PantallaCancion(
             tecladoAbierto = false
             alIrA(it)
         }
+    }
+}
+
+/** Una canción de un himnario: el audio y el tono arriba, la letra centrada y el autor abajo. */
+@Composable
+private fun ColumnScope.HojaConAudio(cancion: Cancion, letra: TextUnit) {
+    val suave = MaterialTheme.colorScheme.onSurfaceVariant
+    BarraAudio(cancion.audio)
+    cancion.tonos.forEach { Text(it, Modifier.padding(top = 8.dp), color = suave, fontSize = 14.sp, lineHeight = 18.sp) }
+    HorizontalDivider(Modifier.padding(top = 12.dp, bottom = 16.dp))
+    Letra(cancion.soloLetra, letra, Modifier.align(Alignment.CenterHorizontally).width(IntrinsicSize.Max))
+    cancion.autor?.let {
+        Text(
+            it,
+            Modifier.align(Alignment.End).padding(top = 24.dp, bottom = 16.dp),
+            color = suave,
+            fontSize = 14.sp,
+            fontStyle = FontStyle.Italic,
+        )
     }
 }
 

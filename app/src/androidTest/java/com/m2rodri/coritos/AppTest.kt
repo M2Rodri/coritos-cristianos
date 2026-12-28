@@ -41,6 +41,8 @@ import androidx.test.platform.app.InstrumentationRegistry
 import java.io.File
 import java.net.InetAddress
 import java.net.ServerSocket
+import java.nio.ByteBuffer
+import java.nio.ByteOrder
 import java.security.KeyPairGenerator
 import java.security.Signature
 import kotlin.concurrent.thread
@@ -80,7 +82,8 @@ class AppTest {
     @Before
     fun limpiar() {
         contexto.filesDir.listFiles { it -> it.name.startsWith("coritos") }?.forEach { it.delete() }
-        contexto.getSharedPreferences("coritos", Context.MODE_PRIVATE).edit().clear().commit()
+        contexto.getSharedPreferences("coritos", Context.MODE_PRIVATE).edit().clear()
+            .putString("bienvenida", leerCancionero(incluido).bienvenida?.id).commit()
         fuente = Fuente("http://127.0.0.1:1/", "http://127.0.0.1:1/%s", "http://127.0.0.1:1/", llaves.public) // Nadie responde: como estar sin internet.
     }
 
@@ -123,6 +126,23 @@ class AppTest {
         File(carpeta, "$nombre.png").outputStream().use {
             instrumentacion.uiAutomation.takeScreenshot().compress(Bitmap.CompressFormat.PNG, 100, it)
         }
+    }
+
+    @Test
+    fun laBienvenidaSaleUnaSolaVez() {
+        val bienvenida = leerCancionero(incluido).bienvenida!!
+        contexto.getSharedPreferences("coritos", Context.MODE_PRIVATE).edit().clear().commit()
+        app = ActivityScenario.launch(MainActivity::class.java)
+        pantalla.waitUntilAtLeastOneExists(hasText(bienvenida.titulo), 20_000)
+        captura("0-bienvenida")
+        tocar(bienvenida.boton)
+        pantalla.onNodeWithText(bienvenida.titulo).assertDoesNotExist()
+        pantalla.onNodeWithText(primero).assertIsDisplayed()
+        app.close()
+
+        abrir()
+        pantalla.onNodeWithText(primero).assertIsDisplayed()
+        pantalla.onNodeWithText(bienvenida.titulo).assertDoesNotExist()
     }
 
     @Test
@@ -339,7 +359,10 @@ class AppTest {
         tocar("Ir")
         pantalla.onNodeWithText("51 de ${himnos.size}").assertIsDisplayed()
         pantalla.onNodeWithText("Coro:").assertIsDisplayed()
+        pantalla.onNodeWithText("Audio no disponible").assertIsDisplayed()
         captura("31-himno-con-coro")
+        pantalla.onNodeWithText(himnos[50].autor!!).performScrollTo().assertIsDisplayed()
+        captura("31b-autor-abajo")
         boton("Volver").performClick()
 
         // Arriba se pasa a los coritos.
@@ -517,6 +540,9 @@ class AppTest {
         datos.getJSONArray("colecciones").getJSONObject(1)
             .put("albumes", JSONArray().put(otro).put(album("nuevos")).put(album("sucre-2026")))
         datos.getJSONObject("lista").put("titulos", "letra").put("libro", false)
+        // Un audio, otro diseño y otro icono.
+        libro.put("diseno", "himnario").put("icono", JSONObject().put("dibujo", "M4,4h16v16h-16z").put("lleno", "M4,4h16v16h-16z"))
+        libro.getJSONArray("canciones").getJSONObject(34).put("audio", grabacion().toURI().toString())
         publicado = datos.toString()
         contexto.getSharedPreferences("coritos", Context.MODE_PRIVATE).edit()
             .putStringSet("favoritos", setOf("sc-035", "sucre-2026-61")).putString("marcador", "coritos/sc-035").commit()
@@ -540,6 +566,18 @@ class AppTest {
         pantalla.onNodeWithText("Recién llegados").performScrollTo().performClick()
         tocar("Primero nuevo")
         pantalla.onNodeWithText("1 de 1").assertIsDisplayed()
+        boton("Volver").performClick()
+
+        // Se puede escuchar, y se detiene sola al salir.
+        pestana("Favoritos")
+        tocar("Título corregido")
+        repeat(2) {
+            tocar("Escuchar")
+            pantalla.waitUntilAtLeastOneExists(hasText("Pausar"), 10_000)
+            if (it == 0) captura("27-con-audio")
+            tocar("Pausar")
+        }
+        pantalla.onNodeWithText("Escuchar").assertIsDisplayed()
     }
 
     @Test
@@ -594,6 +632,16 @@ class AppTest {
             sign()
         }.joinToString("") { "%02x".format(it) }
         return texto.replaceFirst("{\n", "{\n \"firma\": \"$firma\",\n")
+    }
+
+    /** Diez segundos de silencio. */
+    private fun grabacion() = File(contexto.filesDir, "prueba.wav").apply {
+        val datos = ByteArray(80_000) { 128.toByte() }
+        val cabecera = ByteBuffer.allocate(44).order(ByteOrder.LITTLE_ENDIAN)
+            .put("RIFF".toByteArray()).putInt(36 + datos.size).put("WAVEfmt ".toByteArray()).putInt(16)
+            .putShort(1).putShort(1).putInt(8_000).putInt(8_000).putShort(1).putShort(8)
+            .put("data".toByteArray()).putInt(datos.size)
+        writeBytes(cabecera.array() + datos)
     }
 
     private fun commit() = "%040x".format(publicado.hashCode())

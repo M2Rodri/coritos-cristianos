@@ -1,7 +1,7 @@
 {
- "firma": "3046022100cea3b26b77b1c378b504fb8188f9d87487328e885b2b61a6399b5fc5e3242b8a022100c3c0671e08f58d1943788c4a1228c02bead9b9fbbcbb16e307966efd1bacc65d",
+ "firma": "3045022100ecd1567ca73b302071f67587f17f120e7a56190ce977ff1ac307abc3bcec598f02200abe679f8a2c86430ec45b8b54586cf3e39ea890bcefcaf23b885b3a85d9c790",
  "formato": 1,
- "version": 17,
+ "version": 19,
  "acerca": [
   "<i>\"Sed llenos del Espíritu, hablando entre vosotros con salmos, con himnos y cánticos espirituales, cantando y alabando al Señor en vuestros corazones; dando siempre gracias por todo al Dios y Padre, en el nombre de nuestro Señor Jesucristo.\"</i>",
   "<i>Efesios 5: 18, 19, 20</i>",
@@ -12,10 +12,20 @@
   "Marzo 2009"
  ],
  "app": {
-  "codigo": 10,
+  "codigo": 11,
   "nombre": "1.0",
-  "url": "https://raw.githubusercontent.com/m2rodri/coritos-cristianos/main/apk/coritos-10.apk",
-  "sha256": "45bc29f7c290f5c09bed5edc1c6b3346874698e85615e316f237a1edc426c1df"
+  "url": "https://raw.githubusercontent.com/m2rodri/coritos-cristianos/main/apk/coritos-11.apk",
+  "sha256": "313dd7c5110943dc3ff682715850242946b24449f53cb4db70e3f2bf391170a9"
+ },
+ "bienvenida": {
+  "id": "1",
+  "titulo": "¡Dios te bendiga!",
+  "texto": [
+   "Gracias por usar Coritos Taquiycuna. Que cada canto sea para la gloria del Señor.",
+   "<i>\"Cantando y alabando al Señor en vuestros corazones.\"</i>",
+   "Efesios 5:19"
+  ],
+  "boton": "Entrar"
  },
  "presentacion": [
   {

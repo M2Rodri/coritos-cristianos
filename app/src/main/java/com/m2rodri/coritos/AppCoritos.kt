@@ -2,6 +2,7 @@ package com.m2rodri.coritos
 
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -24,6 +25,7 @@ import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.material3.pulltorefresh.PullToRefreshDefaults
 import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -37,7 +39,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.DialogProperties
 
 private const val AJUSTES = "ajustes"
 private const val ACERCA = "acerca"
@@ -122,85 +127,87 @@ fun AppCoritos(modelo: CoritosViewModel) {
             }
 
             val pantalla = pila.lastOrNull() ?: (PESTANA + pestanas.first().coleccion.id)
-            estados.SaveableStateProvider(claveEstado(pantalla)) {
-                when {
-                    pantalla == AJUSTES -> PantallaAjustes(modelo, { abrir(ACERCA) }, ::volver, menu)
+            CompositionLocalProvider(LocalListaCompleta provides cancionero.lista.completa) {
+                estados.SaveableStateProvider(claveEstado(pantalla)) {
+                    when {
+                        pantalla == AJUSTES -> PantallaAjustes(modelo, { abrir(ACERCA) }, ::volver, menu)
 
-                    pantalla == ACERCA -> PantallaAcerca(cancionero, ::volver, menu)
+                        pantalla == ACERCA -> PantallaAcerca(cancionero, ::volver, menu)
 
-                    pantalla.startsWith(LISTA) -> {
-                        val origen = pantalla.removePrefix(LISTA)
-                        val lista = coleccion(origen) ?: Coleccion(origen, "")
-                        PantallaLista(
-                            coleccion = lista,
-                            favoritos = modelo.favoritos,
-                            marcada = marcada,
-                            otras = otras(lista),
-                            alVolver = ::volver,
-                            menu = menu,
-                            encabezado = { Marcador(lista) },
-                        ) { abrirHallada(lista, it) }
-                    }
-
-                    pantalla.startsWith(CANCION) -> {
-                        val (origen, id) = pantalla.removePrefix(CANCION).split('/', limit = 2)
-                        val lista = coleccion(origen) ?: cancionero.listaDe(id)
-                        // Con el número que tiene en esa lista. Puede faltar si se le acaba de quitar el corazón.
-                        val cancion = lista.canciones.find { it.id == id }
-                            ?: cancionero.todas.find { it.id == id }
-                        if (cancion == null) {
-                            // Se quitó mientras se la veía.
-                            LaunchedEffect(Unit) { volver() }
-                        } else {
-                            LaunchedEffect(origen, id) { modelo.marcar(origen, id) }
-                            PantallaCancion(
-                                cancion = cancion,
+                        pantalla.startsWith(LISTA) -> {
+                            val origen = pantalla.removePrefix(LISTA)
+                            val lista = coleccion(origen) ?: Coleccion(origen, "")
+                            PantallaLista(
                                 coleccion = lista,
-                                esFavorita = id in modelo.favoritos,
-                                tamano = modelo.tamano,
+                                favoritos = modelo.favoritos,
+                                marcada = marcada,
+                                otras = otras(lista),
                                 alVolver = ::volver,
-                                alIrA = { pila = pila.dropLast(1) + "$CANCION$origen/${it.id}" },
-                                alAlternarFavorito = { modelo.alternarFavorito(id) },
-                                alCambiarTamano = modelo::cambiarTamano,
-                            )
+                                menu = menu,
+                                encabezado = { Marcador(lista) },
+                            ) { abrirHallada(lista, it) }
                         }
-                    }
 
-                    else -> {
-                        PantallaPrincipal(
-                            actual = actual,
-                            menu = menu,
-                            alAbrirAjustes = { abrir(AJUSTES) },
-                            aviso = { TarjetaVersion(modelo) },
-                        ) {
-                            val lista = actual.coleccion
-                            val esInicio = actual == pestanas.first()
-                            if (lista.aparte) {
-                                Libros(lista.albumes.orEmpty()) { libro ->
-                                    ListaCanciones(libro, modelo.favoritos, SIN_CORITOS, marcada, otras(libro), {}) {
-                                        abrirHallada(libro, it)
-                                    }
-                                }
-                            } else if (lista.albumes != null) {
-                                ListaAlbumes(lista.albumes) { abrir(LISTA + it.id) }
+                        pantalla.startsWith(CANCION) -> {
+                            val (origen, id) = pantalla.removePrefix(CANCION).split('/', limit = 2)
+                            val lista = coleccion(origen) ?: cancionero.listaDe(id)
+                            // Con el número que tiene en esa lista. Puede faltar si se le acaba de quitar el corazón.
+                            val cancion = lista.canciones.find { it.id == id }
+                                ?: cancionero.todas.find { it.id == id }
+                            if (cancion == null) {
+                                // Se quitó mientras se la veía.
+                                LaunchedEffect(Unit) { volver() }
                             } else {
-                                ListaCanciones(
+                                LaunchedEffect(origen, id) { modelo.marcar(origen, id) }
+                                PantallaCancion(
+                                    cancion = cancion,
                                     coleccion = lista,
-                                    favoritos = modelo.favoritos,
-                                    avisoVacio = if (lista == favoritas) {
-                                        "Toca el corazón de un corito para guardarlo aquí."
-                                    } else {
-                                        SIN_CORITOS
-                                    },
-                                    marcada = marcada,
-                                    otras = otras(lista),
-                                    encabezado = {
-                                        // Se vuelve a la lista en la que estaba, si la canción sigue en ella.
-                                        val origen = coleccion(modelo.marcador.orEmpty().substringBefore('/'))
-                                            ?.takeIf { o -> o.canciones.any { it.id == marcada } }
-                                        if (esInicio) Marcador(origen ?: marcada?.let(cancionero::listaDe) ?: lista, decirLibro = true)
-                                    },
-                                ) { abrirHallada(lista, it) }
+                                    esFavorita = id in modelo.favoritos,
+                                    tamano = modelo.tamano,
+                                    alVolver = ::volver,
+                                    alIrA = { pila = pila.dropLast(1) + "$CANCION$origen/${it.id}" },
+                                    alAlternarFavorito = { modelo.alternarFavorito(id) },
+                                    alCambiarTamano = modelo::cambiarTamano,
+                                )
+                            }
+                        }
+
+                        else -> {
+                            PantallaPrincipal(
+                                actual = actual,
+                                menu = menu,
+                                alAbrirAjustes = { abrir(AJUSTES) },
+                                aviso = { TarjetaVersion(modelo) },
+                            ) {
+                                val lista = actual.coleccion
+                                val esInicio = actual == pestanas.first()
+                                if (lista.aparte) {
+                                    Libros(lista.albumes.orEmpty()) { libro ->
+                                        ListaCanciones(libro, modelo.favoritos, SIN_CORITOS, marcada, otras(libro), {}) {
+                                            abrirHallada(libro, it)
+                                        }
+                                    }
+                                } else if (lista.albumes != null) {
+                                    ListaAlbumes(lista.albumes) { abrir(LISTA + it.id) }
+                                } else {
+                                    ListaCanciones(
+                                        coleccion = lista,
+                                        favoritos = modelo.favoritos,
+                                        avisoVacio = if (lista == favoritas) {
+                                            "Toca el corazón de un corito para guardarlo aquí."
+                                        } else {
+                                            SIN_CORITOS
+                                        },
+                                        marcada = marcada,
+                                        otras = otras(lista),
+                                        encabezado = {
+                                            // Se vuelve a la lista en la que estaba, si la canción sigue en ella.
+                                            val origen = coleccion(modelo.marcador.orEmpty().substringBefore('/'))
+                                                ?.takeIf { o -> o.canciones.any { it.id == marcada } }
+                                            if (esInicio) Marcador(origen ?: marcada?.let(cancionero::listaDe) ?: lista, decirLibro = true)
+                                        },
+                                    ) { abrirHallada(lista, it) }
+                                }
                             }
                         }
                     }
@@ -212,7 +219,10 @@ fun AppCoritos(modelo: CoritosViewModel) {
     // Los avisos esperan a que se salga de la letra, para no taparla mientras se canta.
     if (pila.lastOrNull()?.startsWith(CANCION) != true) {
         val app = modelo.appPorConfirmar
-        if (modelo.novedades.isNotEmpty()) {
+        val bienvenida = modelo.bienvenida
+        if (bienvenida != null) {
+            AvisoBienvenida(bienvenida) { modelo.cerrarBienvenida(bienvenida) }
+        } else if (modelo.novedades.isNotEmpty()) {
             AvisoNovedades(modelo.novedades, modelo::novedadesVistas)
         } else if (app != null) {
             AvisoApp(app, alActualizar = modelo::confirmarApp, alPosponer = modelo::posponerApp)
@@ -305,6 +315,24 @@ private fun AvisoApp(app: VersionApp, alActualizar: () -> Unit, alPosponer: () -
                 "Ya está descargada la versión ${app.nombre}. Toca Instalar y luego acepta lo que pregunte Android. " +
                     "Tus favoritos no se pierden.",
             )
+        },
+    )
+}
+
+@Composable
+private fun AvisoBienvenida(bienvenida: Bienvenida, alCerrar: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = alCerrar,
+        properties = DialogProperties(dismissOnClickOutside = false),
+        confirmButton = { Button(alCerrar, Modifier.fillMaxWidth()) { Text(bienvenida.boton) } },
+        icon = { IconoApp(76.dp) },
+        title = { Text(bienvenida.titulo, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center) },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                bienvenida.texto.forEach {
+                    Text(conEstilo(it), Modifier.fillMaxWidth(), fontSize = 16.sp, lineHeight = 23.sp, textAlign = TextAlign.Center)
+                }
+            }
         },
     )
 }

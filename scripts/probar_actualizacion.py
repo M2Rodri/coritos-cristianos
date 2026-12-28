@@ -27,6 +27,7 @@ PREFERENCIAS = """<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
 <map>
     <set name="favoritos"><string>sc-035</string></set>
     <string name="marcador">coritos/sc-035</string>
+    <string name="bienvenida">1</string>
 </map>
 """
 # La primera versión que se repartió con actualizador: desde ella tiene que funcionar siempre.

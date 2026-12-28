@@ -10,6 +10,7 @@ import org.json.JSONObject
  * [grupo] es la parte del álbum a la que pertenece, como el año; las canciones de un grupo van seguidas.
  * [libro] es el nombre del libro del que viene, solo donde hay canciones de varios; [numeroEnLibro], su número allí.
  * [seccion] es el título de la parte de la lista en la que va, si tiene. [decirLibro], si la lista muestra debajo el libro.
+ * [comoHimnario], si se muestra con el audio y el tono arriba y el autor abajo. [audio] es la dirección de su grabación.
  */
 data class Cancion(
     val id: String,
@@ -21,6 +22,8 @@ data class Cancion(
     val numeroEnLibro: Int? = null,
     val seccion: String? = grupo?.let(::nombreGrupo),
     val decirLibro: Boolean = false,
+    val comoHimnario: Boolean = false,
+    val audio: String? = null,
 ) {
     val primeraLinea: String by lazy {
         // Las líneas sin tabulador son indicaciones, no letra: solo si no hay otra cosa.
@@ -29,10 +32,21 @@ data class Cancion(
             .firstOrNull { it.isNotEmpty() }.orEmpty()
     }
 
-    /** Con qué música se canta, si lo dice arriba de la letra: "Tono: Mensajes 834". */
-    val tono: String? by lazy {
-        letra.filter { '\t' !in it }.map { textoPlano(it).trim() }.firstOrNull { it.startsWith("Tono") }
+    /** Las líneas en cursiva de arriba de la letra: el tono y el autor. */
+    private val encabezado: List<String> by lazy {
+        letra.takeWhile { it.isNotEmpty() }.takeIf { lineas -> lineas.all { it.startsWith("<i>") && it.endsWith("</i>") } }
+            .orEmpty().map { textoPlano(it).trim() }
     }
+
+    /** Las iniciales del autor: "A. H. S.". Lo que tiene números es el tono, aunque no lo diga: "H. y C. 477". */
+    val autor: String? get() = encabezado.lastOrNull()?.takeIf { linea -> !linea.startsWith("Tono") && linea.none(Char::isDigit) }
+
+    /** Con qué música se canta: "Tono: Mensajes 834". Alguna tiene dos. */
+    val tonos: List<String> get() = encabezado - setOfNotNull(autor)
+    val tono: String? get() = tonos.firstOrNull()
+
+    /** La letra sin el tono ni el autor. */
+    val soloLetra: List<String> by lazy { letra.drop(encabezado.size).dropWhile { it.isEmpty() } }
 
     /** El título con su número, si tiene. */
     val tituloCompleto: String get() = listOfNotNull(numero, titulo).joinToString(". ")
@@ -66,6 +80,8 @@ data class Coleccion(
     val cada: String = "corito",
     /** `true` en una sección con sus propios libros, como la de quechua, que no van en la lista general. */
     val aparte: Boolean = false,
+    /** El dibujo de su botón del menú, si no es el que trae la app. */
+    val icono: Icono? = null,
 ) {
     /** El nombre completo. En el menú va [nombre], que es corto. */
     val titulo: String get() = libro ?: nombre
@@ -84,8 +100,14 @@ data class Coleccion(
         canciones.distinctBy { it.numero }.size == canciones.size
 }
 
+/** Un dibujo de 24 x 24, con sus trazos escritos como en un SVG. [lleno] es el que se ve cuando se está en esa sección. */
+data class Icono(val dibujo: String, val lleno: String)
+
 /** Una tarjeta de "Acerca de la app". El texto admite `<b>` e `<i>`. */
 data class Ficha(val titulo: String?, val texto: List<String>, val centrada: Boolean)
+
+/** El mensaje que sale al abrir la app, una sola vez. Con otro [id] vuelve a salir. El texto admite `<b>` e `<i>`. */
+data class Bienvenida(val id: String, val titulo: String, val texto: List<String>, val boton: String)
 
 /** Qué títulos separan la lista general. */
 enum class Titulos { NINGUNO, LIBRO, LETRA }
@@ -94,12 +116,14 @@ enum class Titulos { NINGUNO, LIBRO, LETRA }
  * Cómo se ve la lista general. Viene en el archivo de coritos, para poder cambiarla sin instalar otra versión de la app.
  * [orden] son los ids; las canciones que falten van al final. Con [libro], debajo de cada una dice de qué libro viene.
  * Con [numerosDelLibro], cada una lleva el número de su libro en vez de 1, 2, 3.
+ * Con [completa], en todas las listas se ve además cómo empieza cada una; si no, son más compactas.
  */
 data class FormaDeLista(
     val orden: List<String> = emptyList(),
     val titulos: Titulos = Titulos.LIBRO,
     val libro: Boolean = false,
     val numerosDelLibro: Boolean = false,
+    val completa: Boolean = false,
 )
 
 data class Cancionero(
@@ -111,6 +135,7 @@ data class Cancionero(
     /** Lo que dice "Acerca de la app"; si falta, se muestra [acerca]. */
     val presentacion: List<Ficha> = emptyList(),
     val lista: FormaDeLista = FormaDeLista(),
+    val bienvenida: Bienvenida? = null,
 ) {
     /** Cada libro con sus propias canciones y sus propios números. Ninguna canción está en dos. */
     val libros: List<Coleccion> = colecciones.flatMap { it.albumes ?: listOf(it.comoLibro()) }
@@ -138,7 +163,7 @@ data class Cancionero(
         val lugar = lista.orden.withIndex().associate { (i, id) -> id to i }
         val ordenadas = juntas.sortedBy { lugar[it.id] ?: Int.MAX_VALUE }
         val numeradas = if (lista.numerosDelLibro) ordenadas else ordenadas.mapIndexed { i, cancion -> cancion.copy(numero = i + 1) }
-        Coleccion(primera.id, primera.nombre, numeradas)
+        Coleccion(primera.id, primera.nombre, numeradas, icono = primera.icono)
     }
 
     /** Todas las canciones: las de la lista general y las de los libros que van [aparte], que dicen de cuál son. */
@@ -193,6 +218,7 @@ fun leerCancionero(json: String): Cancionero {
         app = raiz.optJSONObject("app")?.let { runCatching { leerVersionApp(it) }.getOrNull() },
         presentacion = runCatching { raiz.optJSONArray("presentacion")?.objetos()?.map(::leerFicha) }.getOrNull().orEmpty(),
         lista = runCatching { raiz.optJSONObject("lista")?.let(::leerForma) }.getOrNull() ?: FormaDeLista(),
+        bienvenida = runCatching { raiz.optJSONObject("bienvenida")?.let(::leerBienvenida) }.getOrNull(),
     )
     require(cancionero.canciones.isNotEmpty()) { "No hay canciones" }
     val ids = cancionero.canciones.map { it.id } + cancionero.listas.map { "lista " + it.id }
@@ -205,6 +231,14 @@ private fun leerForma(l: JSONObject) = FormaDeLista(
     titulos = Titulos.entries.find { it.name.equals(l.optString("titulos"), ignoreCase = true) } ?: Titulos.LIBRO,
     libro = l.optBoolean("libro"),
     numerosDelLibro = l.optString("numeros") == "libro",
+    completa = l.optBoolean("completa"),
+)
+
+private fun leerBienvenida(b: JSONObject) = Bienvenida(
+    id = b.getString("id"),
+    titulo = b.getString("titulo"),
+    texto = b.getJSONArray("texto").textos(),
+    boton = b.optString("boton", "Empezar"),
 )
 
 private fun leerFicha(f: JSONObject) = Ficha(
@@ -220,18 +254,25 @@ private fun leerVersionApp(a: JSONObject) = VersionApp(
     sha256 = a.getString("sha256"),
 )
 
-private fun leerColeccion(c: JSONObject): Coleccion = Coleccion(
-    id = c.getString("id"),
-    nombre = c.getString("nombre"),
-    canciones = c.optJSONArray("canciones")?.objetos().orEmpty().map(::leerCancion),
-    detalle = if (c.has("detalle")) c.getString("detalle") else null,
-    albumes = c.optJSONArray("albumes")?.objetos()?.map(::leerColeccion),
-    libro = if (c.has("libro")) c.getString("libro") else null,
-    cada = c.optString("cada", "corito"),
-    aparte = c.optBoolean("aparte"),
-)
+private fun leerColeccion(c: JSONObject): Coleccion = leerColeccion(c, comoHimnario = c.optBoolean("aparte"))
 
-private fun leerCancion(c: JSONObject): Cancion {
+/** [comoHimnario] es el diseño de la sección; cada libro puede decir otro. */
+private fun leerColeccion(c: JSONObject, comoHimnario: Boolean): Coleccion {
+    val propio = if (c.has("diseno")) c.optString("diseno") == "himnario" else comoHimnario
+    return Coleccion(
+        id = c.getString("id"),
+        nombre = c.getString("nombre"),
+        canciones = c.optJSONArray("canciones")?.objetos().orEmpty().map { leerCancion(it, propio) },
+        detalle = if (c.has("detalle")) c.getString("detalle") else null,
+        albumes = c.optJSONArray("albumes")?.objetos()?.map { leerColeccion(it, propio) },
+        libro = if (c.has("libro")) c.getString("libro") else null,
+        cada = c.optString("cada", "corito"),
+        aparte = c.optBoolean("aparte"),
+        icono = runCatching { c.optJSONObject("icono")?.let { Icono(it.getString("dibujo"), it.getString("lleno")) } }.getOrNull(),
+    )
+}
+
+private fun leerCancion(c: JSONObject, comoHimnario: Boolean): Cancion {
     val letra = c.getJSONArray("letra").textos()
     require(letra.any { it.isNotBlank() }) { "Canción sin letra" }
     return Cancion(
@@ -240,6 +281,8 @@ private fun leerCancion(c: JSONObject): Cancion {
         titulo = c.getString("titulo"),
         letra = letra,
         grupo = if (c.has("grupo")) c.getString("grupo") else null,
+        comoHimnario = comoHimnario,
+        audio = c.optString("audio").ifEmpty { null },
     )
 }
 
