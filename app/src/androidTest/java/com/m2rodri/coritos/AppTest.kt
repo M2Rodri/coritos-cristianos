@@ -339,7 +339,10 @@ class AppTest {
         tocar("Ir")
         pantalla.onNodeWithText("51 de ${himnos.size}").assertIsDisplayed()
         pantalla.onNodeWithText("Coro:").assertIsDisplayed()
+        pantalla.onNodeWithText("Audio no disponible").assertIsDisplayed()
         captura("31-himno-con-coro")
+        pantalla.onNodeWithText(himnos[50].autor!!).performScrollTo().assertIsDisplayed()
+        captura("31b-autor-abajo")
         boton("Volver").performClick()
 
         // Arriba se pasa a los coritos.

@@ -62,6 +62,13 @@ class CancioneroTest {
         assertEquals(listOf("Himnos", "Coritos"), listOf(himnos.clase, coritos.clase))
         assertTrue(himnos.numerada && coritos.numerada)
         assertEquals("Tono: Mensajes 834", coritos.canciones[5].tono)
+        // El tono va arriba, el autor abajo y la letra queda sola.
+        assertEquals("Tono: Mensajes 480" to "A. H. S.", himnos.canciones[50].let { it.tono to it.autor })
+        assertEquals("H. y C. 477" to null, himnos.canciones[129].let { it.tono to it.autor })
+        assertEquals(null to "M. A. H.", himnos.canciones[44].let { it.tono to it.autor })
+        assertEquals(2, coritos.canciones.first { it.id == "quechua-70" }.tonos.size)
+        assertTrue((himnos.canciones + coritos.canciones).all { it.aparte && it.soloLetra.none { linea -> "<i>" in linea } })
+        assertTrue(cancionero.general.canciones.none { it.aparte })
         assertEquals("Coro:\tWalejmin chay p’unchay,", himnos.canciones[50].letra.first { "Coro:" in it })
 
         val id = himnos.canciones[2].id

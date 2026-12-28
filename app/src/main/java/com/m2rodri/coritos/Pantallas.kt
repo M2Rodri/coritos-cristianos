@@ -13,7 +13,9 @@ import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -611,20 +613,25 @@ fun PantallaCancion(
                         fontSize = 14.sp,
                     )
                 }
-                Surface(
-                    shape = RoundedCornerShape(24.dp),
-                    color = MaterialTheme.colorScheme.surfaceContainerLow,
-                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-                    modifier = Modifier.fillMaxWidth(),
-                ) {
-                    Box {
-                        Icon(
-                            painterResource(R.drawable.hojas),
-                            contentDescription = null,
-                            modifier = Modifier.align(Alignment.TopEnd).size(190.dp),
-                            tint = MaterialTheme.colorScheme.primary.copy(alpha = 0.08f),
-                        )
-                        Letra(visible.letra, 18.sp * (tamano / 100f), Modifier.padding(20.dp))
+                val letra = 18.sp * (tamano / 100f)
+                if (visible.aparte) {
+                    HojaConAudio(visible, letra)
+                } else {
+                    Surface(
+                        shape = RoundedCornerShape(24.dp),
+                        color = MaterialTheme.colorScheme.surfaceContainerLow,
+                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        Box {
+                            Icon(
+                                painterResource(R.drawable.hojas),
+                                contentDescription = null,
+                                modifier = Modifier.align(Alignment.TopEnd).size(190.dp),
+                                tint = MaterialTheme.colorScheme.primary.copy(alpha = 0.08f),
+                            )
+                            Letra(visible.letra, letra, Modifier.padding(20.dp))
+                        }
                     }
                 }
             }
@@ -654,6 +661,31 @@ fun PantallaCancion(
             tecladoAbierto = false
             alIrA(it)
         }
+    }
+}
+
+/** Un canto en quechua: el audio y el tono arriba, la letra centrada y el autor abajo. */
+@Composable
+private fun ColumnScope.HojaConAudio(cancion: Cancion, letra: TextUnit) {
+    val suave = MaterialTheme.colorScheme.onSurfaceVariant
+    // Todavía no hay ninguna grabación.
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Surface(shape = CircleShape, color = MaterialTheme.colorScheme.surfaceContainerHighest) {
+            Icon(painterResource(R.drawable.ic_reproducir), null, Modifier.padding(6.dp).size(24.dp), tint = suave)
+        }
+        Text("Audio no disponible", Modifier.padding(start = 14.dp), color = suave, fontWeight = FontWeight.Medium)
+    }
+    cancion.tonos.forEach { Text(it, Modifier.padding(top = 8.dp), color = suave, fontSize = 14.sp, lineHeight = 18.sp) }
+    HorizontalDivider(Modifier.padding(top = 12.dp, bottom = 16.dp))
+    Letra(cancion.soloLetra, letra, Modifier.align(Alignment.CenterHorizontally).width(IntrinsicSize.Max))
+    cancion.autor?.let {
+        Text(
+            it,
+            Modifier.align(Alignment.End).padding(top = 24.dp, bottom = 16.dp),
+            color = suave,
+            fontSize = 14.sp,
+            fontStyle = FontStyle.Italic,
+        )
     }
 }
 

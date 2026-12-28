@@ -10,6 +10,7 @@ import org.json.JSONObject
  * [grupo] es la parte del álbum a la que pertenece, como el año; las canciones de un grupo van seguidas.
  * [libro] es el nombre del libro del que viene, solo donde hay canciones de varios; [numeroEnLibro], su número allí.
  * [seccion] es el título de la parte de la lista en la que va, si tiene. [decirLibro], si la lista muestra debajo el libro.
+ * [aparte], si es de una sección [Coleccion.aparte], que muestra sus canciones con el tono arriba y el autor abajo.
  */
 data class Cancion(
     val id: String,
@@ -21,6 +22,7 @@ data class Cancion(
     val numeroEnLibro: Int? = null,
     val seccion: String? = grupo?.let(::nombreGrupo),
     val decirLibro: Boolean = false,
+    val aparte: Boolean = false,
 ) {
     val primeraLinea: String by lazy {
         // Las líneas sin tabulador son indicaciones, no letra: solo si no hay otra cosa.
@@ -29,10 +31,21 @@ data class Cancion(
             .firstOrNull { it.isNotEmpty() }.orEmpty()
     }
 
-    /** Con qué música se canta, si lo dice arriba de la letra: "Tono: Mensajes 834". */
-    val tono: String? by lazy {
-        letra.filter { '\t' !in it }.map { textoPlano(it).trim() }.firstOrNull { it.startsWith("Tono") }
+    /** Las líneas en cursiva de arriba de la letra: el tono y el autor. */
+    private val encabezado: List<String> by lazy {
+        letra.takeWhile { it.isNotEmpty() }.takeIf { lineas -> lineas.all { it.startsWith("<i>") && it.endsWith("</i>") } }
+            .orEmpty().map { textoPlano(it).trim() }
     }
+
+    /** Las iniciales del autor: "A. H. S.". Lo que tiene números es el tono, aunque no lo diga: "H. y C. 477". */
+    val autor: String? get() = encabezado.lastOrNull()?.takeIf { linea -> !linea.startsWith("Tono") && linea.none(Char::isDigit) }
+
+    /** Con qué música se canta: "Tono: Mensajes 834". Alguna tiene dos. */
+    val tonos: List<String> get() = encabezado - setOfNotNull(autor)
+    val tono: String? get() = tonos.firstOrNull()
+
+    /** La letra sin el tono ni el autor. */
+    val soloLetra: List<String> by lazy { letra.drop(encabezado.size).dropWhile { it.isEmpty() } }
 
     /** El título con su número, si tiene. */
     val tituloCompleto: String get() = listOfNotNull(numero, titulo).joinToString(". ")
@@ -220,18 +233,20 @@ private fun leerVersionApp(a: JSONObject) = VersionApp(
     sha256 = a.getString("sha256"),
 )
 
-private fun leerColeccion(c: JSONObject): Coleccion = Coleccion(
+private fun leerColeccion(c: JSONObject): Coleccion = leerColeccion(c, c.optBoolean("aparte"))
+
+private fun leerColeccion(c: JSONObject, aparte: Boolean): Coleccion = Coleccion(
     id = c.getString("id"),
     nombre = c.getString("nombre"),
-    canciones = c.optJSONArray("canciones")?.objetos().orEmpty().map(::leerCancion),
+    canciones = c.optJSONArray("canciones")?.objetos().orEmpty().map { leerCancion(it, aparte) },
     detalle = if (c.has("detalle")) c.getString("detalle") else null,
-    albumes = c.optJSONArray("albumes")?.objetos()?.map(::leerColeccion),
+    albumes = c.optJSONArray("albumes")?.objetos()?.map { leerColeccion(it, aparte).copy(aparte = false) },
     libro = if (c.has("libro")) c.getString("libro") else null,
     cada = c.optString("cada", "corito"),
-    aparte = c.optBoolean("aparte"),
+    aparte = aparte,
 )
 
-private fun leerCancion(c: JSONObject): Cancion {
+private fun leerCancion(c: JSONObject, aparte: Boolean): Cancion {
     val letra = c.getJSONArray("letra").textos()
     require(letra.any { it.isNotBlank() }) { "Canción sin letra" }
     return Cancion(
@@ -240,6 +255,7 @@ private fun leerCancion(c: JSONObject): Cancion {
         titulo = c.getString("titulo"),
         letra = letra,
         grupo = if (c.has("grupo")) c.getString("grupo") else null,
+        aparte = aparte,
     )
 }
 
