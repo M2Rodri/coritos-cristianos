@@ -46,6 +46,9 @@ private const val LISTA = "lista/"
 private const val CANCION = "cancion/"
 private const val FAVORITOS = "favoritos"
 
+/** El id del himnario quechua en el archivo de coritos. */
+private const val QUECHUA = "quechua"
+
 /** Al pasar a la canción siguiente la pantalla es la misma: solo cambia el id. */
 private fun claveEstado(pantalla: String) = if (pantalla.startsWith(CANCION)) CANCION else pantalla
 
@@ -74,13 +77,13 @@ fun AppCoritos(modelo: CoritosViewModel) {
         if (cancionero == null) return@Surface
         Refrescable(modelo) {
             val favoritas = remember(cancionero, modelo.favoritos) {
-                Coleccion(FAVORITOS, "Favoritos", cancionero.general.canciones.filter { it.id in modelo.favoritos })
+                Coleccion(FAVORITOS, "Favoritos", cancionero.todas.filter { it.id in modelo.favoritos })
             }
             val pestanas = cancionero.secciones.map {
-                if (it.albumes != null) {
-                    Pestana(it, R.drawable.ic_album, R.drawable.ic_album_lleno)
-                } else {
-                    Pestana(it, R.drawable.ic_libro, R.drawable.ic_libro_lleno)
+                when {
+                    it.albumes != null -> Pestana(it, R.drawable.ic_album, R.drawable.ic_album_lleno)
+                    it.id == QUECHUA -> Pestana(it, R.drawable.ic_quechua, R.drawable.ic_quechua_lleno)
+                    else -> Pestana(it, R.drawable.ic_libro, R.drawable.ic_libro_lleno)
                 }
             } + Pestana(favoritas, R.drawable.ic_favorito_borde, R.drawable.ic_favorito)
 
@@ -91,12 +94,12 @@ fun AppCoritos(modelo: CoritosViewModel) {
 
             /** Una canción que se encontró al buscar puede ser de otro libro. */
             fun abrirHallada(lista: Coleccion, cancion: Cancion) =
-                abrirCancion(if (lista.canciones.any { it.id == cancion.id }) lista else cancionero.general, cancion)
+                abrirCancion(if (lista.canciones.any { it.id == cancion.id }) lista else cancionero.listaDe(cancion.id), cancion)
 
             @Composable
             fun otras(lista: Coleccion) = remember(cancionero, lista) {
                 val propias = lista.canciones.mapTo(HashSet()) { it.id }
-                cancionero.general.canciones.filter { it.id !in propias }
+                cancionero.todas.filter { it.id !in propias }
             }
 
             val marcada = modelo.marcador?.substringAfter('/')
@@ -105,7 +108,7 @@ fun AppCoritos(modelo: CoritosViewModel) {
             @Composable
             fun Marcador(lista: Coleccion, decirLibro: Boolean = false) {
                 val cancion = lista.canciones.find { it.id == marcada } ?: return
-                TarjetaMarcador(cancion, if (decirLibro) cancion.libro ?: lista.nombre else null) {
+                TarjetaMarcador(cancion, if (decirLibro) cancion.libro ?: lista.titulo else null) {
                     abrirCancion(lista, cancion)
                 }
             }
@@ -144,10 +147,10 @@ fun AppCoritos(modelo: CoritosViewModel) {
 
                     pantalla.startsWith(CANCION) -> {
                         val (origen, id) = pantalla.removePrefix(CANCION).split('/', limit = 2)
-                        val lista = coleccion(origen) ?: cancionero.general
+                        val lista = coleccion(origen) ?: cancionero.listaDe(id)
                         // Con el número que tiene en esa lista. Puede faltar si se le acaba de quitar el corazón.
                         val cancion = lista.canciones.find { it.id == id }
-                            ?: cancionero.general.canciones.find { it.id == id }
+                            ?: cancionero.todas.find { it.id == id }
                         if (cancion == null) {
                             // Se quitó mientras se la veía.
                             LaunchedEffect(Unit) { volver() }
@@ -192,7 +195,7 @@ fun AppCoritos(modelo: CoritosViewModel) {
                                         // Se vuelve a la lista en la que estaba, si la canción sigue en ella.
                                         val origen = coleccion(modelo.marcador.orEmpty().substringBefore('/'))
                                             ?.takeIf { o -> o.canciones.any { it.id == marcada } }
-                                        if (esInicio) Marcador(origen ?: lista, decirLibro = true)
+                                        if (esInicio) Marcador(origen ?: marcada?.let(cancionero::listaDe) ?: lista, decirLibro = true)
                                     },
                                 ) { abrirHallada(lista, it) }
                             }

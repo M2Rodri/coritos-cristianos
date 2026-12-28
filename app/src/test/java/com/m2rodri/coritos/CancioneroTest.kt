@@ -27,25 +27,48 @@ class CancioneroTest {
     }
 
     @Test
-    fun `la lista general tiene todo una vez y cada libro lo suyo`() {
+    fun `la lista general tiene todo una vez, menos el himnario quechua, y cada libro lo suyo`() {
         val general = cancionero.general
+        val quechua = cancionero.libros.first { it.id == "quechua" }.canciones.map { it.id }
         assertEquals("coritos", general.id)
-        assertEquals((1..cancionero.canciones.size).toList(), general.canciones.map { it.numero })
-        assertEquals(cancionero.canciones.map { it.id }.toSet(), general.canciones.map { it.id }.toSet())
-        assertEquals(cancionero.canciones.size, cancionero.secciones[1].total)
+        assertEquals((1..general.total).toList(), general.canciones.map { it.numero })
+        assertEquals(cancionero.canciones.map { it.id }.toSet() - quechua.toSet(), general.canciones.map { it.id }.toSet())
+        assertEquals(cancionero.canciones.size, general.total + quechua.size)
+        assertEquals(cancionero.canciones.map { it.id }.toSet(), cancionero.todas.map { it.id }.toSet())
+        assertEquals(general.total, cancionero.secciones[1].total)
         assertEquals("Salmos y Cánticos de la Biblia", cancionero.libros.first().nombre)
     }
 
     @Test
     fun `la lista publicada va de la A a la Z y dice de que libro es cada uno`() {
         val general = cancionero.general.canciones
-        assertEquals("Falta: python3 scripts/ordenar.py", general.map { it.id }.toSet(), cancionero.lista.orden.toSet())
-        assertEquals(general.size, cancionero.lista.orden.size)
+        // El himnario quechua va al final: en la 1.0, que lo mezcla, los demás tienen así los mismos números.
+        val quechua = cancionero.libros.first { it.id == "quechua" }.canciones
+        assertEquals("Falta: python3 scripts/ordenar.py", (general + quechua).map { it.id }, cancionero.lista.orden)
         val iniciales = general.map { it.inicial!! }
         assertEquals("Falta: python3 scripts/ordenar.py", iniciales.sorted(), iniciales)
         assertTrue(general.all { it.seccion == null && it.decirLibro })
         assertEquals("Salmos y Cánticos de la Biblia, n.º 35", general.first { it.id == "sc-035" }.origen)
         assertEquals("Año 2011", cancionero.libros[1].canciones.first().seccion)
+    }
+
+    @Test
+    fun `el himnario quechua tiene su propio lugar en el menu`() {
+        assertEquals(listOf("Coritos", "Recopilación", "Quechua"), cancionero.secciones.map { it.nombre })
+        val himnario = cancionero.secciones.last()
+        assertEquals("Himnario quechua", himnario.titulo)
+        assertEquals("71 himnos", himnario.cuantas)
+        assertTrue(himnario.numerada)
+        assertEquals("Tono: Mensajes 834", himnario.canciones[5].tono)
+        assertTrue(cancionero.secciones[1].albumes!!.none { it.id == "quechua" })
+
+        val id = himnario.canciones[2].id
+        assertEquals(himnario, cancionero.listaDe(id))
+        assertEquals(cancionero.general, cancionero.listaDe("sc-035"))
+        assertEquals("Himnario quechua, n.º 3", cancionero.todas.first { it.id == id }.origen)
+        // Cuando lleguen himnos nuevos, el aviso dice de dónde son.
+        val sinUno = cancionero.copy(colecciones = cancionero.colecciones.map { c -> c.copy(canciones = c.canciones.filter { it.id != id }) })
+        assertEquals(listOf("Himnario quechua"), cancionero.nuevasDesde(sinUno).map { it.nombre })
     }
 
     @Test

@@ -11,6 +11,8 @@ el que la app descarga de la rama `main`.
 1. Agregar la canción en `coritos` (con `numero`) o en un álbum de `recopilacion`. Con `grupo` (por ejemplo, el año), la lista del álbum se separa con ese título. Las que se recopilan de a poco van en el álbum `nuevos`.
    Después, `python3 scripts/ordenar.py` pone la lista general de la A a la Z y la numera 1, 2, 3. Los libros conservan su orden y sus números.
    También se puede agregar un álbum entero en `albumes`: aparece solo, sin instalar otro APK.
+   Una colección sin `albumes`, como `quechua`, tiene su propio botón en el menú desde la 1.1: `nombre` es el del botón, `libro`
+   el título y `cada` cómo se llama cada canción ("himno"). No va en la lista general. En la 1.0 aparece dentro de Recopilación.
 2. Subir en 1 el número de `version` del principio. Sin eso, los celulares no la toman.
 3. Firmar, siempre al final: `python3 scripts/firmar.py ruta/a/la/llave.pem`. Sin la firma, los celulares ignoran el archivo.
 4. Al llegar a `main`, la app la recibe al abrirla con internet, cada 15 a 20 minutos si sigue abierta, o al instante deslizando hacia abajo. La caché de GitHub puede demorarla unos 5 minutos.

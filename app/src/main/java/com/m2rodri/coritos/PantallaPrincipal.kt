@@ -22,6 +22,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
@@ -44,6 +45,7 @@ fun MenuInferior(pestanas: List<Pestana>, actual: Pestana?, alElegir: (Pestana) 
                         fontWeight = if (elegida) FontWeight.Bold else FontWeight.Medium,
                         maxLines = 1,
                         softWrap = false,
+                        overflow = TextOverflow.Ellipsis,
                     )
                 },
                 // Bien marcado, para saber de un vistazo en qué sección se está.
@@ -77,16 +79,15 @@ fun PantallaPrincipal(
             ) {
                 Column(Modifier.weight(1f)) {
                     Text(
-                        actual.coleccion.nombre,
+                        actual.coleccion.titulo,
                         Modifier.semantics { heading() },
                         fontFamily = FontFamily.Serif,
                         fontSize = 28.sp,
                         fontWeight = FontWeight.SemiBold,
                         lineHeight = 34.sp,
                     )
-                    val total = actual.coleccion.total
                     Text(
-                        if (total == 1) "1 corito" else "$total coritos",
+                        actual.coleccion.cuantas,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         fontSize = 14.sp,
                     )

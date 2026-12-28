@@ -1,7 +1,7 @@
 {
- "firma": "3046022100a891fd886b630b7becf80aa54ba79a98ad9d7d64c089ed3da3f5536b0291c9dd022100847402281048e3b3bec9520457dec92eea91f687a2827e3c6726990188fb2497",
+ "firma": "3046022100dd97e548776bb66826f0452ddd676efb849f9669db081cfd14ff3636ce3d39f4022100eaa3968ed0d4d76b158e45b0312a0ad2eb349e19edfb380a8b57cbbfb80153d8",
  "formato": 1,
- "version": 14,
+ "version": 15,
  "acerca": [
   "<i>\"Sed llenos del Espíritu, hablando entre vosotros con salmos, con himnos y cánticos espirituales, cantando y alabando al Señor en vuestros corazones; dando siempre gracias por todo al Dios y Padre, en el nombre de nuestro Señor Jesucristo.\"</i>",
   "<i>Efesios 5: 18, 19, 20</i>",
@@ -58,7 +58,6 @@
    "sucre-2026-42",
    "sucre-2026-55",
    "nuevos-255",
-   "quechua-28",
    "nuevos-205",
    "nuevos-170",
    "sucre-2026-01",
@@ -75,7 +74,6 @@
    "sc-274",
    "sc-275",
    "nuevos-148",
-   "quechua-08",
    "nuevos-227",
    "nuevos-097",
    "nuevos-252",
@@ -87,8 +85,6 @@
    "sucre-2026-10",
    "nuevos-251",
    "nuevos-140",
-   "quechua-62",
-   "quechua-58",
    "nuevos-229",
    "sucre-2026-56",
    "nuevos-086",
@@ -96,16 +92,8 @@
    "sc-161",
    "sc-162",
    "nuevos-077",
-   "quechua-03",
-   "quechua-70",
-   "quechua-43",
-   "quechua-47",
-   "quechua-34",
-   "quechua-06",
-   "quechua-35",
    "nuevos-174",
    "nuevos-142",
-   "quechua-36",
    "nuevos-154",
    "nuevos-178",
    "sucre-2026-52",
@@ -118,24 +106,15 @@
    "sc-234",
    "sc-235",
    "nuevos-250",
-   "quechua-65",
-   "quechua-26",
    "sucre-2026-51",
    "nuevos-149",
    "nuevos-189",
-   "quechua-21",
    "nuevos-172",
-   "quechua-11",
-   "quechua-60",
-   "quechua-37",
-   "quechua-68",
    "nuevos-267",
-   "quechua-66",
    "sc-006",
    "sc-007",
    "sc-008",
    "sc-009",
-   "quechua-63",
    "nuevos-152",
    "nuevos-237",
    "nuevos-230",
@@ -145,12 +124,9 @@
    "sucre-2026-71",
    "nuevos-202",
    "sucre-2026-18",
-   "quechua-57",
-   "quechua-29",
    "nuevos-063",
    "nuevos-125",
    "nuevos-168",
-   "quechua-59",
    "sucre-2026-06",
    "sucre-2026-09",
    "nuevos-129",
@@ -159,9 +135,7 @@
    "nuevos-074",
    "sucre-2026-33",
    "sucre-2026-60",
-   "quechua-56",
    "nuevos-067",
-   "quechua-16",
    "sucre-2026-29",
    "nuevos-089",
    "nuevos-171",
@@ -196,7 +170,6 @@
    "sucre-2026-19",
    "nuevos-156",
    "nuevos-128",
-   "quechua-53",
    "sc-002",
    "sc-241",
    "sc-242",
@@ -205,10 +178,8 @@
    "sc-276",
    "sc-236",
    "sc-001",
-   "quechua-24",
    "nuevos-216",
    "nuevos-092",
-   "quechua-39",
    "nuevos-249",
    "nuevos-263",
    "nuevos-100",
@@ -234,7 +205,6 @@
    "sc-218",
    "nuevos-270",
    "sucre-2026-77",
-   "quechua-54",
    "sc-163",
    "sc-164",
    "sc-165",
@@ -249,21 +219,14 @@
    "sc-174",
    "sc-175",
    "nuevos-119",
-   "quechua-10",
-   "quechua-46",
-   "quechua-23",
    "nuevos-261",
    "sc-176",
    "sc-177",
    "sucre-2026-28",
    "nuevos-259",
    "nuevos-182",
-   "quechua-71",
-   "quechua-25",
    "sucre-2026-76",
-   "quechua-07",
    "nuevos-271",
-   "quechua-18",
    "sc-011",
    "sucre-2026-16",
    "sc-004",
@@ -278,9 +241,6 @@
    "sc-263",
    "sucre-2026-34",
    "nuevos-218",
-   "quechua-48",
-   "quechua-51",
-   "quechua-41",
    "sucre-2026-21",
    "sucre-2026-39",
    "nuevos-176",
@@ -290,7 +250,6 @@
    "nuevos-210",
    "sucre-2026-74",
    "nuevos-212",
-   "quechua-22",
    "sc-178",
    "nuevos-169",
    "nuevos-120",
@@ -302,12 +261,8 @@
    "nuevos-121",
    "sucre-2026-15",
    "nuevos-273",
-   "quechua-32",
    "sucre-2026-50",
    "nuevos-206",
-   "quechua-33",
-   "quechua-50",
-   "quechua-13",
    "nuevos-151",
    "sucre-2026-59",
    "sucre-2026-54",
@@ -319,12 +274,9 @@
    "sc-179",
    "nuevos-269",
    "nuevos-076",
-   "quechua-67",
    "sc-180",
    "nuevos-224",
    "sc-010",
-   "quechua-05",
-   "quechua-44",
    "nuevos-110",
    "nuevos-233",
    "nuevos-144",
@@ -342,13 +294,9 @@
    "sucre-2026-45",
    "nuevos-243",
    "nuevos-225",
-   "quechua-40",
    "nuevos-256",
    "nuevos-198",
    "nuevos-247",
-   "quechua-55",
-   "quechua-02",
-   "quechua-17",
    "sucre-2026-38",
    "nuevos-070",
    "sc-254",
@@ -357,7 +305,6 @@
    "nuevos-078",
    "nuevos-132",
    "nuevos-072",
-   "quechua-01",
    "nuevos-239",
    "nuevos-091",
    "sucre-2026-13",
@@ -368,7 +315,6 @@
    "sc-159",
    "sc-160",
    "nuevos-093",
-   "quechua-52",
    "sucre-2026-08",
    "sucre-2026-73",
    "sucre-2026-66",
@@ -376,7 +322,6 @@
    "nuevos-235",
    "sucre-2026-68",
    "nuevos-193",
-   "quechua-09",
    "sc-219",
    "sc-220",
    "sucre-2026-22",
@@ -389,7 +334,6 @@
    "sc-227",
    "sc-228",
    "nuevos-133",
-   "quechua-61",
    "sc-012",
    "sc-013",
    "sc-014",
@@ -578,11 +522,8 @@
    "nuevos-195",
    "nuevos-079",
    "sucre-2026-53",
-   "quechua-31",
    "nuevos-062",
    "nuevos-085",
-   "quechua-69",
-   "quechua-45",
    "sucre-2026-11",
    "nuevos-123",
    "nuevos-190",
@@ -597,10 +538,7 @@
    "nuevos-258",
    "sucre-2026-75",
    "nuevos-215",
-   "quechua-64",
-   "quechua-30",
    "nuevos-104",
-   "quechua-38",
    "nuevos-099",
    "nuevos-274",
    "sucre-2026-37",
@@ -610,8 +548,6 @@
    "nuevos-137",
    "sc-245",
    "sc-246",
-   "quechua-14",
-   "quechua-04",
    "nuevos-213",
    "sc-247",
    "sc-248",
@@ -639,15 +575,10 @@
    "nuevos-069",
    "nuevos-191",
    "nuevos-102",
-   "quechua-20",
-   "quechua-12",
-   "quechua-19",
    "sucre-2026-79",
    "nuevos-135",
    "sucre-2026-69",
    "nuevos-221",
-   "quechua-42",
-   "quechua-15",
    "nuevos-131",
    "nuevos-161",
    "nuevos-234",
@@ -655,8 +586,77 @@
    "nuevos-177",
    "nuevos-173",
    "nuevos-164",
+   "quechua-01",
+   "quechua-02",
+   "quechua-03",
+   "quechua-04",
+   "quechua-05",
+   "quechua-06",
+   "quechua-07",
+   "quechua-08",
+   "quechua-09",
+   "quechua-10",
+   "quechua-11",
+   "quechua-12",
+   "quechua-13",
+   "quechua-14",
+   "quechua-15",
+   "quechua-16",
+   "quechua-17",
+   "quechua-18",
+   "quechua-19",
+   "quechua-20",
+   "quechua-21",
+   "quechua-22",
+   "quechua-23",
+   "quechua-24",
+   "quechua-25",
+   "quechua-26",
+   "quechua-27",
+   "quechua-28",
+   "quechua-29",
+   "quechua-30",
+   "quechua-31",
+   "quechua-32",
+   "quechua-33",
+   "quechua-34",
+   "quechua-35",
+   "quechua-36",
+   "quechua-37",
+   "quechua-38",
+   "quechua-39",
+   "quechua-40",
+   "quechua-41",
+   "quechua-42",
+   "quechua-43",
+   "quechua-44",
+   "quechua-45",
+   "quechua-46",
+   "quechua-47",
+   "quechua-48",
    "quechua-49",
-   "quechua-27"
+   "quechua-50",
+   "quechua-51",
+   "quechua-52",
+   "quechua-53",
+   "quechua-54",
+   "quechua-55",
+   "quechua-56",
+   "quechua-57",
+   "quechua-58",
+   "quechua-59",
+   "quechua-60",
+   "quechua-61",
+   "quechua-62",
+   "quechua-63",
+   "quechua-64",
+   "quechua-65",
+   "quechua-66",
+   "quechua-67",
+   "quechua-68",
+   "quechua-69",
+   "quechua-70",
+   "quechua-71"
   ]
  },
  "colecciones": [
@@ -6316,1076 +6316,6 @@
      ]
     },
     {
-     "id": "quechua",
-     "nombre": "Coritos en quechua",
-     "canciones": [
-      {
-       "id": "quechua-01",
-       "numero": 1,
-       "titulo": "Pitaj kanta salvasunka",
-       "letra": [
-        "<i>Tono: \"Come to Jesús mi bemol\"</i>",
-        "<i>A.M.A.</i>",
-        "",
-        "\tPitaj kanta salvasunka",
-        "\tPilla salvasunka",
-        "\t¿Condencionmantaka?",
-        "\tJuchamanta, larwaymanta",
-        "\tPilla salvasunka,",
-        "\t¿Cay sajra causaymanta?",
-        "\tJesucristo salvasunka,",
-        "\tChaquisninman jamuy,",
-        "\tAma tardacuyñachu",
-        "\tSalvasunka, salvasunka",
-        "\tMunacuyninraycu,",
-        "\tAma ari, niegaychu."
-       ]
-      },
-      {
-       "id": "quechua-02",
-       "numero": 2,
-       "titulo": "Pay calvariocama ñokaraycu rin",
-       "letra": [
-        "<i>Tono: \"All the way to calvary\" sol – G</i>",
-        "<i>A.M.A.</i>",
-        "",
-        "\tPay calvariocama ñokaraycu rin,",
-        "\tÑokaraycu ñokaraycu.",
-        "\tPay calvariocama ñokaraycu rin,",
-        "\tSalvoñataj cani.",
-        "\tJuchasapapis ñoka cashaspa,",
-        "\tPay juchayta khechuwan cruzpi wañuspa.",
-        "\tJuchayta khechuwan cruzpi wañuspa.",
-        "\tPay cielocamapis ñokaraycu rin,",
-        "\tÑokaraycu, ñokaraycu,",
-        "\tPay cielocamapis ñokaraycu rin,",
-        "\tChaypi mañashantaj."
-       ]
-      },
-      {
-       "id": "quechua-03",
-       "numero": 3,
-       "titulo": "Causani Señor causaskayquiwan",
-       "letra": [
-        "<i>Tono: yo vivo Señor porque Tu vives</i>",
-        "<i>S.P.G.</i>",
-        "",
-        "\tCausani Señor causaskayquiwan,",
-        "\tCausaskayquiwan Señor ñoka causani,",
-        "\tConsolawanqui kan jallchawanqui,",
-        "\tPhutiskapiri, Señor ñokawan canqui.",
-        "\tSalvoña, Señor salvoña cani,",
-        "\tSalvawarkanqui Señor wiñaynintinpaj.",
-        "\tCieloman risaj, gloriaman risaj,",
-        "\tAtiyta kan Señor kowaskayquiraycu"
-       ]
-      },
-      {
-       "id": "quechua-04",
-       "numero": 4,
-       "titulo": "Tian samaricuy, tucuyta atipan",
-       "letra": [
-        "<i>Tono: \"there is place of Rest\" sol-G</i>",
-        "<i>A.M.A.</i>",
-        "",
-        "\tTian samaricuy, tucuyta atipan,",
-        "\tRejsiska carka tucuy siglospimin.",
-        "\tSeñorpi pacaska, junt'a causayninchej,",
-        "\tMunacuywan, cusicuywantaj capun."
-       ]
-      },
-      {
-       "id": "quechua-05",
-       "numero": 5,
-       "titulo": "Ni kolkewan ni taj koriwan",
-       "letra": [
-        "<i>Tono: H. y C. 419 coro re-D</i>",
-        "<i>M.T.</i>",
-        "",
-        "\tNi kolkewan ni taj koriwan,",
-        "\tRanticurka almayta,",
-        "\tSino Jesuspa yawarninwan.",
-        "\tAncha jatun preciowan."
-       ]
-      },
-      {
-       "id": "quechua-06",
-       "numero": 6,
-       "titulo": "Chhekanta chhekanta",
-       "letra": [
-        "<i>Tono: Mensajes 834</i>",
-        "<i>M.T.</i>",
-        "",
-        "\tChhekanta chhekanta,",
-        "\tCristo willawanchej,",
-        "\tPichus creen ñokapi",
-        "\tWiñay causayniyoj"
-       ]
-      },
-      {
-       "id": "quechua-07",
-       "numero": 7,
-       "titulo": "Jesús munacuwan, Jesús munacuwan",
-       "letra": [
-        "<i>Tono: Mensajes 151</i>",
-        "<i>M.T.</i>",
-        "",
-        "\tJesús munacuwan, Jesús munacuwan,",
-        "\tJesús munacuwan, jinata Biblia nin."
-       ]
-      },
-      {
-       "id": "quechua-08",
-       "numero": 8,
-       "titulo": "Atiyniyoj Diosninchej",
-       "letra": [
-        "<i>Tono: Mensajes 625</i>",
-        "",
-        "\tAtiyniyoj Diosninchej,",
-        "\tAtiyniyoj Diosninchej.",
-        "\tSalvawanchej, jallch'awanchej,",
-        "\tAtiyniyoj Diosninchej."
-       ]
-      },
-      {
-       "id": "quechua-09",
-       "numero": 9,
-       "titulo": "Rejsisaj Señor Jesusta",
-       "letra": [
-        "<i>M.T.</i>",
-        "",
-        "\tRejsisaj Señor Jesusta,",
-        "\tCielopi ladonpiña cashajtiy,",
-        "\tMaquisnillanta khawaspa,",
-        "\tClavospa señalninta ricujtiy."
-       ]
-      },
-      {
-       "id": "quechua-10",
-       "numero": 10,
-       "titulo": "Jamuy ari, Jesús, sonkoyman",
-       "letra": [
-        "<i>Tono: Mensajes 458</i>",
-        "",
-        "\tJamuy ari, Jesús, sonkoyman,",
-        "\tLugar waquichiskaña kanpaj.",
-        "\tJamuy ari Jesús cay sonkoyman,",
-        "\tLugar waquichiskaña kanpaj."
-       ]
-      },
-      {
-       "id": "quechua-11",
-       "numero": 11,
-       "titulo": "Cristo munacuwarkanchej",
-       "letra": [
-        "<i>Tono: Mensajes 509</i>",
-        "<i>R.H.B.</i>",
-        "",
-        "\tCristo munacuwarkanchej,",
-        "\tMundoman jamuspa.",
-        "\tMayta munacuwarkanchej,",
-        "\tWañuspa cruzpi."
-       ]
-      },
-      {
-       "id": "quechua-12",
-       "numero": 12,
-       "titulo": "Wakaychasunka Dios",
-       "letra": [
-        "<i>Tono: C. S. S. M. 319 ti bemol. Bb</i>",
-        "<i>H.P.</i>",
-        "",
-        "\tWakaychasunka Dios,",
-        "\tTuta p'unchay ñanniyquipi.",
-        "\tWakaychasunka Dios,",
-        "\tkhawasunkapuni."
-       ]
-      },
-      {
-       "id": "quechua-13",
-       "numero": 13,
-       "titulo": "Mayllaway, mayllaway",
-       "letra": [
-        "<i>Tono: Mensajes 63</i>",
-        "<i>M.T.</i>",
-        "",
-        "\tMayllaway, mayllaway,",
-        "\tJesucristo, yawarniyquiwan.",
-        "\tAlmay llimphu rit'i canan camaka",
-        "\tMayllariway yawarniyquiwan."
-       ]
-      },
-      {
-       "id": "quechua-14",
-       "numero": 14,
-       "titulo": "Tian perdon Cristoj yawarninraycu",
-       "letra": [
-        "<i>Tono: Mensajes 73</i>",
-        "<i>A.B.</i>",
-        "",
-        "\tTian perdon Cristoj yawarninraycu,",
-        "\tTian perdon cruzpi wañuskanraycu.",
-        "\tTucuyman willaychej,",
-        "\tTian perdon tucuypajmin,",
-        "\tJesucristoman jamujpajka."
-       ]
-      },
-      {
-       "id": "quechua-15",
-       "numero": 15,
-       "titulo": "Yawarninwan yawarninwan",
-       "letra": [
-        "<i>Tono: Himno 123 Coro</i>",
-        "<i>L.M.S.</i>",
-        "",
-        "\tYawarninwan yawarninwan,",
-        "\tMayllawarkanchej, ari,",
-        "\tPay khapaj yawarninwan,",
-        "\tYawarninwan, yawarninwan,",
-        "\tMayllawarkanchej, ari.",
-        "\tYawarninwan."
-       ]
-      },
-      {
-       "id": "quechua-16",
-       "numero": 16,
-       "titulo": "Domingo may cusiska, lunes contento, ari",
-       "letra": [
-        "<i>Tono: C. C. 23 do – C</i>",
-        "<i>M.T.</i>",
-        "",
-        "\tDomingo may cusiska, lunes contento, ari.",
-        "\tMartespi miercolespiwan pazniyojtaj cani.",
-        "\tJuevespi purishani Cristo c'anchayninpi.",
-        "\tViernespi sabadopiwan payllapi confian."
-       ]
-      },
-      {
-       "id": "quechua-17",
-       "numero": 17,
-       "titulo": "Pay causaspa munacuwarka",
-       "letra": [
-        "<i>Tono: Mensajes 750</i>",
-        "",
-        "\tPay causaspa munacuwarka,",
-        "\tWañuspa khechurka juchasniyta,",
-        "\tCausarimpuspa causayta kowarka",
-        "\tCutimpunka suyashani payta."
-       ]
-      },
-      {
-       "id": "quechua-18",
-       "numero": 18,
-       "titulo": "Jesusmin sumaj amigo",
-       "letra": [
-        "<i>Tono: H. y C. coro 20 sol-G</i>",
-        "<i>M.T.</i>",
-        "",
-        "\tJesusmin sumaj amigo,",
-        "\tJesusmin sumaj amigo,",
-        "\tTuta p'unchay ladoypi",
-        "\tLibrawan peligropi,",
-        "\tJesusmin may sumaj Amigo."
-       ]
-      },
-      {
-       "id": "quechua-19",
-       "numero": 19,
-       "titulo": "Wiñay cusiy chay ñokapaj",
-       "letra": [
-        "<i>Tono: Mensajes 872 coro</i>",
-        "<i>M.T.</i>",
-        "",
-        "\tWiñay cusiy chay ñokapaj,",
-        "\tWiñay cusiy, wiñay cusiy.",
-        "\tCielopi Jesusniyta ricusaj,",
-        "\tWiñay cusiy chay canka ñokapaj."
-       ]
-      },
-      {
-       "id": "quechua-20",
-       "numero": 20,
-       "titulo": "Wajchayayka chay phutiymin",
-       "letra": [
-        "<i>Tono: Mensajes 10</i>",
-        "<i>M.A.H.</i>",
-        "",
-        "\tWajchayayka chay phutiymin,",
-        "\tOnkoycachari peor,",
-        "\tAlmata chincachiyri, manchaytaj,",
-        "\tManaña cutirinmanchu"
-       ]
-      },
-      {
-       "id": "quechua-21",
-       "numero": 21,
-       "titulo": "Cristo llimphuchawan",
-       "letra": [
-        "<i>Tono: H. y C. 43 coro sol-G</i>",
-        "<i>R.H.B.</i>",
-        "",
-        "\tCristo llimphuchawan,",
-        "\tCusiskaña cani.",
-        "\tCristo llimphuchawan,",
-        "\tNiwaskanta creeni.",
-        "\tJuanpa cartanpi, uno sietepi,",
-        "\tPay munacuwan, llimphuchawantaj",
-        "\tYawarninpi."
-       ]
-      },
-      {
-       "id": "quechua-22",
-       "numero": 22,
-       "titulo": "Ladoypi Señor Jesús",
-       "letra": [
-        "<i>Tono: Mensajes 916</i>",
-        "<i>M.T.</i>",
-        "",
-        "\tLadoypi Señor Jesús",
-        "\tAcompañawan.",
-        "\tManataj ni jayc'ayllapis,",
-        "\tSakeskayquichu niwan."
-       ]
-      },
-      {
-       "id": "quechua-23",
-       "numero": 23,
-       "titulo": "Jatun cusiy tian sonkoypi",
-       "letra": [
-        "<i>Tono: Mensajes 866</i>",
-        "<i>M.T.</i>",
-        "",
-        "\tJatun cusiy tian sonkoypi",
-        "\tJatun cusiy maypicha cani.",
-        "\tJesusta ricujtiy, paypi creejtiy,",
-        "\tJatun cusiyta sienteni sonkoypi."
-       ]
-      },
-      {
-       "id": "quechua-24",
-       "numero": 24,
-       "titulo": "¡Gloria, Gloria, Aleluya!",
-       "letra": [
-        "<i>Tono: H y C coro 23 sol-G</i>",
-        "",
-        "\t¡Gloria, Gloria, Aleluya!",
-        "\t¡Gloria, Señor Jesusman!",
-        "\tJuchasniyka mayllaskaña",
-        "\tYawar jich'askayquiwan."
-       ]
-      },
-      {
-       "id": "quechua-25",
-       "numero": 25,
-       "titulo": "Jesucristolla salvashan",
-       "letra": [
-        "<i>Tono: C. C. 137 la bemol-Ab</i>",
-        "<i>A.H.S.</i>",
-        "",
-        "\tJesucristolla salvashan,",
-        "\tJuchasapacunata.",
-        "\tMana waj salvaj canchu,",
-        "\tDioswan allillachejka.",
-        "\tUj c'atalla tian,",
-        "\tSalvaj wakaychajpis."
-       ]
-      },
-      {
-       "id": "quechua-26",
-       "numero": 26,
-       "titulo": "Cristo causayta kon, causayta, causayta",
-       "letra": [
-        "<i>Tono: C.C. 24 do-C</i>",
-        "<i>M.M. y I.P.</i>",
-        "",
-        "\tCristo causayta kon, causayta, causayta",
-        "\tCristo causayta kon creejman.",
-        "\tCristoka pichawan juchayta, juchayta.",
-        "\tCristoka pichawan juchayta.",
-        "\tCristoka atipan juchata, juchata.",
-        "\tCristoka atipan juchata."
-       ]
-      },
-      {
-       "id": "quechua-27",
-       "numero": 27,
-       "titulo": "Yupaychayqui ñoka kanta",
-       "letra": [
-        "<i>Tono: Mensajes 57</i>",
-        "<i>D.S. y E.</i>",
-        "",
-        "\tYupaychayqui ñoka kanta,",
-        "\tSumaj Michejniy.",
-        "\tCristo munaska salvawajnij,",
-        "\tKan causayniy canqui."
-       ]
-      },
-      {
-       "id": "quechua-28",
-       "numero": 28,
-       "titulo": "Ancho cay mundo jina",
-       "letra": [
-        "<i>Tono: Mensajes 903 coro</i>",
-        "<i>R.H.B.</i>",
-        "",
-        "\tAncho cay mundo jina,",
-        "\tAlto cielo jinataj,",
-        "\tKocha jina ukutaj ari,",
-        "\tCristoj munacuynin.",
-        "\tJuchasniypi cashajtiy,",
-        "\tÑokata salvawarka.",
-        "\tPalabran yachachiwan",
-        "\tMunacuwaskanta wiñaypaj"
-       ]
-      },
-      {
-       "id": "quechua-29",
-       "numero": 29,
-       "titulo": "Cusiyta Cristo Kowan sonkoy uqhhipi",
-       "letra": [
-        "<i>Tono: C C 29 do C</i>",
-        "<i>M.T.</i>",
-        "",
-        "\tCusiyta Cristo Kowan sonkoy uqhhipi",
-        "\tSonkoy uqhupi sonkoy uqhupi.",
-        "\tCusiyta Cristo kowan sonkoy uqhupi.",
-        "\tGloria cachun payman.",
-        "\tPazniyta cristo kowan, etc.",
-        "\tMunacuyninta kowan, etc.",
-        "\tCusiyta, pazta, munacuyta kowan, etc."
-       ]
-      },
-      {
-       "id": "quechua-30",
-       "numero": 30,
-       "titulo": "Sonkoyman jamurka Jesús",
-       "letra": [
-        "<i>Tono: C S S M 35 la-A</i>",
-        "<i>M.T.</i>",
-        "",
-        "\tSonkoyman jamurka Jesús,",
-        "\tSonkoyman jamurka Jesús.",
-        "\tMay cusiska cani, cay Salvadorniywan,",
-        "\tSonkoyman jamurka Jesús."
-       ]
-      },
-      {
-       "id": "quechua-31",
-       "numero": 31,
-       "titulo": "Señor, mayllawayña",
-       "letra": [
-        "<i>Tono: C S S M 18 sol-G</i>",
-        "<i>R.H.B.</i>",
-        "",
-        "\tSeñor, mayllawayña,",
-        "\tJuchayta pichayña,",
-        "\tKanman jamuskayqui,",
-        "\tKanpataña cayman.",
-        "\tSeñor sapa p'unchay",
-        "\tKanta khatichiway.",
-        "\tSonkoyta cacunayquipaj",
-        "\tKoyquiman."
-       ]
-      },
-      {
-       "id": "quechua-32",
-       "numero": 32,
-       "titulo": "Mañacuway, uyarishayqui",
-       "letra": [
-        "<i>Tono: Clama a mi</i>",
-        "",
-        "\tMañacuway, uyarishayqui,",
-        "\tMañacuway yachachiskayqui,",
-        "\tJatun imas ni yachaskayquita",
-        "\tDios nin.",
-        "\tMañacusun mana samaspa,",
-        "\tRecibisun bendicionninta,",
-        "\tAtipasun atiyninwan,",
-        "\tGloria Diosman."
-       ]
-      },
-      {
-       "id": "quechua-33",
-       "numero": 33,
-       "titulo": "Masc'awaj, masc'awaj",
-       "letra": [
-        "<i>Tono: Mensajes 7 coro</i>",
-        "",
-        "\tMasc'awaj, masc'awaj,",
-        "\tTiempo cashanan cama,",
-        "\tDiosta masc'ay",
-        "\tSinchus kan tardanqui chay",
-        "\tDios puncuta wisc'anka,",
-        "\tÑa tardeña nenka pay.",
-        "\tMasc'awaj."
-       ]
-      },
-      {
-       "id": "quechua-34",
-       "numero": 34,
-       "titulo": "Challwirita ruwaskayqui",
-       "letra": [
-        "<i>Tono: Mensajes 954</i>",
-        "",
-        "\tChallwirita ruwaskayqui,",
-        "\tRuwaskayqui ruwaskayqui,",
-        "\tChallwirita ruwaskayqui",
-        "\tkhatiwajtiyqui.",
-        "\tKhatiwajtiyqui, khatiwajtiyqui,",
-        "\tChallwirita ruwaskayqui khatiwajtiyqui"
-       ]
-      },
-      {
-       "id": "quechua-35",
-       "numero": 35,
-       "titulo": "Chhicata munacun Dios cay mundota",
-       "letra": [
-        "<i>Tono: Mensajes 32</i>",
-        "<i>J.C.</i>",
-        "",
-        "\tChhicata munacun Dios cay mundota",
-        "\tChurinta cachamun caypi wañujta.",
-        "\tPillapis creejka salvo cananpaj,",
-        "\tAma wañunanpaj, wiñay wiñaypaj."
-       ]
-      },
-      {
-       "id": "quechua-36",
-       "numero": 36,
-       "titulo": "\"Con Cristo en la familia\"",
-       "letra": [
-        "<i>Tono: Mensajes 715</i>",
-        "<i>D.S. y E.</i>",
-        "",
-        "\t\"Con Cristo en la familia\"",
-        "\tCristowan wasinchejpi uj sumaj cusiy,",
-        "\tUj sumaj cusiy, uj sumaj cusiy.",
-        "\tCristowan wasinchejpi uj sumaj cusiy",
-        "\tMay sumaj cusiy:"
-       ]
-      },
-      {
-       "id": "quechua-37",
-       "numero": 37,
-       "titulo": "Cristo salvayta atin",
-       "letra": [
-        "<i>Tono: Mensajes 595</i>",
-        "<i>H.P. (adaptado)</i>",
-        "",
-        "\tCristo salvayta atin,",
-        "\tCristo salvayta atin,",
-        "\tPaynejta Diosman kayllacujcunata.",
-        "\tWiñayta causashaspa,",
-        "\tWiñayta causashaspa,",
-        "\tCreejcunapajtaj mañapun Diosmanta."
-       ]
-      },
-      {
-       "id": "quechua-38",
-       "numero": 38,
-       "titulo": "Sumaj tataycu, janajpachapi",
-       "letra": [
-        "<i>Tono: H y C coro 45 do - C</i>",
-        "<i>H.P. (adaptado)</i>",
-        "",
-        "\tSumaj tataycu, janajpachapi,",
-        "\tGraciasta kosunyku t'antaycumanta.",
-        "\tSumaj tataycu agradeceycu,",
-        "\tJanajpacha t'antamanta, mayken wiñaypaj."
-       ]
-      },
-      {
-       "id": "quechua-39",
-       "numero": 39,
-       "titulo": "Gracias, gracias Diosman koni",
-       "letra": [
-        "<i>Tono: H y C coro 24 ti bemol Bb</i>",
-        "<i>H.P. (adaptado)</i>",
-        "",
-        "\tGracias, gracias Diosman koni",
-        "\tPay callpanta kon.",
-        "\tJuchamantaj ari",
-        "\tCacharichishawan."
-       ]
-      },
-      {
-       "id": "quechua-40",
-       "numero": 40,
-       "titulo": "Pacacuni, pacacuni",
-       "letra": [
-        "<i>Tono: C S S M 58 fa-F</i>",
-        "<i>H.P. (adaptado)</i>",
-        "",
-        "\tPacacuni, pacacuni,",
-        "\tDiospa kakanpi, ñoka pacacuni."
-       ]
-      },
-      {
-       "id": "quechua-41",
-       "numero": 41,
-       "titulo": "Khaticusaj, khaticusajpuni",
-       "letra": [
-        "<i>Tono: Mensajes 826 coro</i>",
-        "<i>H.P. (adaptado)</i>",
-        "",
-        "\tKhaticusaj, khaticusajpuni,",
-        "\tMaytapis pusajtin ñoka katisaj,",
-        "\tKhaticusaj, Jesusta katisaj,",
-        "\tMayllatapis pusawajtin katisaj."
-       ]
-      },
-      {
-       "id": "quechua-42",
-       "numero": 42,
-       "titulo": "Yachani Dios yanapawaskanta",
-       "letra": [
-        "<i>Tono: Yo se que Dios siempre me ayudara</i>",
-        "",
-        "\tYachani Dios yanapawaskanta",
-        "\tYachani Dios yanapawaskanta",
-        "\tC'achituta purejtiy,",
-        "\tSajrata chejnispaka;",
-        "\tYachani Dios Yanapawaskanta"
-       ]
-      },
-      {
-       "id": "quechua-43",
-       "numero": 43,
-       "titulo": "Cayka maquisniy, señor, camachiy",
-       "letra": [
-        "<i>Tono: C S S M 312 re - D</i>",
-        "<i>H.P. (adaptado)</i>",
-        "",
-        "\tCayka maquisniy, señor, camachiy",
-        "\tKanpaj chaquisniypis correnkancu",
-        "\tSimiypis kanpaj ocupaway Señor."
-       ]
-      },
-      {
-       "id": "quechua-44",
-       "numero": 44,
-       "titulo": "Ni koriwanchu rantiska canqui",
-       "letra": [
-        "<i>Tono: C S S M 226 ti -bemol -Bb</i>",
-        "<i>H.P. (adaptado)</i>",
-        "",
-        "\tNi koriwanchu rantiska canqui,",
-        "\tDiospa wawanpa yawarninwanmin,",
-        "\tNitaj khapaj caywanchu rantiska,",
-        "\tCristoj khapaj yawarnillan."
-       ]
-      },
-      {
-       "id": "quechua-45",
-       "numero": 45,
-       "titulo": "Señorniy Jesuswan purishanipuni",
-       "letra": [
-        "<i>Tono: C S S M 170 mi -bemol-Eb</i>",
-        "<i>M.T.</i>",
-        "",
-        "\tSeñorniy Jesuswan purishanipuni,",
-        "\tC'anchaspa pusawan, cunan wiñaypajtaj"
-       ]
-      },
-      {
-       "id": "quechua-46",
-       "numero": 46,
-       "titulo": "Jamuy Diosman, jamuy Diosman",
-       "letra": [
-        "<i>Tono: Mensajes 65</i>",
-        "<i>M.T.</i>",
-        "",
-        "\tJamuy Diosman, jamuy Diosman,",
-        "\tSalvasunapaj",
-        "\tCunan pacha jamuy Diosman,",
-        "\tSalvasunnanpaj"
-       ]
-      },
-      {
-       "id": "quechua-47",
-       "numero": 47,
-       "titulo": "Ch'inmanta ch'inmanta",
-       "letra": [
-        "<i>Tono: R S coro 7 fa -F</i>",
-        "<i>M.A.H.</i>",
-        "",
-        "\tCh'inmanta ch'inmanta,",
-        "\tAykecuy Jesusman.",
-        "\tCh'inmanta cuticapuy,",
-        "\tSuyashasunqui Jesús"
-       ]
-      },
-      {
-       "id": "quechua-48",
-       "numero": 48,
-       "titulo": "Kayllacuy, kayllacuy",
-       "letra": [
-        "<i>Tono: R.S. coro 6 fa - F</i>",
-        "<i>M.A.H.</i>",
-        "",
-        "\tKayllacuy, kayllacuy.",
-        "\tKayllacuy Jesusman.",
-        "\tWasimpa ojllayninman,",
-        "\tSuyashasunqui Jesús."
-       ]
-      },
-      {
-       "id": "quechua-49",
-       "numero": 49,
-       "titulo": "Yupaychana Diosninchejta",
-       "letra": [
-        "<i>Tono: \"Old Hundreth\" sol-G</i>",
-        "<i>M.A.H.</i>",
-        "",
-        "\tYupaychana Diosninchejta,",
-        "\tPimanta bendicion jamun,",
-        "\tJallp'a patapi cajcuna,",
-        "\tCielopi yupaychaychejtaj,",
-        "\tDios tatata yupaychaycu,",
-        "\tDios wawanta yupaychaycu,",
-        "\tDios espiritutawanpis,",
-        "\tQuinsantin yupaychasuycu."
-       ]
-      },
-      {
-       "id": "quechua-50",
-       "numero": 50,
-       "titulo": "May sumaj may sumaj Cristo ñokapaj",
-       "letra": [
-        "<i>Tono: \"Wonderful Wonderful\" La bemol Ab</i>",
-        "<i>L.M.S.</i>",
-        "",
-        "\tMay sumaj may sumaj Cristo ñokapaj",
-        "\tPay guiay Reyninmin atiniyoj Dios.",
-        "\tSalvawan jalchawan juchamantaka.",
-        "\tTucuynejpi payllamanña taquisaj."
-       ]
-      },
-      {
-       "id": "quechua-51",
-       "numero": 51,
-       "titulo": "Kayna cunan wiñaypataj",
-       "letra": [
-        "<i>Tono: Mensajes 566</i>",
-        "<i>R.H.B.</i>",
-        "",
-        "\tKayna cunan wiñaypataj",
-        "\tCristo quiquinpuni.",
-        "\tCusicuspa causanaypaj",
-        "\tPaypi confiani.",
-        "\tPaypi confiani paypi confiani.",
-        "\tCusicuspa causanaypaj,",
-        "\tPaypi confiani"
-       ]
-      },
-      {
-       "id": "quechua-52",
-       "numero": 52,
-       "titulo": "Puncu canimin",
-       "letra": [
-        "<i>Tono: Mensajes 15</i>",
-        "<i>R.H.B.</i>",
-        "",
-        "\tPuncu canimin,",
-        "\tJesucristo nin.",
-        "\tÑokanejta yaycujcuna",
-        "\tWiñay Salvos cankancu."
-       ]
-      },
-      {
-       "id": "quechua-53",
-       "numero": 53,
-       "titulo": "Eternidad eternidad",
-       "letra": [
-        "<i>Tono: R.S. coro 8 la-A</i>",
-        "<i>M.A.H.</i>",
-        "",
-        "\tEternidad eternidad",
-        "\t¿Maypi pasaj rishaniri?",
-        "\tEternidad, eternidad,",
-        "\t¿Maypi pasaj rishanqui kan?"
-       ]
-      },
-      {
-       "id": "quechua-54",
-       "numero": 54,
-       "titulo": "Intimanta aswan c'achitu wasiy tian",
-       "letra": [
-        "<i>Tono: Un palacio tengo</i>",
-        "",
-        "\tIntimanta aswan c'achitu wasiy tian",
-        "\tIntimanta aswan c'achitu wasiy tian",
-        "\tIntimanta aswan c'achitu wasiy tian",
-        "\tAswan patapi."
-       ]
-      },
-      {
-       "id": "quechua-55",
-       "numero": 55,
-       "titulo": "Pay atin salvayta",
-       "letra": [
-        "<i>Tono: C S S M 52 sol-G</i>",
-        "<i>A.B.</i>",
-        "",
-        "\tPay atin salvayta",
-        "\tPay atin salvayta,",
-        "\tTucuy jamujcunata paynejta Diosman",
-        "\tWiñaypaj causashaspa,",
-        "\tWiñaypaj causashaspa,",
-        "\tPaycunaraycumin mañapushantaj pay."
-       ]
-      },
-      {
-       "id": "quechua-56",
-       "numero": 56,
-       "titulo": "Diospata atiynin cambiasuyta atin",
-       "letra": [
-        "<i>Tono: Solo el poder de Dios</i>",
-        "<i>S.P.G.</i>",
-        "",
-        "\tDiospata atiynin cambiasuyta atin",
-        "\tRicunqui pruebata cambiawaskanpi Pay.",
-        "\tContento caniña, Señorta katispa,",
-        "\tMosoj runaña cani mosojmin."
-       ]
-      },
-      {
-       "id": "quechua-57",
-       "numero": 57,
-       "titulo": "Cusiricuni ñokaj sonkoypi",
-       "letra": [
-        "<i>Tono: C S S M 258 fa-F</i>",
-        "<i>H.P. (adaptado)</i>",
-        "",
-        "\tCusiricuni ñokaj sonkoypi,",
-        "\tSalvadorniy chaypi causashan",
-        "\tC'anchayninta apaycamun",
-        "\tWjch'ushantaj juchayta,",
-        "\tTaquishani cunan sonkoy uqhupi."
-       ]
-      },
-      {
-       "id": "quechua-58",
-       "numero": 58,
-       "titulo": "Canmin uj pujyu, pichacunapaj",
-       "letra": [
-        "<i>Tono: C S S M 279 mi-E</i>",
-        "<i>H.P. (adaptado)</i>",
-        "",
-        "\tCanmin uj pujyu, pichacunapaj.",
-        "\tCanmin uj pacha mana tutayoj.",
-        "\tKepis chincarin, ciego ricuncu,",
-        "\tMilagroyoj atynin calvarioj yawarniynpi"
-       ]
-      },
-      {
-       "id": "quechua-59",
-       "numero": 59,
-       "titulo": "Desanimaska ¡ni puni!",
-       "letra": [
-        "<i>Tono: C C 123 sol -G</i>",
-        "<i>M.M.</i>",
-        "",
-        "\tDesanimaska ¡ni puni!",
-        "\t¿Sakerpayaskas? ¡ni puni!",
-        "\tLlaquiy jamuchun cusiy cachun,",
-        "\tCristopipuni confiasun.",
-        "\tCristopipuni, Cristopipuni",
-        "\tConfiasun."
-       ]
-      },
-      {
-       "id": "quechua-60",
-       "numero": 60,
-       "titulo": "Cristo salvadorniy wakaychawan",
-       "letra": [
-        "<i>Tono: Mensajes 574</i>",
-        "",
-        "\tCristo salvadorniy wakaychawan,",
-        "\tWakaychawan, wakaycahwan.",
-        "\tCristo Salvadorniy wakaychawan,",
-        "\tWiñaypaj wakaychawan."
-       ]
-      },
-      {
-       "id": "quechua-61",
-       "numero": 61,
-       "titulo": "Sakeychej wawasta jamunancuta",
-       "letra": [
-        "<i>A.B.</i>",
-        "",
-        "\tSakeychej wawasta jamunancuta,",
-        "\twajyashan Jesús sumaj munacuywan.",
-        "\tPaycunajtapuni Diospa reinonka,",
-        "\tUyariychej wawas, vozninta cunan."
-       ]
-      },
-      {
-       "id": "quechua-62",
-       "numero": 62,
-       "titulo": "Canmin uj atipay",
-       "letra": [
-        "<i>Tono: C. S. S. M. Mi bemol Eb</i>",
-        "<i>H.P.</i>",
-        "",
-        "\tCanmin uj atipay,",
-        "\tDiospa atipaymin,",
-        "\tÑokapaj, ñokapaj,",
-        "\tWakaychawan Diosniy."
-       ]
-      },
-      {
-       "id": "quechua-63",
-       "numero": 63,
-       "titulo": "Crsito, Cristo, Cristo",
-       "letra": [
-        "<i>Tono: Mensajes 748</i>",
-        "<i>H.P. (adaptado)</i>",
-        "",
-        "\tCrsito, Cristo, Cristo,",
-        "\tSumaj suti chay,",
-        "\tSonkoyta junt'achin,",
-        "\tTaquichiwan ñanniypi."
-       ]
-      },
-      {
-       "id": "quechua-64",
-       "numero": 64,
-       "titulo": "Sonkoy uqhupi cusicuni",
-       "letra": [
-        "<i>Tono: C. S. S. M. 304 la bemol- A-b</i>",
-        "<i>H.P. (adaptado)</i>",
-        "",
-        "\tSonkoy uqhupi cusicuni,",
-        "\tCusicuni ñoka taquishani ñoka,",
-        "\tSonkoy uqhupi cusicuni.",
-        "\tChanta taquiyta munani."
-       ]
-      },
-      {
-       "id": "quechua-65",
-       "numero": 65,
-       "titulo": "Cristo causan, Cristo causan",
-       "letra": [
-        "<i>Tono: C.C. 53 mi bemol-Eb</i>",
-        "<i>H.P.</i>",
-        "",
-        "\tCristo causan, Cristo causan",
-        "\tCristo causan ñokapi.",
-        "\tMunayninta ricuchin, khechuwanmin nanayta,",
-        "\tÑokapaj caypi, cielo Cristo causan"
-       ]
-      },
-      {
-       "id": "quechua-66",
-       "numero": 66,
-       "titulo": "Cristoj c'acha caskanta ricuchiywan",
-       "letra": [
-        "<i>Tono: C. S. S. M. 301 mi bemol - Eb</i>",
-        "<i>H.P. (adaptado)</i>",
-        "",
-        "\tCristoj c'acha caskanta ricuchiywan,",
-        "\tQhuyaynin, munacuynin, santo caskan.",
-        "\tSanto Espiritu, kan sonkoyta junt'achiy",
-        "\tCristoj c'acha caskanta ricuchiyman."
-       ]
-      },
-      {
-       "id": "quechua-67",
-       "numero": 67,
-       "titulo": "Munacuspa, munacuspa",
-       "letra": [
-        "<i>Tono: Mensajes 611</i>",
-        "<i>H.P.</i>",
-        "",
-        "\tMunacuspa, munacuspa,",
-        "\tPay jamurka cayman.",
-        "\tMunacuspa, munacuspa,",
-        "\tSalvanawanchejpaj."
-       ]
-      },
-      {
-       "id": "quechua-68",
-       "numero": 68,
-       "titulo": "CRISTO TUCUY IMAY",
-       "letra": [
-        "<i>Tono: Es Cristo mi todo</i>",
-        "<i>B.Z.</i>",
-        "",
-        "\tTucuy ima ñokapaj",
-        "\tCristo Salvador",
-        "\tMundoman jamurka",
-        "\tSalvanawanpaj.",
-        "\tMana mancharinichu",
-        "\tPay ñokawan cashan",
-        "\tSumaj michejniymin.",
-        "\tPay jallch'awaska.",
-        "\tKan canqui oh Cristo,",
-        "\tTucuy munayniy,",
-        "\tKanllaman koyqui",
-        "\tTucuy sonkoyta.",
-        "\tJallch'away, oh Cristo,",
-        "\tTucuy munayniy,",
-        "\tWiñaypaj munani",
-        "\tWawayqui cayta."
-       ]
-      },
-      {
-       "id": "quechua-69",
-       "numero": 69,
-       "titulo": "Señorniy Jesuswan",
-       "letra": [
-        "\tSeñorniy Jesuswan",
-        "\tPurishani puni",
-        "\tC'anchaspa pusawan",
-        "\tCunan y wiñaypis."
-       ]
-      },
-      {
-       "id": "quechua-70",
-       "numero": 70,
-       "titulo": "Causay t'antata miqhushanimin",
-       "letra": [
-        "<i>Tono: Mensajes 583</i>",
-        "<i>Tono: \"I'm Feeding on the Living\"</i>",
-        "<i>A.H.S.</i>",
-        "",
-        "\tCausay t'antata miqhushanimin,",
-        "\tPujyumanta ujyashanitaj,",
-        "\tPipis ujyajri, Cristo nin,",
-        "\tMañana ch'aquichicunchu.",
-        "\t¿Cierto, ni ch'aquichicun?",
-        "\tNiña ch'aquichicunchu",
-        "\t¿Cierto, ni ch'aquichicun?",
-        "\tNiña ch'aquichicunmanchu",
-        "\tPipis ujyajri, Cristo nin,",
-        "\tNiña ch'aquichicunmanchu."
-       ]
-      },
-      {
-       "id": "quechua-71",
-       "numero": 71,
-       "titulo": "Jesucristo seguisajpuni, (3v)",
-       "letra": [
-        "<i>Tono: He decidido</i>",
-        "",
-        "\tJesucristo seguisajpuni, (3v)",
-        "\tNi khepaman cutiymanchu.",
-        "\tCristo ñaupajta perdonawarka, (3v)",
-        "\tNi khepaman cutiymanchu.",
-        "\tÑa sakeniña mundo cosasta (3v)",
-        "\tNi khepaman cutiymanchu.",
-        "\tSapaypis casaj seguisajpuni, (3v)",
-        "\tNi khepaman cutiymanchu.",
-        "\tJesucristowan cusiska cani, (3v)",
-        "\tNi khepaman cutiymanchu.",
-        "\tPhuticuyniypi pay sonkochawan, (3v)",
-        "\tNi khepaman cutiymanchu."
-       ]
-      }
-     ]
-    },
-    {
      "id": "nuevos",
      "nombre": "Más coritos",
      "detalle": "Aquí van llegando solos los que se agregan",
@@ -10971,6 +9901,1078 @@
         "\tY la vida mundana jamás desearé."
        ]
       }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "quechua",
+   "nombre": "Quechua",
+   "libro": "Himnario quechua",
+   "cada": "himno",
+   "canciones": [
+    {
+     "id": "quechua-01",
+     "numero": 1,
+     "titulo": "Pitaj kanta salvasunka",
+     "letra": [
+      "<i>Tono: \"Come to Jesús mi bemol\"</i>",
+      "<i>A.M.A.</i>",
+      "",
+      "\tPitaj kanta salvasunka",
+      "\tPilla salvasunka",
+      "\t¿Condencionmantaka?",
+      "\tJuchamanta, larwaymanta",
+      "\tPilla salvasunka,",
+      "\t¿Cay sajra causaymanta?",
+      "\tJesucristo salvasunka,",
+      "\tChaquisninman jamuy,",
+      "\tAma tardacuyñachu",
+      "\tSalvasunka, salvasunka",
+      "\tMunacuyninraycu,",
+      "\tAma ari, niegaychu."
+     ]
+    },
+    {
+     "id": "quechua-02",
+     "numero": 2,
+     "titulo": "Pay calvariocama ñokaraycu rin",
+     "letra": [
+      "<i>Tono: \"All the way to calvary\" sol – G</i>",
+      "<i>A.M.A.</i>",
+      "",
+      "\tPay calvariocama ñokaraycu rin,",
+      "\tÑokaraycu ñokaraycu.",
+      "\tPay calvariocama ñokaraycu rin,",
+      "\tSalvoñataj cani.",
+      "\tJuchasapapis ñoka cashaspa,",
+      "\tPay juchayta khechuwan cruzpi wañuspa.",
+      "\tJuchayta khechuwan cruzpi wañuspa.",
+      "\tPay cielocamapis ñokaraycu rin,",
+      "\tÑokaraycu, ñokaraycu,",
+      "\tPay cielocamapis ñokaraycu rin,",
+      "\tChaypi mañashantaj."
+     ]
+    },
+    {
+     "id": "quechua-03",
+     "numero": 3,
+     "titulo": "Causani Señor causaskayquiwan",
+     "letra": [
+      "<i>Tono: yo vivo Señor porque Tu vives</i>",
+      "<i>S.P.G.</i>",
+      "",
+      "\tCausani Señor causaskayquiwan,",
+      "\tCausaskayquiwan Señor ñoka causani,",
+      "\tConsolawanqui kan jallchawanqui,",
+      "\tPhutiskapiri, Señor ñokawan canqui.",
+      "\tSalvoña, Señor salvoña cani,",
+      "\tSalvawarkanqui Señor wiñaynintinpaj.",
+      "\tCieloman risaj, gloriaman risaj,",
+      "\tAtiyta kan Señor kowaskayquiraycu"
+     ]
+    },
+    {
+     "id": "quechua-04",
+     "numero": 4,
+     "titulo": "Tian samaricuy, tucuyta atipan",
+     "letra": [
+      "<i>Tono: \"there is place of Rest\" sol-G</i>",
+      "<i>A.M.A.</i>",
+      "",
+      "\tTian samaricuy, tucuyta atipan,",
+      "\tRejsiska carka tucuy siglospimin.",
+      "\tSeñorpi pacaska, junt'a causayninchej,",
+      "\tMunacuywan, cusicuywantaj capun."
+     ]
+    },
+    {
+     "id": "quechua-05",
+     "numero": 5,
+     "titulo": "Ni kolkewan ni taj koriwan",
+     "letra": [
+      "<i>Tono: H. y C. 419 coro re-D</i>",
+      "<i>M.T.</i>",
+      "",
+      "\tNi kolkewan ni taj koriwan,",
+      "\tRanticurka almayta,",
+      "\tSino Jesuspa yawarninwan.",
+      "\tAncha jatun preciowan."
+     ]
+    },
+    {
+     "id": "quechua-06",
+     "numero": 6,
+     "titulo": "Chhekanta chhekanta",
+     "letra": [
+      "<i>Tono: Mensajes 834</i>",
+      "<i>M.T.</i>",
+      "",
+      "\tChhekanta chhekanta,",
+      "\tCristo willawanchej,",
+      "\tPichus creen ñokapi",
+      "\tWiñay causayniyoj"
+     ]
+    },
+    {
+     "id": "quechua-07",
+     "numero": 7,
+     "titulo": "Jesús munacuwan, Jesús munacuwan",
+     "letra": [
+      "<i>Tono: Mensajes 151</i>",
+      "<i>M.T.</i>",
+      "",
+      "\tJesús munacuwan, Jesús munacuwan,",
+      "\tJesús munacuwan, jinata Biblia nin."
+     ]
+    },
+    {
+     "id": "quechua-08",
+     "numero": 8,
+     "titulo": "Atiyniyoj Diosninchej",
+     "letra": [
+      "<i>Tono: Mensajes 625</i>",
+      "",
+      "\tAtiyniyoj Diosninchej,",
+      "\tAtiyniyoj Diosninchej.",
+      "\tSalvawanchej, jallch'awanchej,",
+      "\tAtiyniyoj Diosninchej."
+     ]
+    },
+    {
+     "id": "quechua-09",
+     "numero": 9,
+     "titulo": "Rejsisaj Señor Jesusta",
+     "letra": [
+      "<i>M.T.</i>",
+      "",
+      "\tRejsisaj Señor Jesusta,",
+      "\tCielopi ladonpiña cashajtiy,",
+      "\tMaquisnillanta khawaspa,",
+      "\tClavospa señalninta ricujtiy."
+     ]
+    },
+    {
+     "id": "quechua-10",
+     "numero": 10,
+     "titulo": "Jamuy ari, Jesús, sonkoyman",
+     "letra": [
+      "<i>Tono: Mensajes 458</i>",
+      "",
+      "\tJamuy ari, Jesús, sonkoyman,",
+      "\tLugar waquichiskaña kanpaj.",
+      "\tJamuy ari Jesús cay sonkoyman,",
+      "\tLugar waquichiskaña kanpaj."
+     ]
+    },
+    {
+     "id": "quechua-11",
+     "numero": 11,
+     "titulo": "Cristo munacuwarkanchej",
+     "letra": [
+      "<i>Tono: Mensajes 509</i>",
+      "<i>R.H.B.</i>",
+      "",
+      "\tCristo munacuwarkanchej,",
+      "\tMundoman jamuspa.",
+      "\tMayta munacuwarkanchej,",
+      "\tWañuspa cruzpi."
+     ]
+    },
+    {
+     "id": "quechua-12",
+     "numero": 12,
+     "titulo": "Wakaychasunka Dios",
+     "letra": [
+      "<i>Tono: C. S. S. M. 319 ti bemol. Bb</i>",
+      "<i>H.P.</i>",
+      "",
+      "\tWakaychasunka Dios,",
+      "\tTuta p'unchay ñanniyquipi.",
+      "\tWakaychasunka Dios,",
+      "\tkhawasunkapuni."
+     ]
+    },
+    {
+     "id": "quechua-13",
+     "numero": 13,
+     "titulo": "Mayllaway, mayllaway",
+     "letra": [
+      "<i>Tono: Mensajes 63</i>",
+      "<i>M.T.</i>",
+      "",
+      "\tMayllaway, mayllaway,",
+      "\tJesucristo, yawarniyquiwan.",
+      "\tAlmay llimphu rit'i canan camaka",
+      "\tMayllariway yawarniyquiwan."
+     ]
+    },
+    {
+     "id": "quechua-14",
+     "numero": 14,
+     "titulo": "Tian perdon Cristoj yawarninraycu",
+     "letra": [
+      "<i>Tono: Mensajes 73</i>",
+      "<i>A.B.</i>",
+      "",
+      "\tTian perdon Cristoj yawarninraycu,",
+      "\tTian perdon cruzpi wañuskanraycu.",
+      "\tTucuyman willaychej,",
+      "\tTian perdon tucuypajmin,",
+      "\tJesucristoman jamujpajka."
+     ]
+    },
+    {
+     "id": "quechua-15",
+     "numero": 15,
+     "titulo": "Yawarninwan yawarninwan",
+     "letra": [
+      "<i>Tono: Himno 123 Coro</i>",
+      "<i>L.M.S.</i>",
+      "",
+      "\tYawarninwan yawarninwan,",
+      "\tMayllawarkanchej, ari,",
+      "\tPay khapaj yawarninwan,",
+      "\tYawarninwan, yawarninwan,",
+      "\tMayllawarkanchej, ari.",
+      "\tYawarninwan."
+     ]
+    },
+    {
+     "id": "quechua-16",
+     "numero": 16,
+     "titulo": "Domingo may cusiska, lunes contento, ari",
+     "letra": [
+      "<i>Tono: C. C. 23 do – C</i>",
+      "<i>M.T.</i>",
+      "",
+      "\tDomingo may cusiska, lunes contento, ari.",
+      "\tMartespi miercolespiwan pazniyojtaj cani.",
+      "\tJuevespi purishani Cristo c'anchayninpi.",
+      "\tViernespi sabadopiwan payllapi confian."
+     ]
+    },
+    {
+     "id": "quechua-17",
+     "numero": 17,
+     "titulo": "Pay causaspa munacuwarka",
+     "letra": [
+      "<i>Tono: Mensajes 750</i>",
+      "",
+      "\tPay causaspa munacuwarka,",
+      "\tWañuspa khechurka juchasniyta,",
+      "\tCausarimpuspa causayta kowarka",
+      "\tCutimpunka suyashani payta."
+     ]
+    },
+    {
+     "id": "quechua-18",
+     "numero": 18,
+     "titulo": "Jesusmin sumaj amigo",
+     "letra": [
+      "<i>Tono: H. y C. coro 20 sol-G</i>",
+      "<i>M.T.</i>",
+      "",
+      "\tJesusmin sumaj amigo,",
+      "\tJesusmin sumaj amigo,",
+      "\tTuta p'unchay ladoypi",
+      "\tLibrawan peligropi,",
+      "\tJesusmin may sumaj Amigo."
+     ]
+    },
+    {
+     "id": "quechua-19",
+     "numero": 19,
+     "titulo": "Wiñay cusiy chay ñokapaj",
+     "letra": [
+      "<i>Tono: Mensajes 872 coro</i>",
+      "<i>M.T.</i>",
+      "",
+      "\tWiñay cusiy chay ñokapaj,",
+      "\tWiñay cusiy, wiñay cusiy.",
+      "\tCielopi Jesusniyta ricusaj,",
+      "\tWiñay cusiy chay canka ñokapaj."
+     ]
+    },
+    {
+     "id": "quechua-20",
+     "numero": 20,
+     "titulo": "Wajchayayka chay phutiymin",
+     "letra": [
+      "<i>Tono: Mensajes 10</i>",
+      "<i>M.A.H.</i>",
+      "",
+      "\tWajchayayka chay phutiymin,",
+      "\tOnkoycachari peor,",
+      "\tAlmata chincachiyri, manchaytaj,",
+      "\tManaña cutirinmanchu"
+     ]
+    },
+    {
+     "id": "quechua-21",
+     "numero": 21,
+     "titulo": "Cristo llimphuchawan",
+     "letra": [
+      "<i>Tono: H. y C. 43 coro sol-G</i>",
+      "<i>R.H.B.</i>",
+      "",
+      "\tCristo llimphuchawan,",
+      "\tCusiskaña cani.",
+      "\tCristo llimphuchawan,",
+      "\tNiwaskanta creeni.",
+      "\tJuanpa cartanpi, uno sietepi,",
+      "\tPay munacuwan, llimphuchawantaj",
+      "\tYawarninpi."
+     ]
+    },
+    {
+     "id": "quechua-22",
+     "numero": 22,
+     "titulo": "Ladoypi Señor Jesús",
+     "letra": [
+      "<i>Tono: Mensajes 916</i>",
+      "<i>M.T.</i>",
+      "",
+      "\tLadoypi Señor Jesús",
+      "\tAcompañawan.",
+      "\tManataj ni jayc'ayllapis,",
+      "\tSakeskayquichu niwan."
+     ]
+    },
+    {
+     "id": "quechua-23",
+     "numero": 23,
+     "titulo": "Jatun cusiy tian sonkoypi",
+     "letra": [
+      "<i>Tono: Mensajes 866</i>",
+      "<i>M.T.</i>",
+      "",
+      "\tJatun cusiy tian sonkoypi",
+      "\tJatun cusiy maypicha cani.",
+      "\tJesusta ricujtiy, paypi creejtiy,",
+      "\tJatun cusiyta sienteni sonkoypi."
+     ]
+    },
+    {
+     "id": "quechua-24",
+     "numero": 24,
+     "titulo": "¡Gloria, Gloria, Aleluya!",
+     "letra": [
+      "<i>Tono: H y C coro 23 sol-G</i>",
+      "",
+      "\t¡Gloria, Gloria, Aleluya!",
+      "\t¡Gloria, Señor Jesusman!",
+      "\tJuchasniyka mayllaskaña",
+      "\tYawar jich'askayquiwan."
+     ]
+    },
+    {
+     "id": "quechua-25",
+     "numero": 25,
+     "titulo": "Jesucristolla salvashan",
+     "letra": [
+      "<i>Tono: C. C. 137 la bemol-Ab</i>",
+      "<i>A.H.S.</i>",
+      "",
+      "\tJesucristolla salvashan,",
+      "\tJuchasapacunata.",
+      "\tMana waj salvaj canchu,",
+      "\tDioswan allillachejka.",
+      "\tUj c'atalla tian,",
+      "\tSalvaj wakaychajpis."
+     ]
+    },
+    {
+     "id": "quechua-26",
+     "numero": 26,
+     "titulo": "Cristo causayta kon, causayta, causayta",
+     "letra": [
+      "<i>Tono: C.C. 24 do-C</i>",
+      "<i>M.M. y I.P.</i>",
+      "",
+      "\tCristo causayta kon, causayta, causayta",
+      "\tCristo causayta kon creejman.",
+      "\tCristoka pichawan juchayta, juchayta.",
+      "\tCristoka pichawan juchayta.",
+      "\tCristoka atipan juchata, juchata.",
+      "\tCristoka atipan juchata."
+     ]
+    },
+    {
+     "id": "quechua-27",
+     "numero": 27,
+     "titulo": "Yupaychayqui ñoka kanta",
+     "letra": [
+      "<i>Tono: Mensajes 57</i>",
+      "<i>D.S. y E.</i>",
+      "",
+      "\tYupaychayqui ñoka kanta,",
+      "\tSumaj Michejniy.",
+      "\tCristo munaska salvawajnij,",
+      "\tKan causayniy canqui."
+     ]
+    },
+    {
+     "id": "quechua-28",
+     "numero": 28,
+     "titulo": "Ancho cay mundo jina",
+     "letra": [
+      "<i>Tono: Mensajes 903 coro</i>",
+      "<i>R.H.B.</i>",
+      "",
+      "\tAncho cay mundo jina,",
+      "\tAlto cielo jinataj,",
+      "\tKocha jina ukutaj ari,",
+      "\tCristoj munacuynin.",
+      "\tJuchasniypi cashajtiy,",
+      "\tÑokata salvawarka.",
+      "\tPalabran yachachiwan",
+      "\tMunacuwaskanta wiñaypaj"
+     ]
+    },
+    {
+     "id": "quechua-29",
+     "numero": 29,
+     "titulo": "Cusiyta Cristo Kowan sonkoy uqhhipi",
+     "letra": [
+      "<i>Tono: C C 29 do C</i>",
+      "<i>M.T.</i>",
+      "",
+      "\tCusiyta Cristo Kowan sonkoy uqhhipi",
+      "\tSonkoy uqhupi sonkoy uqhupi.",
+      "\tCusiyta Cristo kowan sonkoy uqhupi.",
+      "\tGloria cachun payman.",
+      "\tPazniyta cristo kowan, etc.",
+      "\tMunacuyninta kowan, etc.",
+      "\tCusiyta, pazta, munacuyta kowan, etc."
+     ]
+    },
+    {
+     "id": "quechua-30",
+     "numero": 30,
+     "titulo": "Sonkoyman jamurka Jesús",
+     "letra": [
+      "<i>Tono: C S S M 35 la-A</i>",
+      "<i>M.T.</i>",
+      "",
+      "\tSonkoyman jamurka Jesús,",
+      "\tSonkoyman jamurka Jesús.",
+      "\tMay cusiska cani, cay Salvadorniywan,",
+      "\tSonkoyman jamurka Jesús."
+     ]
+    },
+    {
+     "id": "quechua-31",
+     "numero": 31,
+     "titulo": "Señor, mayllawayña",
+     "letra": [
+      "<i>Tono: C S S M 18 sol-G</i>",
+      "<i>R.H.B.</i>",
+      "",
+      "\tSeñor, mayllawayña,",
+      "\tJuchayta pichayña,",
+      "\tKanman jamuskayqui,",
+      "\tKanpataña cayman.",
+      "\tSeñor sapa p'unchay",
+      "\tKanta khatichiway.",
+      "\tSonkoyta cacunayquipaj",
+      "\tKoyquiman."
+     ]
+    },
+    {
+     "id": "quechua-32",
+     "numero": 32,
+     "titulo": "Mañacuway, uyarishayqui",
+     "letra": [
+      "<i>Tono: Clama a mi</i>",
+      "",
+      "\tMañacuway, uyarishayqui,",
+      "\tMañacuway yachachiskayqui,",
+      "\tJatun imas ni yachaskayquita",
+      "\tDios nin.",
+      "\tMañacusun mana samaspa,",
+      "\tRecibisun bendicionninta,",
+      "\tAtipasun atiyninwan,",
+      "\tGloria Diosman."
+     ]
+    },
+    {
+     "id": "quechua-33",
+     "numero": 33,
+     "titulo": "Masc'awaj, masc'awaj",
+     "letra": [
+      "<i>Tono: Mensajes 7 coro</i>",
+      "",
+      "\tMasc'awaj, masc'awaj,",
+      "\tTiempo cashanan cama,",
+      "\tDiosta masc'ay",
+      "\tSinchus kan tardanqui chay",
+      "\tDios puncuta wisc'anka,",
+      "\tÑa tardeña nenka pay.",
+      "\tMasc'awaj."
+     ]
+    },
+    {
+     "id": "quechua-34",
+     "numero": 34,
+     "titulo": "Challwirita ruwaskayqui",
+     "letra": [
+      "<i>Tono: Mensajes 954</i>",
+      "",
+      "\tChallwirita ruwaskayqui,",
+      "\tRuwaskayqui ruwaskayqui,",
+      "\tChallwirita ruwaskayqui",
+      "\tkhatiwajtiyqui.",
+      "\tKhatiwajtiyqui, khatiwajtiyqui,",
+      "\tChallwirita ruwaskayqui khatiwajtiyqui"
+     ]
+    },
+    {
+     "id": "quechua-35",
+     "numero": 35,
+     "titulo": "Chhicata munacun Dios cay mundota",
+     "letra": [
+      "<i>Tono: Mensajes 32</i>",
+      "<i>J.C.</i>",
+      "",
+      "\tChhicata munacun Dios cay mundota",
+      "\tChurinta cachamun caypi wañujta.",
+      "\tPillapis creejka salvo cananpaj,",
+      "\tAma wañunanpaj, wiñay wiñaypaj."
+     ]
+    },
+    {
+     "id": "quechua-36",
+     "numero": 36,
+     "titulo": "\"Con Cristo en la familia\"",
+     "letra": [
+      "<i>Tono: Mensajes 715</i>",
+      "<i>D.S. y E.</i>",
+      "",
+      "\t\"Con Cristo en la familia\"",
+      "\tCristowan wasinchejpi uj sumaj cusiy,",
+      "\tUj sumaj cusiy, uj sumaj cusiy.",
+      "\tCristowan wasinchejpi uj sumaj cusiy",
+      "\tMay sumaj cusiy:"
+     ]
+    },
+    {
+     "id": "quechua-37",
+     "numero": 37,
+     "titulo": "Cristo salvayta atin",
+     "letra": [
+      "<i>Tono: Mensajes 595</i>",
+      "<i>H.P. (adaptado)</i>",
+      "",
+      "\tCristo salvayta atin,",
+      "\tCristo salvayta atin,",
+      "\tPaynejta Diosman kayllacujcunata.",
+      "\tWiñayta causashaspa,",
+      "\tWiñayta causashaspa,",
+      "\tCreejcunapajtaj mañapun Diosmanta."
+     ]
+    },
+    {
+     "id": "quechua-38",
+     "numero": 38,
+     "titulo": "Sumaj tataycu, janajpachapi",
+     "letra": [
+      "<i>Tono: H y C coro 45 do - C</i>",
+      "<i>H.P. (adaptado)</i>",
+      "",
+      "\tSumaj tataycu, janajpachapi,",
+      "\tGraciasta kosunyku t'antaycumanta.",
+      "\tSumaj tataycu agradeceycu,",
+      "\tJanajpacha t'antamanta, mayken wiñaypaj."
+     ]
+    },
+    {
+     "id": "quechua-39",
+     "numero": 39,
+     "titulo": "Gracias, gracias Diosman koni",
+     "letra": [
+      "<i>Tono: H y C coro 24 ti bemol Bb</i>",
+      "<i>H.P. (adaptado)</i>",
+      "",
+      "\tGracias, gracias Diosman koni",
+      "\tPay callpanta kon.",
+      "\tJuchamantaj ari",
+      "\tCacharichishawan."
+     ]
+    },
+    {
+     "id": "quechua-40",
+     "numero": 40,
+     "titulo": "Pacacuni, pacacuni",
+     "letra": [
+      "<i>Tono: C S S M 58 fa-F</i>",
+      "<i>H.P. (adaptado)</i>",
+      "",
+      "\tPacacuni, pacacuni,",
+      "\tDiospa kakanpi, ñoka pacacuni."
+     ]
+    },
+    {
+     "id": "quechua-41",
+     "numero": 41,
+     "titulo": "Khaticusaj, khaticusajpuni",
+     "letra": [
+      "<i>Tono: Mensajes 826 coro</i>",
+      "<i>H.P. (adaptado)</i>",
+      "",
+      "\tKhaticusaj, khaticusajpuni,",
+      "\tMaytapis pusajtin ñoka katisaj,",
+      "\tKhaticusaj, Jesusta katisaj,",
+      "\tMayllatapis pusawajtin katisaj."
+     ]
+    },
+    {
+     "id": "quechua-42",
+     "numero": 42,
+     "titulo": "Yachani Dios yanapawaskanta",
+     "letra": [
+      "<i>Tono: Yo se que Dios siempre me ayudara</i>",
+      "",
+      "\tYachani Dios yanapawaskanta",
+      "\tYachani Dios yanapawaskanta",
+      "\tC'achituta purejtiy,",
+      "\tSajrata chejnispaka;",
+      "\tYachani Dios Yanapawaskanta"
+     ]
+    },
+    {
+     "id": "quechua-43",
+     "numero": 43,
+     "titulo": "Cayka maquisniy, señor, camachiy",
+     "letra": [
+      "<i>Tono: C S S M 312 re - D</i>",
+      "<i>H.P. (adaptado)</i>",
+      "",
+      "\tCayka maquisniy, señor, camachiy",
+      "\tKanpaj chaquisniypis correnkancu",
+      "\tSimiypis kanpaj ocupaway Señor."
+     ]
+    },
+    {
+     "id": "quechua-44",
+     "numero": 44,
+     "titulo": "Ni koriwanchu rantiska canqui",
+     "letra": [
+      "<i>Tono: C S S M 226 ti -bemol -Bb</i>",
+      "<i>H.P. (adaptado)</i>",
+      "",
+      "\tNi koriwanchu rantiska canqui,",
+      "\tDiospa wawanpa yawarninwanmin,",
+      "\tNitaj khapaj caywanchu rantiska,",
+      "\tCristoj khapaj yawarnillan."
+     ]
+    },
+    {
+     "id": "quechua-45",
+     "numero": 45,
+     "titulo": "Señorniy Jesuswan purishanipuni",
+     "letra": [
+      "<i>Tono: C S S M 170 mi -bemol-Eb</i>",
+      "<i>M.T.</i>",
+      "",
+      "\tSeñorniy Jesuswan purishanipuni,",
+      "\tC'anchaspa pusawan, cunan wiñaypajtaj"
+     ]
+    },
+    {
+     "id": "quechua-46",
+     "numero": 46,
+     "titulo": "Jamuy Diosman, jamuy Diosman",
+     "letra": [
+      "<i>Tono: Mensajes 65</i>",
+      "<i>M.T.</i>",
+      "",
+      "\tJamuy Diosman, jamuy Diosman,",
+      "\tSalvasunapaj",
+      "\tCunan pacha jamuy Diosman,",
+      "\tSalvasunnanpaj"
+     ]
+    },
+    {
+     "id": "quechua-47",
+     "numero": 47,
+     "titulo": "Ch'inmanta ch'inmanta",
+     "letra": [
+      "<i>Tono: R S coro 7 fa -F</i>",
+      "<i>M.A.H.</i>",
+      "",
+      "\tCh'inmanta ch'inmanta,",
+      "\tAykecuy Jesusman.",
+      "\tCh'inmanta cuticapuy,",
+      "\tSuyashasunqui Jesús"
+     ]
+    },
+    {
+     "id": "quechua-48",
+     "numero": 48,
+     "titulo": "Kayllacuy, kayllacuy",
+     "letra": [
+      "<i>Tono: R.S. coro 6 fa - F</i>",
+      "<i>M.A.H.</i>",
+      "",
+      "\tKayllacuy, kayllacuy.",
+      "\tKayllacuy Jesusman.",
+      "\tWasimpa ojllayninman,",
+      "\tSuyashasunqui Jesús."
+     ]
+    },
+    {
+     "id": "quechua-49",
+     "numero": 49,
+     "titulo": "Yupaychana Diosninchejta",
+     "letra": [
+      "<i>Tono: \"Old Hundreth\" sol-G</i>",
+      "<i>M.A.H.</i>",
+      "",
+      "\tYupaychana Diosninchejta,",
+      "\tPimanta bendicion jamun,",
+      "\tJallp'a patapi cajcuna,",
+      "\tCielopi yupaychaychejtaj,",
+      "\tDios tatata yupaychaycu,",
+      "\tDios wawanta yupaychaycu,",
+      "\tDios espiritutawanpis,",
+      "\tQuinsantin yupaychasuycu."
+     ]
+    },
+    {
+     "id": "quechua-50",
+     "numero": 50,
+     "titulo": "May sumaj may sumaj Cristo ñokapaj",
+     "letra": [
+      "<i>Tono: \"Wonderful Wonderful\" La bemol Ab</i>",
+      "<i>L.M.S.</i>",
+      "",
+      "\tMay sumaj may sumaj Cristo ñokapaj",
+      "\tPay guiay Reyninmin atiniyoj Dios.",
+      "\tSalvawan jalchawan juchamantaka.",
+      "\tTucuynejpi payllamanña taquisaj."
+     ]
+    },
+    {
+     "id": "quechua-51",
+     "numero": 51,
+     "titulo": "Kayna cunan wiñaypataj",
+     "letra": [
+      "<i>Tono: Mensajes 566</i>",
+      "<i>R.H.B.</i>",
+      "",
+      "\tKayna cunan wiñaypataj",
+      "\tCristo quiquinpuni.",
+      "\tCusicuspa causanaypaj",
+      "\tPaypi confiani.",
+      "\tPaypi confiani paypi confiani.",
+      "\tCusicuspa causanaypaj,",
+      "\tPaypi confiani"
+     ]
+    },
+    {
+     "id": "quechua-52",
+     "numero": 52,
+     "titulo": "Puncu canimin",
+     "letra": [
+      "<i>Tono: Mensajes 15</i>",
+      "<i>R.H.B.</i>",
+      "",
+      "\tPuncu canimin,",
+      "\tJesucristo nin.",
+      "\tÑokanejta yaycujcuna",
+      "\tWiñay Salvos cankancu."
+     ]
+    },
+    {
+     "id": "quechua-53",
+     "numero": 53,
+     "titulo": "Eternidad eternidad",
+     "letra": [
+      "<i>Tono: R.S. coro 8 la-A</i>",
+      "<i>M.A.H.</i>",
+      "",
+      "\tEternidad eternidad",
+      "\t¿Maypi pasaj rishaniri?",
+      "\tEternidad, eternidad,",
+      "\t¿Maypi pasaj rishanqui kan?"
+     ]
+    },
+    {
+     "id": "quechua-54",
+     "numero": 54,
+     "titulo": "Intimanta aswan c'achitu wasiy tian",
+     "letra": [
+      "<i>Tono: Un palacio tengo</i>",
+      "",
+      "\tIntimanta aswan c'achitu wasiy tian",
+      "\tIntimanta aswan c'achitu wasiy tian",
+      "\tIntimanta aswan c'achitu wasiy tian",
+      "\tAswan patapi."
+     ]
+    },
+    {
+     "id": "quechua-55",
+     "numero": 55,
+     "titulo": "Pay atin salvayta",
+     "letra": [
+      "<i>Tono: C S S M 52 sol-G</i>",
+      "<i>A.B.</i>",
+      "",
+      "\tPay atin salvayta",
+      "\tPay atin salvayta,",
+      "\tTucuy jamujcunata paynejta Diosman",
+      "\tWiñaypaj causashaspa,",
+      "\tWiñaypaj causashaspa,",
+      "\tPaycunaraycumin mañapushantaj pay."
+     ]
+    },
+    {
+     "id": "quechua-56",
+     "numero": 56,
+     "titulo": "Diospata atiynin cambiasuyta atin",
+     "letra": [
+      "<i>Tono: Solo el poder de Dios</i>",
+      "<i>S.P.G.</i>",
+      "",
+      "\tDiospata atiynin cambiasuyta atin",
+      "\tRicunqui pruebata cambiawaskanpi Pay.",
+      "\tContento caniña, Señorta katispa,",
+      "\tMosoj runaña cani mosojmin."
+     ]
+    },
+    {
+     "id": "quechua-57",
+     "numero": 57,
+     "titulo": "Cusiricuni ñokaj sonkoypi",
+     "letra": [
+      "<i>Tono: C S S M 258 fa-F</i>",
+      "<i>H.P. (adaptado)</i>",
+      "",
+      "\tCusiricuni ñokaj sonkoypi,",
+      "\tSalvadorniy chaypi causashan",
+      "\tC'anchayninta apaycamun",
+      "\tWjch'ushantaj juchayta,",
+      "\tTaquishani cunan sonkoy uqhupi."
+     ]
+    },
+    {
+     "id": "quechua-58",
+     "numero": 58,
+     "titulo": "Canmin uj pujyu, pichacunapaj",
+     "letra": [
+      "<i>Tono: C S S M 279 mi-E</i>",
+      "<i>H.P. (adaptado)</i>",
+      "",
+      "\tCanmin uj pujyu, pichacunapaj.",
+      "\tCanmin uj pacha mana tutayoj.",
+      "\tKepis chincarin, ciego ricuncu,",
+      "\tMilagroyoj atynin calvarioj yawarniynpi"
+     ]
+    },
+    {
+     "id": "quechua-59",
+     "numero": 59,
+     "titulo": "Desanimaska ¡ni puni!",
+     "letra": [
+      "<i>Tono: C C 123 sol -G</i>",
+      "<i>M.M.</i>",
+      "",
+      "\tDesanimaska ¡ni puni!",
+      "\t¿Sakerpayaskas? ¡ni puni!",
+      "\tLlaquiy jamuchun cusiy cachun,",
+      "\tCristopipuni confiasun.",
+      "\tCristopipuni, Cristopipuni",
+      "\tConfiasun."
+     ]
+    },
+    {
+     "id": "quechua-60",
+     "numero": 60,
+     "titulo": "Cristo salvadorniy wakaychawan",
+     "letra": [
+      "<i>Tono: Mensajes 574</i>",
+      "",
+      "\tCristo salvadorniy wakaychawan,",
+      "\tWakaychawan, wakaycahwan.",
+      "\tCristo Salvadorniy wakaychawan,",
+      "\tWiñaypaj wakaychawan."
+     ]
+    },
+    {
+     "id": "quechua-61",
+     "numero": 61,
+     "titulo": "Sakeychej wawasta jamunancuta",
+     "letra": [
+      "<i>A.B.</i>",
+      "",
+      "\tSakeychej wawasta jamunancuta,",
+      "\twajyashan Jesús sumaj munacuywan.",
+      "\tPaycunajtapuni Diospa reinonka,",
+      "\tUyariychej wawas, vozninta cunan."
+     ]
+    },
+    {
+     "id": "quechua-62",
+     "numero": 62,
+     "titulo": "Canmin uj atipay",
+     "letra": [
+      "<i>Tono: C. S. S. M. Mi bemol Eb</i>",
+      "<i>H.P.</i>",
+      "",
+      "\tCanmin uj atipay,",
+      "\tDiospa atipaymin,",
+      "\tÑokapaj, ñokapaj,",
+      "\tWakaychawan Diosniy."
+     ]
+    },
+    {
+     "id": "quechua-63",
+     "numero": 63,
+     "titulo": "Crsito, Cristo, Cristo",
+     "letra": [
+      "<i>Tono: Mensajes 748</i>",
+      "<i>H.P. (adaptado)</i>",
+      "",
+      "\tCrsito, Cristo, Cristo,",
+      "\tSumaj suti chay,",
+      "\tSonkoyta junt'achin,",
+      "\tTaquichiwan ñanniypi."
+     ]
+    },
+    {
+     "id": "quechua-64",
+     "numero": 64,
+     "titulo": "Sonkoy uqhupi cusicuni",
+     "letra": [
+      "<i>Tono: C. S. S. M. 304 la bemol- A-b</i>",
+      "<i>H.P. (adaptado)</i>",
+      "",
+      "\tSonkoy uqhupi cusicuni,",
+      "\tCusicuni ñoka taquishani ñoka,",
+      "\tSonkoy uqhupi cusicuni.",
+      "\tChanta taquiyta munani."
+     ]
+    },
+    {
+     "id": "quechua-65",
+     "numero": 65,
+     "titulo": "Cristo causan, Cristo causan",
+     "letra": [
+      "<i>Tono: C.C. 53 mi bemol-Eb</i>",
+      "<i>H.P.</i>",
+      "",
+      "\tCristo causan, Cristo causan",
+      "\tCristo causan ñokapi.",
+      "\tMunayninta ricuchin, khechuwanmin nanayta,",
+      "\tÑokapaj caypi, cielo Cristo causan"
+     ]
+    },
+    {
+     "id": "quechua-66",
+     "numero": 66,
+     "titulo": "Cristoj c'acha caskanta ricuchiywan",
+     "letra": [
+      "<i>Tono: C. S. S. M. 301 mi bemol - Eb</i>",
+      "<i>H.P. (adaptado)</i>",
+      "",
+      "\tCristoj c'acha caskanta ricuchiywan,",
+      "\tQhuyaynin, munacuynin, santo caskan.",
+      "\tSanto Espiritu, kan sonkoyta junt'achiy",
+      "\tCristoj c'acha caskanta ricuchiyman."
+     ]
+    },
+    {
+     "id": "quechua-67",
+     "numero": 67,
+     "titulo": "Munacuspa, munacuspa",
+     "letra": [
+      "<i>Tono: Mensajes 611</i>",
+      "<i>H.P.</i>",
+      "",
+      "\tMunacuspa, munacuspa,",
+      "\tPay jamurka cayman.",
+      "\tMunacuspa, munacuspa,",
+      "\tSalvanawanchejpaj."
+     ]
+    },
+    {
+     "id": "quechua-68",
+     "numero": 68,
+     "titulo": "CRISTO TUCUY IMAY",
+     "letra": [
+      "<i>Tono: Es Cristo mi todo</i>",
+      "<i>B.Z.</i>",
+      "",
+      "\tTucuy ima ñokapaj",
+      "\tCristo Salvador",
+      "\tMundoman jamurka",
+      "\tSalvanawanpaj.",
+      "\tMana mancharinichu",
+      "\tPay ñokawan cashan",
+      "\tSumaj michejniymin.",
+      "\tPay jallch'awaska.",
+      "\tKan canqui oh Cristo,",
+      "\tTucuy munayniy,",
+      "\tKanllaman koyqui",
+      "\tTucuy sonkoyta.",
+      "\tJallch'away, oh Cristo,",
+      "\tTucuy munayniy,",
+      "\tWiñaypaj munani",
+      "\tWawayqui cayta."
+     ]
+    },
+    {
+     "id": "quechua-69",
+     "numero": 69,
+     "titulo": "Señorniy Jesuswan",
+     "letra": [
+      "\tSeñorniy Jesuswan",
+      "\tPurishani puni",
+      "\tC'anchaspa pusawan",
+      "\tCunan y wiñaypis."
+     ]
+    },
+    {
+     "id": "quechua-70",
+     "numero": 70,
+     "titulo": "Causay t'antata miqhushanimin",
+     "letra": [
+      "<i>Tono: Mensajes 583</i>",
+      "<i>Tono: \"I'm Feeding on the Living\"</i>",
+      "<i>A.H.S.</i>",
+      "",
+      "\tCausay t'antata miqhushanimin,",
+      "\tPujyumanta ujyashanitaj,",
+      "\tPipis ujyajri, Cristo nin,",
+      "\tMañana ch'aquichicunchu.",
+      "\t¿Cierto, ni ch'aquichicun?",
+      "\tNiña ch'aquichicunchu",
+      "\t¿Cierto, ni ch'aquichicun?",
+      "\tNiña ch'aquichicunmanchu",
+      "\tPipis ujyajri, Cristo nin,",
+      "\tNiña ch'aquichicunmanchu."
+     ]
+    },
+    {
+     "id": "quechua-71",
+     "numero": 71,
+     "titulo": "Jesucristo seguisajpuni, (3v)",
+     "letra": [
+      "<i>Tono: He decidido</i>",
+      "",
+      "\tJesucristo seguisajpuni, (3v)",
+      "\tNi khepaman cutiymanchu.",
+      "\tCristo ñaupajta perdonawarka, (3v)",
+      "\tNi khepaman cutiymanchu.",
+      "\tÑa sakeniña mundo cosasta (3v)",
+      "\tNi khepaman cutiymanchu.",
+      "\tSapaypis casaj seguisajpuni, (3v)",
+      "\tNi khepaman cutiymanchu.",
+      "\tJesucristowan cusiska cani, (3v)",
+      "\tNi khepaman cutiymanchu.",
+      "\tPhuticuyniypi pay sonkochawan, (3v)",
+      "\tNi khepaman cutiymanchu."
      ]
     }
    ]

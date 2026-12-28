@@ -102,7 +102,7 @@ class AppTest {
     private fun pestana(nombre: String) = pantalla.onNode(hasText(nombre) and isSelectable()).performClick()
 
     private fun ningunaPestana() {
-        for (nombre in listOf("Coritos", "Recopilación", "Favoritos")) {
+        for (nombre in listOf("Coritos", "Recopilación", "Quechua", "Favoritos")) {
             pantalla.onNode(hasText(nombre) and isSelectable()).assertIsNotSelected()
         }
     }
@@ -305,7 +305,7 @@ class AppTest {
     @Test
     fun elMenuRespondeAlDedo() {
         abrir()
-        for (nombre in listOf("Favoritos", "Recopilación", "Coritos")) {
+        for (nombre in listOf("Favoritos", "Quechua", "Recopilación", "Coritos")) {
             val pestana = pantalla.onNode(hasText(nombre) and isSelectable())
             val centro = pestana.fetchSemanticsNode().boundsInWindow.center
             // Un toque de Android, no uno simulado dentro de la app.
@@ -318,6 +318,55 @@ class AppTest {
             pantalla.waitForIdle()
             pestana.assertIsSelected()
         }
+    }
+
+    @Test
+    fun himnarioQuechua() {
+        val himnos = leerCancionero(incluido).libros.first { it.id == "quechua" }.canciones
+        abrir()
+        pestana("Quechua")
+        // Se entra directo a la lista, con el tono debajo de cada título.
+        pantalla.onNodeWithText("Himnario quechua").assertIsDisplayed()
+        pantalla.onNodeWithText("${himnos.size} himnos").assertIsDisplayed()
+        pantalla.onNodeWithText(himnos[0].titulo).assertIsDisplayed()
+        pantalla.onNodeWithText(himnos[1].tono!!).assertIsDisplayed()
+        captura("30-himnario-quechua")
+        tocar(himnos[2].titulo)
+        pantalla.onNodeWithText("3. ${himnos[2].titulo}").assertIsDisplayed()
+        pantalla.onNodeWithText("3 de ${himnos.size}").assertIsDisplayed()
+        captura("31-himno")
+        boton("Agregar a favoritos").performClick()
+        boton("Volver").performClick()
+        pantalla.onNodeWithText("Himnario quechua").assertIsDisplayed()
+
+        // Desde ahí se encuentran también los demás.
+        pantalla.onNode(hasSetTextAction()).performTextInput("zarza ardia")
+        pantalla.onNodeWithText("No está en Himnario quechua. Se encontró en otro libro:").assertIsDisplayed()
+        boton("Borrar búsqueda").performClick()
+
+        // Y desde la lista general se encuentra un himno, que se abre en su himnario.
+        pestana("Coritos")
+        pantalla.onNodeWithText("De: Himnario quechua").assertIsDisplayed()
+        captura("32-inicio-con-marcador-del-himnario")
+        pantalla.onNode(hasSetTextAction()).performTextInput(himnos[2].titulo)
+        pantalla.onNodeWithText("Himnario quechua, n.º 3").assertIsDisplayed()
+        captura("33-himno-encontrado")
+        pantalla.onNode(hasText(himnos[2].titulo) and !hasSetTextAction()).performClick()
+        pantalla.onNodeWithText("3 de ${himnos.size}").assertIsDisplayed()
+        boton("Volver").performClick()
+        boton("Borrar búsqueda").performClick()
+
+        pestana("Favoritos")
+        pantalla.onNodeWithText("Himnario quechua, n.º 3").assertIsDisplayed()
+        tocar(himnos[2].titulo)
+        boton("Quitar de favoritos").performClick()
+        pantalla.onNodeWithText("3. ${himnos[2].titulo}").assertIsDisplayed()
+        boton("Volver").performClick()
+
+        boton("Ajustes").performClick()
+        tocar("Oscuro")
+        pestana("Quechua")
+        captura("34-himnario-oscuro")
     }
 
     @Test

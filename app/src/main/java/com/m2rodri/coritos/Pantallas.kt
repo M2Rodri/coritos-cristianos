@@ -254,7 +254,7 @@ fun ListaCanciones(
                     item {
                         when {
                             hallazgo.deOtros -> TituloGrupo(
-                                "No está en ${coleccion.nombre}. " +
+                                "No está en ${coleccion.titulo}. " +
                                     if (hallazgo.parecidas) "Quizás buscabas, de otro libro:" else "Se encontró en otro libro:",
                             )
                             hallazgo.parecidas -> TituloGrupo("Quizás buscabas")
@@ -374,15 +374,19 @@ private fun Fila(cancion: Cancion, buscado: Consulta, esFavorita: Boolean, esMar
             ) {
                 Column(Modifier.weight(1f)) {
                     Text(resaltado(cancion.titulo, buscado), fontSize = 17.sp, fontWeight = FontWeight.Medium)
+                    val buscando = buscado.terminos.isNotEmpty()
                     Text(
-                        resaltado(remember(cancion, buscado) { buscado.lineaDe(cancion) }, buscado),
+                        // Sin buscar, el tono dice más que el comienzo, que suele ser igual al título.
+                        resaltado(
+                            remember(cancion, buscado) { cancion.tono.takeIf { !buscando } ?: buscado.lineaDe(cancion) },
+                            buscado,
+                        ),
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         fontSize = 14.sp,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
                     // Los resultados van por cercanía, sin los títulos de cada grupo.
-                    val buscando = buscado.terminos.isNotEmpty()
                     val datos = listOfNotNull(
                         cancion.origen?.takeIf { buscando || cancion.decirLibro },
                         cancion.grupo?.takeIf { buscando }?.let(::nombreGrupo),
