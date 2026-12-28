@@ -46,9 +46,6 @@ private const val LISTA = "lista/"
 private const val CANCION = "cancion/"
 private const val FAVORITOS = "favoritos"
 
-/** El id del himnario quechua en el archivo de coritos. */
-private const val QUECHUA = "quechua"
-
 /** Al pasar a la canción siguiente la pantalla es la misma: solo cambia el id. */
 private fun claveEstado(pantalla: String) = if (pantalla.startsWith(CANCION)) CANCION else pantalla
 
@@ -81,8 +78,8 @@ fun AppCoritos(modelo: CoritosViewModel) {
             }
             val pestanas = cancionero.secciones.map {
                 when {
+                    it.aparte -> Pestana(it, R.drawable.ic_quechua, R.drawable.ic_quechua_lleno)
                     it.albumes != null -> Pestana(it, R.drawable.ic_album, R.drawable.ic_album_lleno)
-                    it.id == QUECHUA -> Pestana(it, R.drawable.ic_quechua, R.drawable.ic_quechua_lleno)
                     else -> Pestana(it, R.drawable.ic_libro, R.drawable.ic_libro_lleno)
                 }
             } + Pestana(favoritas, R.drawable.ic_favorito_borde, R.drawable.ic_favorito)
@@ -178,7 +175,13 @@ fun AppCoritos(modelo: CoritosViewModel) {
                         ) {
                             val lista = actual.coleccion
                             val esInicio = actual == pestanas.first()
-                            if (lista.albumes != null) {
+                            if (lista.aparte) {
+                                Libros(lista.albumes.orEmpty()) { libro ->
+                                    ListaCanciones(libro, modelo.favoritos, SIN_CORITOS, marcada, otras(libro), {}) {
+                                        abrirHallada(libro, it)
+                                    }
+                                }
+                            } else if (lista.albumes != null) {
                                 ListaAlbumes(lista.albumes) { abrir(LISTA + it.id) }
                             } else {
                                 ListaCanciones(

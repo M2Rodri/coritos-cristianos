@@ -14,6 +14,7 @@ import androidx.compose.ui.test.assertIsNotFocused
 import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasAnySibling
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.hasSetTextAction
@@ -322,51 +323,64 @@ class AppTest {
 
     @Test
     fun himnarioQuechua() {
-        val himnos = leerCancionero(incluido).libros.first { it.id == "quechua" }.canciones
+        val (himnos, coritos) = leerCancionero(incluido).colecciones.first { it.aparte }.albumes!!.map { it.canciones }
         abrir()
         pestana("Quechua")
-        // Se entra directo a la lista, con el tono debajo de cada título.
+        // Se entra directo a los himnos, con el tono debajo de cada título.
         pantalla.onNodeWithText("Himnario quechua").assertIsDisplayed()
-        pantalla.onNodeWithText("${himnos.size} himnos").assertIsDisplayed()
+        pantalla.onNodeWithText("${himnos.size} himnos y ${coritos.size} coritos").assertIsDisplayed()
         pantalla.onNodeWithText(himnos[0].titulo).assertIsDisplayed()
         pantalla.onNodeWithText(himnos[1].tono!!).assertIsDisplayed()
-        captura("30-himnario-quechua")
-        tocar(himnos[2].titulo)
-        pantalla.onNodeWithText("3. ${himnos[2].titulo}").assertIsDisplayed()
-        pantalla.onNodeWithText("3 de ${himnos.size}").assertIsDisplayed()
-        captura("31-himno")
-        boton("Agregar a favoritos").performClick()
+        captura("30-himnos-quechua")
+        boton("Ir a un número").performClick()
+        for (tecla in "51") {
+            pantalla.onNode(hasText(tecla.toString()) and hasClickAction() and hasAnyAncestor(isDialog())).performClick()
+        }
+        tocar("Ir")
+        pantalla.onNodeWithText("51 de ${himnos.size}").assertIsDisplayed()
+        pantalla.onNodeWithText("Coro:").assertIsDisplayed()
+        captura("31-himno-con-coro")
         boton("Volver").performClick()
-        pantalla.onNodeWithText("Himnario quechua").assertIsDisplayed()
+
+        // Arriba se pasa a los coritos.
+        pantalla.onNode(hasText("Coritos") and isSelectable() and hasAnySibling(hasText("Himnos"))).performClick()
+        pantalla.onNodeWithText(coritos[0].titulo).assertIsDisplayed()
+        captura("32-coritos-quechua")
+        tocar(coritos[2].titulo)
+        pantalla.onNodeWithText("3 de ${coritos.size}").assertIsDisplayed()
+        boton("Agregar a favoritos").performClick()
+        // Al volver sigue en los coritos.
+        boton("Volver").performClick()
+        pantalla.onNodeWithText(coritos[2].titulo).assertIsDisplayed()
 
         // Desde ahí se encuentran también los demás.
         pantalla.onNode(hasSetTextAction()).performTextInput("zarza ardia")
-        pantalla.onNodeWithText("No está en Himnario quechua. Se encontró en otro libro:").assertIsDisplayed()
+        pantalla.onNodeWithText("No está en Coritos en quechua. Se encontró en otro libro:").assertIsDisplayed()
         boton("Borrar búsqueda").performClick()
 
-        // Y desde la lista general se encuentra un himno, que se abre en su himnario.
-        pestana("Coritos")
-        pantalla.onNodeWithText("De: Himnario quechua").assertIsDisplayed()
-        captura("32-inicio-con-marcador-del-himnario")
-        pantalla.onNode(hasSetTextAction()).performTextInput(himnos[2].titulo)
-        pantalla.onNodeWithText("Himnario quechua, n.º 3").assertIsDisplayed()
-        captura("33-himno-encontrado")
-        pantalla.onNode(hasText(himnos[2].titulo) and !hasSetTextAction()).performClick()
-        pantalla.onNodeWithText("3 de ${himnos.size}").assertIsDisplayed()
+        // Y desde la lista general se encuentra uno en quechua, que se abre en su libro.
+        pantalla.onNode(hasText("Coritos") and isSelectable() and hasAnySibling(hasText("Favoritos"))).performClick()
+        pantalla.onNodeWithText("De: Coritos en quechua").assertIsDisplayed()
+        captura("33-inicio-con-marcador")
+        pantalla.onNode(hasSetTextAction()).performTextInput(coritos[2].titulo)
+        pantalla.onNodeWithText("Coritos en quechua, n.º 3").assertIsDisplayed()
+        captura("34-encontrado-desde-el-inicio")
+        pantalla.onNode(hasText(coritos[2].titulo) and !hasSetTextAction()).performClick()
+        pantalla.onNodeWithText("3 de ${coritos.size}").assertIsDisplayed()
         boton("Volver").performClick()
         boton("Borrar búsqueda").performClick()
 
         pestana("Favoritos")
-        pantalla.onNodeWithText("Himnario quechua, n.º 3").assertIsDisplayed()
-        tocar(himnos[2].titulo)
+        pantalla.onNodeWithText("Coritos en quechua, n.º 3").assertIsDisplayed()
+        tocar(coritos[2].titulo)
         boton("Quitar de favoritos").performClick()
-        pantalla.onNodeWithText("3. ${himnos[2].titulo}").assertIsDisplayed()
+        pantalla.onNodeWithText("3. ${coritos[2].titulo}").assertIsDisplayed()
         boton("Volver").performClick()
 
         boton("Ajustes").performClick()
         tocar("Oscuro")
         pestana("Quechua")
-        captura("34-himnario-oscuro")
+        captura("35-himnario-oscuro")
     }
 
     @Test
