@@ -36,6 +36,11 @@ En los anteriores avisa cuando está lista y Android pide confirmar.
 2. `python3 scripts/publicar_app.py ruta/al/firmado.apk`
 3. Llevar los cambios a `main`.
 
+## La página para repartir la app
+
+`pagina/` es la página con un solo enlace: en Android da el botón para descargar y en iPhone avisa que aún no está disponible.
+Toma sola el APK publicado y se actualiza al llegar a `main`. Necesita que en *Settings > Pages > Source* esté elegido "GitHub Actions".
+
 ## Cómo se compila
 
 GitHub compila el APK en cada cambio (pestaña *Actions*, "APK"). En una computadora: `./gradlew assembleDebug`.

@@ -1,0 +1,37 @@
+name: Página
+
+# Publica la página para repartir la app cada vez que cambia ella o el APK publicado.
+# Necesita que en Settings > Pages > Source esté elegido "GitHub Actions".
+on:
+  push:
+    branches: [main]
+    paths: [pagina/**, contenido/**, apk/**, scripts/armar_pagina.py, .github/workflows/pagina.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pagina
+
+jobs:
+  publicar:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publicada.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - run: node scripts/probar_pagina.cjs
+      - run: python3 scripts/armar_pagina.py
+      - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
+        with:
+          path: build/pagina
+      - id: publicada
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
