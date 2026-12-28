@@ -149,7 +149,7 @@ def comprobar_guardado():
 def main():
     shutil.rmtree(SALIDA, ignore_errors=True)
     SALIDA.mkdir(parents=True)
-    nuevos = {c: compilar(f"{c}.apk", CODIGO_PRUEBA=str(c)).read_bytes() for c in (98, 99)}
+    nuevos = {c: compilar(f"{c}.apk", CODIGO_PRUEBA=str(c)).read_bytes() for c in (98, 99, 100)}
     copia = Path(tempfile.mkdtemp()) / "viejo"
     subprocess.run(["git", "fetch", "-q", "--depth=1", "origin", COMMIT_VIEJO], check=True)
     subprocess.run(["git", "worktree", "add", "-q", str(copia), COMMIT_VIEJO], check=True)
@@ -236,6 +236,29 @@ def main():
         assert "Hay una versión nueva de la app" not in textos(), "Volvió a preguntar después de tocar la notificación"
         actualizar_a_mano(99)
         assert not empezado.is_set(), "Bajó dos veces la misma versión"
+    comprobar_guardado()
+
+    # Con la app abierta se instala tocando el botón. Si se cancela, lo dice y se puede tocar otra vez.
+    demora[0] = 0.2
+    publicar(100)
+    esperar(bajado.is_set, 60, "bajar la tercera versión")
+
+    def cancelar():
+        vistos = {texto.lower(): centro for texto, centro in textos().items()}
+        if any("se canceló la instalación" in texto for texto in vistos):
+            return "bajarla con el navegador" in vistos
+        for boton in ("cancel", "instalar"):
+            if boton in vistos:
+                captura(f"tercera-{boton}")
+                adb("shell", "input", "tap", *map(str, vistos[boton]))
+                time.sleep(2)
+                break
+        return False
+
+    esperar(cancelar, 90, "decir que se canceló")
+    captura("tercera-cancelada")
+    assert version_instalada() == 99
+    actualizar_a_mano(100)
     comprobar_guardado()
 
     for apk in SALIDA.glob("*.apk"):

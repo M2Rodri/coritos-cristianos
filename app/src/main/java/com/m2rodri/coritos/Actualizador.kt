@@ -8,7 +8,6 @@ import android.content.pm.PackageInstaller
 import android.content.pm.PackageInstaller.SessionParams
 import android.os.Build
 import android.util.Log
-import android.widget.Toast
 import java.io.File
 import java.io.IOException
 import java.net.HttpURLConnection
@@ -80,16 +79,24 @@ class Actualizador(private val contexto: Context) {
         Build.VERSION.SDK_INT < Build.VERSION_CODES.S || !contexto.packageManager.canRequestPackageInstalls() ||
             preferencias.getInt(PREGUNTAR, 0) == version.codigo
 
-    /** Si la instalación [callada] necesita confirmación, no molesta: queda anotado para preguntar después. */
+    /**
+     * Si la instalación [callada] necesita confirmación, no molesta: queda anotado para preguntar después.
+     * Si no es callada, Android siempre muestra su pantalla: sin ella, Play Protect puede rechazarla sin decir nada.
+     */
     fun instalar(apk: File, version: VersionApp, callada: Boolean) {
         val instalador = contexto.packageManager.packageInstaller
+        // Android también avisa que se canceló cada intento anterior: eso ya no le interesa a nadie.
+        Descarga.sesion = -1
         instalador.mySessions.forEach { runCatching { instalador.abandonSession(it.sessionId) } }
         val opciones = SessionParams(SessionParams.MODE_FULL_INSTALL)
         opciones.setAppPackageName(contexto.packageName)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            opciones.setRequireUserAction(SessionParams.USER_ACTION_NOT_REQUIRED)
+            opciones.setRequireUserAction(
+                if (callada) SessionParams.USER_ACTION_NOT_REQUIRED else SessionParams.USER_ACTION_REQUIRED,
+            )
         }
         val id = instalador.createSession(opciones)
+        Descarga.sesion = id
         instalador.openSession(id).use { sesion ->
             sesion.openWrite("app", 0, apk.length()).use { salida ->
                 apk.inputStream().use { it.copyTo(salida) }
@@ -110,11 +117,19 @@ class Actualizador(private val contexto: Context) {
     companion object {
         const val CALLADA = "callada"
         const val CODIGO = "codigo"
-
-        /** Si, una vez dado el permiso, este Android deja que la app se actualice sin preguntar. */
-        val puedeSola = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
         private const val PREGUNTAR = "preguntar"
     }
+}
+
+/** Qué decirle a la persona cuando Android no instaló; lo que va entre paréntesis sirve para averiguar la causa. */
+fun problemaAlInstalar(estado: Int, detalle: String?): String {
+    val causa = when {
+        "VERIFICATION" in detalle.orEmpty() -> "Play Protect, la seguridad de Google, no la dejó instalar."
+        estado == PackageInstaller.STATUS_FAILURE_STORAGE -> "No hay espacio suficiente en el celular."
+        estado == PackageInstaller.STATUS_FAILURE_ABORTED -> "Se canceló la instalación."
+        else -> "Android no la dejó instalar."
+    }
+    return "$causa (${listOfNotNull(estado, detalle?.takeIf { it.isNotBlank() }).joinToString(": ")})"
 }
 
 /** Recibe lo que Android contesta a una instalación pedida por [Actualizador]. */
@@ -127,16 +142,18 @@ class RespuestaInstalador : BroadcastReceiver() {
 
         if (estado == PackageInstaller.STATUS_PENDING_USER_ACTION && !callada) {
             @Suppress("DEPRECATION") // La forma nueva falla en Android 13.
-            val confirmar = intent.getParcelableExtra<Intent>(Intent.EXTRA_INTENT) ?: return
-            contexto.startActivity(confirmar.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+            Descarga.porConfirmar.value = intent.getParcelableExtra(Intent.EXTRA_INTENT)
             return
+        }
+        val sesion = intent.getIntExtra(PackageInstaller.EXTRA_SESSION_ID, -1)
+        // Que falte confirmar no es un problema: se pregunta la próxima vez.
+        if (estado != PackageInstaller.STATUS_PENDING_USER_ACTION && sesion == Descarga.sesion) {
+            Descarga.noSeInstalo(problemaAlInstalar(estado, intent.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE)))
         }
         if (callada) {
             Actualizador(contexto).preguntarLaProximaVez(intent.getIntExtra(Actualizador.CODIGO, 0))
-            val sesion = intent.getIntExtra(PackageInstaller.EXTRA_SESSION_ID, -1)
+            if (sesion == Descarga.sesion) Descarga.sesion = -1
             runCatching { contexto.packageManager.packageInstaller.abandonSession(sesion) }
-        } else if (estado != PackageInstaller.STATUS_FAILURE_ABORTED) {
-            Toast.makeText(contexto, "No se pudo actualizar la app", Toast.LENGTH_LONG).show()
         }
     }
 }

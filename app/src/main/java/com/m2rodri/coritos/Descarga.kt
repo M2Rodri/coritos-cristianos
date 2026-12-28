@@ -24,6 +24,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 /** Cómo va la versión nueva de la app. */
@@ -33,13 +34,30 @@ sealed interface EstadoVersion {
     data class Bajando(override val version: VersionApp, val porcentaje: Int) : EstadoVersion
 
     /** Ya está en el celular: solo falta instalarla. */
-    data class Lista(override val version: VersionApp) : EstadoVersion
+    data class Lista(
+        override val version: VersionApp,
+        /** Se le pidió a Android que la instale y todavía no contestó. */
+        val instalando: Boolean = false,
+        /** Por qué no se instaló la última vez que se intentó. */
+        val problema: String? = null,
+    ) : EstadoVersion
 }
 
 /** Lo comparten la pantalla y el trabajo en segundo plano. */
 object Descarga {
     /** `null` si no hay ninguna versión nueva. */
     val estado = MutableStateFlow<EstadoVersion?>(null)
+
+    /** La pantalla de Android para confirmar la instalación. La abre la app, porque desde atrás no siempre se puede. */
+    val porConfirmar = MutableStateFlow<Intent?>(null)
+
+    /** La instalación que está en curso, para no confundirla con una anterior que se canceló. */
+    @Volatile
+    var sesion = -1
+
+    fun noSeInstalo(problema: String) = estado.update {
+        if (it is EstadoVersion.Lista) it.copy(instalando = false, problema = problema) else it
+    }
 
     @Volatile
     var appALaVista = false

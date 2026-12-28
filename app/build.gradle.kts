@@ -15,8 +15,8 @@ android {
         minSdk = 24
         targetSdk = 36
         // scripts/probar_actualizacion.py compila además una versión de prueba más nueva.
-        versionCode = System.getenv("CODIGO_PRUEBA")?.toInt() ?: 5
-        versionName = "1.4"
+        versionCode = System.getenv("CODIGO_PRUEBA")?.toInt() ?: 6
+        versionName = "1.5"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField(
             "String",
