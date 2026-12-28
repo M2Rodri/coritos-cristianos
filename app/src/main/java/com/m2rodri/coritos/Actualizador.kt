@@ -148,7 +148,8 @@ class Actualizador(private val contexto: Context) {
             )
         }
         val id = instalador.createSession(opciones)
-        preferencias.edit().putInt(SESION, id).putLong(EMPEZADA, System.currentTimeMillis()).apply()
+        preferencias.edit().putInt(SESION, id).putLong(EMPEZADA, System.currentTimeMillis())
+            .putInt(CONFIRMADA, if (callada) 0 else version.codigo).apply()
         instalador.openSession(id).use { sesion ->
             sesion.openWrite("app", 0, apk.length()).use { salida ->
                 apk.inputStream().use { it.copyTo(salida) }
@@ -164,6 +165,13 @@ class Actualizador(private val contexto: Context) {
         }
     }
 
+    /** Si la versión que está instalada la instaló la persona desde la app, y no se instaló sola. Solo lo dice una vez. */
+    fun seAcabaDeConfirmar(): Boolean {
+        val confirmada = preferencias.getInt(CONFIRMADA, 0) == BuildConfig.VERSION_CODE
+        preferencias.edit().remove(CONFIRMADA).apply()
+        return confirmada
+    }
+
     fun preguntarLaProximaVez(codigo: Int) = preferencias.edit().putInt(PREGUNTAR, codigo).apply()
 
     companion object {
@@ -171,6 +179,7 @@ class Actualizador(private val contexto: Context) {
         const val CODIGO = "codigo"
         private const val PREGUNTAR = "preguntar"
         private const val SESION = "sesion"
+        private const val CONFIRMADA = "confirmada"
         private const val EMPEZADA = "empezada"
         private const val MAXIMO_EN_CURSO_MS = 10 * 60_000L
     }

@@ -50,7 +50,8 @@ margen: `*`, `Coro:`, `1.` o nada. `<b>` es negrita e `<i>` es cursiva.
 
 Desde la 1.1, la app también se actualiza sola. Baja el APK en segundo plano y, si se corta internet, sigue
 desde donde quedó. La primera vez pide permiso y, desde Android 12, las siguientes se instalan al salir de la app.
-En los anteriores avisa cuando está lista y Android pide confirmar.
+En los anteriores avisa cuando está lista y Android pide confirmar. Cuando hay que confirmar, una notificación dice que ya
+está actualizada, porque Android cierra la app para cambiarla. La pantalla de Play Protect la decide Google.
 
 1. Subir `versionCode` y `versionName` en `app/build.gradle.kts`, compilar y firmar con la misma llave de siempre.
 2. `python3 scripts/publicar_app.py ruta/al/firmado.apk`

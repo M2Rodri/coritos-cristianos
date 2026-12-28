@@ -95,6 +95,8 @@ class MainActivity : ComponentActivity() {
     override fun onStart() {
         super.onStart()
         Descarga.appALaVista = true
+        // Lo que decía ya se ve en la app.
+        quitarAviso(this)
     }
 
     override fun onStop() {

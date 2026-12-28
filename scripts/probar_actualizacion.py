@@ -35,7 +35,7 @@ COMMIT_VIEJO = "00089944350c0f7c3f744b25847554066cb72991"
 SALIDA = Path("app/build/actualizacion")
 # Botones de la app y de Android que llevan a instalar, en el orden en que conviene tocarlos.
 # "Entendido" cierra el aviso de coritos nuevos, que sale antes que el de la versión nueva.
-BOTONES = ["Entendido", "Instalar", "Actualizar", "Settings", "Allow from this source", "Update", "Install", "Continue"]
+BOTONES = ["Entendido", "Instalar", "Instalar ahora", "Actualizar", "Settings", "Allow from this source", "Update", "Install", "Continue"]
 
 
 def adb(*orden):
@@ -273,7 +273,7 @@ def main():
         vistos = {texto.lower(): centro for texto, centro in textos().items()}
         if any("se canceló la instalación" in texto for texto in vistos):
             return "bajarla con el navegador" in vistos
-        for boton in ("cancel", "instalar"):
+        for boton in ("cancel", "instalar", "instalar ahora"):
             if boton in vistos:
                 captura(f"tercera-{boton}")
                 adb("shell", "input", "tap", *map(str, vistos[boton]))
@@ -302,6 +302,8 @@ def main():
     captura("tercera-al-volver")
     esperar(lambda: any(t.lower() == "cancel" for t in textos()), 10, "seguir con la misma instalación al volver")
     actualizar_a_mano(100)
+    # Android cerró la app para cambiarla: una notificación dice que ya se puede volver.
+    esperar(lambda: "Ya está actualizada" in adb("shell", "dumpsys", "notification", "--noredact"), 20, "avisar que ya está actualizada")
     comprobar_guardado()
 
     for apk in SALIDA.glob("*.apk"):

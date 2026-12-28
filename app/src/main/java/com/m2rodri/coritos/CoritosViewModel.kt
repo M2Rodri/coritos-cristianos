@@ -161,11 +161,13 @@ class CoritosViewModel(app: Application) : AndroidViewModel(app) {
         if (!pospuesta && !actualizador.enCurso() && actualizador.necesitaPermiso(version)) appPorConfirmar = version
     }
 
+    fun seInstalaSola(version: VersionApp) = !actualizador.necesitaPermiso(version)
+
     /** Al salir de la app se instala la versión nueva, porque Android la cierra para cambiarla. */
     fun alSalir() {
         val lista = versionNueva.value as? EstadoVersion.Lista ?: return
         // La pantalla de Play Protect también cuenta como salir: no hay que empezar otra vez.
-        if (!actualizador.enCurso() && !actualizador.necesitaPermiso(lista.version)) instalarApp(lista.version, callada = true)
+        if (!actualizador.enCurso() && seInstalaSola(lista.version)) instalarApp(lista.version, callada = true)
     }
 
     /** Instala ya la versión descargada, porque la persona lo pidió. */

@@ -7,6 +7,7 @@ import android.app.job.JobInfo
 import android.app.job.JobParameters
 import android.app.job.JobScheduler
 import android.app.job.JobService
+import android.content.BroadcastReceiver
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
@@ -134,55 +135,67 @@ class TrabajoActualizar : JobService() {
             val nuevo = EstadoVersion.Bajando(version, porcentaje)
             if (Descarga.estado.value != nuevo) {
                 Descarga.estado.value = nuevo
-                if (!Descarga.appALaVista) avisar("Bajando la versión ${version.nombre}", porcentaje)
+                if (!Descarga.appALaVista) avisar(this, "Bajando la versión ${version.nombre}", porcentaje)
             }
         }
         Descarga.estado.value = EstadoVersion.Lista(version)
         when {
-            Descarga.appALaVista -> NotificationManagerCompat.from(this).cancel(AVISO)
-            actualizador.necesitaPermiso(version) -> avisar("La versión ${version.nombre} está lista. Toca para instalar")
+            Descarga.appALaVista -> quitarAviso(this)
+            actualizador.necesitaPermiso(version) -> avisar(this, "La versión ${version.nombre} está lista. Toca para instalar", instalar = true)
             !actualizador.enCurso() -> {
-                NotificationManagerCompat.from(this).cancel(AVISO)
+                quitarAviso(this)
                 actualizador.instalar(apk, version, callada = true)
             }
         }
     }
 
-    /** Muestra una notificación; con [porcentaje], la de la descarga. */
-    @SuppressLint("MissingPermission")
-    private fun avisar(texto: String, porcentaje: Int? = null) {
-        val avisos = NotificationManagerCompat.from(this)
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
-            ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) !=
-            PackageManager.PERMISSION_GRANTED
-        ) {
-            return
-        }
-        avisos.createNotificationChannel(
-            NotificationChannelCompat.Builder(CANAL, NotificationManagerCompat.IMPORTANCE_DEFAULT)
-                .setName("Versiones nuevas de la app").build(),
-        )
-        val abrir = Intent(this, MainActivity::class.java)
-            .setFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
-            .putExtra(MainActivity.INSTALAR, porcentaje == null)
-        val alTocar = PendingIntent.getActivity(
-            this, 0, abrir, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
-        )
-        val aviso = NotificationCompat.Builder(this, CANAL)
-            .setSmallIcon(R.drawable.ic_libro)
-            .setContentTitle(getString(R.string.app_name))
-            .setContentText(if (porcentaje == null) texto else "$texto: $porcentaje %")
-            .setContentIntent(alTocar)
-            .setAutoCancel(true)
-            .setSilent(porcentaje != null)
-        if (porcentaje != null) aviso.setProgress(100, porcentaje, false)
-        avisos.notify(AVISO, aviso.build())
-    }
-
     companion object {
         const val BAJAR = 1
         const val VIGILAR = 2
-        private const val AVISO = 1
-        private const val CANAL = "versiones"
     }
+}
+
+/** Android cierra la app para cambiarla por la nueva: avisa que ya se puede volver a entrar. */
+class RecienActualizada : BroadcastReceiver() {
+    override fun onReceive(contexto: Context, intent: Intent) {
+        if (intent.action != Intent.ACTION_MY_PACKAGE_REPLACED) return
+        // Si se instaló sola, no hay a quién avisarle.
+        if (Actualizador(contexto).seAcabaDeConfirmar()) avisar(contexto, "Ya está actualizada. Toca para abrir")
+    }
+}
+
+private const val AVISO = 1
+private const val CANAL = "versiones"
+
+fun quitarAviso(contexto: Context) = NotificationManagerCompat.from(contexto).cancel(AVISO)
+
+/** Muestra una notificación; con [porcentaje], la de la descarga. Con [instalar], al tocarla se instala la versión nueva. */
+@SuppressLint("MissingPermission")
+private fun avisar(contexto: Context, texto: String, porcentaje: Int? = null, instalar: Boolean = false) {
+    val avisos = NotificationManagerCompat.from(contexto)
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+        ContextCompat.checkSelfPermission(contexto, Manifest.permission.POST_NOTIFICATIONS) !=
+        PackageManager.PERMISSION_GRANTED
+    ) {
+        return
+    }
+    avisos.createNotificationChannel(
+        NotificationChannelCompat.Builder(CANAL, NotificationManagerCompat.IMPORTANCE_DEFAULT)
+            .setName("Versiones nuevas de la app").build(),
+    )
+    val abrir = Intent(contexto, MainActivity::class.java)
+        .setFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+        .putExtra(MainActivity.INSTALAR, instalar)
+    val alTocar = PendingIntent.getActivity(
+        contexto, 0, abrir, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+    )
+    val aviso = NotificationCompat.Builder(contexto, CANAL)
+        .setSmallIcon(R.drawable.ic_libro)
+        .setContentTitle(contexto.getString(R.string.app_name))
+        .setContentText(if (porcentaje == null) texto else "$texto: $porcentaje %")
+        .setContentIntent(alTocar)
+        .setAutoCancel(true)
+        .setSilent(porcentaje != null)
+    if (porcentaje != null) aviso.setProgress(100, porcentaje, false)
+    avisos.notify(AVISO, aviso.build())
 }
