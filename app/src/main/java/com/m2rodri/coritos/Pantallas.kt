@@ -240,7 +240,11 @@ fun ListaCanciones(
                     if (marcada == marcadaVista) return@LaunchedEffect
                     marcadaVista = marcada
                     val posicion = visibles.indexOfFirst { it.id == marcada }
-                    if (posicion < 0) return@LaunchedEffect
+                    if (posicion < 0) {
+                        // Es de otro libro. Si la lista estaba al principio, que se vea la tarjeta para seguir con ella.
+                        if (lista.firstVisibleItemIndex <= 1 && lista.firstVisibleItemScrollOffset == 0) lista.scrollToItem(0)
+                        return@LaunchedEffect
+                    }
                     val vista = snapshotFlow { lista.layoutInfo }.first { it.visibleItemsInfo.isNotEmpty() }
                     val alto = vista.viewportEndOffset
                     val seVe = vista.visibleItemsInfo.any {
