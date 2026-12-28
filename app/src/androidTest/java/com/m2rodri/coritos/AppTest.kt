@@ -442,12 +442,12 @@ class AppTest {
         // Uno corregido, uno nuevo en cada álbum que ya está, un álbum entero, y otros nombres y otro orden.
         libro.getJSONArray("canciones").getJSONObject(34).put("titulo", "Título corregido")
         albumes.getJSONObject(0).put("nombre", "Sucre").getJSONArray("canciones").put(nueva("prueba-1", deSucre + 1, "Corito de Sucre"))
-        albumes.getJSONObject(1).put("nombre", "Recién llegados")
+        albumes.getJSONObject(albumes.length() - 1).put("nombre", "Recién llegados")
             .put("canciones", JSONArray().put(nueva("prueba-2", 1, "Primero nuevo")))
         val otro = JSONObject().put("id", "otro").put("nombre", "Otro libro")
             .put("canciones", JSONArray().put(nueva("prueba-3", 1, "Corito de otro libro")))
         datos.getJSONArray("colecciones").getJSONObject(1)
-            .put("albumes", JSONArray().put(otro).put(albumes.getJSONObject(1)).put(albumes.getJSONObject(0)))
+            .put("albumes", JSONArray().put(otro).also { for (i in albumes.length() - 1 downTo 0) it.put(albumes.getJSONObject(i)) })
         datos.getJSONObject("lista").put("titulos", "letra").put("libro", false)
         publicado = datos.toString()
         contexto.getSharedPreferences("coritos", Context.MODE_PRIVATE).edit()
@@ -456,8 +456,9 @@ class AppTest {
         abrir()
         pantalla.waitUntilAtLeastOneExists(hasText("Se agregaron 3 coritos"), 20_000)
         tocar("Entendido")
-        pantalla.onNodeWithText("${leerCancionero(publicado).general.total} coritos").assertIsDisplayed()
-        pantalla.onNodeWithText("${numero("Salmos 23:1 a 6 (#1)")}. Título corregido").assertIsDisplayed()
+        val cambiada = leerCancionero(publicado).general
+        pantalla.onNodeWithText("${cambiada.total} coritos").assertIsDisplayed()
+        pantalla.onNodeWithText("${cambiada.canciones.first { it.id == "sc-035" }.numero}. Título corregido").assertIsDisplayed()
         // También cambia cómo se ve la lista.
         pantalla.onNodeWithText("A").assertIsDisplayed()
         pantalla.onNodeWithText(general.first().origen!!).assertDoesNotExist()

@@ -1,7 +1,7 @@
 {
- "firma": "304402201e7fbd5d4bac17fbeb3b3de6599260cff558f527bec2b2b7a7b09f9defec3fa102207ef1f11e99416cea9b2a687755fe63c6e52ece5034cdde4b9d5e46a5c7c2a3d6",
+ "firma": "3046022100a582bc4a1f86524dca5ae275993d9821b582bc67a3238f0c12d3a8357a8c587d022100c93178ef90a036bac4f72f8740e3f6b4b63860d9f6c492fef2de1d5d06d7eede",
  "formato": 1,
- "version": 12,
+ "version": 13,
  "acerca": [
   "<i>\"Sed llenos del Espíritu, hablando entre vosotros con salmos, con himnos y cánticos espirituales, cantando y alabando al Señor en vuestros corazones; dando siempre gracias por todo al Dios y Padre, en el nombre de nuestro Señor Jesucristo.\"</i>",
   "<i>Efesios 5: 18, 19, 20</i>",
@@ -44,11 +44,23 @@
   "titulos": "ninguno",
   "libro": true,
   "orden": [
+   "nuevos-217",
+   "nuevos-066",
+   "nuevos-068",
+   "nuevos-159",
    "sucre-2026-65",
    "sucre-2026-49",
+   "nuevos-203",
    "sucre-2026-32",
+   "nuevos-188",
+   "nuevos-187",
+   "nuevos-265",
    "sucre-2026-42",
    "sucre-2026-55",
+   "nuevos-255",
+   "quechua-28",
+   "nuevos-205",
+   "nuevos-170",
    "sucre-2026-01",
    "sc-264",
    "sc-265",
@@ -62,13 +74,40 @@
    "sc-273",
    "sc-274",
    "sc-275",
+   "nuevos-148",
+   "quechua-08",
+   "nuevos-227",
+   "nuevos-097",
+   "nuevos-252",
    "sucre-2026-07",
    "sucre-2026-41",
+   "nuevos-061",
    "sucre-2026-02",
+   "nuevos-122",
    "sucre-2026-10",
+   "nuevos-251",
+   "nuevos-140",
+   "quechua-62",
+   "quechua-58",
+   "nuevos-229",
    "sucre-2026-56",
+   "nuevos-086",
+   "nuevos-105",
    "sc-161",
    "sc-162",
+   "nuevos-077",
+   "quechua-03",
+   "quechua-70",
+   "quechua-43",
+   "quechua-47",
+   "quechua-34",
+   "quechua-06",
+   "quechua-35",
+   "nuevos-174",
+   "nuevos-142",
+   "quechua-36",
+   "nuevos-154",
+   "nuevos-178",
    "sucre-2026-52",
    "sucre-2026-20",
    "sc-229",
@@ -78,31 +117,86 @@
    "sc-233",
    "sc-234",
    "sc-235",
+   "nuevos-250",
+   "quechua-65",
+   "quechua-26",
    "sucre-2026-51",
+   "nuevos-149",
+   "nuevos-189",
+   "quechua-21",
+   "nuevos-172",
+   "quechua-11",
+   "quechua-60",
+   "quechua-37",
+   "quechua-68",
+   "nuevos-267",
+   "quechua-66",
    "sc-006",
    "sc-007",
    "sc-008",
    "sc-009",
+   "quechua-63",
+   "nuevos-152",
+   "nuevos-237",
+   "nuevos-230",
+   "nuevos-238",
    "sucre-2026-72",
+   "nuevos-211",
    "sucre-2026-71",
+   "nuevos-202",
    "sucre-2026-18",
+   "quechua-57",
+   "quechua-29",
+   "nuevos-063",
+   "nuevos-125",
+   "nuevos-168",
+   "quechua-59",
    "sucre-2026-06",
    "sucre-2026-09",
+   "nuevos-129",
+   "nuevos-241",
+   "nuevos-245",
+   "nuevos-074",
    "sucre-2026-33",
    "sucre-2026-60",
+   "quechua-56",
+   "nuevos-067",
+   "quechua-16",
    "sucre-2026-29",
+   "nuevos-089",
+   "nuevos-171",
+   "nuevos-094",
    "sc-237",
    "sc-238",
    "sc-239",
    "sc-240",
    "sucre-2026-23",
+   "nuevos-219",
+   "nuevos-088",
+   "nuevos-111",
+   "nuevos-277",
+   "nuevos-272",
+   "nuevos-220",
+   "nuevos-175",
+   "nuevos-268",
+   "nuevos-064",
+   "nuevos-108",
    "sucre-2026-05",
+   "nuevos-113",
    "sucre-2026-30",
+   "nuevos-264",
+   "nuevos-083",
    "sucre-2026-27",
+   "nuevos-101",
    "sucre-2026-67",
+   "nuevos-116",
    "sucre-2026-48",
    "sucre-2026-36",
+   "nuevos-194",
    "sucre-2026-19",
+   "nuevos-156",
+   "nuevos-128",
+   "quechua-53",
    "sc-002",
    "sc-241",
    "sc-242",
@@ -111,19 +205,36 @@
    "sc-276",
    "sc-236",
    "sc-001",
+   "quechua-24",
+   "nuevos-216",
+   "nuevos-092",
+   "quechua-39",
+   "nuevos-249",
+   "nuevos-263",
+   "nuevos-100",
+   "nuevos-126",
+   "nuevos-075",
    "sc-181",
    "sc-182",
    "sc-183",
    "sc-184",
    "sc-185",
    "sucre-2026-43",
+   "nuevos-130",
    "sucre-2026-47",
    "sucre-2026-12",
+   "nuevos-107",
+   "nuevos-163",
+   "nuevos-147",
+   "nuevos-266",
    "sucre-2026-64",
+   "nuevos-183",
    "sc-251",
    "sc-217",
    "sc-218",
+   "nuevos-270",
    "sucre-2026-77",
+   "quechua-54",
    "sc-163",
    "sc-164",
    "sc-165",
@@ -137,10 +248,22 @@
    "sc-173",
    "sc-174",
    "sc-175",
+   "nuevos-119",
+   "quechua-10",
+   "quechua-46",
+   "quechua-23",
+   "nuevos-261",
    "sc-176",
    "sc-177",
    "sucre-2026-28",
+   "nuevos-259",
+   "nuevos-182",
+   "quechua-71",
+   "quechua-25",
    "sucre-2026-76",
+   "quechua-07",
+   "nuevos-271",
+   "quechua-18",
    "sc-011",
    "sucre-2026-16",
    "sc-004",
@@ -154,39 +277,106 @@
    "sucre-2026-25",
    "sc-263",
    "sucre-2026-34",
+   "nuevos-218",
+   "quechua-48",
+   "quechua-51",
+   "quechua-41",
    "sucre-2026-21",
    "sucre-2026-39",
+   "nuevos-176",
+   "nuevos-208",
+   "nuevos-117",
    "sucre-2026-03",
+   "nuevos-210",
    "sucre-2026-74",
+   "nuevos-212",
+   "quechua-22",
    "sc-178",
+   "nuevos-169",
+   "nuevos-120",
+   "nuevos-167",
+   "nuevos-095",
    "sucre-2026-63",
    "sc-216",
+   "nuevos-231",
+   "nuevos-121",
    "sucre-2026-15",
+   "nuevos-273",
+   "quechua-32",
    "sucre-2026-50",
+   "nuevos-206",
+   "quechua-33",
+   "quechua-50",
+   "quechua-13",
+   "nuevos-151",
    "sucre-2026-59",
    "sucre-2026-54",
    "sucre-2026-04",
+   "nuevos-162",
+   "nuevos-096",
+   "nuevos-192",
+   "nuevos-065",
    "sc-179",
+   "nuevos-269",
+   "nuevos-076",
+   "quechua-67",
    "sc-180",
+   "nuevos-224",
    "sc-010",
+   "quechua-05",
+   "quechua-44",
+   "nuevos-110",
+   "nuevos-233",
+   "nuevos-144",
+   "nuevos-060",
+   "nuevos-240",
+   "nuevos-244",
+   "nuevos-080",
    "sc-003",
+   "nuevos-118",
    "sucre-2026-35",
+   "nuevos-114",
    "sucre-2026-57",
+   "nuevos-186",
+   "nuevos-179",
    "sucre-2026-45",
+   "nuevos-243",
+   "nuevos-225",
+   "quechua-40",
+   "nuevos-256",
+   "nuevos-198",
+   "nuevos-247",
+   "quechua-55",
+   "quechua-02",
+   "quechua-17",
    "sucre-2026-38",
+   "nuevos-070",
    "sc-254",
    "sc-255",
    "sc-256",
+   "nuevos-078",
+   "nuevos-132",
+   "nuevos-072",
+   "quechua-01",
+   "nuevos-239",
+   "nuevos-091",
    "sucre-2026-13",
+   "nuevos-157",
    "sc-156",
    "sc-157",
    "sc-158",
    "sc-159",
    "sc-160",
+   "nuevos-093",
+   "quechua-52",
    "sucre-2026-08",
    "sucre-2026-73",
    "sucre-2026-66",
+   "nuevos-257",
+   "nuevos-235",
    "sucre-2026-68",
+   "nuevos-193",
+   "quechua-09",
    "sc-219",
    "sc-220",
    "sucre-2026-22",
@@ -198,6 +388,8 @@
    "sc-226",
    "sc-227",
    "sc-228",
+   "nuevos-133",
+   "quechua-61",
    "sc-012",
    "sc-013",
    "sc-014",
@@ -378,27 +570,93 @@
    "sc-198",
    "sc-252",
    "sc-253",
+   "nuevos-138",
+   "nuevos-081",
+   "nuevos-207",
+   "nuevos-127",
    "sucre-2026-70",
+   "nuevos-195",
+   "nuevos-079",
    "sucre-2026-53",
+   "quechua-31",
+   "nuevos-062",
+   "nuevos-085",
+   "quechua-69",
+   "quechua-45",
    "sucre-2026-11",
+   "nuevos-123",
+   "nuevos-190",
    "sucre-2026-14",
+   "nuevos-185",
+   "nuevos-071",
+   "nuevos-146",
    "sc-186",
+   "nuevos-150",
    "sucre-2026-44",
+   "nuevos-073",
+   "nuevos-258",
    "sucre-2026-75",
+   "nuevos-215",
+   "quechua-64",
+   "quechua-30",
+   "nuevos-104",
+   "quechua-38",
+   "nuevos-099",
+   "nuevos-274",
    "sucre-2026-37",
+   "nuevos-209",
+   "nuevos-222",
+   "nuevos-098",
+   "nuevos-137",
    "sc-245",
    "sc-246",
+   "quechua-14",
+   "quechua-04",
+   "nuevos-213",
    "sc-247",
    "sc-248",
    "sc-249",
    "sc-250",
    "sucre-2026-40",
+   "nuevos-196",
+   "nuevos-254",
+   "nuevos-232",
+   "nuevos-112",
+   "nuevos-084",
+   "nuevos-223",
+   "nuevos-143",
+   "nuevos-180",
    "sucre-2026-78",
+   "nuevos-124",
+   "nuevos-141",
    "sucre-2026-31",
    "sucre-2026-17",
+   "nuevos-197",
+   "nuevos-090",
+   "nuevos-134",
    "sucre-2026-46",
+   "nuevos-158",
+   "nuevos-069",
+   "nuevos-191",
+   "nuevos-102",
+   "quechua-20",
+   "quechua-12",
+   "quechua-19",
    "sucre-2026-79",
-   "sucre-2026-69"
+   "nuevos-135",
+   "sucre-2026-69",
+   "nuevos-221",
+   "quechua-42",
+   "quechua-15",
+   "nuevos-131",
+   "nuevos-161",
+   "nuevos-234",
+   "nuevos-165",
+   "nuevos-177",
+   "nuevos-173",
+   "nuevos-164",
+   "quechua-49",
+   "quechua-27"
   ]
  },
  "colecciones": [
@@ -6058,10 +6316,4662 @@
      ]
     },
     {
+     "id": "quechua",
+     "nombre": "Coritos en quechua",
+     "canciones": [
+      {
+       "id": "quechua-01",
+       "numero": 1,
+       "titulo": "Pitaj kanta salvasunka",
+       "letra": [
+        "<i>Tono: \"Come to Jesús mi bemol\"</i>",
+        "<i>A.M.A.</i>",
+        "",
+        "\tPitaj kanta salvasunka",
+        "\tPilla salvasunka",
+        "\t¿Condencionmantaka?",
+        "\tJuchamanta, larwaymanta",
+        "\tPilla salvasunka,",
+        "\t¿Cay sajra causaymanta?",
+        "\tJesucristo salvasunka,",
+        "\tChaquisninman jamuy,",
+        "\tAma tardacuyñachu",
+        "\tSalvasunka, salvasunka",
+        "\tMunacuyninraycu,",
+        "\tAma ari, niegaychu."
+       ]
+      },
+      {
+       "id": "quechua-02",
+       "numero": 2,
+       "titulo": "Pay calvariocama ñokaraycu rin",
+       "letra": [
+        "<i>Tono: \"All the way to calvary\" sol – G</i>",
+        "<i>A.M.A.</i>",
+        "",
+        "\tPay calvariocama ñokaraycu rin,",
+        "\tÑokaraycu ñokaraycu.",
+        "\tPay calvariocama ñokaraycu rin,",
+        "\tSalvoñataj cani.",
+        "\tJuchasapapis ñoka cashaspa,",
+        "\tPay juchayta khechuwan cruzpi wañuspa.",
+        "\tJuchayta khechuwan cruzpi wañuspa.",
+        "\tPay cielocamapis ñokaraycu rin,",
+        "\tÑokaraycu, ñokaraycu,",
+        "\tPay cielocamapis ñokaraycu rin,",
+        "\tChaypi mañashantaj."
+       ]
+      },
+      {
+       "id": "quechua-03",
+       "numero": 3,
+       "titulo": "Causani Señor causaskayquiwan",
+       "letra": [
+        "<i>Tono: yo vivo Señor porque Tu vives</i>",
+        "<i>S.P.G.</i>",
+        "",
+        "\tCausani Señor causaskayquiwan,",
+        "\tCausaskayquiwan Señor ñoka causani,",
+        "\tConsolawanqui kan jallchawanqui,",
+        "\tPhutiskapiri, Señor ñokawan canqui.",
+        "\tSalvoña, Señor salvoña cani,",
+        "\tSalvawarkanqui Señor wiñaynintinpaj.",
+        "\tCieloman risaj, gloriaman risaj,",
+        "\tAtiyta kan Señor kowaskayquiraycu"
+       ]
+      },
+      {
+       "id": "quechua-04",
+       "numero": 4,
+       "titulo": "Tian samaricuy, tucuyta atipan",
+       "letra": [
+        "<i>Tono: \"there is place of Rest\" sol-G</i>",
+        "<i>A.M.A.</i>",
+        "",
+        "\tTian samaricuy, tucuyta atipan,",
+        "\tRejsiska carka tucuy siglospimin.",
+        "\tSeñorpi pacaska, junt'a causayninchej,",
+        "\tMunacuywan, cusicuywantaj capun."
+       ]
+      },
+      {
+       "id": "quechua-05",
+       "numero": 5,
+       "titulo": "Ni kolkewan ni taj koriwan",
+       "letra": [
+        "<i>Tono: H. y C. 419 coro re-D</i>",
+        "<i>M.T.</i>",
+        "",
+        "\tNi kolkewan ni taj koriwan,",
+        "\tRanticurka almayta,",
+        "\tSino Jesuspa yawarninwan.",
+        "\tAncha jatun preciowan."
+       ]
+      },
+      {
+       "id": "quechua-06",
+       "numero": 6,
+       "titulo": "Chhekanta chhekanta",
+       "letra": [
+        "<i>Tono: Mensajes 834</i>",
+        "<i>M.T.</i>",
+        "",
+        "\tChhekanta chhekanta,",
+        "\tCristo willawanchej,",
+        "\tPichus creen ñokapi",
+        "\tWiñay causayniyoj"
+       ]
+      },
+      {
+       "id": "quechua-07",
+       "numero": 7,
+       "titulo": "Jesús munacuwan, Jesús munacuwan",
+       "letra": [
+        "<i>Tono: Mensajes 151</i>",
+        "<i>M.T.</i>",
+        "",
+        "\tJesús munacuwan, Jesús munacuwan,",
+        "\tJesús munacuwan, jinata Biblia nin."
+       ]
+      },
+      {
+       "id": "quechua-08",
+       "numero": 8,
+       "titulo": "Atiyniyoj Diosninchej",
+       "letra": [
+        "<i>Tono: Mensajes 625</i>",
+        "",
+        "\tAtiyniyoj Diosninchej,",
+        "\tAtiyniyoj Diosninchej.",
+        "\tSalvawanchej, jallch'awanchej,",
+        "\tAtiyniyoj Diosninchej."
+       ]
+      },
+      {
+       "id": "quechua-09",
+       "numero": 9,
+       "titulo": "Rejsisaj Señor Jesusta",
+       "letra": [
+        "<i>M.T.</i>",
+        "",
+        "\tRejsisaj Señor Jesusta,",
+        "\tCielopi ladonpiña cashajtiy,",
+        "\tMaquisnillanta khawaspa,",
+        "\tClavospa señalninta ricujtiy."
+       ]
+      },
+      {
+       "id": "quechua-10",
+       "numero": 10,
+       "titulo": "Jamuy ari, Jesús, sonkoyman",
+       "letra": [
+        "<i>Tono: Mensajes 458</i>",
+        "",
+        "\tJamuy ari, Jesús, sonkoyman,",
+        "\tLugar waquichiskaña kanpaj.",
+        "\tJamuy ari Jesús cay sonkoyman,",
+        "\tLugar waquichiskaña kanpaj."
+       ]
+      },
+      {
+       "id": "quechua-11",
+       "numero": 11,
+       "titulo": "Cristo munacuwarkanchej",
+       "letra": [
+        "<i>Tono: Mensajes 509</i>",
+        "<i>R.H.B.</i>",
+        "",
+        "\tCristo munacuwarkanchej,",
+        "\tMundoman jamuspa.",
+        "\tMayta munacuwarkanchej,",
+        "\tWañuspa cruzpi."
+       ]
+      },
+      {
+       "id": "quechua-12",
+       "numero": 12,
+       "titulo": "Wakaychasunka Dios",
+       "letra": [
+        "<i>Tono: C. S. S. M. 319 ti bemol. Bb</i>",
+        "<i>H.P.</i>",
+        "",
+        "\tWakaychasunka Dios,",
+        "\tTuta p'unchay ñanniyquipi.",
+        "\tWakaychasunka Dios,",
+        "\tkhawasunkapuni."
+       ]
+      },
+      {
+       "id": "quechua-13",
+       "numero": 13,
+       "titulo": "Mayllaway, mayllaway",
+       "letra": [
+        "<i>Tono: Mensajes 63</i>",
+        "<i>M.T.</i>",
+        "",
+        "\tMayllaway, mayllaway,",
+        "\tJesucristo, yawarniyquiwan.",
+        "\tAlmay llimphu rit'i canan camaka",
+        "\tMayllariway yawarniyquiwan."
+       ]
+      },
+      {
+       "id": "quechua-14",
+       "numero": 14,
+       "titulo": "Tian perdon Cristoj yawarninraycu",
+       "letra": [
+        "<i>Tono: Mensajes 73</i>",
+        "<i>A.B.</i>",
+        "",
+        "\tTian perdon Cristoj yawarninraycu,",
+        "\tTian perdon cruzpi wañuskanraycu.",
+        "\tTucuyman willaychej,",
+        "\tTian perdon tucuypajmin,",
+        "\tJesucristoman jamujpajka."
+       ]
+      },
+      {
+       "id": "quechua-15",
+       "numero": 15,
+       "titulo": "Yawarninwan yawarninwan",
+       "letra": [
+        "<i>Tono: Himno 123 Coro</i>",
+        "<i>L.M.S.</i>",
+        "",
+        "\tYawarninwan yawarninwan,",
+        "\tMayllawarkanchej, ari,",
+        "\tPay khapaj yawarninwan,",
+        "\tYawarninwan, yawarninwan,",
+        "\tMayllawarkanchej, ari.",
+        "\tYawarninwan."
+       ]
+      },
+      {
+       "id": "quechua-16",
+       "numero": 16,
+       "titulo": "Domingo may cusiska, lunes contento, ari",
+       "letra": [
+        "<i>Tono: C. C. 23 do – C</i>",
+        "<i>M.T.</i>",
+        "",
+        "\tDomingo may cusiska, lunes contento, ari.",
+        "\tMartespi miercolespiwan pazniyojtaj cani.",
+        "\tJuevespi purishani Cristo c'anchayninpi.",
+        "\tViernespi sabadopiwan payllapi confian."
+       ]
+      },
+      {
+       "id": "quechua-17",
+       "numero": 17,
+       "titulo": "Pay causaspa munacuwarka",
+       "letra": [
+        "<i>Tono: Mensajes 750</i>",
+        "",
+        "\tPay causaspa munacuwarka,",
+        "\tWañuspa khechurka juchasniyta,",
+        "\tCausarimpuspa causayta kowarka",
+        "\tCutimpunka suyashani payta."
+       ]
+      },
+      {
+       "id": "quechua-18",
+       "numero": 18,
+       "titulo": "Jesusmin sumaj amigo",
+       "letra": [
+        "<i>Tono: H. y C. coro 20 sol-G</i>",
+        "<i>M.T.</i>",
+        "",
+        "\tJesusmin sumaj amigo,",
+        "\tJesusmin sumaj amigo,",
+        "\tTuta p'unchay ladoypi",
+        "\tLibrawan peligropi,",
+        "\tJesusmin may sumaj Amigo."
+       ]
+      },
+      {
+       "id": "quechua-19",
+       "numero": 19,
+       "titulo": "Wiñay cusiy chay ñokapaj",
+       "letra": [
+        "<i>Tono: Mensajes 872 coro</i>",
+        "<i>M.T.</i>",
+        "",
+        "\tWiñay cusiy chay ñokapaj,",
+        "\tWiñay cusiy, wiñay cusiy.",
+        "\tCielopi Jesusniyta ricusaj,",
+        "\tWiñay cusiy chay canka ñokapaj."
+       ]
+      },
+      {
+       "id": "quechua-20",
+       "numero": 20,
+       "titulo": "Wajchayayka chay phutiymin",
+       "letra": [
+        "<i>Tono: Mensajes 10</i>",
+        "<i>M.A.H.</i>",
+        "",
+        "\tWajchayayka chay phutiymin,",
+        "\tOnkoycachari peor,",
+        "\tAlmata chincachiyri, manchaytaj,",
+        "\tManaña cutirinmanchu"
+       ]
+      },
+      {
+       "id": "quechua-21",
+       "numero": 21,
+       "titulo": "Cristo llimphuchawan",
+       "letra": [
+        "<i>Tono: H. y C. 43 coro sol-G</i>",
+        "<i>R.H.B.</i>",
+        "",
+        "\tCristo llimphuchawan,",
+        "\tCusiskaña cani.",
+        "\tCristo llimphuchawan,",
+        "\tNiwaskanta creeni.",
+        "\tJuanpa cartanpi, uno sietepi,",
+        "\tPay munacuwan, llimphuchawantaj",
+        "\tYawarninpi."
+       ]
+      },
+      {
+       "id": "quechua-22",
+       "numero": 22,
+       "titulo": "Ladoypi Señor Jesús",
+       "letra": [
+        "<i>Tono: Mensajes 916</i>",
+        "<i>M.T.</i>",
+        "",
+        "\tLadoypi Señor Jesús",
+        "\tAcompañawan.",
+        "\tManataj ni jayc'ayllapis,",
+        "\tSakeskayquichu niwan."
+       ]
+      },
+      {
+       "id": "quechua-23",
+       "numero": 23,
+       "titulo": "Jatun cusiy tian sonkoypi",
+       "letra": [
+        "<i>Tono: Mensajes 866</i>",
+        "<i>M.T.</i>",
+        "",
+        "\tJatun cusiy tian sonkoypi",
+        "\tJatun cusiy maypicha cani.",
+        "\tJesusta ricujtiy, paypi creejtiy,",
+        "\tJatun cusiyta sienteni sonkoypi."
+       ]
+      },
+      {
+       "id": "quechua-24",
+       "numero": 24,
+       "titulo": "¡Gloria, Gloria, Aleluya!",
+       "letra": [
+        "<i>Tono: H y C coro 23 sol-G</i>",
+        "",
+        "\t¡Gloria, Gloria, Aleluya!",
+        "\t¡Gloria, Señor Jesusman!",
+        "\tJuchasniyka mayllaskaña",
+        "\tYawar jich'askayquiwan."
+       ]
+      },
+      {
+       "id": "quechua-25",
+       "numero": 25,
+       "titulo": "Jesucristolla salvashan",
+       "letra": [
+        "<i>Tono: C. C. 137 la bemol-Ab</i>",
+        "<i>A.H.S.</i>",
+        "",
+        "\tJesucristolla salvashan,",
+        "\tJuchasapacunata.",
+        "\tMana waj salvaj canchu,",
+        "\tDioswan allillachejka.",
+        "\tUj c'atalla tian,",
+        "\tSalvaj wakaychajpis."
+       ]
+      },
+      {
+       "id": "quechua-26",
+       "numero": 26,
+       "titulo": "Cristo causayta kon, causayta, causayta",
+       "letra": [
+        "<i>Tono: C.C. 24 do-C</i>",
+        "<i>M.M. y I.P.</i>",
+        "",
+        "\tCristo causayta kon, causayta, causayta",
+        "\tCristo causayta kon creejman.",
+        "\tCristoka pichawan juchayta, juchayta.",
+        "\tCristoka pichawan juchayta.",
+        "\tCristoka atipan juchata, juchata.",
+        "\tCristoka atipan juchata."
+       ]
+      },
+      {
+       "id": "quechua-27",
+       "numero": 27,
+       "titulo": "Yupaychayqui ñoka kanta",
+       "letra": [
+        "<i>Tono: Mensajes 57</i>",
+        "<i>D.S. y E.</i>",
+        "",
+        "\tYupaychayqui ñoka kanta,",
+        "\tSumaj Michejniy.",
+        "\tCristo munaska salvawajnij,",
+        "\tKan causayniy canqui."
+       ]
+      },
+      {
+       "id": "quechua-28",
+       "numero": 28,
+       "titulo": "Ancho cay mundo jina",
+       "letra": [
+        "<i>Tono: Mensajes 903 coro</i>",
+        "<i>R.H.B.</i>",
+        "",
+        "\tAncho cay mundo jina,",
+        "\tAlto cielo jinataj,",
+        "\tKocha jina ukutaj ari,",
+        "\tCristoj munacuynin.",
+        "\tJuchasniypi cashajtiy,",
+        "\tÑokata salvawarka.",
+        "\tPalabran yachachiwan",
+        "\tMunacuwaskanta wiñaypaj"
+       ]
+      },
+      {
+       "id": "quechua-29",
+       "numero": 29,
+       "titulo": "Cusiyta Cristo Kowan sonkoy uqhhipi",
+       "letra": [
+        "<i>Tono: C C 29 do C</i>",
+        "<i>M.T.</i>",
+        "",
+        "\tCusiyta Cristo Kowan sonkoy uqhhipi",
+        "\tSonkoy uqhupi sonkoy uqhupi.",
+        "\tCusiyta Cristo kowan sonkoy uqhupi.",
+        "\tGloria cachun payman.",
+        "\tPazniyta cristo kowan, etc.",
+        "\tMunacuyninta kowan, etc.",
+        "\tCusiyta, pazta, munacuyta kowan, etc."
+       ]
+      },
+      {
+       "id": "quechua-30",
+       "numero": 30,
+       "titulo": "Sonkoyman jamurka Jesús",
+       "letra": [
+        "<i>Tono: C S S M 35 la-A</i>",
+        "<i>M.T.</i>",
+        "",
+        "\tSonkoyman jamurka Jesús,",
+        "\tSonkoyman jamurka Jesús.",
+        "\tMay cusiska cani, cay Salvadorniywan,",
+        "\tSonkoyman jamurka Jesús."
+       ]
+      },
+      {
+       "id": "quechua-31",
+       "numero": 31,
+       "titulo": "Señor, mayllawayña",
+       "letra": [
+        "<i>Tono: C S S M 18 sol-G</i>",
+        "<i>R.H.B.</i>",
+        "",
+        "\tSeñor, mayllawayña,",
+        "\tJuchayta pichayña,",
+        "\tKanman jamuskayqui,",
+        "\tKanpataña cayman.",
+        "\tSeñor sapa p'unchay",
+        "\tKanta khatichiway.",
+        "\tSonkoyta cacunayquipaj",
+        "\tKoyquiman."
+       ]
+      },
+      {
+       "id": "quechua-32",
+       "numero": 32,
+       "titulo": "Mañacuway, uyarishayqui",
+       "letra": [
+        "<i>Tono: Clama a mi</i>",
+        "",
+        "\tMañacuway, uyarishayqui,",
+        "\tMañacuway yachachiskayqui,",
+        "\tJatun imas ni yachaskayquita",
+        "\tDios nin.",
+        "\tMañacusun mana samaspa,",
+        "\tRecibisun bendicionninta,",
+        "\tAtipasun atiyninwan,",
+        "\tGloria Diosman."
+       ]
+      },
+      {
+       "id": "quechua-33",
+       "numero": 33,
+       "titulo": "Masc'awaj, masc'awaj",
+       "letra": [
+        "<i>Tono: Mensajes 7 coro</i>",
+        "",
+        "\tMasc'awaj, masc'awaj,",
+        "\tTiempo cashanan cama,",
+        "\tDiosta masc'ay",
+        "\tSinchus kan tardanqui chay",
+        "\tDios puncuta wisc'anka,",
+        "\tÑa tardeña nenka pay.",
+        "\tMasc'awaj."
+       ]
+      },
+      {
+       "id": "quechua-34",
+       "numero": 34,
+       "titulo": "Challwirita ruwaskayqui",
+       "letra": [
+        "<i>Tono: Mensajes 954</i>",
+        "",
+        "\tChallwirita ruwaskayqui,",
+        "\tRuwaskayqui ruwaskayqui,",
+        "\tChallwirita ruwaskayqui",
+        "\tkhatiwajtiyqui.",
+        "\tKhatiwajtiyqui, khatiwajtiyqui,",
+        "\tChallwirita ruwaskayqui khatiwajtiyqui"
+       ]
+      },
+      {
+       "id": "quechua-35",
+       "numero": 35,
+       "titulo": "Chhicata munacun Dios cay mundota",
+       "letra": [
+        "<i>Tono: Mensajes 32</i>",
+        "<i>J.C.</i>",
+        "",
+        "\tChhicata munacun Dios cay mundota",
+        "\tChurinta cachamun caypi wañujta.",
+        "\tPillapis creejka salvo cananpaj,",
+        "\tAma wañunanpaj, wiñay wiñaypaj."
+       ]
+      },
+      {
+       "id": "quechua-36",
+       "numero": 36,
+       "titulo": "\"Con Cristo en la familia\"",
+       "letra": [
+        "<i>Tono: Mensajes 715</i>",
+        "<i>D.S. y E.</i>",
+        "",
+        "\t\"Con Cristo en la familia\"",
+        "\tCristowan wasinchejpi uj sumaj cusiy,",
+        "\tUj sumaj cusiy, uj sumaj cusiy.",
+        "\tCristowan wasinchejpi uj sumaj cusiy",
+        "\tMay sumaj cusiy:"
+       ]
+      },
+      {
+       "id": "quechua-37",
+       "numero": 37,
+       "titulo": "Cristo salvayta atin",
+       "letra": [
+        "<i>Tono: Mensajes 595</i>",
+        "<i>H.P. (adaptado)</i>",
+        "",
+        "\tCristo salvayta atin,",
+        "\tCristo salvayta atin,",
+        "\tPaynejta Diosman kayllacujcunata.",
+        "\tWiñayta causashaspa,",
+        "\tWiñayta causashaspa,",
+        "\tCreejcunapajtaj mañapun Diosmanta."
+       ]
+      },
+      {
+       "id": "quechua-38",
+       "numero": 38,
+       "titulo": "Sumaj tataycu, janajpachapi",
+       "letra": [
+        "<i>Tono: H y C coro 45 do - C</i>",
+        "<i>H.P. (adaptado)</i>",
+        "",
+        "\tSumaj tataycu, janajpachapi,",
+        "\tGraciasta kosunyku t'antaycumanta.",
+        "\tSumaj tataycu agradeceycu,",
+        "\tJanajpacha t'antamanta, mayken wiñaypaj."
+       ]
+      },
+      {
+       "id": "quechua-39",
+       "numero": 39,
+       "titulo": "Gracias, gracias Diosman koni",
+       "letra": [
+        "<i>Tono: H y C coro 24 ti bemol Bb</i>",
+        "<i>H.P. (adaptado)</i>",
+        "",
+        "\tGracias, gracias Diosman koni",
+        "\tPay callpanta kon.",
+        "\tJuchamantaj ari",
+        "\tCacharichishawan."
+       ]
+      },
+      {
+       "id": "quechua-40",
+       "numero": 40,
+       "titulo": "Pacacuni, pacacuni",
+       "letra": [
+        "<i>Tono: C S S M 58 fa-F</i>",
+        "<i>H.P. (adaptado)</i>",
+        "",
+        "\tPacacuni, pacacuni,",
+        "\tDiospa kakanpi, ñoka pacacuni."
+       ]
+      },
+      {
+       "id": "quechua-41",
+       "numero": 41,
+       "titulo": "Khaticusaj, khaticusajpuni",
+       "letra": [
+        "<i>Tono: Mensajes 826 coro</i>",
+        "<i>H.P. (adaptado)</i>",
+        "",
+        "\tKhaticusaj, khaticusajpuni,",
+        "\tMaytapis pusajtin ñoka katisaj,",
+        "\tKhaticusaj, Jesusta katisaj,",
+        "\tMayllatapis pusawajtin katisaj."
+       ]
+      },
+      {
+       "id": "quechua-42",
+       "numero": 42,
+       "titulo": "Yachani Dios yanapawaskanta",
+       "letra": [
+        "<i>Tono: Yo se que Dios siempre me ayudara</i>",
+        "",
+        "\tYachani Dios yanapawaskanta",
+        "\tYachani Dios yanapawaskanta",
+        "\tC'achituta purejtiy,",
+        "\tSajrata chejnispaka;",
+        "\tYachani Dios Yanapawaskanta"
+       ]
+      },
+      {
+       "id": "quechua-43",
+       "numero": 43,
+       "titulo": "Cayka maquisniy, señor, camachiy",
+       "letra": [
+        "<i>Tono: C S S M 312 re - D</i>",
+        "<i>H.P. (adaptado)</i>",
+        "",
+        "\tCayka maquisniy, señor, camachiy",
+        "\tKanpaj chaquisniypis correnkancu",
+        "\tSimiypis kanpaj ocupaway Señor."
+       ]
+      },
+      {
+       "id": "quechua-44",
+       "numero": 44,
+       "titulo": "Ni koriwanchu rantiska canqui",
+       "letra": [
+        "<i>Tono: C S S M 226 ti -bemol -Bb</i>",
+        "<i>H.P. (adaptado)</i>",
+        "",
+        "\tNi koriwanchu rantiska canqui,",
+        "\tDiospa wawanpa yawarninwanmin,",
+        "\tNitaj khapaj caywanchu rantiska,",
+        "\tCristoj khapaj yawarnillan."
+       ]
+      },
+      {
+       "id": "quechua-45",
+       "numero": 45,
+       "titulo": "Señorniy Jesuswan purishanipuni",
+       "letra": [
+        "<i>Tono: C S S M 170 mi -bemol-Eb</i>",
+        "<i>M.T.</i>",
+        "",
+        "\tSeñorniy Jesuswan purishanipuni,",
+        "\tC'anchaspa pusawan, cunan wiñaypajtaj"
+       ]
+      },
+      {
+       "id": "quechua-46",
+       "numero": 46,
+       "titulo": "Jamuy Diosman, jamuy Diosman",
+       "letra": [
+        "<i>Tono: Mensajes 65</i>",
+        "<i>M.T.</i>",
+        "",
+        "\tJamuy Diosman, jamuy Diosman,",
+        "\tSalvasunapaj",
+        "\tCunan pacha jamuy Diosman,",
+        "\tSalvasunnanpaj"
+       ]
+      },
+      {
+       "id": "quechua-47",
+       "numero": 47,
+       "titulo": "Ch'inmanta ch'inmanta",
+       "letra": [
+        "<i>Tono: R S coro 7 fa -F</i>",
+        "<i>M.A.H.</i>",
+        "",
+        "\tCh'inmanta ch'inmanta,",
+        "\tAykecuy Jesusman.",
+        "\tCh'inmanta cuticapuy,",
+        "\tSuyashasunqui Jesús"
+       ]
+      },
+      {
+       "id": "quechua-48",
+       "numero": 48,
+       "titulo": "Kayllacuy, kayllacuy",
+       "letra": [
+        "<i>Tono: R.S. coro 6 fa - F</i>",
+        "<i>M.A.H.</i>",
+        "",
+        "\tKayllacuy, kayllacuy.",
+        "\tKayllacuy Jesusman.",
+        "\tWasimpa ojllayninman,",
+        "\tSuyashasunqui Jesús."
+       ]
+      },
+      {
+       "id": "quechua-49",
+       "numero": 49,
+       "titulo": "Yupaychana Diosninchejta",
+       "letra": [
+        "<i>Tono: \"Old Hundreth\" sol-G</i>",
+        "<i>M.A.H.</i>",
+        "",
+        "\tYupaychana Diosninchejta,",
+        "\tPimanta bendicion jamun,",
+        "\tJallp'a patapi cajcuna,",
+        "\tCielopi yupaychaychejtaj,",
+        "\tDios tatata yupaychaycu,",
+        "\tDios wawanta yupaychaycu,",
+        "\tDios espiritutawanpis,",
+        "\tQuinsantin yupaychasuycu."
+       ]
+      },
+      {
+       "id": "quechua-50",
+       "numero": 50,
+       "titulo": "May sumaj may sumaj Cristo ñokapaj",
+       "letra": [
+        "<i>Tono: \"Wonderful Wonderful\" La bemol Ab</i>",
+        "<i>L.M.S.</i>",
+        "",
+        "\tMay sumaj may sumaj Cristo ñokapaj",
+        "\tPay guiay Reyninmin atiniyoj Dios.",
+        "\tSalvawan jalchawan juchamantaka.",
+        "\tTucuynejpi payllamanña taquisaj."
+       ]
+      },
+      {
+       "id": "quechua-51",
+       "numero": 51,
+       "titulo": "Kayna cunan wiñaypataj",
+       "letra": [
+        "<i>Tono: Mensajes 566</i>",
+        "<i>R.H.B.</i>",
+        "",
+        "\tKayna cunan wiñaypataj",
+        "\tCristo quiquinpuni.",
+        "\tCusicuspa causanaypaj",
+        "\tPaypi confiani.",
+        "\tPaypi confiani paypi confiani.",
+        "\tCusicuspa causanaypaj,",
+        "\tPaypi confiani"
+       ]
+      },
+      {
+       "id": "quechua-52",
+       "numero": 52,
+       "titulo": "Puncu canimin",
+       "letra": [
+        "<i>Tono: Mensajes 15</i>",
+        "<i>R.H.B.</i>",
+        "",
+        "\tPuncu canimin,",
+        "\tJesucristo nin.",
+        "\tÑokanejta yaycujcuna",
+        "\tWiñay Salvos cankancu."
+       ]
+      },
+      {
+       "id": "quechua-53",
+       "numero": 53,
+       "titulo": "Eternidad eternidad",
+       "letra": [
+        "<i>Tono: R.S. coro 8 la-A</i>",
+        "<i>M.A.H.</i>",
+        "",
+        "\tEternidad eternidad",
+        "\t¿Maypi pasaj rishaniri?",
+        "\tEternidad, eternidad,",
+        "\t¿Maypi pasaj rishanqui kan?"
+       ]
+      },
+      {
+       "id": "quechua-54",
+       "numero": 54,
+       "titulo": "Intimanta aswan c'achitu wasiy tian",
+       "letra": [
+        "<i>Tono: Un palacio tengo</i>",
+        "",
+        "\tIntimanta aswan c'achitu wasiy tian",
+        "\tIntimanta aswan c'achitu wasiy tian",
+        "\tIntimanta aswan c'achitu wasiy tian",
+        "\tAswan patapi."
+       ]
+      },
+      {
+       "id": "quechua-55",
+       "numero": 55,
+       "titulo": "Pay atin salvayta",
+       "letra": [
+        "<i>Tono: C S S M 52 sol-G</i>",
+        "<i>A.B.</i>",
+        "",
+        "\tPay atin salvayta",
+        "\tPay atin salvayta,",
+        "\tTucuy jamujcunata paynejta Diosman",
+        "\tWiñaypaj causashaspa,",
+        "\tWiñaypaj causashaspa,",
+        "\tPaycunaraycumin mañapushantaj pay."
+       ]
+      },
+      {
+       "id": "quechua-56",
+       "numero": 56,
+       "titulo": "Diospata atiynin cambiasuyta atin",
+       "letra": [
+        "<i>Tono: Solo el poder de Dios</i>",
+        "<i>S.P.G.</i>",
+        "",
+        "\tDiospata atiynin cambiasuyta atin",
+        "\tRicunqui pruebata cambiawaskanpi Pay.",
+        "\tContento caniña, Señorta katispa,",
+        "\tMosoj runaña cani mosojmin."
+       ]
+      },
+      {
+       "id": "quechua-57",
+       "numero": 57,
+       "titulo": "Cusiricuni ñokaj sonkoypi",
+       "letra": [
+        "<i>Tono: C S S M 258 fa-F</i>",
+        "<i>H.P. (adaptado)</i>",
+        "",
+        "\tCusiricuni ñokaj sonkoypi,",
+        "\tSalvadorniy chaypi causashan",
+        "\tC'anchayninta apaycamun",
+        "\tWjch'ushantaj juchayta,",
+        "\tTaquishani cunan sonkoy uqhupi."
+       ]
+      },
+      {
+       "id": "quechua-58",
+       "numero": 58,
+       "titulo": "Canmin uj pujyu, pichacunapaj",
+       "letra": [
+        "<i>Tono: C S S M 279 mi-E</i>",
+        "<i>H.P. (adaptado)</i>",
+        "",
+        "\tCanmin uj pujyu, pichacunapaj.",
+        "\tCanmin uj pacha mana tutayoj.",
+        "\tKepis chincarin, ciego ricuncu,",
+        "\tMilagroyoj atynin calvarioj yawarniynpi"
+       ]
+      },
+      {
+       "id": "quechua-59",
+       "numero": 59,
+       "titulo": "Desanimaska ¡ni puni!",
+       "letra": [
+        "<i>Tono: C C 123 sol -G</i>",
+        "<i>M.M.</i>",
+        "",
+        "\tDesanimaska ¡ni puni!",
+        "\t¿Sakerpayaskas? ¡ni puni!",
+        "\tLlaquiy jamuchun cusiy cachun,",
+        "\tCristopipuni confiasun.",
+        "\tCristopipuni, Cristopipuni",
+        "\tConfiasun."
+       ]
+      },
+      {
+       "id": "quechua-60",
+       "numero": 60,
+       "titulo": "Cristo salvadorniy wakaychawan",
+       "letra": [
+        "<i>Tono: Mensajes 574</i>",
+        "",
+        "\tCristo salvadorniy wakaychawan,",
+        "\tWakaychawan, wakaycahwan.",
+        "\tCristo Salvadorniy wakaychawan,",
+        "\tWiñaypaj wakaychawan."
+       ]
+      },
+      {
+       "id": "quechua-61",
+       "numero": 61,
+       "titulo": "Sakeychej wawasta jamunancuta",
+       "letra": [
+        "<i>A.B.</i>",
+        "",
+        "\tSakeychej wawasta jamunancuta,",
+        "\twajyashan Jesús sumaj munacuywan.",
+        "\tPaycunajtapuni Diospa reinonka,",
+        "\tUyariychej wawas, vozninta cunan."
+       ]
+      },
+      {
+       "id": "quechua-62",
+       "numero": 62,
+       "titulo": "Canmin uj atipay",
+       "letra": [
+        "<i>Tono: C. S. S. M. Mi bemol Eb</i>",
+        "<i>H.P.</i>",
+        "",
+        "\tCanmin uj atipay,",
+        "\tDiospa atipaymin,",
+        "\tÑokapaj, ñokapaj,",
+        "\tWakaychawan Diosniy."
+       ]
+      },
+      {
+       "id": "quechua-63",
+       "numero": 63,
+       "titulo": "Crsito, Cristo, Cristo",
+       "letra": [
+        "<i>Tono: Mensajes 748</i>",
+        "<i>H.P. (adaptado)</i>",
+        "",
+        "\tCrsito, Cristo, Cristo,",
+        "\tSumaj suti chay,",
+        "\tSonkoyta junt'achin,",
+        "\tTaquichiwan ñanniypi."
+       ]
+      },
+      {
+       "id": "quechua-64",
+       "numero": 64,
+       "titulo": "Sonkoy uqhupi cusicuni",
+       "letra": [
+        "<i>Tono: C. S. S. M. 304 la bemol- A-b</i>",
+        "<i>H.P. (adaptado)</i>",
+        "",
+        "\tSonkoy uqhupi cusicuni,",
+        "\tCusicuni ñoka taquishani ñoka,",
+        "\tSonkoy uqhupi cusicuni.",
+        "\tChanta taquiyta munani."
+       ]
+      },
+      {
+       "id": "quechua-65",
+       "numero": 65,
+       "titulo": "Cristo causan, Cristo causan",
+       "letra": [
+        "<i>Tono: C.C. 53 mi bemol-Eb</i>",
+        "<i>H.P.</i>",
+        "",
+        "\tCristo causan, Cristo causan",
+        "\tCristo causan ñokapi.",
+        "\tMunayninta ricuchin, khechuwanmin nanayta,",
+        "\tÑokapaj caypi, cielo Cristo causan"
+       ]
+      },
+      {
+       "id": "quechua-66",
+       "numero": 66,
+       "titulo": "Cristoj c'acha caskanta ricuchiywan",
+       "letra": [
+        "<i>Tono: C. S. S. M. 301 mi bemol - Eb</i>",
+        "<i>H.P. (adaptado)</i>",
+        "",
+        "\tCristoj c'acha caskanta ricuchiywan,",
+        "\tQhuyaynin, munacuynin, santo caskan.",
+        "\tSanto Espiritu, kan sonkoyta junt'achiy",
+        "\tCristoj c'acha caskanta ricuchiyman."
+       ]
+      },
+      {
+       "id": "quechua-67",
+       "numero": 67,
+       "titulo": "Munacuspa, munacuspa",
+       "letra": [
+        "<i>Tono: Mensajes 611</i>",
+        "<i>H.P.</i>",
+        "",
+        "\tMunacuspa, munacuspa,",
+        "\tPay jamurka cayman.",
+        "\tMunacuspa, munacuspa,",
+        "\tSalvanawanchejpaj."
+       ]
+      },
+      {
+       "id": "quechua-68",
+       "numero": 68,
+       "titulo": "CRISTO TUCUY IMAY",
+       "letra": [
+        "<i>Tono: Es Cristo mi todo</i>",
+        "<i>B.Z.</i>",
+        "",
+        "\tTucuy ima ñokapaj",
+        "\tCristo Salvador",
+        "\tMundoman jamurka",
+        "\tSalvanawanpaj.",
+        "\tMana mancharinichu",
+        "\tPay ñokawan cashan",
+        "\tSumaj michejniymin.",
+        "\tPay jallch'awaska.",
+        "\tKan canqui oh Cristo,",
+        "\tTucuy munayniy,",
+        "\tKanllaman koyqui",
+        "\tTucuy sonkoyta.",
+        "\tJallch'away, oh Cristo,",
+        "\tTucuy munayniy,",
+        "\tWiñaypaj munani",
+        "\tWawayqui cayta."
+       ]
+      },
+      {
+       "id": "quechua-69",
+       "numero": 69,
+       "titulo": "Señorniy Jesuswan",
+       "letra": [
+        "\tSeñorniy Jesuswan",
+        "\tPurishani puni",
+        "\tC'anchaspa pusawan",
+        "\tCunan y wiñaypis."
+       ]
+      },
+      {
+       "id": "quechua-70",
+       "numero": 70,
+       "titulo": "Causay t'antata miqhushanimin",
+       "letra": [
+        "<i>Tono: Mensajes 583</i>",
+        "<i>Tono: \"I'm Feeding on the Living\"</i>",
+        "<i>A.H.S.</i>",
+        "",
+        "\tCausay t'antata miqhushanimin,",
+        "\tPujyumanta ujyashanitaj,",
+        "\tPipis ujyajri, Cristo nin,",
+        "\tMañana ch'aquichicunchu.",
+        "\t¿Cierto, ni ch'aquichicun?",
+        "\tNiña ch'aquichicunchu",
+        "\t¿Cierto, ni ch'aquichicun?",
+        "\tNiña ch'aquichicunmanchu",
+        "\tPipis ujyajri, Cristo nin,",
+        "\tNiña ch'aquichicunmanchu."
+       ]
+      },
+      {
+       "id": "quechua-71",
+       "numero": 71,
+       "titulo": "Jesucristo seguisajpuni, (3v)",
+       "letra": [
+        "<i>Tono: He decidido</i>",
+        "",
+        "\tJesucristo seguisajpuni, (3v)",
+        "\tNi khepaman cutiymanchu.",
+        "\tCristo ñaupajta perdonawarka, (3v)",
+        "\tNi khepaman cutiymanchu.",
+        "\tÑa sakeniña mundo cosasta (3v)",
+        "\tNi khepaman cutiymanchu.",
+        "\tSapaypis casaj seguisajpuni, (3v)",
+        "\tNi khepaman cutiymanchu.",
+        "\tJesucristowan cusiska cani, (3v)",
+        "\tNi khepaman cutiymanchu.",
+        "\tPhuticuyniypi pay sonkochawan, (3v)",
+        "\tNi khepaman cutiymanchu."
+       ]
+      }
+     ]
+    },
+    {
      "id": "nuevos",
      "nombre": "Más coritos",
      "detalle": "Aquí van llegando solos los que se agregan",
-     "canciones": []
+     "canciones": [
+      {
+       "id": "nuevos-060",
+       "numero": 1,
+       "titulo": "NO HAY MAS TRISTEZA",
+       "letra": [
+        "\tNo hay más tristeza en el cielo",
+        "\tNi llanto, ni amargo dolor;",
+        "\tNo hay corazón angustiado",
+        "\tDo reina el Dios de amor.",
+        "\tLas nubes de nuestro horizonte",
+        "\tJamás aparecen allá;",
+        "\tEl Señor en su gloria esplendente",
+        "\tDerrama su luz celestial.",
+        "",
+        "\tYo voy a la patria del alma",
+        "\tDo Cristo prepara mi hogar,",
+        "\tDo todos los santificados",
+        "\tIrán para siempre a morar,",
+        "\tEl día feliz ya se acerca",
+        "\tEn que el sol para mí se pondrá;",
+        "\tOh, que gozo será cuando mire al Señor",
+        "\tEn aquella hermosa ciudad.",
+        "",
+        "\tNo hay aflicción en el cielo",
+        "\tNi pruebas existen allá;",
+        "\tEl alma que en Cristo reposa",
+        "\tSeguro en su seno estará.",
+        "\tNo hay tentación en el cielo",
+        "\tNi sombra de muerte atroz;",
+        "\tEl árbol de vida florece",
+        "\tDo fluye el río de Dios.",
+        "",
+        "\tCuán dulce será en el cielo;",
+        "\tPasando las penas aquí;",
+        "\tVolveremos a ser reunidos",
+        "\tCon nuestro amado allí.",
+        "\tPor todos los siglos eternos",
+        "\tQue dicha inefable ha de ser;",
+        "\tEstar en presencia de Cristo",
+        "\tGozando de eterno placer."
+       ]
+      },
+      {
+       "id": "nuevos-061",
+       "numero": 2,
+       "titulo": "BENDITO JESUS",
+       "letra": [
+        "\tFue profunda la paz que por fin encontré",
+        "\tSanto gozo que el mundo no da;",
+        "\tCuando vine con fe, cuerpo y alma entregué;",
+        "\tA mi tierno bendito Jesús.",
+        "",
+        "\t<b>Bendito Jesús, bendito Jesús</b>",
+        "\t<b>Loado por célicas huestes en luz;</b>",
+        "\t<b>Me postro en amor divino Señor</b>",
+        "\t<b>Mi tierno bendito Jesús.</b>",
+        "",
+        "\tA tus pies mis talentos gozoso pondré",
+        "\tTu cariño mi premio será;",
+        "\tNada quiero guardar, todo quiero entregar",
+        "\tA mi tierno bendito Jesús.",
+        "",
+        "\tEres verbo de vida, Cordero de Dios",
+        "\tEl anciano de días mi paz;",
+        "\tDigno eres Señor de mi honra y loor",
+        "\tMi tierno bendito Jesús."
+       ]
+      },
+      {
+       "id": "nuevos-062",
+       "numero": 3,
+       "titulo": "SEÑOR MI DIOS",
+       "letra": [
+        "\tSeñor mi Dios quiero ser fiel",
+        "\tEn tu verdad, y en tu amor;",
+        "\tVengo a ti, quiero encontrar",
+        "\tPerfecta paz en tu bondad.",
+        "",
+        "\t<b>Tú puedes Señor calmar mi dolor</b>",
+        "\t<b>Calmar la tristeza de mi corazón. bis.</b>",
+        "",
+        "\tNo seguiré en el pecar",
+        "\tNo debo andar en la maldad;",
+        "\tQuiero tener dentro mi ser",
+        "\tDulce expresión de paz y amor.",
+        "",
+        "\tYo encontré tranquilidad",
+        "\tJunto a tus pies, bendito Dios;",
+        "\tAcuérdate de mí Señor",
+        "\tDame salud calma el dolor.",
+        "",
+        "\tSi fui infiel no comprendí",
+        "\tEn la maldad lejos vagué;",
+        "\tAhora Señor perdóname",
+        "\tLimpia mi ser, quiero ser fiel."
+       ]
+      },
+      {
+       "id": "nuevos-063",
+       "numero": 4,
+       "titulo": "DEL CIENO INMUNDO",
+       "letra": [
+        "\tDel cieno inmundo me levantó",
+        "\tEn una roca me afirmó;",
+        "\tUn canto nuevo por fin me dio",
+        "\tUn canto fiel, aleluya."
+       ]
+      },
+      {
+       "id": "nuevos-064",
+       "numero": 5,
+       "titulo": "EN CULTO TENEBROSO",
+       "letra": [
+        "\tEn culto tenebroso",
+        "\tMi espíritu yacía;",
+        "\tMoribundo y doloroso",
+        "\tLa iniquidad crecía.",
+        "",
+        "\t<b>La humanidad entera</b>",
+        "\t<b>Está cegada en mal;</b>",
+        "\t<b>Es el pecado cual pantera</b>",
+        "\t<b>Que acecha con muerte fatal.</b>",
+        "",
+        "\tCristo es mi Dios y Salvador",
+        "\tMi bien, mi paz y mi salud;",
+        "\tMostróme su infinito amor",
+        "\tMuriendo en la cruenta cruz.",
+        "",
+        "\tLa deuda de su grande amor",
+        "\tOh, nunca yo podré pagar;",
+        "\tPor sus heridas y dolor",
+        "\tPerfecta paz me dio el Señor."
+       ]
+      },
+      {
+       "id": "nuevos-065",
+       "numero": 6,
+       "titulo": "MI QUERIDO HERMANO",
+       "letra": [
+        "\tMi querido hermano tendrás que trabajar",
+        "\tEn Cristo busca siempre tu amigo y Salvador",
+        "\tPero nunca tú, desmayes en la obra",
+        "\tY sigue adelante con Cristo el Señor.",
+        "",
+        "\t<b>Y tendrás, y tendrás, y tendrás</b>",
+        "\t<b>La dicha de servir; de servir,</b>",
+        "\t<b>De servir, de servir</b>",
+        "\t<b>A nuestro Salvador.</b>",
+        "",
+        "\tPorque la mies es mucha y pocos los obreros",
+        "\tTenemos que luchar y almas rescatar;",
+        "\tCristo nos mandó a predicar a todos",
+        "\tA todos los que quieran a Cristo conocer."
+       ]
+      },
+      {
+       "id": "nuevos-066",
+       "numero": 7,
+       "titulo": "A LA CASA DE JAIRO",
+       "letra": [
+        "\tA la casa de Jairo iba Jesús",
+        "\tUna gran multitud iba tras él;",
+        "\tUna pobre mujer llena de fe",
+        "\tNo miró la multitud más le tocó.",
+        "",
+        "\t<b>Haz tú, cual la mujer que le tocó</b>",
+        "\t<b>El borde del vestido del Señor;</b>",
+        "\t<b>Virtud salió de él, y ella sanó</b>",
+        "\t<b>Y si le tocas tú, salvo serás.</b>",
+        "",
+        "\tAquel pueblo inmenso le escuchó",
+        "\tUna parte creía en el Señor;",
+        "\tPero el resto furioso rechazó",
+        "\tA esta mensajera del excelso amor.",
+        "",
+        "\tJesucristo fui yo quien te tocó",
+        "\tY mi mal ningún doctor pudo quitar;",
+        "\tMas tu mano potente me sanó",
+        "\tY mi alma y cuerpo entrego a mi Señor."
+       ]
+      },
+      {
+       "id": "nuevos-067",
+       "numero": 8,
+       "titulo": "DIVINA TRINIDAD",
+       "letra": [
+        "\tPadre santo te aprecio (bis)",
+        "\tTe amo, te alabo;",
+        "\tPostrado te adoro",
+        "\tPadre santo te aprecio.",
+        "",
+        "\t<b>Jesucristo maravilloso eres tú (bis)</b>",
+        "\t<b>Del pecado me salvaste</b>",
+        "\t<b>Tu Espíritu mandaste</b>",
+        "\t<b>Jesucristo maravilloso eres tú.</b>",
+        "",
+        "\tEspíritu Santo eres Consolador (bis)",
+        "\tMe guías, me mueves;",
+        "\tEn mi ser tú vives",
+        "\tEspíritu Santo eres Consolador."
+       ]
+      },
+      {
+       "id": "nuevos-068",
+       "numero": 9,
+       "titulo": "A QUIÉN IRÉ",
+       "letra": [
+        "\tEn este mundo lleno de dolor",
+        "\tRodeado estoy de males mil;",
+        "\tSoy incapaz, lidiar con Satanás",
+        "\tEn esta lucha tan hostil.",
+        "",
+        "\t<b>A quién iré, oh, ¿a quién iré?</b>",
+        "\t<b>A quién iré sino a Jesús;</b>",
+        "\t<b>El me salvó y mi alma transformó</b>",
+        "\t<b>A quién iré sino a Jesús.</b>",
+        "",
+        "\tCristo es el único camino a Dios",
+        "\tMi gozo es caminar con Él",
+        "\tÉl es la vida, y Él es la verdad",
+        "\tA mí, más dulce que la miel.",
+        "",
+        "\tHambre y sed en mi alma tengo yo",
+        "\tLa satisface mi Jesús;",
+        "\tY en ningún otro hay salud y paz",
+        "\tCristo es el príncipe de luz"
+       ]
+      },
+      {
+       "id": "nuevos-069",
+       "numero": 10,
+       "titulo": "VIAJABA EN TRISTE SOLEDAD",
+       "letra": [
+        "\tViajaba en triste soledad",
+        "\tY nadie me buscó;",
+        "\tLa carga horrible de impiedad",
+        "\tMás grande se volvió;",
+        "\tLe dije a Jesucristo",
+        "\tQue me trataban mal",
+        "\tEntonces le oí, así decir.",
+        "",
+        "\tCamino del Calvario",
+        "\tMi pie también sufrió;",
+        "\tLa cruz que yo cargaba",
+        "\tMi cuerpo doblegó.",
+        "\tProsigue peregrino",
+        "\tQue el alba ya vendrá",
+        "\tTu cruz levanta y ven",
+        "\tEn pos de mí.",
+        "",
+        "\tA veces dije que por Él",
+        "\tPenoso estaba yo:",
+        "\tQue mucho ya sacrifiqué",
+        "\tTu senda por andar.",
+        "\tMi fama y mi fortuna",
+        "\tPor ti yo abandoné;",
+        "\tEntonces le oí, así decir.",
+        "",
+        "\tMi hogar de eterna gloria",
+        "\tPor ti yo la dejé;",
+        "\tMis manos enclavadas",
+        "\tEn cruenta cruz miré.",
+        "\tMás hoy caminaremos",
+        "\tUnidos tú y yo",
+        "\tTu cruz levanta y ven;",
+        "\tEn pos de mí."
+       ]
+      },
+      {
+       "id": "nuevos-070",
+       "numero": 11,
+       "titulo": "PECADOR INDIGNO",
+       "letra": [
+        "\tPecador indigno soy en este mundo",
+        "\tLleno de tristezas, lleno de dolor;",
+        "\tEn mis aflicciones y tribulaciones",
+        "\tMi alma está muy triste líbrame Señor.",
+        "",
+        "\t<b>Por su senda iremos, hermanos míos</b>",
+        "\t<b>Con fe y con calma llenos de amor;</b>",
+        "\t<b>A todos los salvados y redimidos</b>",
+        "\t<b>Corona de vida Él nos ceñirá.</b>",
+        "",
+        "\tBienes y riquezas no salvan al hombre",
+        "\tLa sangre preciosa, todo limpiará;",
+        "\tLas enfermedades y también la muerte",
+        "\tLa sangre de Cristo, todo quitará."
+       ]
+      },
+      {
+       "id": "nuevos-071",
+       "numero": 12,
+       "titulo": "SIGO ESCALANDO PELDAÑOS",
+       "letra": [
+        "\tSigo escalando peldaños",
+        "\tSigo mirando esa cruz;",
+        "\tSigo el camino angosto",
+        "\tCon Cristo es mucho mejor",
+        "",
+        "\t<b>Ya viene la recompensa</b>",
+        "\t<b>Ya no voy a llorar;</b>",
+        "\t<b>Tengo a Cristo en mi vida</b>",
+        "\t<b>Por eso quiero escalar.</b>",
+        "",
+        "\tA veces me siento débil",
+        "\tY no puedo escalar;",
+        "\tAlzo mis manos en alto",
+        "\tY Cristo fuerzas me da."
+       ]
+      },
+      {
+       "id": "nuevos-072",
+       "numero": 13,
+       "titulo": "PEREGRINO",
+       "letra": [
+        "\tPeregrino seré en esta tierra, solo",
+        "\tViajando al cielo donde vamos a morar;",
+        "\tAunque copioso sea el llanto de un cristiano",
+        "\tMuy pronto llegaremos al celeste hogar",
+        "",
+        "\tMuy pronto vengo dice nuestro amado",
+        "\tSed fieles pues, que el galardón conmigo",
+        "\tSolo esperad porque tengo unas ovejas;",
+        "\tQue pertenecerán también al más allá.",
+        "",
+        "\tLa creación con gemidos hoy espera",
+        "\tLa venida de Cristo el Señor,",
+        "\tEspero el día cuando ya los redimidos",
+        "\tEstén cantando a los pies del Salvador."
+       ]
+      },
+      {
+       "id": "nuevos-073",
+       "numero": 14,
+       "titulo": "SOLO HABRÁ PAZ EN EL CIELO",
+       "letra": [
+        "\tSolo habrá paz en el cielo",
+        "\tAlgún día yo sé;",
+        "\tSolo habrá paz en el cielo",
+        "\tYo sé; para mí.",
+        "",
+        "\tNo habrá tristeza ni pena",
+        "\tNada de luchas allí;",
+        "\tSolo habrá paz en el cielo",
+        "\tPara mí, oh sí.",
+        "",
+        "\tPues cansado estoy",
+        "\tMás tendré que seguir;",
+        "\tHasta que Cristo me llame;",
+        "\tAl cielo, oh sí.",
+        "",
+        "\tTodo allí resplandece",
+        "\tY el cordero es la luz;",
+        "\tPero la noche es tan negra",
+        "\tCual la mar, oh sí.",
+        "",
+        "\tSolo habrá paz en el cielo",
+        "\tAlgún día yo sé;",
+        "\tSolo habrá paz en el cielo",
+        "\tYo sé; para mí."
+       ]
+      },
+      {
+       "id": "nuevos-074",
+       "numero": 15,
+       "titulo": "DICEN QUE NO EXISTES",
+       "letra": [
+        "\tDicen que no existes",
+        "\tQue no eres realidad;",
+        "\tPero estás vibrando",
+        "\tDentro mío una vez más.",
+        "\tObras en tu pueblo",
+        "\tCon amor y santidad,",
+        "\tY te siento más y más."
+       ]
+      },
+      {
+       "id": "nuevos-075",
+       "numero": 16,
+       "titulo": "HA DE NACER",
+       "letra": [
+        "\tHa de nacer, oh, qué maravilla",
+        "\tNo en palacio de gran Señor;",
+        "\tAl contemplarme Cristo se humilla",
+        "\tCuánto le cuesta ser redentor.",
+        "",
+        "\t<b>Ha de nacer.... en un establo,</b>",
+        "\t<b>Viene buscando... al pecador;</b>",
+        "\t<b>Ha de morir... en el calvario,</b>",
+        "\t<b>Cuánto le cuesta... ser redentor.</b>",
+        "",
+        "\tHijo de Dios es, Dios de señores",
+        "\tTodo el desprecio Él padeció;",
+        "\tCristo Jesús varón de dolores",
+        "\tCuanto le cuesta ser redentor.",
+        "",
+        "\tEl como buen Rey entre ladrones",
+        "\tEn el calvario cual malhechor;",
+        "\tCristo su vida da por los hombres",
+        "\tCuánto le cuesta ser redentor."
+       ]
+      },
+      {
+       "id": "nuevos-076",
+       "numero": 17,
+       "titulo": "MUCHAS COSAS",
+       "letra": [
+        "\tMuchas cosas hermosas",
+        "\tEn los cielos veremos;",
+        "\tMuchas cosas hermosas",
+        "\tQue jamás hemos visto.",
+        "",
+        "\tMuchas cosas hermosas",
+        "\tEn los cielos oiremos;",
+        "\tMuchas cosas hermosas",
+        "\tQue jamás hemos oído.",
+        "",
+        "\tMuchas cosas hermosas",
+        "\tEn los cielos tendremos;",
+        "\tMuchas cosas hermosas",
+        "\tQue jamás las tuvimos.",
+        "",
+        "\tOh, qué cosa hermosa",
+        "\tSerá el vivir en los cielos;",
+        "\tOh, qué cosa hermosa",
+        "\tEncontrarnos con Cristo."
+       ]
+      },
+      {
+       "id": "nuevos-077",
+       "numero": 18,
+       "titulo": "CANTO PORQUE TENGO AMOR",
+       "letra": [
+        "\tCanto de alegría porque tengo amor,",
+        "\tVivo cada día por el Salvador;",
+        "\tQuiero a todos de Él siempre hablar,",
+        "\tPorque Cristo a todos los quiere salvar.",
+        "",
+        "\t<b>Canto… porque tengo amor,</b>",
+        "\t<b>Vivo… por el Salvador;</b>",
+        "\t<b>Quiero… de Él siempre hablar;</b>",
+        "\t<b>Cristo… me ha de ayudar.</b>",
+        "",
+        "\tEn todas tus pruebas Él te ayudará,",
+        "\tNo te desampara, ni te dejará;",
+        "\tÉl te necesita para trabajar;",
+        "\tVamos adelante, vamos a triunfar."
+       ]
+      },
+      {
+       "id": "nuevos-078",
+       "numero": 19,
+       "titulo": "PEQUÉ, PEQUÉ",
+       "letra": [
+        "\tPequé, pequé Dios mío",
+        "\tPerdón Señor, perdón",
+        "\tTan grandes son mis culpas",
+        "\tMayor es tu bondad (bis)"
+       ]
+      },
+      {
+       "id": "nuevos-079",
+       "numero": 20,
+       "titulo": "SÉ QUE SOY NADA",
+       "letra": [
+        "\tSé que soy nada y del polvo nací,",
+        "\tPero tú me amaste y moriste por mí;",
+        "\tAnte la cruz solo puedo expresar,",
+        "\tSoy de ti, soy de ti.",
+        "",
+        "\t<b>Toma mis manos te pido</b>",
+        "\t<b>Toma mis labios de alabo;</b>",
+        "\t<b>Toma mi vida, oh Padre</b>",
+        "\t<b>Soy de ti, soy de ti.</b>",
+        "",
+        "\tCuando de rodillas te miro Señor",
+        "\tVeo tu grandeza y mi pequeñez;",
+        "\tAnte la cruz solo puedo expresar,",
+        "\tSoy de ti, soy de ti.",
+        "",
+        "<b>¡OJO! OTRA VERSIÓN</b>",
+        "",
+        "\tSé que soy nada y del polvo nací,",
+        "\tPero tú me amas pues moriste por mí;",
+        "\tAnte la cruz solo puedo exclamar,",
+        "\tTuyo soy, tuyo soy.",
+        "",
+        "\t<b>Toma mis manos te pido</b>",
+        "\t<b>Toma mis labios de alabo;</b>",
+        "\t<b>Toma mi vida, oh Padre</b>",
+        "\t<b>Tuyo soy, tuyo soy.</b>",
+        "",
+        "\tCuando de rodillas te miro Señor",
+        "\tVeo tu grandeza y mi pequeñez;",
+        "\tAnte la cruz solo puedo exclamar",
+        "\tTuyo soy, tuyo soy."
+       ]
+      },
+      {
+       "id": "nuevos-080",
+       "numero": 21,
+       "titulo": "NOMBRE SOBRE TODO NOMBRE",
+       "letra": [
+        "\tNombre sobre todo nombre",
+        "\tEs el Nombre de mi Cristo;",
+        "\tAnte tan glorioso Nombre",
+        "\tTodos se postrarán.",
+        "",
+        "\t<b>Todas las fuerzas de oscuridad</b>",
+        "\t<b>De todo el mundo la Humanidad</b>",
+        "\t<b>Todos los cielos y su potestad</b>",
+        "\t<b>Todos se postrarán.</b>",
+        "",
+        "\tNuestros ojos le contemplan",
+        "\tNuestro corazón le adora;",
+        "\tNuestra lengua le proclama,",
+        "\tJesucristo es Señor."
+       ]
+      },
+      {
+       "id": "nuevos-081",
+       "numero": 22,
+       "titulo": "SANTO ES EL SEÑOR",
+       "letra": [
+        "\tMientras tengo yo voz para cantar",
+        "\tAl Señor elevo mi canción;",
+        "\tAl nacer el sol o al anochecer",
+        "\tAl Señor siempre alabaré.",
+        "",
+        "\t<b>Santo es el Señor, aleluya</b>",
+        "\t<b>Hizo maravillas cuando estuvo aquí</b>",
+        "\t<b>Santo es el Señor, aleluya</b>",
+        "\t<b>Quiero a su Reino ir a morar.</b>",
+        "",
+        "\tQuieres tú también alabar a nuestro Dios",
+        "\tVen acude pronto a Jesús;",
+        "\tTodos juntos hoy entonemos a una voz",
+        "\tY cantemos del amor de Dios."
+       ]
+      },
+      {
+       "id": "nuevos-083",
+       "numero": 23,
+       "titulo": "EN LAS PLAYAS DE GALILEA",
+       "letra": [
+        "\tAllá en las playas de Galilea",
+        "\tHumildes hombres llama el Señor;",
+        "\tFuego inflamado por la Judea",
+        "\tLa dulce llama de mil amor.",
+        "",
+        "\t<b>Dulce evangelio hoy predicado</b>",
+        "\t<b>Del cual emana felicidad;</b>",
+        "\t<b>Que de los cielos ha sido enviado</b>",
+        "\t<b>A dar al mundo la claridad.</b>",
+        "",
+        "\tDa vida eterna, hecha la simiente",
+        "\tJunto al lago Genezaret;",
+        "\tBellas palabras de amor ardiente",
+        "\tPor el profeta de Nazaret.",
+        "",
+        "\tAl dar Jesús su gran doctrina",
+        "\tCon rapidez se dio a entender;",
+        "\tY conmoviose la palestina",
+        "\tAl ver un nuevo amanecer.",
+        "",
+        "\tQuiero que me hagas noble y sincero",
+        "\tPara en tu causa poder andar;",
+        "\tSer decidido fiel mensajero",
+        "\tY tu palabra poder hablar."
+       ]
+      },
+      {
+       "id": "nuevos-084",
+       "numero": 24,
+       "titulo": "TUS PALABRAS, OH SEÑOR",
+       "letra": [
+        "\tOh, Señor escucha mi oración",
+        "\tDame tu gran poder para oír tu voz. bis.",
+        "",
+        "\t<b>Tus palabras oh, Señor</b>",
+        "\t<b>Son más dulces que la miel;</b>",
+        "\t<b>Me confortan, me dan paz,</b>",
+        "\t<b>Me hablan de tu amor.</b>",
+        "",
+        "\tHay riquezas en el mundo aquí",
+        "\tTodas sí, oh Señor, se terminarán. bis.",
+        "",
+        "\tAunque tan hermosa es la flor",
+        "\tNunca ha de durar, se marchitarán. bis.",
+        "",
+        "\tHay tristeza, llanto y dolor",
+        "\tOh, Señor Jesús no me dejaras. bis.",
+        "",
+        "\tTus promesas me alegran Señor",
+        "\tEllas son mi consuelo en mi aflicción. bis.",
+        "",
+        "\tAunque el mundo me aborrece a mí",
+        "\tNunca me olvidare de tus promesas. bis.",
+        "",
+        "\tCuando vengas en las nubes mi Señor",
+        "\tTú me llevarás a tu hogar celestial. bis."
+       ]
+      },
+      {
+       "id": "nuevos-085",
+       "numero": 25,
+       "titulo": "SEÑOR ¿QUIÉN ENTRARÁ?",
+       "letra": [
+        "\tSeñor ¿quién entrará?",
+        "\tEn tu santuario para adorar;",
+        "\tEl limpio de manos y de corazón puro bis.",
+        "\tQue no es vanidoso, que sabe amar",
+        "",
+        "\tSeñor yo quiero entrar",
+        "\tEn tu santuario para adorar;",
+        "\tOh, limpia mis manos y mi corazón bis.",
+        "\tMi vanidad quita, y dame tu amor.",
+        "",
+        "\tSeñor ya puedo entrar",
+        "\tEn tu santuario para adorar;",
+        "\tTu sangre me limpia, me das el perdón, bis.",
+        "\tTu Espíritu Santo me llena de amor."
+       ]
+      },
+      {
+       "id": "nuevos-086",
+       "numero": 26,
+       "titulo": "CANTAD HERMANOS",
+       "letra": [
+        "\tCantad hermanos",
+        "\tCantad y orad. bis.",
+        "\tSi una prueba estás pasando",
+        "\tCantad hermano,",
+        "\tCantad y orad",
+        "",
+        "\tSi el enemigo viene a tu vida",
+        "\tPara turbarle a tu corazón",
+        "\tPide auxilio al que es tres veces santo bis.",
+        "\tY Él enseguida te librará."
+       ]
+      },
+      {
+       "id": "nuevos-088",
+       "numero": 27,
+       "titulo": "EL GRAN REY BAJARÁ",
+       "letra": [
+        "\tEl gran Rey Bajará bis.",
+        "\tY la tierra temblará.",
+        "",
+        "\t<b>Aquel día cerca está ya; bis.</b>",
+        "\t<b>Aquel día al pecado venceré.</b>",
+        "",
+        "\tEsperemos al Señor bis.",
+        "\tLa corona nos dará.",
+        "",
+        "<b>¡OJO! OTRA VERSIÓN</b>",
+        "",
+        "\tEl Señor volverá bis.",
+        "\tY nos arrebatará.",
+        "",
+        "\t<b>Aquel día cerca está ya;</b>",
+        "\t<b>Aquel día al pecado venceré. bis.</b>",
+        "",
+        "\tEsperemos al Señor",
+        "\tLa corona nos dará. bis."
+       ]
+      },
+      {
+       "id": "nuevos-089",
+       "numero": 28,
+       "titulo": "¿DÓNDE ESTÁN?",
+       "letra": [
+        "\t¿Dónde están los hermanos de ayer bis.",
+        "\tQue alababan a Cristo Jesús?",
+        "",
+        "\t¡Oh! qué pronto se olvidaron bis.",
+        "\tLas promesas que hicieron a Dios.",
+        "",
+        "\tY nosotros que estamos aquí, bis.",
+        "\tAlabando a Cristo Jesús.",
+        "",
+        "\tNunca, nunca nos apartemos bis.",
+        "\tDel camino de Cristo Jesús.",
+        "",
+        "\t¡Ay! de los que blasfeman la fe; bis.",
+        "\t¿Qué cuenta darán al Señor?",
+        "",
+        "\tPorque todos compareceremos bis.",
+        "\tAnte el gran tribunal del Señor."
+       ]
+      },
+      {
+       "id": "nuevos-090",
+       "numero": 29,
+       "titulo": "VENCERÉ",
+       "letra": [
+        "\tVenceré, venceré, venceré",
+        "\tCon la ayuda de mi Dios venceré;",
+        "\tSi el diablo viene a mí",
+        "\tNo más caso le haré",
+        "\tVenceré, venceré, venceré.",
+        "",
+        "\tMi Jesús cuidara de mí. (bis)",
+        "\tEn la Prueba, lucha, en la tempestad",
+        "\tSeguro estoy,",
+        "\tMi Jesús cuidara de mí."
+       ]
+      },
+      {
+       "id": "nuevos-091",
+       "numero": 30,
+       "titulo": "POLVO SOY",
+       "letra": [
+        "\tPolvo de la tierra soy bis.",
+        "\tSemejante a mi Señor.",
+        "",
+        "\tPrecio de su vida soy bis.",
+        "\tCon su sangre me compró.",
+        "",
+        "\tSeñor Jesucristo,",
+        "\tNo me desampares",
+        "\tEn las pruebas y en las luchas",
+        "\tMás y más te necesito",
+        "",
+        "\tSin mirar hacia atrás",
+        "\tNi volver a pecar,",
+        "\tVamos pues con Jesús",
+        "\tAl hogar celestial. (bis)"
+       ]
+      },
+      {
+       "id": "nuevos-092",
+       "numero": 31,
+       "titulo": "GOZO DA, SERVIR A CRISTO",
+       "letra": [
+        "\tGozo da servir a Cristo bis.",
+        "\tGozo da, gozo da,",
+        "\tGozo da servir a Cristo, lunes, martes",
+        "\tMiércoles, jueves, viernes, sábado",
+        "\tY domingo, gozo da.",
+        "",
+        "\tSiervo soy de Jesucristo bis.",
+        "\tSiervo soy, siervo soy,",
+        "\tSiervo soy de Jesucristo, lunes, martes",
+        "\tMiércoles, jueves, viernes, sábado",
+        "\tY domingo, siervo soy.",
+        "",
+        "\tTemplo soy de Jesucristo bis.",
+        "\tTemplo soy, templo soy,",
+        "\tTemplo soy de Jesucristo, lunes, martes",
+        "\tMiércoles, jueves, viernes, sábado",
+        "\tY domingo, templo soy.",
+        "",
+        "\tYo le amo a Jesucristo bis.",
+        "\tMás y más, más y más...",
+        "\tYo le amo a Jesucristo, lunes, martes",
+        "\tMiércoles, jueves, viernes, sábado",
+        "\tY domingo, más y más."
+       ]
+      },
+      {
+       "id": "nuevos-093",
+       "numero": 32,
+       "titulo": "PRUEBA DE MI AMOR",
+       "letra": [
+        "\tPrueba de tu amor, bis.",
+        "\tDices oh, Señor.",
+        "",
+        "\tToma, toma tú mi mano",
+        "\tCaminar contigo bis.",
+        "\tQuiero oh, Señor.",
+        "",
+        "\tSi aún me falta la fe bis.",
+        "\t¿A quién la debo pedir?",
+        "",
+        "\tYo le pido a Jesucristo",
+        "\tQue me dé su gracia bis.",
+        "\tY su bendición.",
+        "",
+        "\tAyúdame Señor, bis.",
+        "\tA hacer tu voluntad.",
+        "",
+        "\tToma, toma, tú mi vida",
+        "\tAlabarte siempre bis.",
+        "\tQuiero oh, Señor."
+       ]
+      },
+      {
+       "id": "nuevos-094",
+       "numero": 33,
+       "titulo": "DOY GRACIAS AL SEÑOR",
+       "letra": [
+        "\tDoy las gracias al Señor",
+        "\tPorque sus manos me tienen.",
+        "",
+        "\tTanto tiempo en las tinieblas",
+        "\tSin saber que Él me amaba,",
+        "\tPerdido en este mundo. (bis)",
+        "",
+        "\tAhora tengo amor y paz",
+        "\tGozo, paciencia y bondad.",
+        "",
+        "\tEs Jesús quien me cambió",
+        "\tCuando Él me rescato,",
+        "\tY me dio nueva vida. (bis)",
+        "",
+        "\tEl día que yo me muera",
+        "\tMe he de ir con mi Señor.",
+        "",
+        "\tPorque para mí la muerte",
+        "\tEs vivir junto a mi Dios",
+        "\tPor la eternidad. (bis)"
+       ]
+      },
+      {
+       "id": "nuevos-095",
+       "numero": 34,
+       "titulo": "LLAMA EL SALVADOR",
+       "letra": [
+        "\tLlama a tu puerta el Salvador. (bis)",
+        "\tOh mi amigo por qué no me escuchas",
+        "\tLlama a tu puerta el Salvador",
+        "",
+        "\tÉl te ama tanto, llama a tu puerta el Salvador. (bis)",
+        "\tOh, mi amigo por qué no escuchas",
+        "\tLlama a tu puerta el Salvador.",
+        "",
+        "\tÁbrele ahora, llama a tu puerta el Salvados. (bis)",
+        "\tOh, mi amigo por qué no escuchas",
+        "\tLlama a tu puerta el Salvador.",
+        "",
+        "\tRíndete a Cristo, llama a tu puerta el Salvador. (bis)",
+        "\tOh, mi amigo por qué no escuchas",
+        "\tLlama a tu puerta el Salvador."
+       ]
+      },
+      {
+       "id": "nuevos-096",
+       "numero": 35,
+       "titulo": "MI PENSAMIENTO ERES TÚ",
+       "letra": [
+        "\tMi pensamiento eres tú Señor, (3 veces)",
+        "\tMi pensamiento eres tú,",
+        "\t<b>Porque tú me has dado la vida</b>",
+        "\t<b>Porque tú me has dado el existir bis.</b>",
+        "\t<b>Porque tú me has dado Cariño,</b>",
+        "\t<b>Me has dado amor.</b>",
+        "",
+        "(3 veces)",
+        "\tToda mi vida eres tú Señor,",
+        "\tToda mi vida eres tú,"
+       ]
+      },
+      {
+       "id": "nuevos-097",
+       "numero": 36,
+       "titulo": "AUNQUE VENGAN PRUEBAS",
+       "letra": [
+        "\tAunque vengan muchas pruebas",
+        "\tAunque vengan tentaciones;",
+        "\tYa no temas ¡oh! hermano bis.",
+        "\tEsfuérzate y sé valiente.",
+        "",
+        "\tCuando venga Jesucristo",
+        "\tA su gloria Él nos llevará;",
+        "\tFalta poco para irnos bis.",
+        "\tDe allá nunca volveremos.",
+        "",
+        "\tEn el fin de la jornada",
+        "\tNuestra angustia se termina",
+        "\tCon Cristo allá en su morada bis.",
+        "\tYa no habrá más sufrimiento."
+       ]
+      },
+      {
+       "id": "nuevos-098",
+       "numero": 37,
+       "titulo": "TENGO PAZ Y GOZO",
+       "letra": [
+        "\tTengo paz y gozo",
+        "\tEn mi corazón;",
+        "\tPorque Jesucristo",
+        "\tA mí me libertó,",
+        "\tMe Liberto. (bis)",
+        "",
+        "\tDe las cadenas",
+        "\tÉl me libertó."
+       ]
+      },
+      {
+       "id": "nuevos-099",
+       "numero": 38,
+       "titulo": "TAN SOLO TU MANO",
+       "letra": [
+        "\tTan solo tu mano",
+        "\tTocare callado",
+        "\tY sé que virtudes",
+        "\tSaldrán para mí;",
+        "\tY si Él pregunta",
+        "\tQuién me ha tocado",
+        "\tLe diré postrado",
+        "\tTen piedad de mí.",
+        "",
+        "\t<b>Tú eres pan del cielo</b>",
+        "\t<b>Fuente de la vida;</b>",
+        "\t<b>Y la peña herida</b>",
+        "\t<b>Que sacias mi sed,</b>",
+        "\t<b>Tú eres verbo eterno</b>",
+        "\t<b>Digno de confianza;</b>",
+        "\t<b>La única esperanza</b>",
+        "\t<b>Que puedo tener.</b>",
+        "",
+        "\t¡Oh!, como el leproso",
+        "\tQuisiera llegarme",
+        "\tA los pies postrado",
+        "\tDel dulce Jesús,",
+        "\tLe diré si quieres",
+        "\tTú puedes limpiarme;",
+        "\tDe toda mi lepra",
+        "\tY hacerme feliz."
+       ]
+      },
+      {
+       "id": "nuevos-100",
+       "numero": 39,
+       "titulo": "GRANDE ES EL SEÑOR",
+       "letra": [
+        "\tGrande es el Señor, Dios del universo. (bis)",
+        "\tPorque grande es,",
+        "\tBendito es, bendito el que viene. (bis)",
+        "\tEn nombre de Dios.",
+        "\tOh, oh, oh, hosanna en el cielo. (bis)",
+        "\tPorque grande es."
+       ]
+      },
+      {
+       "id": "nuevos-101",
+       "numero": 40,
+       "titulo": "EN TODA MI VIDA",
+       "letra": [
+        "\tEn toda mi vida,",
+        "\tHa de verse a Cristo",
+        "\tEn toda mi vida,",
+        "\tHa de verse a Él…",
+        "\tEn mi caminar,",
+        "\tEn mi dormir",
+        "\tEn mi despertar.",
+        "",
+        "\tEn toda mi vida,",
+        "\tHa de verse a Él."
+       ]
+      },
+      {
+       "id": "nuevos-102",
+       "numero": 41,
+       "titulo": "VINE A ALABAR A DIOS",
+       "letra": [
+        "\tVine a alabar a Dios. (bis)",
+        "\tVine a alabar su nombre",
+        "\tVine a alabar a Dios.",
+        "",
+        "\tÉl vino a mi vida",
+        "\tEn un día muy especial;",
+        "\tCambió mi corazón",
+        "\tEn un nuevo corazón,",
+        "\tY esa es la razón",
+        "\tPor lo que vivo fiel,",
+        "(3 veces)",
+        "\tVine a alabar a Dios."
+       ]
+      },
+      {
+       "id": "nuevos-104",
+       "numero": 42,
+       "titulo": "SOY MISIONERO",
+       "letra": [
+        "\tSoy misionero del evangelio",
+        "\tPor Él yo vivo, mi testimonio doy;",
+        "\tQue Jesucristo su vida dio",
+        "\tEn un madero por salvar al pecador.",
+        "",
+        "\t<b>Voy por el mundo, voy predicando</b>",
+        "\t<b>Que en Jesucristo se encuentra salvación</b>",
+        "\t<b>Que se arrepientan y se bauticen;</b>",
+        "\t<b>Ya está muy cerca la venida del Señor.</b>",
+        "",
+        "\tNo me avergüenzo del evangelio",
+        "\tPorque es potencia de Dios para salud;",
+        "\tAsí nos dice el apóstol Pablo",
+        "\tTambién yo digo, que es potencia de salud."
+       ]
+      },
+      {
+       "id": "nuevos-105",
+       "numero": 43,
+       "titulo": "CANTARÉ A MI JESÚS",
+       "letra": [
+        "\tCantaré a mí Jesús",
+        "\tPorque Él ha triunfado; bis.",
+        "\tEs fuerte y poderoso mi Jesús.",
+        "",
+        "\tÉl es mi Rey, yo le alabo a Él",
+        "\tÉl es mi Rey, gloria sea a Él. bis."
+       ]
+      },
+      {
+       "id": "nuevos-107",
+       "numero": 44,
+       "titulo": "HAY UN PRECIOSO MANANTIAL",
+       "letra": [
+        "\tHay un precioso manantial",
+        "\tDe sangre de Emmanuel;",
+        "\tQue purifica a cada cual",
+        "\tQue se sumerge en El.",
+        "",
+        "(4 veces)",
+        "\t<b>Sí, salvo soy, sí, salvo soy.</b>",
+        "\t<b>Por la sangre de Cristo mi Señor, Gloria a Dios (3 veces)</b>",
+        "\t<b>La sangre de su cruz.</b>",
+        "",
+        "\tEl malhechor se convirtió",
+        "\tPendiente de una cruz;",
+        "\tEl vio la gran fuente y se lavo",
+        "\tCreyendo en Jesús.",
+        "",
+        "\tY yo también mi pobre ser",
+        "\tAllí logre lavar",
+        "\tLa gloria de su gran poder",
+        "\tMe gozo en ensalzar."
+       ]
+      },
+      {
+       "id": "nuevos-108",
+       "numero": 45,
+       "titulo": "EN EL HOGAR",
+       "letra": [
+        "\tEn el hogar, en el hogar, en el hogar",
+        "\tTú necesitas a Jesús. bis.",
+        "",
+        "\tY verás que bien se vive, (2 veces)",
+        "\tCon Jesús en el hogar. bis."
+       ]
+      },
+      {
+       "id": "nuevos-110",
+       "numero": 46,
+       "titulo": "NINGUNA RELIGIÓN",
+       "letra": [
+        "\tNinguna religión puede salvarte a ti,",
+        "\tLa sangre de mi Cristo sólo lo puede hacer;",
+        "",
+        "\tAcércate a Él, acércate a Él,",
+        "\tAcércate a Él y salvo serás. bis."
+       ]
+      },
+      {
+       "id": "nuevos-111",
+       "numero": 47,
+       "titulo": "EL MUNDO DICE",
+       "letra": [
+        "\tEl mundo dice que nada aprovechamos",
+        "\tSirviendo a Cristo en nuestra juventud;",
+        "",
+        "\tPero nosotros, les testificamos",
+        "\tQue es muy hermoso servir al Señor. bis."
+       ]
+      },
+      {
+       "id": "nuevos-112",
+       "numero": 48,
+       "titulo": "TU PALABRA MI SEÑOR",
+       "letra": [
+        "\tTu palabra mi Señor me ayuda",
+        "\tCual un bálsamo, mi pena calma;",
+        "\tDeja siempre que a mi lado fluya",
+        "\tPara mitigar la sed de mi alma."
+       ]
+      },
+      {
+       "id": "nuevos-113",
+       "numero": 49,
+       "titulo": "EN LA ESCUELA DOMINICAL",
+       "letra": [
+        "\tEn la escuela dominical,",
+        "\tLos niñitos saben cantar;",
+        "\tDel amor, la paz y las glorias del Señor,",
+        "\tEn la escuela dominical.",
+        "",
+        "\tEn la escuela dominical,",
+        "\tLos mayores saben cantar;",
+        "\tDel amor, la paz y las glorias del Señor,",
+        "\tEn la escuela dominical.",
+        "",
+        "\tEn la escuela dominical,",
+        "\tTodos juntos sabemos cantar;",
+        "\tDel amor, la paz y las glorias del Señor,",
+        "\tEn la escuela dominical."
+       ]
+      },
+      {
+       "id": "nuevos-114",
+       "numero": 50,
+       "titulo": "OH, NIÑOS ATENCIÓN",
+       "letra": [
+        "\tOh niños atención, vamos a empezar",
+        "\tDe la Biblia para todos la lección;",
+        "\tA fin de conocer de Dios el amor,",
+        "\tSu Palabra hoy debemos estudiar,",
+        "\tEste libro es lámpara a mis pies,",
+        "\tPara ver divina claridad;",
+        "\tPrestemos atención, vamos a empezar",
+        "\tDe la Biblia para todos la lección."
+       ]
+      },
+      {
+       "id": "nuevos-116",
+       "numero": 51,
+       "titulo": "ENVÍAME SEÑOR",
+       "letra": [
+        "\tEnvíame Señor, envíame Señor",
+        "\tEnvíame Señor, a predicar;",
+        "\tY dame tu poder, y dame tu poder",
+        "\tY dame tu poder, para guiar.",
+        "\tPor sendas de salud, por sendas de salud",
+        "\tPor sendas de salud, al pecador.",
+        "\tEnvíame Señor, envíame Señor",
+        "\tEnvíame Señor, a predicar."
+       ]
+      },
+      {
+       "id": "nuevos-117",
+       "numero": 52,
+       "titulo": "LA HERMOSURA DE CRISTO",
+       "letra": [
+        "\tLa hermosura de Cristo, que vean en mí,",
+        "\tSu pasión y pureza yo quiero sí,",
+        "\t¡Oh! divino Jesús ten, ten todo mi ser",
+        "\tY que puedan en mí, tu belleza ver."
+       ]
+      },
+      {
+       "id": "nuevos-118",
+       "numero": 53,
+       "titulo": "NUNCA, NUNCA",
+       "letra": [
+        "\tNunca, nunca Cristo me ha dejado,",
+        "\tNunca, nunca me ha desamparado;",
+        "\tEn la noche oscura, en la dura prueba,",
+        "\tJesucristo nunca me desamparará. (bis)"
+       ]
+      },
+      {
+       "id": "nuevos-119",
+       "numero": 54,
+       "titulo": "JAMÁS, JAMÁS",
+       "letra": [
+        "\tJamás, jamás mis pecados contará,",
+        "\tPerdonados por siempre y ante mi mente,",
+        "\tNunca más los ha de mencionar;",
+        "\tJamás oiré de los días de maldad,",
+        "\tCristo me ha redimido",
+        "\tY ha dado al olvido mi pecar."
+       ]
+      },
+      {
+       "id": "nuevos-120",
+       "numero": 55,
+       "titulo": "LAS LLUVIAS DE BENDICIÓN",
+       "letra": [
+        "\tLas lluvias de bendición grandes",
+        "\tYa caen del trono de Dios;",
+        "\tHay gozo y paz para mí,",
+        "\tPues Él habla con tierna voz,",
+        "\tLa comunión de los hermanos",
+        "\tAquí en esta grata reunión;",
+        "\tEs bendición incomparable",
+        "\tDe Dios para mi corazón."
+       ]
+      },
+      {
+       "id": "nuevos-121",
+       "numero": 56,
+       "titulo": "LOS NIÑOS",
+       "letra": [
+        "\tLos niños de siete años",
+        "\tDe cinco y tres también;",
+        "\tEntrar al cielo pueden,",
+        "\tJesús la puerta es,",
+        "\tCreyendo siempre en Cristo",
+        "\tDe todo corazón,",
+        "\tReciben de Él la vida",
+        "\tLa paz y el perdón."
+       ]
+      },
+      {
+       "id": "nuevos-122",
+       "numero": 57,
+       "titulo": "BENDITO SEA JEHOVA",
+       "letra": [
+        "\tBendito sea Jehová la Roca",
+        "\tPor toda la eternidad;",
+        "\tMi escondedero y mi refugio",
+        "\tEres tú bendito Jehová;",
+        "\tEn tu palabra me esconderé",
+        "\tY mi confianza en ti pondré,",
+        "\tOh gloria, oh aleluya",
+        "\tAmén, amén, amén, amén."
+       ]
+      },
+      {
+       "id": "nuevos-123",
+       "numero": 58,
+       "titulo": "SI NO HUBIERA SIDO POR EL SEÑOR",
+       "letra": [
+        "\tSi no hubiera sido por el Señor",
+        "\tMi alma se hubiera perdido",
+        "\tSi no hubiera sido por el Señor. bis."
+       ]
+      },
+      {
+       "id": "nuevos-124",
+       "numero": 59,
+       "titulo": "UNA SOLA PUERTA HAY",
+       "letra": [
+        "\tUna sola puerta hay",
+        "\tMas son sus lados dos;",
+        "\tAdentro y afuera,",
+        "\t¿En cuál lado estás?",
+        "\tUna sola puerta hay",
+        "\tMas son sus lados dos,",
+        "\tYo estoy adentro,",
+        "\tY tú ¿Dónde estás?"
+       ]
+      },
+      {
+       "id": "nuevos-125",
+       "numero": 60,
+       "titulo": "DEL PAN DE VIDA",
+       "letra": [
+        "\tDel pan de vida como yo",
+        "\tDe la fuente pura, bebo yo;",
+        "\tY el que beba, dijo Él,",
+        "\tNo volverá a tener más sed",
+        "\t¡Que! ¿no tendrá más sed?",
+        "\t¡No! no tendrá más sed; bis.",
+        "\tPues el que beba, dijo Él,",
+        "\tNo volverá a tener más sed."
+       ]
+      },
+      {
+       "id": "nuevos-126",
+       "numero": 61,
+       "titulo": "GRANDE ES TU AMOR",
+       "letra": [
+        "\tDios, cuán grande es tu amor",
+        "\tTu gran amor por mí;",
+        "\tAdmirable amor, que durará sin fin,",
+        "\tEs divino y Santo,",
+        "\tAmplio cual es el mar;",
+        "\tAlto más que los cielos es",
+        "\tTu amor por mí."
+       ]
+      },
+      {
+       "id": "nuevos-127",
+       "numero": 62,
+       "titulo": "SÉ DE LA FUENTE",
+       "letra": [
+        "\tSé de la fuente que os limpiará,",
+        "\tSé de un lugar, do noche nunca habrá;",
+        "\tCargas se pierden, ciegos ven la luz;",
+        "\tMilagroso es el poder",
+        "\tDe la sangre de Jesús."
+       ]
+      },
+      {
+       "id": "nuevos-128",
+       "numero": 63,
+       "titulo": "ESTOY ALEGRE",
+       "letra": [
+        "\tEstoy contento y te diré por qué;",
+        "\tSé que Jesucristo me salvó,",
+        "\tDe su gracia siempre cantaré,",
+        "\tSé que Jesucristo me salvó;",
+        "\tLa tremenda carga de mi corazón",
+        "\tCristo la cambio en dulce bendición.",
+        "\tEstoy contento y te diré por qué;",
+        "\tSé que Jesucristo me salvó."
+       ]
+      },
+      {
+       "id": "nuevos-129",
+       "numero": 64,
+       "titulo": "DÍA A DÍA",
+       "letra": [
+        "\tDía a día en pos de Cristo",
+        "\tNuestro general;",
+        "\tA la lid con valor iremos",
+        "\tLuchando contra el mal.",
+        "\tFrente a Frente al enemigo",
+        "\tNo hemos de vacilar;",
+        "\tPor Cristo y su gracia",
+        "\tVictoria plena hemos de alcanzar."
+       ]
+      },
+      {
+       "id": "nuevos-130",
+       "numero": 65,
+       "titulo": "HAY ALGO MÁS",
+       "letra": [
+        "\tHay algo más que todo el oro",
+        "\tMás que el oro hay;",
+        "\tSer salvo por el Señor Jesús",
+        "\tVale más que todo el oro."
+       ]
+      },
+      {
+       "id": "nuevos-131",
+       "numero": 66,
+       "titulo": "YO OÍ AL SALVADOR",
+       "letra": [
+        "\tYo oí al Salvador decir",
+        "\tSígueme, sígueme, sígueme;",
+        "\tEn tierno acento pude oír",
+        "\tSígueme, sígueme, sígueme.",
+        "\tSufrí por ti castigo cruel",
+        "\tBebí por ti la copa de hiel;",
+        "\tMi padre te ama ven a Él",
+        "\tSígueme, sígueme, sígueme.",
+        "",
+        "\tTu pecado y mal perdonaré",
+        "\tSígueme, sígueme, sígueme;",
+        "\tY nueva vida te daré",
+        "\tSígueme, sígueme, sígueme,",
+        "\tEn tu vida siempre yo seré",
+        "\tTu Dios, tu guía y tu Rey;",
+        "\tTu gozo eterno yo compré",
+        "\tSígueme, sígueme, sígueme."
+       ]
+      },
+      {
+       "id": "nuevos-132",
+       "numero": 67,
+       "titulo": "PERDER LOS BIENES",
+       "letra": [
+        "\tPerder los bienes es mucho",
+        "\tPerder la salud es aún más;",
+        "\tPerder el alma es pérdida tal",
+        "\tQue no se recobra jamás. bis.",
+        "",
+        "\tGanar mil pesos es mucho",
+        "\tGanar herencia es aún más;",
+        "\tGanar la vida por Cristo Jesús",
+        "\tEs dicha por siempre jamás. bis."
+       ]
+      },
+      {
+       "id": "nuevos-133",
+       "numero": 68,
+       "titulo": "RUMBO A LA GLORIA",
+       "letra": [
+        "\tRumbo a la gloria cantando voy",
+        "\tCristo está en el timón,",
+        "\tSeguro estoy, el me salvó",
+        "\tRumbo a la gloria cantando voy. bis."
+       ]
+      },
+      {
+       "id": "nuevos-134",
+       "numero": 69,
+       "titulo": "VENID A MÍ DICE",
+       "letra": [
+        "\tVenid a mi dice el Señor a todo aquel",
+        "\tQue trabajado y cargado tenga sed;",
+        "\tEscuchad la invitación;",
+        "\tOfreciendo a todos, Cristo, salvación.",
+        "",
+        "\tEl cansancio de tu alma quitará",
+        "\tLibertado del pecado quedarás;",
+        "\tEl espíritu de Dios llenará tu corazón",
+        "\tY feliz anunciarás la salvación. bis."
+       ]
+      },
+      {
+       "id": "nuevos-135",
+       "numero": 70,
+       "titulo": "YA NO ME ENCUENTRO SOLO",
+       "letra": [
+        "\tYa no me encuentro solo, solo, solo",
+        "\tYa no me encuentro solo, solo, solo, solo, solo;",
+        "\tPorque conmigo está el ángel de Jehová",
+        "\tQue acampa al rededor, y me defenderá. bis."
+       ]
+      },
+      {
+       "id": "nuevos-137",
+       "numero": 71,
+       "titulo": "TENME BRILLANDO",
+       "letra": [
+        "\tTenme brillando Señor",
+        "\tTenme brillando por Ti;",
+        "\tPuro y limpio seré",
+        "\tSi tú brillas en mí,",
+        "\tTenme brillando Señor",
+        "\tTenme brillando por ti,",
+        "\tHasta que en la gloria te veré.",
+        "",
+        "\tOh, llévame a la roca más alta Señor.",
+        "\tLlévame Señor yo te seguiré",
+        "\tOh, llévame a la roca más alta Señor,",
+        "\tSolo allí seguro estaré."
+       ]
+      },
+      {
+       "id": "nuevos-138",
+       "numero": 72,
+       "titulo": "SANTIDAD RECLAMA CRISTO",
+       "letra": [
+        "\tSantidad reclama Cristo a los suyos",
+        "\tSantidad, santidad (santidad), santidad (santidad)",
+        "\tÉl no quiere que vivamos una vida de pecar;",
+        "\tEso no (eso no), eso no (eso no)",
+        "",
+        "\tSantidad, (eso sí), eso sí (santidad),",
+        "\tEso sí (santidad), quiere Dios (santidad) bis."
+       ]
+      },
+      {
+       "id": "nuevos-140",
+       "numero": 73,
+       "titulo": "CADA PASO QUE DAS",
+       "letra": [
+        "\tCada paso que das",
+        "\tEn la senda donde vas. bis.",
+        "\tHay un Dios que te ve.",
+        "",
+        "\tDios te ve, Dios te ve,",
+        "\tEngañarlo jamás tú podrás;",
+        "\tDios te ve, Dios te ve,",
+        "\tMira bien el camino a dónde vas."
+       ]
+      },
+      {
+       "id": "nuevos-141",
+       "numero": 74,
+       "titulo": "UNA VEZ CAMINANDO",
+       "letra": [
+        "\tUna vez caminando, oí una voz",
+        "\tY esa voz me decía, no peques más;",
+        "\tJesucristo ya viene en una nube blanca",
+        "\tJesucristo ya viene, Jesucristo ya viene,",
+        "\tNo peques más."
+       ]
+      },
+      {
+       "id": "nuevos-142",
+       "numero": 75,
+       "titulo": "COMO EL ARCA DE NOÉ",
+       "letra": [
+        "\tComo el arca de Noé sobre las aguas,",
+        "\tSe movía bajo el soplo de los vientos;",
+        "\tLos que en ella muy alegres se encontraban;",
+        "\tBendecían el nombre del Señor.",
+        "",
+        "\tHoy nosotros igualmente demos gloria",
+        "\tAl autor de nuestra salvación",
+        "\tY con gran regocijo edifiquemos",
+        "\tUn altar en cada corazón.",
+        "",
+        "\tQue hermoso es el amor de Cristo",
+        "\tQue hermosa es la salvación;",
+        "\tHermanos ahora el arca",
+        "\tPara nosotros es Cristo el Salvador."
+       ]
+      },
+      {
+       "id": "nuevos-143",
+       "numero": 76,
+       "titulo": "UN PALACIO TENGO",
+       "letra": [
+        "\tUn palacio tengo allá",
+        "\tMás lindo que el sol; bis.",
+        "",
+        "\tCon mi Salvador.",
+        "",
+        "\tBendito Cristo",
+        "\tContigo estaré; bis.",
+        "",
+        "\tEn el más allá.",
+        "",
+        "\tSi tú quieres ir al cielo",
+        "\tVen al Señor; bis.",
+        "",
+        "\tVen sin demorar."
+       ]
+      },
+      {
+       "id": "nuevos-144",
+       "numero": 77,
+       "titulo": "NO HAY DIOS TAN GRANDE",
+       "letra": [
+        "\tNo hay Dios tan grande como tú,",
+        "\tNo lo hay, no lo hay;",
+        "\tNo hay Dios que pueda hacer las obras",
+        "\tComo las que haces tú. bis.",
+        "",
+        "\tNo es con espada, ni con ejército",
+        "\tMás con tu Santo Espíritu;",
+        "(3 veces)",
+        "\tY esas almas se salvarán",
+        "\tCon tu Santo Espíritu."
+       ]
+      },
+      {
+       "id": "nuevos-146",
+       "numero": 78,
+       "titulo": "SOBRE LOS PRADOS",
+       "letra": [
+        "\tSobre los prados, pusiste Señor",
+        "\tEl poder sin igual de tu mano;",
+        "\tLos arroyos y cerros tú los formaste",
+        "\t¡Oh! Señor pon tu mano sobre mí,",
+        "\tHaces las nubes llover",
+        "\tY los ríos correr, para llenar el mar,",
+        "\tVida abundante quieres dar,",
+        "\tDominas tú sobre el cielo y la tierra;",
+        "\t¡Oh! Señor pon tu mano sobre mí."
+       ]
+      },
+      {
+       "id": "nuevos-147",
+       "numero": 79,
+       "titulo": "HAY UNA SENDA",
+       "letra": [
+        "\tHay una senda que el mundo no conoce",
+        "\tHay una senda que yo pude encontrar;",
+        "\tEn Cristo tengo la salvación de mi alma,",
+        "\tCristo es la senda que me puede salvar. bis.",
+        "",
+        "\tLas amistades y todos mis parientes",
+        "\tFueron las gentes que yo relacioné;",
+        "\tMe aborrecieron por causa de su Nombre,",
+        "\tCuando supieron que a Cristo me entregué. bis.",
+        "",
+        "\tY aquel camino de tanto sufrimiento",
+        "\tAquel camino que el cielo me trazó;",
+        "\tFue transformado en aquel feliz momento,",
+        "\tCuando mi Cristo al cielo me llamó. bis."
+       ]
+      },
+      {
+       "id": "nuevos-148",
+       "numero": 80,
+       "titulo": "AQUÍ EN ESTA TIERRA",
+       "letra": [
+        "\tAquí en esta tierra conocí a Jesús",
+        "\tÉl me dio la vida, Él me dio la luz;",
+        "",
+        "\tPor Él vivo y creo que a la gloria voy",
+        "\tGloria, gloria a Cristo porque salvo soy. bis."
+       ]
+      },
+      {
+       "id": "nuevos-149",
+       "numero": 81,
+       "titulo": "CRISTO ES LA PEÑA DE HOREB",
+       "letra": [
+        "\tCristo es la peña de Horeb",
+        "\tQue está brotando;",
+        "\tAgua de vida saludable para mí,",
+        "\tCristo es la peña de Horeb",
+        "\tQue está brotando,",
+        "\tAgua de vida saludable para ti;",
+        "\tVen a tomarla que es más dulce que la miel;",
+        "\tRefresca el alma, refresca todo tu ser,",
+        "\tCristo es la peña de Horeb",
+        "\tQue está brotando;",
+        "\tAgua de vida saludable para ti."
+       ]
+      },
+      {
+       "id": "nuevos-150",
+       "numero": 82,
+       "titulo": "SÓLO EL PODER DE DIOS",
+       "letra": [
+        "\tSólo el poder de Dios",
+        "\tPuede cambiar tu ser,",
+        "\tLa prueba yo te doy",
+        "\tÉl me ha cambiado a mí.",
+        "",
+        "\t¿No ves que soy feliz",
+        "\tSiguiendo al Señor?",
+        "\tNueva criatura soy",
+        "\tNueva soy."
+       ]
+      },
+      {
+       "id": "nuevos-151",
+       "numero": 83,
+       "titulo": "ME LAVÓ, ME LAVÓ",
+       "letra": [
+        "\tMe lavó, me lavó, me lavó,",
+        "\tToda mancha de mi ser me lavó. bis.",
+        "",
+        "\tMi maldad sumergió",
+        "\tEn la sangre que dio;",
+        "\tMe lavó, me lavó, me lavó.",
+        "\tToda mancha de mi ser me lavó."
+       ]
+      },
+      {
+       "id": "nuevos-152",
+       "numero": 84,
+       "titulo": "CUAL DANIEL DEBO SER",
+       "letra": [
+        "\tCual Daniel debo ser",
+        "\tY fiel a mi Dios obedecer;",
+        "\tSí Él, yo sé, me guardará;",
+        "\tEn pruebas y en tentación."
+       ]
+      },
+      {
+       "id": "nuevos-154",
+       "numero": 85,
+       "titulo": "CON CRISTO EN LA FAMILIA",
+       "letra": [
+        "\tCon Cristo en la familia",
+        "(3 veces)",
+        "\tUn hogar feliz;",
+        "\tCon Cristo en la familia;",
+        "\tUn feliz hogar, qué felicidad.",
+        "",
+        "\tSin Cristo en la Familia",
+        "\tNo hay felicidad;",
+        "(3 veces)",
+        "",
+        "\tSin Cristo en la familia",
+        "\tNo hay felicidad, qué fatalidad."
+       ]
+      },
+      {
+       "id": "nuevos-156",
+       "numero": 86,
+       "titulo": "ÉSTE ES EL PROPÓSITO",
+       "letra": [
+        "\tEste es el propósito de la vida eterna",
+        "\tQue conozcamos al Señor. bis.",
+        "\tEn su presencia lleno de gloria;",
+        "\tEscuchando su tierna voz",
+        "\tEste es el propósito de la vida eterna,",
+        "\tQue sigamos al Señor."
+       ]
+      },
+      {
+       "id": "nuevos-157",
+       "numero": 87,
+       "titulo": "POR FE",
+       "letra": [
+        "\tPor fe yo sigo a Jesucristo",
+        "\tPor la fe conquistaré;",
+        "\tPor la fe alcanzaré, diré la historia",
+        "\tHasta la gloria,",
+        "\tY con Cristo para siempre reinaré."
+       ]
+      },
+      {
+       "id": "nuevos-158",
+       "numero": 88,
+       "titulo": "VER TU FAZ",
+       "letra": [
+        "\tVer tu faz mi alma anhela",
+        "\tVer ansío a mi Jesús;",
+        "\tVa cesando ya la espera",
+        "\tPronto me deslumbrará la luz.",
+        "\tY cuando al fin apunte el día",
+        "\tY las sombras huirán;",
+        "\tEsta esperanza mía",
+        "\tTornárase en realidad,",
+        "\tVen Sí, oh ven,",
+        "\tVen Señor Jesús."
+       ]
+      },
+      {
+       "id": "nuevos-159",
+       "numero": 89,
+       "titulo": "ADIÓS QUE EL SALVADOR OS GUARDE",
+       "letra": [
+        "\tAdiós que el Salvador os guarde",
+        "\tY con su gracia os conserve;",
+        "\tAdiós, y hasta otros día,",
+        "\tQue el Señor os de su paz."
+       ]
+      },
+      {
+       "id": "nuevos-161",
+       "numero": 90,
+       "titulo": "YO QUIERO MÁS DE CRISTO",
+       "letra": [
+        "\tYo quiero más y más de Cristo,",
+        "\tYo quiero más de su poder;",
+        "\tYo quiero más de su presencia,",
+        "\tYo quiero más y más de Él.",
+        "",
+        "\tEstar en tu presencia Señor",
+        "\tQue grato es. bis.",
+        "\tQue grato es. (bis)",
+        "\tEs mejor que todos los momentos",
+        "\tEstar en tu presencia Señor",
+        "\tQue grato es."
+       ]
+      },
+      {
+       "id": "nuevos-162",
+       "numero": 91,
+       "titulo": "MI CORAZÓN CONTENTO ESTÁ",
+       "letra": [
+        "\tMi corazón contento está. (bis)",
+        "\tPorque el Señor ya me salvó;",
+        "",
+        "\t¡Oh!, qué feliz, ¡oh! qué feliz",
+        "\tSe siente el alma con Jesús; bis.",
+        "\tCon la paz que ningún otro puede dar."
+       ]
+      },
+      {
+       "id": "nuevos-163",
+       "numero": 92,
+       "titulo": "HAY UNA DULCE PAZ",
+       "letra": [
+        "\tHay una dulce paz en mi corazón",
+        "\tUna paz profunda de mi Dios;",
+        "\tSu grande amor nunca fallará,",
+        "\tNunca cambiará, no, no.",
+        "\tHay una dulce paz en mi corazón,",
+        "\tUna paz profunda de mi Dios."
+       ]
+      },
+      {
+       "id": "nuevos-164",
+       "numero": 93,
+       "titulo": "YO VIVO SEÑOR",
+       "letra": [
+        "\tYo vivo Señor porque tú vives",
+        "\tPorque tú vives, Señor es que yo vivo;",
+        "\tMe das consuelo, me das abrigo",
+        "\tY en la aflicción, mi Señor estás conmigo.",
+        "",
+        "\tSoy salvo Señor, pues me salvaste;",
+        "\tPues me salvaste, Señor eternamente;",
+        "\tYo voy al cielo, voy a la gloria,",
+        "\tPorque Señor tú me diste la victoria."
+       ]
+      },
+      {
+       "id": "nuevos-165",
+       "numero": 94,
+       "titulo": "YO QUIERO VENCER",
+       "letra": [
+        "\tYo quiero vencer, yo quiero triunfar",
+        "\tPor fe en mi Cristo;",
+        "\tYo quiero obtener, yo quiero alcanzar",
+        "\tCorona en el cielo,",
+        "\tQuiero obedecer, fiel siempre servir",
+        "\tA mi Salvador.",
+        "",
+        "\tYo quiero vencer, yo quiero triunfar",
+        "\tPor fe en mi Señor. bis.",
+        "",
+        "\tAnhelo ir en pos, muy cerca de Dios",
+        "\tPor toda mi vida;",
+        "\tY ante su altar ansió llevar, otra alma perdida",
+        "\tQue dicha será ver siempre la faz",
+        "\tDe mi Redentor",
+        "\tYo quiero vencer y corresponder",
+        "\tA su gran amor."
+       ]
+      },
+      {
+       "id": "nuevos-167",
+       "numero": 95,
+       "titulo": "¡LIBERTAD! ¡LIBERTAD!",
+       "letra": [
+        "\tLibertad, libertad ¡oh!, qué buena,",
+        "\tEs aquella que da el Salvador;",
+        "\tLibertad a las almas perdidas,",
+        "\tLibertad de la condenación.",
+        "",
+        "\tUna vez era yo un prisionero",
+        "\tCautivado en cadenas de error;",
+        "\tMi maldad me llevaba cautivo",
+        "\tA una eterna y sin fin perdición.",
+        "",
+        "\tYo no tuve en el mundo alegría",
+        "\tY agobiado viví en el error;",
+        "\tLas cadenas del vil enemigo",
+        "\tFueron rotas por el Salvador."
+       ]
+      },
+      {
+       "id": "nuevos-168",
+       "numero": 96,
+       "titulo": "DEMOS GRACIAS AL SEÑOR",
+       "letra": [
+        "\tDemos gracias al Señor, demos gracias,",
+        "\tDemos gracias por su amor. bis.",
+        "",
+        "\tPor las mañanas las aves cantan",
+        "\tLas alabanzas a Cristo el Salvador;",
+        "\tY tú amigo ¿por qué no cantas,",
+        "\tLas alabanzas a Cristo el Salvador?"
+       ]
+      },
+      {
+       "id": "nuevos-169",
+       "numero": 97,
+       "titulo": "LAS HUESTES DEL SEÑOR",
+       "letra": [
+        "\tLas huestes del Señor",
+        "\tSiempre marcharán;",
+        "\tTriunfantes, triunfantes",
+        "\tRumbo al cielo, rumbo al cielo",
+        "\tLlevando, llevando",
+        "\tLa gavilla redimida por Jesús. bis.",
+        "",
+        "\tEn aquel día final todos estarán",
+        "\tCon gozo, con gozo",
+        "\tGozo eternal, gozo eternal",
+        "\tTeniendo corona",
+        "\tLa corona obtenida por Jesús. bis."
+       ]
+      },
+      {
+       "id": "nuevos-170",
+       "numero": 98,
+       "titulo": "ANDO CON GOZO",
+       "letra": [
+        "\tAndo con gozo por el camino",
+        "\tCuando hay pruebas, cuando hay paz;",
+        "\tCristo promete nunca faltarme,",
+        "\tDicho precioso, grato solaz,",
+        "\tGozo indecible hallo en Cristo,",
+        "\tNombre divino, lleno de amor;",
+        "\tAleluya sigo cantando",
+        "\tSalmos e himnos a mi Señor."
+       ]
+      },
+      {
+       "id": "nuevos-171",
+       "numero": 99,
+       "titulo": "DOS CASITAS",
+       "letra": [
+        "\tDos casitas a la orilla de la mar",
+        "\tDos casitas bonitas sin par;",
+        "\tMás la tormenta cruel cayó",
+        "\tA la orilla de la mar.",
+        "\tBrum, brum, brum ruge el trueno feroz",
+        "\tCrah, crash, crash ruge el rayo atroz;",
+        "\tPlas, plas, plas con lluvia sin fin",
+        "\tA la orilla de la mar,",
+        "\tUna casita firme quedó",
+        "\tOtra casita brum se cayó;",
+        "\tSi tú creyeres en Jesús",
+        "\tTu casa firme quedará."
+       ]
+      },
+      {
+       "id": "nuevos-172",
+       "numero": 100,
+       "titulo": "CRISTO MANDA QUE SUBAMOS",
+       "letra": [
+        "\tCristo manda que subamos más",
+        "\tQue subamos más;",
+        "\tMirando al mundo bajaremos más",
+        "\tBajaremos más.",
+        "\tPorque subiendo y bajando",
+        "\tNunca llegaremos",
+        "\tSubamos, subamos mirando a Cristo",
+        "\tCada día más, cada día más, cada día más."
+       ]
+      },
+      {
+       "id": "nuevos-173",
+       "numero": 101,
+       "titulo": "YO TENGO GOZO",
+       "letra": [
+        "\tYo tengo gozo, gozo en mi corazón,",
+        "\tEn mi corazón, en mi corazón,",
+        "\tYo tengo gozo, gozo en mi corazón;",
+        "\tPorque Cristo me salvo.",
+        "",
+        "\tYo tengo paz, paz, paz, paz en mi corazón,",
+        "\tEn mi corazón, en mi corazón,",
+        "\tYo tengo paz, paz, paz, paz en mi corazón;",
+        "\tPorque Cristo me salvo.",
+        "",
+        "\tYo tengo alegría, alegría en mi corazón,",
+        "\tEn mi corazón, en mi corazón,",
+        "\tYo tengo alegría, alegría en mi corazón;",
+        "\tPorque Cristo me salvo.",
+        "",
+        "\tYo tengo, gozo, paz y alegría en mi corazón,",
+        "\tEn mi corazón, en mi corazón,",
+        "\tYo tengo, gozo, paz y alegría en mi corazón;",
+        "\tPorque Cristo me salvo.",
+        "",
+        "\tEs tan hermoso siento tanto gozo",
+        "\tPorque Jesús esta en mi corazón, bis.",
+        "",
+        "\tPorque Jesús esta en mi corazón."
+       ]
+      },
+      {
+       "id": "nuevos-174",
+       "numero": 102,
+       "titulo": "CIERTAMENTE EL BIEN",
+       "letra": [
+        "\tCiertamente el bien",
+        "\tY las mercedes de Dios;",
+        "\tMías son, mías son, en la vida terrenal",
+        "\tCiertamente el bien,",
+        "\tY las mercedes de Dios",
+        "\tMías son por la eternidad.",
+        "\tY moraré en la casa de Dios por siempre",
+        "\tEterna paz con Jesús gozaré;",
+        "\tCiertamente el bien",
+        "\tY las mercedes de Dios,",
+        "\tMías son por la eternidad. bis."
+       ]
+      },
+      {
+       "id": "nuevos-175",
+       "numero": 103,
+       "titulo": "EL SALVADOR JESÚS",
+       "letra": [
+        "\tEl Salvador Jesús, llamándonos está",
+        "\t¿Quién irá? ¿Quién irá?",
+        "\t¿Quién contra Satanás y el mundo",
+        "\tLuchará, luchará, luchará?",
+        "\tEn las pruebas de la vida.",
+        "",
+        "\tNo tenemos que temer;",
+        "\tPues confiando en sus promesas",
+        "\tSiempre habremos de vencer,",
+        "\t¡Oh juventud! Jesús llamándonos está",
+        "\tA luchar por Él."
+       ]
+      },
+      {
+       "id": "nuevos-176",
+       "numero": 104,
+       "titulo": "LA ESPERANZA DE VIVIR",
+       "letra": [
+        "\tLa esperanza de vivir.",
+        "\tEternamente joven",
+        "\tCon un cuerpo inmortal",
+        "\tTransformado y divino",
+        "",
+        "\t<b>Donde nunca más el frío,</b>",
+        "\t<b>Del invierno llegará.</b>",
+        "\t<b>No habrá llanto ni dolor</b>",
+        "\t<b>Que consuma nuestro ser.</b>",
+        "\t<b>La eterna primavera, bis.</b>",
+        "\t<b>Por siempre florecerá.</b>",
+        "",
+        "\tEn la patria celestial,",
+        "\t¡Oh! que gozo reinará,",
+        "\tUn encuentro sin igual,",
+        "\tDo no habrá separación."
+       ]
+      },
+      {
+       "id": "nuevos-177",
+       "numero": 105,
+       "titulo": "YO SOY UN ALFARERO",
+       "letra": [
+        "\tYo soy el alfarero",
+        "\tQue hago vasijas de barro.",
+        "",
+        "\tY si se me rompe una",
+        "\tTengo fuerzas para rehacerlas.",
+        "",
+        "\tCómo podrá decir el barro a su Señor.",
+        "\t¿Por qué me haces así?",
+        "",
+        "\tNo comprendes lo que hago",
+        "\tLe responde su hacedor.",
+        "",
+        "\tOh Señor yo vengo a ti,",
+        "\tAnhelando tu perfección.",
+        "",
+        "\tPorque sé que Tú eres mi dueño",
+        "\tY mi fiel consolador."
+       ]
+      },
+      {
+       "id": "nuevos-178",
+       "numero": 106,
+       "titulo": "CON JESÚS IRÉ",
+       "letra": [
+        "\tCon Jesús iré, con Jesús iré",
+        "\tDonde El me guie yo le seguiré.",
+        "\tAunque vengan pruebas, luchas y temor;",
+        "\tTodo mi camino con el salvador."
+       ]
+      },
+      {
+       "id": "nuevos-179",
+       "numero": 107,
+       "titulo": "OH, SÍ SOY FELIZ",
+       "letra": [
+        "\t¡Oh! sí, soy feliz, feliz,",
+        "\t¡Oh! sí, soy feliz, feliz;",
+        "\tCristo me dio plena paz y perdón,",
+        "\t¡Oh! sí, soy feliz.",
+        "",
+        "\t¡Oh! sí, soy feliz, feliz,",
+        "\t¡Oh! sí, soy feliz, feliz;",
+        "\tGozo sin par siempre Él puede dar,",
+        "\t¡Oh! sí, soy feliz."
+       ]
+      },
+      {
+       "id": "nuevos-180",
+       "numero": 108,
+       "titulo": "UN POBRE PEREGRINO",
+       "letra": [
+        "\tYo soy un pobre peregrino",
+        "\tCargado de tribulación;",
+        "\tMás con sincera fe espero",
+        "\tLa eterna gloria de Sion.",
+        "",
+        "\t<b>En la hermosísima ribera</b>",
+        "\t<b>Del rio de la vida y luz;</b>",
+        "\t<b>Gozaré de dicha eterna</b>",
+        "\t<b>Al lado de mi buen Jesús.</b>",
+        "",
+        "\tAllá en el cielo no hay pecado",
+        "\tEn la presencia del Señor;",
+        "\tPues con Jesús podré gozarme",
+        "\tMuy cerca de mi Redentor.",
+        "",
+        "\tEl mundo no podrá quitarme",
+        "\tLa paz que halló mi corazón;",
+        "\tEncontraré seguro asilo",
+        "\tDe la más dulce comunión."
+       ]
+      },
+      {
+       "id": "nuevos-182",
+       "numero": 109,
+       "titulo": "JESUCRISTO SALVA",
+       "letra": [
+        "\tJesucristo salva no me moveré",
+        "\tSiempre Él me guarda no me moveré;",
+        "\tPues como el árbol junto a las aguas",
+        "\tNo me moveré.",
+        "",
+        "\tNunca, nunca, no me moveré",
+        "\tNunca, nunca, no me moveré",
+        "\tPues como el árbol junto a las aguas,",
+        "\tNo me moveré."
+       ]
+      },
+      {
+       "id": "nuevos-183",
+       "numero": 110,
+       "titulo": "HE DECIDIDO SEGUIR A CRISTO",
+       "letra": [
+        "(3 veces)",
+        "\tHe decidido seguir a Cristo.",
+        "\tNo vuelvo atrás, no vuelvo atrás.",
+        "",
+        "(3 veces)",
+        "\tEl Rey de gloria me ha transformado",
+        "\tNo vuelvo atrás, no vuelvo atrás.",
+        "",
+        "(3 veces)",
+        "\tLa vida vieja ya he dejado.",
+        "\tNo vuelvo atrás, no vuelvo atrás.",
+        "",
+        "(3 veces)",
+        "\tEn mi tristeza me da consuelo.",
+        "\tNo vuelvo atrás, no vuelvo atrás.",
+        "",
+        "(3 veces)",
+        "\tAunque en el mundo no tenga nada",
+        "\tNo vuelvo atrás, no vuelvo atrás.",
+        "",
+        "(3 veces)",
+        "\tAunque otros caigan yo sigo a Cristo",
+        "\tNo vuelvo atrás, no vuelvo atrás.",
+        "",
+        "\tMuy pronto vuelve, Cristo en las nubes (3 veces)",
+        "\tNo vuelvo atrás, no vuelvo atrás."
+       ]
+      },
+      {
+       "id": "nuevos-185",
+       "numero": 111,
+       "titulo": "SI TÚ QUIERES SER FELIZ",
+       "letra": [
+        "\tSi tú quieres ser feliz en esta vida,",
+        "\tSolo tienes que rendir tu corazón;",
+        "\tObedecer la palabra de la Biblia",
+        "\tY tú mismo entonarás esta canción.",
+        "\tEstá aquí, está aquí,",
+        "\tNos gozamos porque Dios está aquí,",
+        "\tEstá aquí, está aquí,",
+        "\tAleluya nuestro Dios está aquí."
+       ]
+      },
+      {
+       "id": "nuevos-186",
+       "numero": 112,
+       "titulo": "¡OH! SÍ, QUIERO VERLE",
+       "letra": [
+        "\t¡Oh! sí, quiero verle, verle al Salvador,",
+        "\tQuiero ver su rostro, lleno de amor;",
+        "\tEn aquel gran día, yo he de cantar,",
+        "\tYa pasó todo afán, todo mi pesar."
+       ]
+      },
+      {
+       "id": "nuevos-187",
+       "numero": 113,
+       "titulo": "ALGUIEN ESTÁ AQUÍ",
+       "letra": [
+        "\tAlguien está aquí, yo sé que es Cristo.",
+        "\tAlguien está aquí, yo sé que es el Señor; bis.",
+        "",
+        "\tÉl está aquí tú no lo ves. (bis)",
+        "\tOra por mí, ora por ti,",
+        "\tOra por todos el Señor."
+       ]
+      },
+      {
+       "id": "nuevos-188",
+       "numero": 114,
+       "titulo": "ALABEMOS, ALABEMOS",
+       "letra": [
+        "\tAlabemos, alabemos",
+        "\tEn la mañana, a medio día;",
+        "\tAlabemos, Alabemos",
+        "\tCuando se ponga el sol.",
+        "",
+        "\tOremos, ¡oh! oremos",
+        "\tPor la mañana, a medio día",
+        "\t¡Oh!, oremos... Oremos",
+        "\tCuando se ponga el sol."
+       ]
+      },
+      {
+       "id": "nuevos-189",
+       "numero": 115,
+       "titulo": "CRISTO ES SIN IGUAL",
+       "letra": [
+        "\tCristo es sin igual,",
+        "\tSin igual, sin igual;",
+        "\tCristo es sin igual para mí;",
+        "\tNo hay otro Salvador,",
+        "\tNo hay otro sanador;",
+        "\tCristo es sin igual para mí.",
+        "",
+        "\tAdmirable es Jesús",
+        "\tY tan lleno de amor;",
+        "\tAdmirable es Jesús mi Señor,",
+        "\tEs su nombre sin par,",
+        "\tSiempre a Él quiero hablar;",
+        "\tAdmirable es Jesús mi Señor."
+       ]
+      },
+      {
+       "id": "nuevos-190",
+       "numero": 116,
+       "titulo": "SI SALVO SOY",
+       "letra": [
+        "\tSi salvo soy, debo decir",
+        "\tLas maravillas del Señor;",
+        "\tQue siendo, yo un pecador",
+        "\tYo fui a Jesús y vi la cruz.",
+        "",
+        "\tY por la fe Él me salvó",
+        "\tYo sé que he sido salvo;",
+        "\tNo debo avergonzarme",
+        "\tDe confesar a Cristo.",
+        "",
+        "\tComo el Hijo de Dios",
+        "\tLas grandes maravillas;",
+        "\tQue obró mi Salvador",
+        "\tQue siendo yo perdido, Él me salvó"
+       ]
+      },
+      {
+       "id": "nuevos-191",
+       "numero": 117,
+       "titulo": "VIDA NUEVA YO ENCONTRÉ",
+       "letra": [
+        "\tYa mi vida se la debo a Jesús, mi Señor,",
+        "\tPorque Él murió por mí.",
+        "",
+        "\t<b>Vida nueva yo encontré</b>",
+        "\t<b>En la cruz de Jesús; bis.</b>",
+        "\t<b>Porque Cristo,</b>",
+        "\t<b>Mi deuda Pagó.</b>",
+        "",
+        "\tYa me rindo a los pies de Jesús, mi Señor,",
+        "\tPorque fui un infiel pecador."
+       ]
+      },
+      {
+       "id": "nuevos-192",
+       "numero": 118,
+       "titulo": "MI PEQUEÑO CORAZÓN",
+       "letra": [
+        "\tMi pequeño corazón",
+        "\tEntrego a Cristo;",
+        "\tMi pequeño corazón entrego a Cristo;",
+        "\tDesde ahora yo me entrego a Cristo;",
+        "\tA Él entrego yo mi corazón."
+       ]
+      },
+      {
+       "id": "nuevos-193",
+       "numero": 119,
+       "titulo": "QUITA LA PIEDRA",
+       "letra": [
+        "\tQuita la piedra",
+        "\tDeja el agua correr;",
+        "\tMira que las almas",
+        "\tSe van a perder.",
+        "",
+        "\tHáblales de Cristo",
+        "\tEse es tu deber;",
+        "\tSi el agua se estanca",
+        "\tNo podrá correr."
+       ]
+      },
+      {
+       "id": "nuevos-194",
+       "numero": 120,
+       "titulo": "ES MI TESORO",
+       "letra": [
+        "\tEs mi tesoro precioso",
+        "\tPalabra del Dios amoroso;",
+        "\tSiempre iremos juntos",
+        "\tMi Biblia y yo."
+       ]
+      },
+      {
+       "id": "nuevos-195",
+       "numero": 121,
+       "titulo": "SÉ QUE EL SEÑOR",
+       "letra": [
+        "\tSé que el Señor, (3 veces)",
+        "\tSu mano ha puesto en mí. bis.",
+        "",
+        "\t¡Oh! que maravilloso es Él,",
+        "\tSé que el Señor bis.",
+        "\tSu mano ha puesto en mí."
+       ]
+      },
+      {
+       "id": "nuevos-196",
+       "numero": 122,
+       "titulo": "TRES VECES ORABA DANIEL",
+       "letra": [
+        "\tTres veces oraba Daniel en el día,",
+        "\tTres veces oraba el profeta Elías;",
+        "\tDaniel en el pozo un ángel veía,",
+        "\tEl profeta oraba y la lluvia caía."
+       ]
+      },
+      {
+       "id": "nuevos-197",
+       "numero": 123,
+       "titulo": "VEN AMIGO A JESÚS",
+       "letra": [
+        "\tVen amigo a Jesús, pues Él murió por ti,",
+        "\tRecibirás la luz que quiere darte a ti;",
+        "\tMi buen Jesús murió, para darte el perdón",
+        "\tAbre tu corazón, y dulce paz tendrás.",
+        "",
+        "\t<b>Día fatal vendrá, cuando no habrá lugar</b>",
+        "\t<b>La puerta se habré hoy y tú podrás entrar;</b>",
+        "\t<b>Más gracia ya no habrá, pues despreciaste hoy</b>",
+        "\t<b>Acepta pecador la salvación de Dios.</b>",
+        "",
+        "\tLas manos del Señor se abren hoy para ti",
+        "\tVen confía en Él, y serás muy feliz;",
+        "\tTus cuitas pon en Dios, pues Él las llevará",
+        "\tQuitará tu pesar, por su consolación."
+       ]
+      },
+      {
+       "id": "nuevos-198",
+       "numero": 124,
+       "titulo": "PARA QUE PECAR",
+       "letra": [
+        "\tPara qué pecar, si soy salvo",
+        "\tSi ya tengo tanta luz;",
+        "\tPara qué pecar si la vida",
+        "\tDios me ha dado en Jesús.",
+        "",
+        "\tPara qué pecar si el infierno",
+        "\tSolo espera al pecador;",
+        "\tPara qué pecar, para qué pecar",
+        "\tPara qué pecar contra Dios.",
+        "",
+        "\tEs mejor vivir santamente",
+        "\tVictorioso contra el mal;",
+        "\tPues Jesús prepara",
+        "\tA sus Santos una Patria celestial",
+        "",
+        "\tUna Patria hermosa en los cielos",
+        "\tDonde inmundo no entrará",
+        "\tPara que pecar, para que pecar",
+        "\tPara que pecar contra Dios."
+       ]
+      },
+      {
+       "id": "nuevos-202",
+       "numero": 125,
+       "titulo": "¿CUÁNTAS VECES PERDONARE?",
+       "letra": [
+        "\t¿Cuántas veces Señor perdonaré? (bis)",
+        "",
+        "\tYo quiero perdonar",
+        "\tPara estar cerca de ti",
+        "\t¿Cuántas veces Señor, perdonaré?",
+        "",
+        "\tSetenta veces siete",
+        "\tSetenta veces siete;",
+        "\tSetenta veces siete",
+        "\tSeñor perdonaré.",
+        "",
+        "\tYo quiero perdonar",
+        "\tPara estar cerca de Ti;",
+        "\t¿Cuántas veces Señor perdonaré?"
+       ]
+      },
+      {
+       "id": "nuevos-203",
+       "numero": 126,
+       "titulo": "ALABARÉ A MI SEÑOR",
+       "letra": [
+        "\tAlabaré, alabaré (bis)",
+        "\tAlabaré a mi Señor.",
+        "",
+        "\tJuan vio el número de los redimidos",
+        "\tY todos alababan al Señor.",
+        "\tUnos oraban, otros cantaban",
+        "\tY todos alababan al Señor;",
+        "",
+        "\tAlabaré, alabaré (bis)",
+        "\tAlabaré a mi Señor."
+       ]
+      },
+      {
+       "id": "nuevos-205",
+       "numero": 127,
+       "titulo": "ANCHO CUAL OCÉANO",
+       "letra": [
+        "\tAncho cual océano",
+        "\tProfundo como el mar;",
+        "\tAlto como el cielo es,",
+        "\tDe Dios el amor.",
+        "",
+        "\tAunque soy indigno",
+        "\tMe cuidará el salvador;",
+        "\tPor su palabra yo sé;",
+        "\tQue me alcanza su gran amor."
+       ]
+      },
+      {
+       "id": "nuevos-206",
+       "numero": 128,
+       "titulo": "MARCHARE CON JESÚS",
+       "letra": [
+        "\tMarcharé con Jesús, por la senda de la luz,",
+        "\tLa Victoria con Cristo a ganar;",
+        "\tMarcharé sin temor, inflamado de valor,",
+        "\tY por siempre su nombre ensalzar.",
+        "",
+        "\tEs el vencedor, Jesús el Salvador,",
+        "\tIncomparable y sin par;",
+        "\tCon el capitán vamos a triunfar,",
+        "\tLa victoria con Cristo a ganar."
+       ]
+      },
+      {
+       "id": "nuevos-207",
+       "numero": 129,
+       "titulo": "SANTO ESPÍRITU",
+       "letra": [
+        "\tSanto Espíritu llena mi vida,",
+        "\tPues por Cristo yo quiero brillar;",
+        "\tSanto Espíritu llena mi vida,",
+        "\tÚsame las almas a salvar.",
+        "",
+        "\tAlabanzas, alabanzas,",
+        "\tAlabanzas doy a Cristo el Rey;",
+        "\tAlabanzas, alabanzas,",
+        "\tAlabanzas doy al Rey;"
+       ]
+      },
+      {
+       "id": "nuevos-208",
+       "numero": 130,
+       "titulo": "LA GLORIA DEL SEÑOR",
+       "letra": [
+        "\tQue la gloria del Señor",
+        "\tDure por siempre, que se goza",
+        "\tEn su creación",
+        "\tAnte Dios cantaré con todo mí ser",
+        "\tA su nombre cantaré,",
+        "\tMientras viva yo."
+       ]
+      },
+      {
+       "id": "nuevos-209",
+       "numero": 131,
+       "titulo": "TE VENGO A DECIR",
+       "letra": [
+        "\tTe vengo a decir, te vengo a decir",
+        "\t¡Oh!, mi Salvador",
+        "\tQue yo te amo a ti, que yo te amo a ti",
+        "\tCon el Corazón,",
+        "",
+        "\t<b>Te vengo a decir, te vengo a decir</b>",
+        "\t<b>Toda la verdad;</b>",
+        "\t<b>Yo te amo Señor, te quiero Señor</b>",
+        "\t<b>Con el corazón.</b>",
+        "",
+        "\tYo quiero cantar, yo quiero cantar",
+        "\tDe gozo y de paz;",
+        "\tYo quiero llorar, yo quiero llorar",
+        "\tDe felicidad."
+       ]
+      },
+      {
+       "id": "nuevos-210",
+       "numero": 132,
+       "titulo": "LA PRESENCIA DEL SEÑOR",
+       "letra": [
+        "\tLa presencia del Señor",
+        "\tYo lo siento en mí. (bis)",
+        "\tLa presencia del Señor",
+        "\tYo lo siento en mí;",
+        "\tA la Iglesia, y donde quiera que yo voy.",
+        "",
+        "\tCuando leo la Biblia",
+        "\tYo lo siento;",
+        "\tCuando oro y canto, yo lo siento",
+        "\tLa presencia del Señor, yo lo siento."
+       ]
+      },
+      {
+       "id": "nuevos-211",
+       "numero": 133,
+       "titulo": "CUANDO TENTADO",
+       "letra": [
+        "\tCuando tentado yo he deseado",
+        "\tSaber porque hay muchos aquí;",
+        "\tQue andan sin pruebas y sin cuidado",
+        "\tMientras el mal me acecha a mí.",
+        "",
+        "\t<b>Entenderemos nuestras angustias</b>",
+        "\t<b>Entenderemos nuestro pesar;</b>",
+        "\t<b>Hermano mío nunca desmayes</b>",
+        "\t<b>Todo en el cielo se ha de aclarar.</b>",
+        "",
+        "\t“Hasta la muerte” dijo el maestro",
+        "\t“Serás tú fiel” y trabajarás;",
+        "\tTodo tu afán tan grande dejando",
+        "\tHasta entrar al celeste hogar.",
+        "",
+        "\tCuando vendrá Jesús de la Gloria",
+        "\tA su presencia Él nos llevara;",
+        "\tCuando le veamos en aquel día;",
+        "\tLo entenderemos, sí; más allá."
+       ]
+      },
+      {
+       "id": "nuevos-212",
+       "numero": 134,
+       "titulo": "LA VENIDA DE CRISTO",
+       "letra": [
+        "\tLa venida de Cristo se acerca",
+        "\tPronto viene su iglesia a llevar;",
+        "\tNo durmamos estemos alertas,",
+        "\tVigilad, vigilad, vigilad.",
+        "",
+        "\t<b>Pronto viene Jesús a llevarnos</b>",
+        "\t<b>A la hermosa mansión celestial,</b>",
+        "\t<b>Pronto viene Jesús a la tierra</b>",
+        "\t<b>A llevarnos con Él a gozar.</b>",
+        "",
+        "\tSi queremos que Cristo nos lleve",
+        "\tA los cielos con Él a Reinar;",
+        "\tNo seamos jamás negligentes,",
+        "\tTrabajad, trabajad, trabajad.",
+        "",
+        "\tArreglemos estemos a cuenta",
+        "\tCon Jesús el Cordero inmortal;",
+        "\tDel que ofende tengamos clemencia,",
+        "\tPerdonad, perdonad, perdonad.",
+        "",
+        "\tPerdonando Jesús nos perdona,",
+        "\tA los cielos nos lleva a gozar;",
+        "\tGanaremos también la corona,",
+        "\tVigilad, trabajad, perdonad."
+       ]
+      },
+      {
+       "id": "nuevos-213",
+       "numero": 135,
+       "titulo": "TIERRA DIVINA",
+       "letra": [
+        "\tTierra bendita y divina",
+        "\tEs la de Palestina,",
+        "\tDonde nació Jesús,",
+        "\tEres de las naciones cumbre",
+        "\tBañada por la lumbre;",
+        "\tQue derramó su luz.",
+        "",
+        "\t<b>Eres la historia inolvidable</b>",
+        "\t<b>Porque en tu seno se derramó;</b>",
+        "\t<b>La sangre, preciosa sangre</b>",
+        "\t<b>Del unigénito Hijo de Dios.</b>",
+        "",
+        "\tCuenta la historia del pasado",
+        "\tQue en tu seno sagrado;",
+        "\tVivió el Salvador",
+        "\tY en tus hermosos olivares,",
+        "\tHabló a los millares;",
+        "\tLa palabra de amor.",
+        "",
+        "\tQuedan en ti testigos mudos,",
+        "\tQue son los viejos muros",
+        "\tDe la Jerusalén,",
+        "\tViejas paredes destruidas,",
+        "\tQue si tuvieran vida",
+        "\tNos hablarían también"
+       ]
+      },
+      {
+       "id": "nuevos-215",
+       "numero": 136,
+       "titulo": "SOMOS UNO EN JESUCRISTO",
+       "letra": [
+        "\tSomos uno en Jesucristo",
+        "\tSomos uno en el Señor;",
+        "\tY yo sé que somos uno",
+        "\tPor su amor, por su amor;",
+        "\tY yo sé que somos uno",
+        "\tPor su amor.",
+        "",
+        "\tAmor, amor, amor, amor,",
+        "\tHermanos míos gozo sí;",
+        "\tAma a tu prójimo como a un hermano",
+        "\tDios es amor.",
+        "",
+        "\tY oramos al Padre",
+        "\tY oramos a Dios. bis.",
+        "\tY oramos a Cristo;",
+        "\tCon fervor, con fervor",
+        "\tY oramos a Cristo con fervor."
+       ]
+      },
+      {
+       "id": "nuevos-216",
+       "numero": 137,
+       "titulo": "GLORIOSO DÍA",
+       "letra": [
+        "\tGloriosos día sin igual",
+        "\tCuando no habrá separación;",
+        "\tY junto a Cristo siempre estar",
+        "\tEn una eterna adoración"
+       ]
+      },
+      {
+       "id": "nuevos-217",
+       "numero": 138,
+       "titulo": "A LA BATALLA",
+       "letra": [
+        "\tA la batalla Jesús nos llama,",
+        "\tVa con nosotros el capitán;",
+        "\tMarchemos pues, marchemos pues,",
+        "\tA combatir, a combatir, bis.",
+        "\tA los ejércitos de Satán.",
+        "",
+        "\tCon Jesús yo iré, pelearé la batalla,",
+        "\tSi Jesús al frente va, ganaré la batalla;",
+        "\tBatalla, no es batalla si no vienen las pruebas,",
+        "\tSi no vienen las pruebas, batalla no es batalla.",
+        "",
+        "\tDespués de la batalla nos coronará,",
+        "\tDios Nos coronará Dios, nos coronará;",
+        "\tDespués de la batalla nos coronará",
+        "\tEn aquella Santa Sion.",
+        "",
+        "\tMás allá, más allá, más allá, más allá,",
+        "\tEn aquella Santa Sion;",
+        "\tDespués de la batalla, nos coronará",
+        "\tEn aquella Santa Sion."
+       ]
+      },
+      {
+       "id": "nuevos-218",
+       "numero": 139,
+       "titulo": "JUNTO A PASTOS VERDES",
+       "letra": [
+        "\tJunto a pastos verdes",
+        "\tAguas puras también;",
+        "\tEn la mañana andamos Cristo y yo",
+        "\tCada oveja suya Él pastoreará;",
+        "\tSu oveja soy.",
+        "",
+        "\tAguas puras en el valle,",
+        "\tPastos verdes en el monte;",
+        "\tEn la mañana andamos el Señor y yo;",
+        "\tNoche oscura en el valle,",
+        "\tSenda dura en el monte;",
+        "\tPaso a paso el Señor y yo.",
+        "",
+        "\tMi pastor es Jesús,",
+        "\tMi fiel pastor es Jesús;",
+        "\tTodo el día andamos Cristo y yo;",
+        "\tCon cayado y vara siempre me cuidará;",
+        "\tSu oveja soy."
+       ]
+      },
+      {
+       "id": "nuevos-219",
+       "numero": 140,
+       "titulo": "EL APOSTOL PABLO",
+       "letra": [
+        "\tEl apóstol Pablo era un perseguidor",
+        "\tPor falta de luz en su corazón;",
+        "\tMás el Señor se le apareció",
+        "\tAllá en el camino con rayo de luz.",
+        "",
+        "\tCayó en la tierra; oyó una voz que le decía;",
+        "\tSaulo, Saulo por qué me persigues",
+        "\tY Saulo le dijo, ¿quién eres Señor?",
+        "\tYo soy Jesús a quien tú persigues.",
+        "",
+        "\tY temeroso dijo al Señor,",
+        "\tQué quieres que haga mi buen Salvador;",
+        "\tEnceguecido entró en Damasco,",
+        "\tRecobrando la vista empieza a predicar."
+       ]
+      },
+      {
+       "id": "nuevos-220",
+       "numero": 141,
+       "titulo": "EL RICO TIENE",
+       "letra": [
+        "\tEl rico tiene pero le falta todo. (bis)",
+        "\tLa salvación, la salvación.",
+        "\tEs el único tesoro.",
+        "",
+        "\tAunque soy pobre, pero lo tengo todo. (bis)",
+        "\tLa salvación, la salvación",
+        "\tEs el único tesoro."
+       ]
+      },
+      {
+       "id": "nuevos-221",
+       "numero": 142,
+       "titulo": "YA VIENE CRISTO",
+       "letra": [
+        "\tDe Cristo cada día quiero yo más cerca estar,",
+        "\tÉl es mi Rey amado, mi precioso Salvador;",
+        "\tNo puedo en todo el mundo",
+        "\tAmigo cual Jesús hallar;",
+        "\tQue maravillas hace y prodigios sin cesar.",
+        "",
+        "\t<b>Jamás podrán contarme</b>",
+        "\t<b>De Cristo la mitad;</b>",
+        "\t<b>De su amor divino</b>",
+        "\t<b>Su poder y majestad.</b>",
+        "",
+        "\tYa miro en las nubes el regreso del Señor",
+        "\tY yo con muchos santos al encuentro sin igual",
+        "\tIremos en las nubes alabando con fervor;",
+        "\tA Cristo el Rey amado,",
+        "\tCuyo Reino es eternal."
+       ]
+      },
+      {
+       "id": "nuevos-222",
+       "numero": 143,
+       "titulo": "TENGO MANOS VACIAS",
+       "letra": [
+        "\tTengo manos vacías para ti.",
+        "\tCuando vengas ¡Oh! Cristo tú por mi",
+        "\tCada día ayúdame; así tu amor proclamaré.",
+        "\tY con gozo mis manos llenaré.",
+        "\tHoy mi vida consagro a ti Señor.",
+        "\tPara ser un obrero de valor,",
+        "\tQuiero siempre a ti servir",
+        "\tAsí con gozo en ti vivir.",
+        "\tEsperando me llames junto a ti."
+       ]
+      },
+      {
+       "id": "nuevos-223",
+       "numero": 144,
+       "titulo": "UN ALMA DAME DIOS",
+       "letra": [
+        "\tUn alma dame Dios a mí",
+        "\tGanada por tu amor;",
+        "\tEn oración la llevaré",
+        "\tA ti mi Salvador.",
+        "",
+        "\tSumando si, restando no",
+        "\tLa Iglesia crece más;",
+        "\tSi trabajamos sin cesar",
+        "\tGanando un alma más."
+       ]
+      },
+      {
+       "id": "nuevos-224",
+       "numero": 145,
+       "titulo": "NEGRO POR EL PECADO",
+       "letra": [
+        "\tNegro por el pecado",
+        "\tEstaba mi corazón;",
+        "\tMás con su sangre preciosa",
+        "\tCristo me lavó.",
+        "",
+        "\tY por las calles de oro",
+        "\tGozoso caminaré;",
+        "\tPues en su Palabra me dice",
+        "\tQue con Él yo estaré."
+       ]
+      },
+      {
+       "id": "nuevos-225",
+       "numero": 146,
+       "titulo": "ORANDO SIN CESAR",
+       "letra": [
+        "\tOrando sin cesar venceremos, (bis)",
+        "\tPara poder vencer;",
+        "\tNecesitas su poder,",
+        "\tOrando sin cesar venceremos.",
+        "",
+        "\tVenceré porque Él está conmigo",
+        "\tVenceré porque Él es mi amigo fiel;",
+        "\tVenceré, vencerás. (bis)",
+        "",
+        "\tVenceremos en el nombre del Señor."
+       ]
+      },
+      {
+       "id": "nuevos-227",
+       "numero": 147,
+       "titulo": "AUNQUE POBRE Y HUMILDE",
+       "letra": [
+        "\tAunque pobre, humilde he nacido",
+        "\tY en el mundo he sufrido el rigor;",
+        "\tSoy feliz por haber comprendido",
+        "\tQue con Cristo se vive mejor.",
+        "",
+        "\t<b>Sí, con Cristo se vive mejor</b>",
+        "\t<b>Sí, con Cristo se vive mejor</b>",
+        "\t<b>Oh, que dicha si el mundo supiera</b>",
+        "\t<b>Que con Cristo se vive mejor.</b>",
+        "",
+        "\tEs por eso que anhela tu Iglesia",
+        "\tTu venida a tu Reino oh, Señor;",
+        "\tPorque entonces habrá dicha plena",
+        "\tHabitar en un mundo mejor.",
+        "",
+        "\tNo hay riquezas, ni gloria que pueda",
+        "\tCompararse a la paz del Señor;",
+        "\tY la causa es no haber comprendido",
+        "\tQue con Cristo se vive mejor."
+       ]
+      },
+      {
+       "id": "nuevos-229",
+       "numero": 148,
+       "titulo": "CANTA EN TU AFLICCIÓN",
+       "letra": [
+        "\tCanta en tu aflicción con el corazón",
+        "\tPorque si cantando vas tú;",
+        "\tAlejas tu aflicción, si cantando vas",
+        "\tY orando estás; la oración de fe todo cambiará",
+        "\tPorque tu oración y feliz canción,",
+        "\tTodo pueden transformar y alejar tu aflicción."
+       ]
+      },
+      {
+       "id": "nuevos-230",
+       "numero": 149,
+       "titulo": "CUANDO CRISTO VINO A MI CORAZÓN",
+       "letra": [
+        "\tCuando Cristo vino a mi corazón",
+        "\tMi vida entera cambió;",
+        "\tSu paz y su amor, alejaron de mí",
+        "\tLas sombras y las dudas y el temor.",
+        "",
+        "\t<b>Mi vida comenzó, cuando el Señor llegó bis.</b>",
+        "\t<b>Y hoy puedo contar de su amor.</b>",
+        "",
+        "\tHoy quiero que Cristo",
+        "\tTe transforme a ti;",
+        "\tQue cambie tu vida también",
+        "\tPiensa en la cruz donde murió por ti;",
+        "\tY ábrele tu corazón."
+       ]
+      },
+      {
+       "id": "nuevos-231",
+       "numero": 150,
+       "titulo": "LOS HIJOS DEL SEÑOR",
+       "letra": [
+        "\tLos hijos del Señor",
+        "\tSe gozan en su Rey;",
+        "\tAlaban su Nombre con gozo",
+        "\tCon salmos e himnos.",
+        "\tCantan alabanzas",
+        "\tCantan alabanzas a Él.",
+        "\tA-le-lu-ya, a-le-lu-ya",
+        "\tA-le-lu-ya, Amen."
+       ]
+      },
+      {
+       "id": "nuevos-232",
+       "numero": 151,
+       "titulo": "TU ME HICISTE LIBRE",
+       "letra": [
+        "\tEn Egipto esclavo fui, sí, sí, ¡oh! sí,",
+        "\tEn Egipto esclavo fui, del vil Faraón;",
+        "\t<b>Triste muy triste estaba bis.</b>",
+        "\t<b>Mi corazón lloraba, hazme libre Señor.</b>",
+        "",
+        "\tLibre, Tú me hiciste libre,",
+        "\tTú me hiciste libre, libre Señor.",
+        "",
+        "\tFue Moisés a Faraón, sí, sí, ¡oh! sí,",
+        "\tFue Moisés a Faraón y le dijo así;",
+        "\tDeja ir a mi pueblo bis.",
+        "\tPara rendirme culto, ha dicho el Señor.",
+        "",
+        "\tFaraón se endureció, si, si, ¡oh! sí,",
+        "\tFaraón se endureció, no los dejó ir;",
+        "\tDios les envió diez plagas, bis.",
+        "\tDesenvaino su espada, les dio la libertad.",
+        "\tAhora que libre soy, si, si, oh sí",
+        "\tAhora que libre soy, libre para ti;",
+        "\tQuiero rendirte culto, bis.",
+        "\tQuiero cantarte gloria, gloria a ti Señor.",
+        "",
+        "\tGloria, gloria aleluya bis.",
+        "\tGloria aleluya, a ti Señor."
+       ]
+      },
+      {
+       "id": "nuevos-233",
+       "numero": 152,
+       "titulo": "NO ES UN SECRETO",
+       "letra": [
+        "\tNo es un secreto que Dios lo hará,",
+        "\tLo hizo conmigo, contigo lo hará;",
+        "\tCon los brazos abiertos te recibirá,",
+        "\tNo es un secreto que Dios lo hará."
+       ]
+      },
+      {
+       "id": "nuevos-234",
+       "numero": 153,
+       "titulo": "YO QUIERO SER UN VASO",
+       "letra": [
+        "\tYo quiero ser, Señor amado,",
+        "\tComo un vaso en las manos del alfarero.",
+        "",
+        "\tQuebranta mi vida, hazla de nuevo,",
+        "\tYo quiero ser, yo quiero ser.",
+        "\tUn vaso nuevo."
+       ]
+      },
+      {
+       "id": "nuevos-235",
+       "numero": 154,
+       "titulo": "QUIERO CANTAR",
+       "letra": [
+        "\tQuiero cantar una linda canción",
+        "\tDe un hombre que me transformó;",
+        "\tQuiero cantar una linda canción",
+        "\tDe aquél que mi vida cambió,",
+        "\tEs mi amigo Jesús,",
+        "\tEs mi amigo más fiel,",
+        "\tÉl es Dios, Él es Rey;",
+        "\tEs amor y verdad",
+        "\tSólo en Él encontré esa paz que busqué,",
+        "\tSólo en Él encontré la felicidad"
+       ]
+      },
+      {
+       "id": "nuevos-237",
+       "numero": 155,
+       "titulo": "CUAL LA QUIETUD",
+       "letra": [
+        "\tCual la quietud de un arroyo",
+        "\tEs la paz que yo siento;",
+        "\tCuando estoy con mi Jesús",
+        "\tEs su amor tan sublime;",
+        "\tEs un gozo indecible",
+        "\tQue hace feliz mi corazón.",
+        "",
+        "\tYo quiero más de mi Cristo",
+        "\tMás del Maestro, más del Señor;",
+        "\tMás por siempre",
+        "\tCual la quietud de un arroyo;",
+        "\tEs la paz que yo siento",
+        "\tCuando estoy con mi Jesús."
+       ]
+      },
+      {
+       "id": "nuevos-238",
+       "numero": 156,
+       "titulo": "CUANDO ESTE MUNDO INFIEL",
+       "letra": [
+        "\tCuando este mundo infiel",
+        "\tTenga yo que dejar;",
+        "\tCon Cristo allá en el cielo",
+        "\tYo estaré. (bis)",
+        "",
+        "\tSé que estarán felices",
+        "\tJunto al Señor Jesús;",
+        "\tVoces de alabanzas",
+        "\tSe oirán allí.",
+        "",
+        "\tPor eso si quieres tú también",
+        "\tCon el Señor estar;",
+        "\tEntrega toda tu vida",
+        "\tA tu Salvador."
+       ]
+      },
+      {
+       "id": "nuevos-239",
+       "numero": 157,
+       "titulo": "POCO TIEMPO SERÁ",
+       "letra": [
+        "\tPoco tiempo será. (bis)",
+        "\tEl sufrimiento aquí para mí.",
+        "\tPoco tiempo será para mí,",
+        "",
+        "\tMucho gozo será. (bis)",
+        "\tCuando me llame a mí el Salvador",
+        "\tMucho gozo será para mí.",
+        "",
+        "\tNo importa hermano sufrir,",
+        "\tNo importa hermano llorar.",
+        "\tAllá nunca jamás sufrirás",
+        "\tMucho gozo será para ti."
+       ]
+      },
+      {
+       "id": "nuevos-240",
+       "numero": 158,
+       "titulo": "NO PUEDE ESTAR TRISTE",
+       "letra": [
+        "\tNo puede estar triste",
+        "\tEl corazón que alaba a Cristo;",
+        "\tNo puede estar triste bis.",
+        "\tEl corazón que alaba a Dios.",
+        "",
+        "\tYo canto con gozo",
+        "\tYo alabo a mi Cristo;",
+        "\tNo puede estar triste bis.",
+        "\tEl corazón que alaba a Dios."
+       ]
+      },
+      {
+       "id": "nuevos-241",
+       "numero": 159,
+       "titulo": "DÍA TAN GRANDE",
+       "letra": [
+        "\tDía tan grande no puedo olvidar",
+        "\tDía de gloria sin par",
+        "\tCuando en tinieblas al verme andar;",
+        "\tVino a salvarme el Señor",
+        "\tGran compasión tuvo Cristo de mí,",
+        "\tDe gozo y paz me llenó",
+        "\tQuitó las sombras, oh gloria a su nombre",
+        "\tLa noche en día cambió.",
+        "",
+        "\t<b>Dios descendió de gloria me llenó</b>",
+        "\t<b>Cuando Jesús por gracia me salvó</b>",
+        "\t<b>Fui ciego me hizo ver y en Él renacer;</b>",
+        "\t<b>Dios descendió de gloria y me llenó.</b>",
+        "",
+        "\tNací de nuevo en virtud de Jesús",
+        "\tA la familia de Dios;",
+        "\tJustificado por fe en Jesús",
+        "\tGozo la gran redención;",
+        "\tBendito sea mi Padre y Dios",
+        "\tQue cuando vine con fe,",
+        "\tFui adoptado por Cristo el amado",
+        "\tLoores por siempre daré."
+       ]
+      },
+      {
+       "id": "nuevos-243",
+       "numero": 160,
+       "titulo": "¡OH!, YO QUIERO QUE CRISTO",
+       "letra": [
+        "\t¡Oh!, yo quiero que Cristo;",
+        "\tQue tú andes conmigo; bis.",
+        "\tCuando mi vida está angustiada",
+        "\tOh, yo quiero que Cristo;",
+        "\tQue tú andes conmigo.",
+        "",
+        "\tCuando tenga problemas,",
+        "\tQue tú andes conmigo; bis.",
+        "\tCuando en mi vida esté angustiada,",
+        "\t¡Oh!, yo quiero que Cristo;",
+        "\tQue tú andes conmigo.",
+        "",
+        "\tCuando yo esté solo,",
+        "\tQue tú andes conmigo; bis.",
+        "\tCuando en mi vida esté angustiada,",
+        "\t¡Oh!, yo quiero que Cristo;",
+        "\tQue tú andes conmigo."
+       ]
+      },
+      {
+       "id": "nuevos-244",
+       "numero": 161,
+       "titulo": "NO TEMAS QUE YO ESTOY CONTIGO",
+       "letra": [
+        "\tNo temas que yo estoy contigo,",
+        "\tNo temas que yo soy tu Dios;",
+        "\tClama a mí te responderé,",
+        "\tCosas nuevas te enseñaré."
+       ]
+      },
+      {
+       "id": "nuevos-245",
+       "numero": 162,
+       "titulo": "DÍA Y NOCHE",
+       "letra": [
+        "\tDía y noche",
+        "\tVa tu Espíritu Señor conmigo;",
+        "\tDía y Noche",
+        "\tPienso que tú estás en mí.",
+        "",
+        "\tCuando voy en el camino",
+        "\tVa tu Espíritu Señor conmigo;",
+        "\tCuando va muriendo el sol",
+        "\tPienso que tú estás en mí.",
+        "",
+        "\tSi me encuentro triste y solo",
+        "\tVa tu Espíritu Señor conmigo;",
+        "\tAl dormir confío en ti,",
+        "\tPienso que tú estás en mí."
+       ]
+      },
+      {
+       "id": "nuevos-247",
+       "numero": 163,
+       "titulo": "PASE LO QUE PASE",
+       "letra": [
+        "\tA veces he andado sin nadie a mi lado,",
+        "\tA veces he sentido soledad;",
+        "\tEntonces me doy cuenta",
+        "\tQue Jesús nunca se ausenta;",
+        "\tConmigo está y me da seguridad.",
+        "",
+        "\t<b>Por eso, pase lo que pase, en mi vida</b>",
+        "\t<b>Sea lo que sea, cada día;</b>",
+        "\t<b>En Dios yo he creído</b>",
+        "\t<b>Creyendo seguiré;</b>",
+        "\t<b>Pase lo que pase en mi vida</b>",
+        "\t<b>Sea lo que sea cada día;</b>",
+        "\t<b>En su palabra siempre confiaré.</b>",
+        "",
+        "\tDoy gracias por los valles",
+        "\tY gracias por los montes;",
+        "\tY por las pruebas que tenga yo que padecer",
+        "\tY si no hubiera problemas;",
+        "\tTampoco habría victorias",
+        "\tEntonces no sabría lo que Dios podría hacer."
+       ]
+      },
+      {
+       "id": "nuevos-249",
+       "numero": 164,
+       "titulo": "GRACIAS PADRE",
+       "letra": [
+        "\tGracias Padre,",
+        "\tGracias Hijo de Dios. bis.",
+        "",
+        "\tDe tus promesas,",
+        "\tNo me olvidaré. bis.",
+        "",
+        "\tOraré al Señor, oraré; (bis)",
+        "\tPorque tú eres mi fiel consejero,",
+        "\tPorque tú eres mi fiel compañero."
+       ]
+      },
+      {
+       "id": "nuevos-250",
+       "numero": 165,
+       "titulo": "CRISTO AMA A CADA UNO",
+       "letra": [
+        "\tCristo ama a cada uno,",
+        "\tA cada uno, a cada uno;",
+        "\tCristo ama a cada uno,",
+        "\tCristo ama a todos.",
+        "",
+        "\tAma a papito, ama a mamita,",
+        "\tA mi hermanito, a mi hermanita.",
+        "\tTe ama a ti, me ama a mí;",
+        "\tCristo ama a todos."
+       ]
+      },
+      {
+       "id": "nuevos-251",
+       "numero": 166,
+       "titulo": "BIENVENIDOS",
+       "letra": [
+        "\tBienvenidos mis amigos,",
+        "\tBienvenidos mis hermanos;",
+        "\tBienvenidos a la casa de Dios,",
+        "\tLos por Cristo salvados,",
+        "\tNuevamente les decimos;",
+        "\tBienvenidos a la casa de Dios.",
+        "",
+        "\tBienvenido estás (bis)",
+        "\tBienvenido estás aquí",
+        "\tBienvenido",
+        "\tBienvenido estás (bis)",
+        "\tQue Dios te bendiga a ti."
+       ]
+      },
+      {
+       "id": "nuevos-252",
+       "numero": 167,
+       "titulo": "BELLAS MANSIONES",
+       "letra": [
+        "\tMansión gloriosa tengo yo en el cielo",
+        "\tDo las maldades nuca entrarán;",
+        "\tToda tristeza cambiará en consuelo",
+        "\tY en dulce canto, el dolor y afán.",
+        "",
+        "\t<b>Bellas mansiones hay allá en la gloria,</b>",
+        "\t<b>Tendré en la mía el gozo sin par,</b>",
+        "\t<b>Suenan las notas de la grata victoria,</b>",
+        "\t<b>Voy pues con gozo a mi dulce hogar.</b>",
+        "",
+        "\tEn este mundo predomina el llanto",
+        "\tSomos sujetos al dolor fatal;",
+        "\tMás en el cielo cesará el quebranto",
+        "\tY por los siglos nunca habrá más mal."
+       ]
+      },
+      {
+       "id": "nuevos-254",
+       "numero": 168,
+       "titulo": "TÚ ERES DIGNO SEÑOR",
+       "letra": [
+        "\tTú eres digno Señor. (bis)",
+        "\tTú eres digno de honor eternal;",
+        "\tDigno, digno eres digno,",
+        "\tDigno, digno eres Señor.",
+        "",
+        "(3 veces)",
+        "\tTú eres sabio Señor.",
+        "\tTe amo a ti",
+        "\tSabio, sabio eres sabio,",
+        "\tSabio, sabio eres Señor;",
+        "\tDigno, digno eres digno,",
+        "\tDigno, digno eres Señor.",
+        "",
+        "\tTú eres fuerte Señor. (3 veces)",
+        "\tConfió en ti;",
+        "\tFuerte, fuerte, eres fuerte,",
+        "\tFuerte, fuerte, eres Señor;",
+        "\tSabio, sabio eres sabio,",
+        "\tSabio, sabio eres Señor;",
+        "\tDigno, digno eres digno,",
+        "\tDigno, digno eres Señor.",
+        "",
+        "\tAleluya, aleluya,",
+        "\tAleluya al Señor."
+       ]
+      },
+      {
+       "id": "nuevos-255",
+       "numero": 169,
+       "titulo": "AMOR AL PADRE",
+       "letra": [
+        "\tAmor al Padre Amor al Hijo;",
+        "\tAmor a través del Espíritu",
+        "\tEs así en el Reino de Dios.",
+        "\tAmar al Padre",
+        "\tEs amar al Hijo;",
+        "\tAmar a través del Espíritu",
+        "\tNos ayuda todos a amar."
+       ]
+      },
+      {
+       "id": "nuevos-256",
+       "numero": 170,
+       "titulo": "PADRE BENDITO",
+       "letra": [
+        "\tPadre Bendito, Señor Dios mío",
+        "\tEscúchame por favor; bis.",
+        "",
+        "\tYo no merezco tu perdón",
+        "\tPorque soy un pecador. bis.",
+        "",
+        "\tPero yo sé que tú eres bueno,",
+        "\tY que perdonas todo mal. bis.",
+        "",
+        "\tPadre, padre perdóname,",
+        "\tY enséñame a predicar. bis.",
+        "",
+        "\tQuiero saber tu Evangelio,",
+        "\tY enseñar a la humanidad. bis.",
+        "",
+        "\tYo quiero ser tu servidor,",
+        "\tDe Ti Señor, de Ti Señor. bis."
+       ]
+      },
+      {
+       "id": "nuevos-257",
+       "numero": 171,
+       "titulo": "QUIERO ALABARTE",
+       "letra": [
+        "\tQuiero alabarte más y más aún;",
+        "\tQuiero alabarte; buscar tu voluntad,",
+        "\tTu gracia conocer, quiero alabarte.",
+        "",
+        "\tLas aves del cielo, cantan para ti,",
+        "\tLas bestias del campo, semejan tu poder;",
+        "\tQuiero yo cantar, quiero levantar",
+        "\tMis manos a ti."
+       ]
+      },
+      {
+       "id": "nuevos-258",
+       "numero": 172,
+       "titulo": "SOLO PUEDO AGRADECERTE",
+       "letra": [
+        "\tCuando el Padre mandó a su Hijo,",
+        "\tA este mundo para sufrir;",
+        "\tPuso su amor en el altar",
+        "\tPara que podamos vivir.",
+        "",
+        "\t<b>Solo puedo agradecerte,</b>",
+        "\t<b>Tan solo puedo orar;</b>",
+        "\t<b>Solo puedo alzar mis manos</b>",
+        "\t<b>Y tus glorias cantar.</b>",
+        "",
+        "\tSeñor la vida que me diste",
+        "\tY tú camino santo;",
+        "\tMe guía hasta el calvario",
+        "\tSiempre a ti te seguiré.",
+        "",
+        "\tSeñor quiero tu bendición",
+        "\tA tus pies me quiero sentar;",
+        "\tNada este mundo ofrece",
+        "\tQue de ti me pueda alejar."
+       ]
+      },
+      {
+       "id": "nuevos-259",
+       "numero": 173,
+       "titulo": "JERUSALÉN QUE BONITA ERES",
+       "letra": [
+        "\tJerusalén que bonita eres",
+        "\tCalles de oro mar de cristal. bis.",
+        "",
+        "\t<b>Por esas calles vamos a caminar</b>",
+        "\t<b>Calles de oro, mar de cristal.</b>",
+        "",
+        "\tLas doce puertas eran de perlas",
+        "\tY las paredes como el cristal. bis.",
+        "",
+        "\tNo habrá más noche, ni luz del día",
+        "\tPorque el Señor nos alumbrará. bis.",
+        "",
+        "\tJerusalén, que por tus puertas",
+        "\tCosas inmundas no entrarán. bis."
+       ]
+      },
+      {
+       "id": "nuevos-261",
+       "numero": 174,
+       "titulo": "JEHOVA PREGUNTÓ AL PROFETA",
+       "letra": [
+        "\tJehová preguntó al profeta",
+        "\tSi estos huesos vivirán; bis.",
+        "\tEl profeta le contestó, tú lo sabes mi Señor.",
+        "",
+        "(3 veces)",
+        "\tEstos huesos vivirán.",
+        "\tTú lo sabes mi Señor.",
+        "",
+        "\tJehová preguntó al creyente",
+        "\tSi hasta el fin me seguirás; bis.",
+        "\tEl creyente le contestó, Tú lo sabes mi Señor.",
+        "",
+        "(2 veces)",
+        "\tSi hasta el fin te seguiré, alabaré y serviré.",
+        "\tTú lo sabes mi Señor."
+       ]
+      },
+      {
+       "id": "nuevos-263",
+       "numero": 175,
+       "titulo": "GRACIAS SEÑOR",
+       "letra": [
+        "\tGracias te doy Señor. (bis)",
+        "",
+        "\tMe salvaste, me perdonaste",
+        "\tMe limpiaste el corazón. bis.",
+        "",
+        "\tQuiero honrarte, agradecido,",
+        "\tPorque Tú me amaste a mí. bis."
+       ]
+      },
+      {
+       "id": "nuevos-264",
+       "numero": 176,
+       "titulo": "EN LAS MANOS DEL SEÑOR",
+       "letra": [
+        "\tUn día más en las manos del Señor. (bis)",
+        "\tPasan días, pasan meses, pasan años",
+        "\tSeguiré, en las manos,",
+        "\tEn las manos del Señor."
+       ]
+      },
+      {
+       "id": "nuevos-265",
+       "numero": 177,
+       "titulo": "ALLÁ EN EL CIELO",
+       "letra": [
+        "(3 veces)",
+        "\tAllá en el cielo...",
+        "\tNo habrá más llanto, ni más tristeza;",
+        "\tNi más dolor,",
+        "\tY cuando estemos los redimidos",
+        "\tAllá en el cielo, alabaremos al Señor.",
+        "",
+        "(3 veces)",
+        "\tAquí en la tierra.",
+        "\tSiempre hay tristeza, siempre hay lamento",
+        "\tSiempre hay dolor;",
+        "\tPero en el cielo los redimidos",
+        "\tPor el Cordero, alabaremos al Señor.",
+        "",
+        "(3 veces)",
+        "\tMás allá veremos al Señor.",
+        "\tEn aquella santa Sion."
+       ]
+      },
+      {
+       "id": "nuevos-266",
+       "numero": 178,
+       "titulo": "HAY VIDA EN JESÚS",
+       "letra": [
+        "\tHay vida, hay vida en Jesús. (bis)",
+        "\tYo voy a morar a la Patria celestial;",
+        "\tPues hay vida, hay vida en Jesús.",
+        "",
+        "\tHay gozo, hay gozo en Jesús. (bis)",
+        "\tYo voy a morar a la Patria celestial;",
+        "\tPues hay gozo, hay gozo en Jesús",
+        "",
+        "\tHay paz, hay paz en Jesús. (bis)",
+        "\tYo voy a morar a la Patria celestial;",
+        "\tPues hay paz, hay paz en Jesús."
+       ]
+      },
+      {
+       "id": "nuevos-267",
+       "numero": 179,
+       "titulo": "CRISTO YA VIENE",
+       "letra": [
+        "\tCristo ya viene a este mundo,",
+        "\tCon todo su gran poder.",
+        "\tA recoger a todos sus hijos;",
+        "\tQué alegría será allí.",
+        "",
+        "\tQué glorioso será aquel día",
+        "\tAl ver el rostro del Salvador.",
+        "\tCon un mensaje maravilloso,",
+        "\tQué alegría será allá.",
+        "",
+        "\tY tu amigo no te preparas",
+        "\tPara aquel grandioso día.",
+        "\tPero el Señor te abandonará.",
+        "\tY no habrá más salvación."
+       ]
+      },
+      {
+       "id": "nuevos-268",
+       "numero": 180,
+       "titulo": "EL SEÑOR ES MI FUERZA",
+       "letra": [
+        "\t<b>El Señor es mi fuerza</b>",
+        "\t<b>Mi roca y salvación. bis.</b>",
+        "",
+        "\tTú me guías por sendas de justicia",
+        "\tMe enseñas la verdad;",
+        "\tTú me das valor para la lucha",
+        "\tSin miedo avanzaré.",
+        "",
+        "\tIluminas las sombras de mi vida",
+        "\tTu palabra es mi luz;",
+        "\tAunque pase por valle de tinieblas",
+        "\tYo nunca temeré.",
+        "",
+        "\tYo confió el destino de mi vida",
+        "\tAl Dios de mi salud;",
+        "\tTú me haces vivir siempre en confianza",
+        "\tSeguro en tu poder."
+       ]
+      },
+      {
+       "id": "nuevos-269",
+       "numero": 181,
+       "titulo": "MIRA LO QUE HIZO MI SEÑOR",
+       "letra": [
+        "\tMira lo que hizo mi Señor; (bis)",
+        "\tMe levantó y me libertó;",
+        "\tMira lo que hizo mi Señor.",
+        "",
+        "\tCaminando por las sendas voy; (bis)",
+        "\tDe prueba en prueba, victoria tras victoria",
+        "\tPor las sendas caminando voy.",
+        "",
+        "\tEl enemigo ya vencido está; (bis)",
+        "\tJesús lo venció muriendo en la cruz.",
+        "\tEl enemigo ya vencido está."
+       ]
+      },
+      {
+       "id": "nuevos-270",
+       "numero": 182,
+       "titulo": "HEME, AQUÍ ¡OH! PADRE",
+       "letra": [
+        "\tHeme aquí, ¡oh! Padre Dios",
+        "\tTen piedad de mí Señor;",
+        "\tLléname de tu poder",
+        "\tPara que te siga fiel.",
+        "",
+        "\t<b>Guíame ¡oh! Señor en tu senda de luz</b>",
+        "\t<b>Y contigo feliz hasta el fin seguiré</b>",
+        "",
+        "\tSolo por tu gran amor",
+        "\tMe salvaste del pesar;",
+        "\tPor tu grande redención",
+        "\tMi alabanza te daré.",
+        "",
+        "\tPorque errados muchos van,",
+        "\tOlvidando tu amor;",
+        "\tDame ayuda y poder",
+        "\tPara hablar de ti Señor."
+       ]
+      },
+      {
+       "id": "nuevos-271",
+       "numero": 183,
+       "titulo": "JESÚS MURIÓ POR MÍ",
+       "letra": [
+        "\tJesús murió por mí",
+        "\tClavado en una cruz;",
+        "\tEn el monte del calvario",
+        "\tJesús murió por mí.",
+        "",
+        "\tSu sangre derramó",
+        "\tPara salvarme a mí;",
+        "\tDel pecado me libró",
+        "\tJesús murió por mí."
+       ]
+      },
+      {
+       "id": "nuevos-272",
+       "numero": 184,
+       "titulo": "EL PODER DE CRISTO",
+       "letra": [
+        "\tEl poder de Cristo",
+        "\tSe ha manifestado;",
+        "\tPor las grandes obras",
+        "\tDe su creación.",
+        "",
+        "\t<b>Cristo es poderoso,</b>",
+        "\t<b>Para redimir;</b>",
+        "\t<b>Él ha preparado</b>",
+        "\t<b>Para los salvados,</b>",
+        "\t<b>Un glorioso hogar.</b>",
+        "",
+        "\tEl poder de Cristo",
+        "\tPuede darte vida;",
+        "\tSi tú lo recibes",
+        "\tEn tu corazón.",
+        "",
+        "\tEl poder de Cristo",
+        "\tSiempre nos ayuda;",
+        "\tPara andar en vida",
+        "\tSin mirar atrás."
+       ]
+      },
+      {
+       "id": "nuevos-273",
+       "numero": 185,
+       "titulo": "MANOS CARIÑOSAS",
+       "letra": [
+        "\tManos cariñosas, manos de Jesús",
+        "\tManos que llevaron, la pesada cruz;",
+        "\tManos que supieron, solo hacer el bien",
+        "\tGloria esas manos, aleluya, amén.",
+        "",
+        "\tManos que supieron calmar el dolor",
+        "\tOh, manos divinas de mi redentor;",
+        "\tQue multiplicaron, los peces y el pan",
+        "\tManos milagrosas que lo pudieron hacer.",
+        "",
+        "\t¡Oh!, Jesús tus manos yo las vi en visión",
+        "\tDesbordé mi llanto con el corazón;",
+        "\tVi sus heridas y su sangre vi",
+        "\tQue la derramaste para salvarme a mí."
+       ]
+      },
+      {
+       "id": "nuevos-274",
+       "numero": 186,
+       "titulo": "TE AGRADECEMOS",
+       "letra": [
+        "\tTe agradecemos por tus bondades",
+        "\tGloria a ti, gloria a ti;",
+        "\tPor tu amor te alabamos,",
+        "\tGloria a ti, gloria a ti.",
+        "",
+        "\tQue nuestras almas se alimenten",
+        "\tCon pan del cielo que es Jesús;",
+        "\tJesús Señor te alabamos;",
+        "\tGloria a ti, gloria a ti."
+       ]
+      },
+      {
+       "id": "nuevos-277",
+       "numero": 187,
+       "titulo": "EL MUNDO NO ES MI HOGAR",
+       "letra": [
+        "\tEl mundo no es mi hogar,",
+        "\tSoy peregrino aquí.",
+        "\tEn la ciudad de luz,",
+        "\tTendré tesoro sí,",
+        "\tEterno resplandor",
+        "\tPor siempre gozaré,",
+        "\tY la vida mundana jamás desearé",
+        "",
+        "\t<b>Bendito Cristo,</b>",
+        "\t<b>Tú eres siempre fiel.</b>",
+        "\t<b>La dicha que me das</b>",
+        "\t<b>Más dulce que la miel</b>",
+        "\t<b>La célica mansión.</b>",
+        "\t<b>Por siempre gozaré</b>",
+        "\t<b>Y la vida mundana jamás desearé.</b>",
+        "",
+        "\tUn himno entonaré a Cristo el Salvador.",
+        "\tDigno eres ¡Oh! Señor de gloria y honor",
+        "\tLa patria celestial por siempre gozaré",
+        "\tY la vida mundana jamás desearé.",
+        "",
+        "\tNingún dolor habrá al lado de Jesús.",
+        "\tEl derramó su sangre en la cruenta cruz.",
+        "",
+        "\tPerfecta paz allá por siempre gozaré",
+        "\tY la vida mundana jamás desearé."
+       ]
+      }
+     ]
     }
    ]
   }
