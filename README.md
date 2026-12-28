@@ -8,10 +8,16 @@ Funciona sin internet. Cuando hay conexión, baja sola los coritos nuevos, sin i
 Todo está en [`contenido/coritos.json`](contenido/coritos.json). Ese archivo va dentro del APK y es también
 el que la app descarga de la rama `main`.
 
-1. Agregar la canción en `coritos` (con `numero`) o en un álbum de `recopilacion`. Con `grupo` (por ejemplo, el año), la lista del álbum se separa con ese título.
+1. Agregar la canción en `coritos` (con `numero`) o en un álbum de `recopilacion`. Con `grupo` (por ejemplo, el año), la lista del álbum se separa con ese título. Las que se recopilan de a poco van en el álbum `nuevos`.
+   Los números de la lista general siguen el orden del archivo: si se agrega una canción que no va al final de todo, antes hay que poner en `orden` los ids en el orden actual, para que no cambien los números que la gente ya conoce.
    También se puede agregar un álbum entero en `albumes`: aparece solo, sin instalar otro APK.
 2. Subir en 1 el número de `version` del principio. Sin eso, los celulares no la toman.
-3. Al llegar a `main`, la app la recibe la próxima vez que se abra con internet (desde la 1.1, en segundos si ya está abierta; la 1.0 puede tardar 5 minutos).
+3. Firmar, siempre al final: `python3 scripts/firmar.py ruta/a/la/llave.pem`. Sin la firma, los celulares ignoran el archivo.
+4. Al llegar a `main`, la app la recibe al abrirla con internet, cada 15 a 20 minutos si sigue abierta, o al instante deslizando hacia abajo. La caché de GitHub puede demorarla unos 5 minutos.
+
+Antes de unir un cambio, GitHub revisa que el archivo se pueda leer, que esté firmado, que no haya ids repetidos ni números
+repetidos o salteados, que no falte ninguna canción y que no cambien los números de la lista general.
+Si aun así llega un archivo que no sirve, la app lo ignora y sigue con el último bueno.
 
 Cada `id` es único y no se cambia nunca: con él se recuerdan los favoritos y se sabe qué canción es nueva.
 
@@ -36,3 +42,11 @@ GitHub compila el APK en cada cambio (pestaña *Actions*, "APK"). En una computa
 
 El nombre de la app está en `app/src/main/res/values/strings.xml`.
 GitHub compila el APK definitivo sin firmar. La llave de firma la guarda el dueño de la app y nunca se sube aquí.
+
+## Seguridad
+
+- Los coritos van firmados. La llave que firma y la de la app las guarda el dueño y nunca se suben; aquí solo está
+  `scripts/llave-coritos.pem`, que sirve para comprobar. Quien entre a la cuenta de GitHub no puede cambiar lo que ve la gente.
+- Si se pierde la llave de los coritos, se crea otra y se publica una versión nueva de la app. Si se pierde la de la app,
+  ya no se puede actualizar.
+- Si GitHub no atiende, la app baja los coritos de una copia en jsDelivr, que comprueba igual y puede tardar unas 12 horas en ponerse al día.

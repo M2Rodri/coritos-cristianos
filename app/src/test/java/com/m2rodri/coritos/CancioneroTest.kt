@@ -3,12 +3,23 @@ package com.m2rodri.coritos
 import java.io.File
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /** Revisa el archivo real que se publica, con el mismo código que lo lee en el celular. */
 class CancioneroTest {
-    private val cancionero = leerCancionero(File("../contenido/coritos.json").readText())
+    private val archivo = File("../contenido/coritos.json").readText()
+    private val cancionero = leerCancionero(archivo)
     private val coritos = cancionero.colecciones.first { it.id == "coritos" }.canciones
+
+    @Test
+    fun `el archivo publicado esta firmado y cualquier cambio anula la firma`() {
+        val llave = leerLlave(BuildConfig.LLAVE_CORITOS)
+        assertTrue("Falta firmar: python3 scripts/firmar.py ruta/a/la/llave.pem", firmaValida(archivo, llave))
+        assertFalse(firmaValida(archivo.replaceFirst("Génesis", "Genesis"), llave))
+        assertFalse(firmaValida("$archivo ", llave))
+        assertFalse(firmaValida(archivo.lines().filterNot { "\"firma\"" in it }.joinToString("\n"), llave))
+    }
 
     @Test
     fun `los coritos van numerados en orden y sin saltos`() {
@@ -19,11 +30,27 @@ class CancioneroTest {
     fun `la lista general tiene todo una vez y cada libro lo suyo`() {
         val general = cancionero.general
         assertEquals("coritos", general.id)
-        assertEquals((1..355).toList(), general.canciones.map { it.numero })
+        assertEquals((1..cancionero.canciones.size).toList(), general.canciones.map { it.numero })
         assertEquals(coritos.map { it.id }, general.canciones.take(276).map { it.id })
-        assertEquals(355, general.canciones.distinctBy { it.id }.size)
-        assertEquals(listOf(276, 79), cancionero.secciones[1].albumes?.map { it.total })
+        assertEquals(cancionero.canciones.map { it.id }.toSet(), general.canciones.map { it.id }.toSet())
+        assertEquals(cancionero.canciones.size, cancionero.secciones[1].total)
         assertEquals("Salmos y Cánticos de la Biblia", cancionero.libros.first().nombre)
+    }
+
+    @Test
+    fun `se puede agregar en un libro sin cambiar los numeros de la lista general`() {
+        fun leer(orden: String) = leerCancionero(
+            """{"formato":1,"version":1,"acerca":[],$orden"colecciones":[
+                {"id":"c","nombre":"C","canciones":[{"id":"a","titulo":"a","letra":["x"]},{"id":"nueva","titulo":"n","letra":["x"]}]},
+                {"id":"r","nombre":"R","albumes":[{"id":"s","nombre":"S","canciones":[{"id":"b","titulo":"b","letra":["x"]}]}]}]}""",
+        ).general.canciones.map { it.id }
+        assertEquals(listOf("a", "nueva", "b"), leer(""))
+        assertEquals(listOf("a", "b", "nueva"), leer(""""orden":["a","b"],"""))
+    }
+
+    @Test
+    fun `Acerca de la app dice de quien es`() {
+        assertEquals(listOf("Los coritos", null, "Esta aplicación"), cancionero.presentacion.map { it.titulo })
     }
 
     @Test

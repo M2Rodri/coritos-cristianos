@@ -1,3 +1,5 @@
+import java.util.Base64
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.compose.compiler)
@@ -15,8 +17,8 @@ android {
         minSdk = 24
         targetSdk = 36
         // scripts/probar_actualizacion.py compila además una versión de prueba más nueva.
-        versionCode = System.getenv("CODIGO_PRUEBA")?.toInt() ?: 7
-        versionName = "1.6"
+        versionCode = System.getenv("CODIGO_PRUEBA")?.toInt() ?: 8
+        versionName = "1.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField(
             "String",
@@ -28,6 +30,16 @@ android {
             "URL_CORITOS",
             "\"https://raw.githubusercontent.com/m2rodri/coritos-cristianos/%s/contenido/coritos.json\"",
         )
+        buildConfigField(
+            "String",
+            "URL_RESPALDO",
+            "\"https://cdn.jsdelivr.net/gh/m2rodri/coritos-cristianos@main/contenido/coritos.json\"",
+        )
+        // La llave que comprueba la firma de los coritos. La que firma no está en el repositorio.
+        val llaveCoritos = file(System.getenv("LLAVE_PRUEBA") ?: "../scripts/llave-coritos.pem").readLines()
+            .filterNot { it.startsWith("-") }.joinToString("")
+        val llaveHexadecimal = Base64.getDecoder().decode(llaveCoritos).joinToString("") { "%02x".format(it) }
+        buildConfigField("String", "LLAVE_CORITOS", "\"$llaveHexadecimal\"")
     }
 
     // La llave llega por variables de entorno; sin ellas, el APK definitivo sale sin firmar.
@@ -50,8 +62,15 @@ android {
                 buildConfigField("String", "URL_RAMAS", "\"$it/ramas\"")
                 buildConfigField("String", "URL_CORITOS", "\"$it/archivo/%s\"")
             }
+            // Los tests no pueden esperar tanto como la gente.
+            buildConfigField("long", "PAUSA_MS", "15_000L")
+            buildConfigField("long", "MINIMO_ENTRE_CONSULTAS_MS", "0L")
         }
         release {
+            // Cada cuánto se buscan coritos nuevos con la app a la vista, y cuánto se espera como mínimo al volver a entrar.
+            // GitHub limita las consultas por conexión, y en una asamblea muchos celulares comparten la misma.
+            buildConfigField("long", "PAUSA_MS", "${15 * 60_000}L")
+            buildConfigField("long", "MINIMO_ENTRE_CONSULTAS_MS", "${5 * 60_000}L")
             signingConfig = signingConfigs.findByName("definitiva")
             isMinifyEnabled = true
             isShrinkResources = true

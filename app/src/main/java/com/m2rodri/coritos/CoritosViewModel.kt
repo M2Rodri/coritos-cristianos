@@ -17,7 +17,12 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /** De dónde se bajan las canciones. Los tests lo cambian por un servidor local. */
-var fuente = Fuente(BuildConfig.URL_RAMAS, BuildConfig.URL_CORITOS)
+var fuente = Fuente(
+    BuildConfig.URL_RAMAS,
+    BuildConfig.URL_CORITOS,
+    BuildConfig.URL_RESPALDO,
+    leerLlave(BuildConfig.LLAVE_CORITOS),
+)
 
 class CoritosViewModel(app: Application) : AndroidViewModel(app) {
     private val preferencias = app.getSharedPreferences("coritos", Context.MODE_PRIVATE)
@@ -79,7 +84,7 @@ class CoritosViewModel(app: Application) : AndroidViewModel(app) {
     /** Carga las canciones la primera vez y busca nuevas. Se repite sola mientras la app está a la vista. */
     fun actualizar() {
         if (trabajo?.isActive == true) return
-        trabajo = viewModelScope.launch { buscar() }
+        trabajo = viewModelScope.launch { if (tocaConsultar()) buscar() else prepararApp() }
     }
 
     /** Busca canciones nuevas porque la persona lo pidió, y le dice qué pasó. */
@@ -90,7 +95,7 @@ class CoritosViewModel(app: Application) : AndroidViewModel(app) {
         trabajo = viewModelScope.launch {
             anterior?.join()
             // La búsqueda automática pudo encontrarlas un instante antes: por eso se miran las novedades.
-            val resultado = buscar()
+            val resultado = buscar(alInstante = true)
             mensaje = when {
                 novedades.isNotEmpty() -> "Llegaron coritos nuevos"
                 resultado is Resultado.Nuevo -> "Coritos actualizados"
@@ -101,10 +106,22 @@ class CoritosViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    private suspend fun buscar(): Resultado {
-        val actual = cancionero
-            ?: withContext(Dispatchers.IO) { repositorio.cargar() }.also(::mostrar)
-        val resultado = withContext(Dispatchers.IO) { repositorio.buscarActualizacion(actual) }
+    /** Carga las canciones si hace falta. Es `false` si se consultó hace muy poco, por ejemplo al salir y volver a entrar. */
+    private suspend fun tocaConsultar(): Boolean {
+        cargadas()
+        val hace = System.currentTimeMillis() - preferencias.getLong(CONSULTA, 0)
+        return hace !in 0 until BuildConfig.MINIMO_ENTRE_CONSULTAS_MS
+    }
+
+    private suspend fun cargadas(): Cancionero =
+        cancionero ?: withContext(Dispatchers.IO) { repositorio.cargar() }.also(::mostrar)
+
+    private suspend fun buscar(alInstante: Boolean = false): Resultado {
+        val actual = cargadas()
+        val resultado = withContext(Dispatchers.IO) { repositorio.buscarActualizacion(actual, alInstante) }
+        if (resultado !is Resultado.SinInternet) {
+            preferencias.edit().putLong(CONSULTA, System.currentTimeMillis()).apply()
+        }
         if (resultado is Resultado.Nuevo) {
             novedades = novedades + resultado.cancionero.nuevasDesde(actual)
             mostrar(resultado.cancionero)
@@ -214,6 +231,7 @@ class CoritosViewModel(app: Application) : AndroidViewModel(app) {
         private const val ESPERA_MS = 4 * 60_000L
         private const val TEMA = "tema"
         private const val VERSION = "version"
+        private const val CONSULTA = "consulta"
         // Estos nombres y los ids de las canciones no pueden cambiar: se perderían los favoritos y el marcador.
         private const val MARCADOR = "marcador"
         private const val FAVORITOS = "favoritos"
