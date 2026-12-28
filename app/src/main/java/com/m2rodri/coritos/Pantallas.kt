@@ -397,38 +397,46 @@ private fun Fila(cancion: Cancion, buscado: Consulta, esFavorita: Boolean, esMar
     ) {
         Text(
             cancion.numero?.toString() ?: "♪",
-            Modifier.width(64.dp),
+            Modifier.width(56.dp),
             color = MaterialTheme.colorScheme.primary,
-            fontSize = 20.sp,
+            fontSize = 18.sp,
             fontWeight = FontWeight.Bold,
             textAlign = TextAlign.Center,
         )
         Column {
             Row(
-                Modifier.fillMaxWidth().heightIn(min = 60.dp).padding(top = 10.dp, bottom = 10.dp, end = 16.dp),
+                Modifier.fillMaxWidth().heightIn(min = 48.dp).padding(top = 6.dp, bottom = 6.dp, end = 16.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Column(Modifier.weight(1f)) {
-                    Text(resaltado(cancion.titulo, buscado), fontSize = 17.sp, fontWeight = FontWeight.Medium)
+                    Text(resaltado(cancion.titulo, buscado), fontSize = 16.sp, lineHeight = 20.sp, fontWeight = FontWeight.Medium)
                     val buscando = buscado.terminos.isNotEmpty()
-                    Text(
-                        // Sin buscar, el tono dice más que el comienzo, que suele ser igual al título.
-                        resaltado(
-                            remember(cancion, buscado) { cancion.tono.takeIf { !buscando } ?: buscado.lineaDe(cancion) },
-                            buscado,
-                        ),
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        fontSize = 14.sp,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
                     // Los resultados van por cercanía, sin los títulos de cada grupo.
                     val datos = listOfNotNull(
                         cancion.origen?.takeIf { buscando || cancion.decirLibro },
                         cancion.grupo?.takeIf { buscando }?.let(::nombreGrupo),
                     )
+                    // Sin buscar va un solo renglón, para que entren más: el libro o, dentro de un libro, el tono o el comienzo.
+                    if (buscando || datos.isEmpty()) {
+                        Text(
+                            resaltado(
+                                remember(cancion, buscado) { cancion.tono.takeIf { !buscando } ?: buscado.lineaDe(cancion) },
+                                buscado,
+                            ),
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            fontSize = 13.sp,
+                            lineHeight = 17.sp,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
                     if (datos.isNotEmpty()) {
-                        Text(datos.joinToString(" · "), color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 13.sp)
+                        Text(
+                            datos.joinToString(" · "),
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            fontSize = 13.sp,
+                            lineHeight = 17.sp,
+                        )
                     }
                     if (esMarcada) {
                         Row(Modifier.padding(top = 2.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -437,7 +445,8 @@ private fun Fila(cancion: Cancion, buscado: Consulta, esFavorita: Boolean, esMar
                                 "Estás aquí",
                                 Modifier.padding(start = 4.dp),
                                 color = color,
-                                fontSize = 14.sp,
+                                fontSize = 13.sp,
+                                lineHeight = 17.sp,
                                 fontWeight = FontWeight.Bold,
                             )
                         }
