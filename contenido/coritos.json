@@ -1,7 +1,7 @@
 {
- "firma": "3046022100cea3b26b77b1c378b504fb8188f9d87487328e885b2b61a6399b5fc5e3242b8a022100c3c0671e08f58d1943788c4a1228c02bead9b9fbbcbb16e307966efd1bacc65d",
+ "firma": "3045022100e7850859331a90cfe0c2165453ef9c89c828c8884b3bb12ce012676b23047d6b02207e52202137c2862da209f2a3dd6a1d8028b5ca2d6bed3ffe1b6ef9f1cd6313d8",
  "formato": 1,
- "version": 17,
+ "version": 18,
  "acerca": [
   "<i>\"Sed llenos del Espíritu, hablando entre vosotros con salmos, con himnos y cánticos espirituales, cantando y alabando al Señor en vuestros corazones; dando siempre gracias por todo al Dios y Padre, en el nombre de nuestro Señor Jesucristo.\"</i>",
   "<i>Efesios 5: 18, 19, 20</i>",
@@ -16,6 +16,15 @@
   "nombre": "1.0",
   "url": "https://raw.githubusercontent.com/m2rodri/coritos-cristianos/main/apk/coritos-10.apk",
   "sha256": "45bc29f7c290f5c09bed5edc1c6b3346874698e85615e316f237a1edc426c1df"
+ },
+ "bienvenida": {
+  "id": "1",
+  "titulo": "¡Bienvenidos!",
+  "texto": [
+   "Aquí encontrarás coritos e himnos en español y quechua para alabar al Señor, aun sin internet.",
+   "Que sea de bendición para ti y tu asamblea."
+  ],
+  "boton": "Empezar"
  },
  "presentacion": [
   {

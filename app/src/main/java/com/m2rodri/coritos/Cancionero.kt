@@ -106,6 +106,9 @@ data class Icono(val dibujo: String, val lleno: String)
 /** Una tarjeta de "Acerca de la app". El texto admite `<b>` e `<i>`. */
 data class Ficha(val titulo: String?, val texto: List<String>, val centrada: Boolean)
 
+/** El mensaje que sale al abrir la app, una sola vez. Con otro [id] vuelve a salir. El texto admite `<b>` e `<i>`. */
+data class Bienvenida(val id: String, val titulo: String, val texto: List<String>, val boton: String)
+
 /** Qué títulos separan la lista general. */
 enum class Titulos { NINGUNO, LIBRO, LETRA }
 
@@ -132,6 +135,7 @@ data class Cancionero(
     /** Lo que dice "Acerca de la app"; si falta, se muestra [acerca]. */
     val presentacion: List<Ficha> = emptyList(),
     val lista: FormaDeLista = FormaDeLista(),
+    val bienvenida: Bienvenida? = null,
 ) {
     /** Cada libro con sus propias canciones y sus propios números. Ninguna canción está en dos. */
     val libros: List<Coleccion> = colecciones.flatMap { it.albumes ?: listOf(it.comoLibro()) }
@@ -214,6 +218,7 @@ fun leerCancionero(json: String): Cancionero {
         app = raiz.optJSONObject("app")?.let { runCatching { leerVersionApp(it) }.getOrNull() },
         presentacion = runCatching { raiz.optJSONArray("presentacion")?.objetos()?.map(::leerFicha) }.getOrNull().orEmpty(),
         lista = runCatching { raiz.optJSONObject("lista")?.let(::leerForma) }.getOrNull() ?: FormaDeLista(),
+        bienvenida = runCatching { raiz.optJSONObject("bienvenida")?.let(::leerBienvenida) }.getOrNull(),
     )
     require(cancionero.canciones.isNotEmpty()) { "No hay canciones" }
     val ids = cancionero.canciones.map { it.id } + cancionero.listas.map { "lista " + it.id }
@@ -227,6 +232,13 @@ private fun leerForma(l: JSONObject) = FormaDeLista(
     libro = l.optBoolean("libro"),
     numerosDelLibro = l.optString("numeros") == "libro",
     completa = l.optBoolean("completa"),
+)
+
+private fun leerBienvenida(b: JSONObject) = Bienvenida(
+    id = b.getString("id"),
+    titulo = b.getString("titulo"),
+    texto = b.getJSONArray("texto").textos(),
+    boton = b.optString("boton", "Empezar"),
 )
 
 private fun leerFicha(f: JSONObject) = Ficha(

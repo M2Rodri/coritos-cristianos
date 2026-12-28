@@ -2,6 +2,7 @@ package com.m2rodri.coritos
 
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -38,7 +39,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.DialogProperties
 
 private const val AJUSTES = "ajustes"
 private const val ACERCA = "acerca"
@@ -215,7 +219,10 @@ fun AppCoritos(modelo: CoritosViewModel) {
     // Los avisos esperan a que se salga de la letra, para no taparla mientras se canta.
     if (pila.lastOrNull()?.startsWith(CANCION) != true) {
         val app = modelo.appPorConfirmar
-        if (modelo.novedades.isNotEmpty()) {
+        val bienvenida = modelo.bienvenida
+        if (bienvenida != null) {
+            AvisoBienvenida(bienvenida) { modelo.cerrarBienvenida(bienvenida) }
+        } else if (modelo.novedades.isNotEmpty()) {
             AvisoNovedades(modelo.novedades, modelo::novedadesVistas)
         } else if (app != null) {
             AvisoApp(app, alActualizar = modelo::confirmarApp, alPosponer = modelo::posponerApp)
@@ -308,6 +315,24 @@ private fun AvisoApp(app: VersionApp, alActualizar: () -> Unit, alPosponer: () -
                 "Ya está descargada la versión ${app.nombre}. Toca Instalar y luego acepta lo que pregunte Android. " +
                     "Tus favoritos no se pierden.",
             )
+        },
+    )
+}
+
+@Composable
+private fun AvisoBienvenida(bienvenida: Bienvenida, alCerrar: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = alCerrar,
+        properties = DialogProperties(dismissOnClickOutside = false),
+        confirmButton = { Button(alCerrar, Modifier.fillMaxWidth()) { Text(bienvenida.boton) } },
+        icon = { IconoApp(76.dp) },
+        title = { Text(bienvenida.titulo, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center) },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                bienvenida.texto.forEach {
+                    Text(conEstilo(it), Modifier.fillMaxWidth(), fontSize = 16.sp, lineHeight = 23.sp, textAlign = TextAlign.Center)
+                }
+            }
         },
     )
 }

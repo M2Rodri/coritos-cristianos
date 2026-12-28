@@ -45,6 +45,12 @@ class CoritosViewModel(app: Application) : AndroidViewModel(app) {
     var marcador by mutableStateOf(preferencias.getString(MARCADOR, null))
         private set
 
+    /** El id de la última [Bienvenida] que se cerró. */
+    private var bienvenidaVista by mutableStateOf(preferencias.getString(BIENVENIDA, null))
+
+    /** El mensaje para mostrar antes que nada, si todavía no se vio. */
+    val bienvenida get() = cancionero?.bienvenida?.takeIf { it.id != bienvenidaVista }
+
     /** Canciones recién llegadas de internet que todavía no se avisaron, por lista. */
     var novedades by mutableStateOf<List<Coleccion>>(emptyList())
         private set
@@ -202,6 +208,11 @@ class CoritosViewModel(app: Application) : AndroidViewModel(app) {
         mensaje = null
     }
 
+    fun cerrarBienvenida(vista: Bienvenida) {
+        bienvenidaVista = vista.id
+        preferencias.edit().putString(BIENVENIDA, vista.id).apply()
+    }
+
     fun novedadesVistas() {
         novedades = emptyList()
     }
@@ -235,6 +246,7 @@ class CoritosViewModel(app: Application) : AndroidViewModel(app) {
         private const val TEMA = "tema"
         private const val VERSION = "version"
         private const val CONSULTA = "consulta"
+        private const val BIENVENIDA = "bienvenida"
         // Estos nombres y los ids de las canciones no pueden cambiar: se perderían los favoritos y el marcador.
         private const val MARCADOR = "marcador"
         private const val FAVORITOS = "favoritos"

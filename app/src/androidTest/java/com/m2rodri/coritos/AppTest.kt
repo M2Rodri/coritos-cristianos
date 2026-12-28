@@ -82,7 +82,8 @@ class AppTest {
     @Before
     fun limpiar() {
         contexto.filesDir.listFiles { it -> it.name.startsWith("coritos") }?.forEach { it.delete() }
-        contexto.getSharedPreferences("coritos", Context.MODE_PRIVATE).edit().clear().commit()
+        contexto.getSharedPreferences("coritos", Context.MODE_PRIVATE).edit().clear()
+            .putString("bienvenida", leerCancionero(incluido).bienvenida?.id).commit()
         fuente = Fuente("http://127.0.0.1:1/", "http://127.0.0.1:1/%s", "http://127.0.0.1:1/", llaves.public) // Nadie responde: como estar sin internet.
     }
 
@@ -125,6 +126,23 @@ class AppTest {
         File(carpeta, "$nombre.png").outputStream().use {
             instrumentacion.uiAutomation.takeScreenshot().compress(Bitmap.CompressFormat.PNG, 100, it)
         }
+    }
+
+    @Test
+    fun laBienvenidaSaleUnaSolaVez() {
+        val bienvenida = leerCancionero(incluido).bienvenida!!
+        contexto.getSharedPreferences("coritos", Context.MODE_PRIVATE).edit().clear().commit()
+        app = ActivityScenario.launch(MainActivity::class.java)
+        pantalla.waitUntilAtLeastOneExists(hasText(bienvenida.titulo), 20_000)
+        captura("0-bienvenida")
+        tocar(bienvenida.boton)
+        pantalla.onNodeWithText(bienvenida.titulo).assertDoesNotExist()
+        pantalla.onNodeWithText(primero).assertIsDisplayed()
+        app.close()
+
+        abrir()
+        pantalla.onNodeWithText(primero).assertIsDisplayed()
+        pantalla.onNodeWithText(bienvenida.titulo).assertDoesNotExist()
     }
 
     @Test
