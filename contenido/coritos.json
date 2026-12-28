@@ -1,7 +1,7 @@
 {
- "firma": "30450220560f2999a0fd675f041aa44249c3fd15f258cbe163d9e74ec420316bda41ee68022100bcc217efa4c881c4d9143bdd51ce86050001b15164c7a2547e79dc3d767064c6",
+ "firma": "3046022100e018a6e455e8d22d794353ed2052302932cfd22b4a25cbf3d9d049abfdfe8873022100f5ccc63bc14d349652aa98a8e0cdbea57aeec24816a4a3c3d41410b7b6935fc5",
  "formato": 1,
- "version": 15,
+ "version": 16,
  "acerca": [
   "<i>\"Sed llenos del Espíritu, hablando entre vosotros con salmos, con himnos y cánticos espirituales, cantando y alabando al Señor en vuestros corazones; dando siempre gracias por todo al Dios y Padre, en el nombre de nuestro Señor Jesucristo.\"</i>",
   "<i>Efesios 5: 18, 19, 20</i>",
@@ -12,10 +12,10 @@
   "Marzo 2009"
  ],
  "app": {
-  "codigo": 9,
+  "codigo": 10,
   "nombre": "1.0",
-  "url": "https://raw.githubusercontent.com/m2rodri/coritos-cristianos/main/apk/coritos-9.apk",
-  "sha256": "a97288f79231880511906a625d1b7b397ba9bf460bd4aacff9f0862139f078a6"
+  "url": "https://raw.githubusercontent.com/m2rodri/coritos-cristianos/main/apk/coritos-10.apk",
+  "sha256": "45bc29f7c290f5c09bed5edc1c6b3346874698e85615e316f237a1edc426c1df"
  },
  "presentacion": [
   {
