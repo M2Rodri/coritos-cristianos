@@ -77,9 +77,11 @@ object Descarga {
     @SuppressLint("MissingPermission") // RECEIVE_BOOT_COMPLETED está en el manifiesto.
     fun vigilar(contexto: Context) {
         val agenda = contexto.getSystemService(JobScheduler::class.java)
-        if (agenda.getPendingJob(TrabajoActualizar.VIGILAR) != null) return
+        val cada = TimeUnit.HOURS.toMillis(3)
+        // Si quedó agendado con otra frecuencia por una versión anterior, se cambia.
+        if (agenda.getPendingJob(TrabajoActualizar.VIGILAR)?.intervalMillis == cada) return
         val trabajo = trabajo(contexto, TrabajoActualizar.VIGILAR)
-        agenda.schedule(trabajo.setPeriodic(TimeUnit.HOURS.toMillis(12)).setPersisted(true).build())
+        agenda.schedule(trabajo.setPeriodic(cada).setPersisted(true).build())
     }
 
     private fun trabajo(contexto: Context, id: Int) =
