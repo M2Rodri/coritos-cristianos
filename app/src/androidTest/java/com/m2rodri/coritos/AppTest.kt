@@ -15,6 +15,7 @@ import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isDialog
@@ -26,6 +27,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeDown
@@ -294,6 +296,8 @@ class AppTest {
         boton("Borrar búsqueda").performClick()
         pantalla.onNode(hasSetTextAction()).performTextInput("35")
         captura("17-por-numero")
+        // Cada libro tiene un 35, y el teclado puede tapar los últimos.
+        pantalla.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Salmos 23:1 a 6 (#1)"))
         tocar("Salmos 23:1 a 6 (#1)")
         pantalla.onNodeWithText("${numero("Salmos 23:1 a 6 (#1)")} de $total").assertIsDisplayed()
     }
