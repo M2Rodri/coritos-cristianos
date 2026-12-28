@@ -40,6 +40,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 
 private const val AJUSTES = "ajustes"
+private const val ACERCA = "acerca"
 private const val PESTANA = "pestana/"
 private const val LISTA = "lista/"
 private const val CANCION = "cancion/"
@@ -122,7 +123,9 @@ fun AppCoritos(modelo: CoritosViewModel) {
             val pantalla = pila.lastOrNull() ?: (PESTANA + pestanas.first().coleccion.id)
             estados.SaveableStateProvider(claveEstado(pantalla)) {
                 when {
-                    pantalla == AJUSTES -> PantallaAjustes(modelo, cancionero, ::volver, menu)
+                    pantalla == AJUSTES -> PantallaAjustes(modelo, { abrir(ACERCA) }, ::volver, menu)
+
+                    pantalla == ACERCA -> PantallaAcerca(cancionero, ::volver, menu)
 
                     pantalla.startsWith(LISTA) -> {
                         val origen = pantalla.removePrefix(LISTA)

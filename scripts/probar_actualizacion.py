@@ -16,6 +16,8 @@ import xml.etree.ElementTree as ET
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
+from firmar import firmar
+
 PAQUETE = "com.m2rodri.coritos.prueba"
 PUERTO = 8123
 SERVIDOR = f"http://127.0.0.1:{PUERTO}"
@@ -149,7 +151,12 @@ def comprobar_guardado():
 def main():
     shutil.rmtree(SALIDA, ignore_errors=True)
     SALIDA.mkdir(parents=True)
-    nuevos = {c: compilar(f"{c}.apk", CODIGO_PRUEBA=str(c)).read_bytes() for c in (98, 99, 100)}
+    # Los coritos del servidor local se firman con una llave desechable.
+    llave = Path(tempfile.mkdtemp()) / "llave.pem"
+    publica = llave.with_name("publica.pem")
+    subprocess.run(["openssl", "genpkey", "-algorithm", "EC", "-pkeyopt", "ec_paramgen_curve:P-256", "-out", llave], check=True)
+    subprocess.run(["openssl", "pkey", "-in", llave, "-pubout", "-out", publica], check=True)
+    nuevos = {c: compilar(f"{c}.apk", CODIGO_PRUEBA=str(c), LLAVE_PRUEBA=str(publica)).read_bytes() for c in (98, 99, 100)}
     copia = Path(tempfile.mkdtemp()) / "viejo"
     subprocess.run(["git", "fetch", "-q", "--depth=1", "origin", COMMIT_VIEJO], check=True)
     subprocess.run(["git", "worktree", "add", "-q", str(copia), COMMIT_VIEJO], check=True)
@@ -163,7 +170,7 @@ def main():
         datos["version"] += codigo
         datos["app"] = {"codigo": codigo, "nombre": str(codigo), "url": f"{SERVIDOR}/app.apk",
                         "sha256": hashlib.sha256(nuevos[codigo]).hexdigest()}
-        respuestas.update({"/archivo": json.dumps(datos).encode(), "/app.apk": nuevos[codigo],
+        respuestas.update({"/archivo": firmar(json.dumps(datos, indent=1), llave).encode(), "/app.apk": nuevos[codigo],
                            "/ramas": f"003d{codigo:040x} refs/heads/main\n".encode()})
         empezado.clear()
         bajado.clear()

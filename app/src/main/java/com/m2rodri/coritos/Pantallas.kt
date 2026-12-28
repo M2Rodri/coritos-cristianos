@@ -113,7 +113,7 @@ private fun TarjetaAlbum(coleccion: Coleccion, alTocar: () -> Unit) {
                 Text(coleccion.nombre, style = MaterialTheme.typography.titleLarge)
                 coleccion.detalle?.let { Text(it, color = MaterialTheme.colorScheme.onSurfaceVariant) }
             }
-            Text(
+            if (coleccion.total > 0) Text(
                 coleccion.total.toString(),
                 color = MaterialTheme.colorScheme.primary,
                 style = MaterialTheme.typography.titleLarge,

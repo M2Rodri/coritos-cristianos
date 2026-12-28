@@ -17,6 +17,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import kotlin.random.Random
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
@@ -63,7 +64,8 @@ class MainActivity : ComponentActivity() {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 while (true) {
                     modelo.actualizar()
-                    delay(PAUSA_MS)
+                    // Con una parte al azar, para que miles de celulares no pregunten todos a la vez.
+                    delay(BuildConfig.PAUSA_MS + Random.nextLong(BuildConfig.PAUSA_MS / 3))
                 }
             }
         }
@@ -105,8 +107,5 @@ class MainActivity : ComponentActivity() {
 
     companion object {
         const val INSTALAR = "instalar"
-
-        /** Cada cuánto se buscan coritos nuevos con la app a la vista. Cada consulta gasta menos de 2 KB. */
-        private const val PAUSA_MS = 20_000L
     }
 }
