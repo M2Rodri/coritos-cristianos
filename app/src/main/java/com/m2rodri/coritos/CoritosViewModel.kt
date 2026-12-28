@@ -99,8 +99,9 @@ class CoritosViewModel(app: Application) : AndroidViewModel(app) {
             mensaje = when {
                 novedades.isNotEmpty() -> "Llegaron coritos nuevos"
                 resultado is Resultado.Nuevo -> "Coritos actualizados"
-                resultado is Resultado.SinCambios -> "Ya tienes los últimos coritos"
-                else -> "No hay conexión a internet"
+                resultado is Resultado.SinCambios && hayVersionNueva() -> "Nueva versión disponible"
+                resultado is Resultado.SinCambios -> "La aplicación está actualizada"
+                else -> "Sin conexión a internet"
             }
             refrescando = false
         }
@@ -135,10 +136,12 @@ class CoritosViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch(Dispatchers.Default) { nuevo.prepararBusqueda() }
     }
 
+    private fun hayVersionNueva() = (cancionero?.app?.codigo ?: 0) > BuildConfig.VERSION_CODE
+
     /** Si hay una versión nueva de la app, la baja sin interrumpir; si ya está bajada, la ofrece. */
     private suspend fun prepararApp() {
         val version = cancionero?.app ?: return
-        if (version.codigo <= BuildConfig.VERSION_CODE) return
+        if (!hayVersionNueva()) return
         val estado = versionNueva.value
         if (estado !is EstadoVersion.Lista || estado.version != version) {
             if (withContext(Dispatchers.IO) { apkBajado(version, actualizador.carpeta) } == null) {

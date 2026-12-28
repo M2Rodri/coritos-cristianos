@@ -47,6 +47,9 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -63,6 +66,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
@@ -131,6 +135,34 @@ fun ListaAlbumes(albumes: List<Coleccion>, alElegir: (Coleccion) -> Unit) {
     ) {
         albumes.forEach { TarjetaAlbum(it) { alElegir(it) } }
         if (albumes.isEmpty()) Aviso("Todavía no hay álbumes. Cuando se agreguen, aparecerán aquí solos.")
+    }
+}
+
+/** La lista de uno de los [libros] y, arriba, los botones para pasar a otro. Cada una recuerda por dónde iba. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun Libros(libros: List<Coleccion>, lista: @Composable (Coleccion) -> Unit) {
+    var elegido by rememberSaveable { mutableStateOf("") }
+    val estados = rememberSaveableStateHolder()
+    val libro = libros.find { it.id == elegido } ?: libros.firstOrNull() ?: return Aviso(SIN_CORITOS)
+    Column {
+        if (libros.size > 1) {
+            SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp)) {
+                libros.forEachIndexed { i, opcion ->
+                    SegmentedButton(
+                        selected = opcion.id == libro.id,
+                        onClick = { elegido = opcion.id },
+                        shape = SegmentedButtonDefaults.itemShape(i, libros.size),
+                        colors = SegmentedButtonDefaults.colors(
+                            activeContainerColor = MaterialTheme.colorScheme.primary,
+                            activeContentColor = MaterialTheme.colorScheme.onPrimary,
+                        ),
+                        icon = {},
+                    ) { Text(opcion.clase, fontSize = 16.sp, fontWeight = FontWeight.Medium) }
+                }
+            }
+        }
+        estados.SaveableStateProvider(libro.id) { lista(libro) }
     }
 }
 
@@ -240,7 +272,11 @@ fun ListaCanciones(
                     if (marcada == marcadaVista) return@LaunchedEffect
                     marcadaVista = marcada
                     val posicion = visibles.indexOfFirst { it.id == marcada }
-                    if (posicion < 0) return@LaunchedEffect
+                    if (posicion < 0) {
+                        // Es de otro libro. Si la lista estaba al principio, que se vea la tarjeta para seguir con ella.
+                        if (lista.firstVisibleItemIndex <= 1 && lista.firstVisibleItemScrollOffset == 0) lista.scrollToItem(0)
+                        return@LaunchedEffect
+                    }
                     val vista = snapshotFlow { lista.layoutInfo }.first { it.visibleItemsInfo.isNotEmpty() }
                     val alto = vista.viewportEndOffset
                     val seVe = vista.visibleItemsInfo.any {
@@ -254,7 +290,7 @@ fun ListaCanciones(
                     item {
                         when {
                             hallazgo.deOtros -> TituloGrupo(
-                                "No está en ${coleccion.nombre}. " +
+                                "No está en ${coleccion.titulo}. " +
                                     if (hallazgo.parecidas) "Quizás buscabas, de otro libro:" else "Se encontró en otro libro:",
                             )
                             hallazgo.parecidas -> TituloGrupo("Quizás buscabas")
@@ -374,15 +410,19 @@ private fun Fila(cancion: Cancion, buscado: Consulta, esFavorita: Boolean, esMar
             ) {
                 Column(Modifier.weight(1f)) {
                     Text(resaltado(cancion.titulo, buscado), fontSize = 17.sp, fontWeight = FontWeight.Medium)
+                    val buscando = buscado.terminos.isNotEmpty()
                     Text(
-                        resaltado(remember(cancion, buscado) { buscado.lineaDe(cancion) }, buscado),
+                        // Sin buscar, el tono dice más que el comienzo, que suele ser igual al título.
+                        resaltado(
+                            remember(cancion, buscado) { cancion.tono.takeIf { !buscando } ?: buscado.lineaDe(cancion) },
+                            buscado,
+                        ),
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         fontSize = 14.sp,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
                     // Los resultados van por cercanía, sin los títulos de cada grupo.
-                    val buscando = buscado.terminos.isNotEmpty()
                     val datos = listOfNotNull(
                         cancion.origen?.takeIf { buscando || cancion.decirLibro },
                         cancion.grupo?.takeIf { buscando }?.let(::nombreGrupo),

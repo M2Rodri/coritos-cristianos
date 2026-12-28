@@ -29,6 +29,11 @@ data class Cancion(
             .firstOrNull { it.isNotEmpty() }.orEmpty()
     }
 
+    /** Con qué música se canta, si lo dice arriba de la letra: "Tono: Mensajes 834". */
+    val tono: String? by lazy {
+        letra.filter { '\t' !in it }.map { textoPlano(it).trim() }.firstOrNull { it.startsWith("Tono") }
+    }
+
     /** El título con su número, si tiene. */
     val tituloCompleto: String get() = listOfNotNull(numero, titulo).joinToString(". ")
 
@@ -57,7 +62,21 @@ data class Coleccion(
     val albumes: List<Coleccion>? = null,
     /** El título del libro impreso, si la lista se llama de otra manera. */
     val libro: String? = null,
+    /** Cómo se llama cada una de sus canciones. */
+    val cada: String = "corito",
+    /** `true` en una sección con sus propios libros, como la de quechua, que no van en la lista general. */
+    val aparte: Boolean = false,
 ) {
+    /** El nombre completo. En el menú va [nombre], que es corto. */
+    val titulo: String get() = libro ?: nombre
+
+    /** "Himnos". */
+    val clase: String get() = "${cada.replaceFirstChar(Char::uppercase)}s"
+
+    /** "1 corito", "188 himnos y 71 coritos". */
+    val cuantas: String get() = albumes?.takeIf { aparte }?.joinToString(" y ") { it.cuantas }
+        ?: if (total == 1) "1 $cada" else "$total ${cada}s"
+
     val total: Int get() = canciones.size + albumes.orEmpty().sumOf { it.total }
 
     /** Si se puede ir a una canción por su número. */
@@ -96,14 +115,17 @@ data class Cancionero(
     /** Cada libro con sus propias canciones y sus propios números. Ninguna canción está en dos. */
     val libros: List<Coleccion> = colecciones.flatMap { it.albumes ?: listOf(it.comoLibro()) }
 
+    /** Los libros que no van en la lista general. */
+    private val aparte: List<Coleccion> = colecciones.filter { it.aparte }.flatMap { it.albumes.orEmpty() }
+
     val canciones: List<Cancion> = libros.flatMap { it.canciones }
 
     /**
-     * Las canciones de todos los libros, como dice [lista].
+     * Las canciones de todos los libros, menos los que van [aparte], como dice [lista].
      * Conserva el id de la primera colección, que es el que tienen guardado los marcadores.
      */
     val general: Coleccion = colecciones.first().let { primera ->
-        val todas = libros.flatMap { libro ->
+        val juntas = libros.filter { it !in aparte }.flatMap { libro ->
             libro.canciones.map {
                 val seccion = when (lista.titulos) {
                     Titulos.NINGUNO -> null
@@ -114,9 +136,14 @@ data class Cancionero(
             }
         }
         val lugar = lista.orden.withIndex().associate { (i, id) -> id to i }
-        val ordenadas = todas.sortedBy { lugar[it.id] ?: Int.MAX_VALUE }
+        val ordenadas = juntas.sortedBy { lugar[it.id] ?: Int.MAX_VALUE }
         val numeradas = if (lista.numerosDelLibro) ordenadas else ordenadas.mapIndexed { i, cancion -> cancion.copy(numero = i + 1) }
         Coleccion(primera.id, primera.nombre, numeradas)
+    }
+
+    /** Todas las canciones: las de la lista general y las de los libros que van [aparte], que dicen de cuál son. */
+    val todas: List<Cancion> = general.canciones + aparte.flatMap { libro ->
+        libro.canciones.map { it.copy(libro = libro.nombre, numeroEnLibro = it.numero, decirLibro = true) }
     }
 
     /** Lo que se ve en el menú: todas las canciones juntas y, aparte, cada libro como un álbum. */
@@ -131,10 +158,13 @@ data class Cancionero(
     /** Todas las listas que se pueden abrir. */
     val listas: List<Coleccion> = secciones.flatMap { listOf(it) + it.albumes.orEmpty() }
 
+    /** La lista en la que está la canción [id]: la general o la de su libro, si va [aparte]. */
+    fun listaDe(id: String): Coleccion = aparte.firstOrNull { libro -> libro.canciones.any { it.id == id } } ?: general
+
     /** Deja listo el buscador. Conviene hacerlo antes de que se escriba la primera letra, y fuera de la pantalla. */
     fun prepararBusqueda() {
         canciones.forEach { it.indice }
-        general.canciones.forEach { it.indice }
+        todas.forEach { it.indice }
     }
 
     /** Los libros con canciones que no estaban en [anterior], solo con esas canciones. */
@@ -146,7 +176,7 @@ data class Cancionero(
     }
 }
 
-private fun Coleccion.comoLibro() = copy(id = "libro-$id", nombre = libro ?: nombre)
+private fun Coleccion.comoLibro() = copy(id = "libro-$id", nombre = titulo)
 
 private const val FORMATO = 1
 
@@ -197,6 +227,8 @@ private fun leerColeccion(c: JSONObject): Coleccion = Coleccion(
     detalle = if (c.has("detalle")) c.getString("detalle") else null,
     albumes = c.optJSONArray("albumes")?.objetos()?.map(::leerColeccion),
     libro = if (c.has("libro")) c.getString("libro") else null,
+    cada = c.optString("cada", "corito"),
+    aparte = c.optBoolean("aparte"),
 )
 
 private fun leerCancion(c: JSONObject): Cancion {

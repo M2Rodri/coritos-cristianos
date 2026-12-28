@@ -2,6 +2,8 @@
 
 Se usa después de agregar o renombrar coritos y antes de firmar. Solo cambia `lista.orden`: los libros no se tocan.
 "1ª Corintios" va en la C, y "Salmos 9" antes que "Salmos 23".
+Los de una sección con `aparte`, como los de quechua, van al final y en su orden: la app los muestra aparte,
+y en las compilaciones anteriores a la 10, que los mezclan, así los demás coritos conservan los mismos números.
 """
 import json
 import re
@@ -18,8 +20,15 @@ def clave(titulo):
 
 
 datos = json.loads(CORITOS.read_text(encoding="utf-8"))
-canciones = [c for seccion in datos["colecciones"] for libro in seccion.get("albumes", [seccion]) for c in libro.get("canciones", [])]
-orden = [c["id"] for c in sorted(canciones, key=lambda c: clave(c["titulo"]))]
+
+
+def canciones_de(secciones):
+    return [c for seccion in secciones for libro in seccion.get("albumes", [seccion]) for c in libro.get("canciones", [])]
+
+
+canciones = canciones_de(s for s in datos["colecciones"] if not s.get("aparte"))
+aparte = canciones_de(s for s in datos["colecciones"] if s.get("aparte"))
+orden = [c["id"] for c in sorted(canciones, key=lambda c: clave(c["titulo"])) + aparte]
 colecciones = datos.pop("colecciones")
 datos["lista"] = {"titulos": "ninguno", "libro": True, **datos.get("lista", {}), "orden": orden}
 datos["colecciones"] = colecciones

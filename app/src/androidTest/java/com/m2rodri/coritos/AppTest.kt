@@ -14,6 +14,7 @@ import androidx.compose.ui.test.assertIsNotFocused
 import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasAnySibling
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.hasSetTextAction
@@ -102,7 +103,7 @@ class AppTest {
     private fun pestana(nombre: String) = pantalla.onNode(hasText(nombre) and isSelectable()).performClick()
 
     private fun ningunaPestana() {
-        for (nombre in listOf("Coritos", "Recopilación", "Favoritos")) {
+        for (nombre in listOf("Coritos", "Recopilación", "Quechua", "Favoritos")) {
             pantalla.onNode(hasText(nombre) and isSelectable()).assertIsNotSelected()
         }
     }
@@ -211,7 +212,7 @@ class AppTest {
         ningunaPestana()
         captura("24-acerca")
         // El dedo llega hasta el final de la última tarjeta, sin que la tape el menú.
-        pantalla.onRoot().performTouchInput { swipeUp(startY = height * 0.7f, endY = height * 0.2f) }
+        repeat(2) { pantalla.onRoot().performTouchInput { swipeUp(startY = height * 0.7f, endY = height * 0.2f) } }
         pantalla.onNodeWithText("sin internet", substring = true).assertIsDisplayed()
         captura("24c-acerca-abajo")
         boton("Volver").performClick()
@@ -305,7 +306,7 @@ class AppTest {
     @Test
     fun elMenuRespondeAlDedo() {
         abrir()
-        for (nombre in listOf("Favoritos", "Recopilación", "Coritos")) {
+        for (nombre in listOf("Favoritos", "Quechua", "Recopilación", "Coritos")) {
             val pestana = pantalla.onNode(hasText(nombre) and isSelectable())
             val centro = pestana.fetchSemanticsNode().boundsInWindow.center
             // Un toque de Android, no uno simulado dentro de la app.
@@ -318,6 +319,68 @@ class AppTest {
             pantalla.waitForIdle()
             pestana.assertIsSelected()
         }
+    }
+
+    @Test
+    fun himnarioQuechua() {
+        val (himnos, coritos) = leerCancionero(incluido).colecciones.first { it.aparte }.albumes!!.map { it.canciones }
+        abrir()
+        pestana("Quechua")
+        // Se entra directo a los himnos, con el tono debajo de cada título.
+        pantalla.onNodeWithText("Himnario quechua").assertIsDisplayed()
+        pantalla.onNodeWithText("${himnos.size} himnos y ${coritos.size} coritos").assertIsDisplayed()
+        pantalla.onNodeWithText(himnos[0].titulo).assertIsDisplayed()
+        pantalla.onNodeWithText(himnos[1].tono!!).assertIsDisplayed()
+        captura("30-himnos-quechua")
+        boton("Ir a un número").performClick()
+        for (tecla in "51") {
+            pantalla.onNode(hasText(tecla.toString()) and hasClickAction() and hasAnyAncestor(isDialog())).performClick()
+        }
+        tocar("Ir")
+        pantalla.onNodeWithText("51 de ${himnos.size}").assertIsDisplayed()
+        pantalla.onNodeWithText("Coro:").assertIsDisplayed()
+        captura("31-himno-con-coro")
+        boton("Volver").performClick()
+
+        // Arriba se pasa a los coritos.
+        pantalla.onNode(hasText("Coritos") and isSelectable() and hasAnySibling(hasText("Himnos"))).performClick()
+        pantalla.onNodeWithText(coritos[0].titulo).assertIsDisplayed()
+        captura("32-coritos-quechua")
+        tocar(coritos[2].titulo)
+        pantalla.onNodeWithText("3 de ${coritos.size}").assertIsDisplayed()
+        boton("Agregar a favoritos").performClick()
+        // Al volver sigue en los coritos.
+        boton("Volver").performClick()
+        pantalla.onNodeWithText(coritos[2].titulo).assertIsDisplayed()
+
+        // Desde ahí se encuentran también los demás.
+        pantalla.onNode(hasSetTextAction()).performTextInput("zarza ardia")
+        pantalla.onNodeWithText("No está en Coritos en quechua. Se encontró en otro libro:").assertIsDisplayed()
+        boton("Borrar búsqueda").performClick()
+
+        // Y desde la lista general se encuentra uno en quechua, que se abre en su libro.
+        pantalla.onNode(hasText("Coritos") and isSelectable() and hasAnySibling(hasText("Favoritos"))).performClick()
+        pantalla.onNodeWithText("De: Coritos en quechua").assertIsDisplayed()
+        captura("33-inicio-con-marcador")
+        pantalla.onNode(hasSetTextAction()).performTextInput(coritos[2].titulo)
+        pantalla.onNodeWithText("Coritos en quechua, n.º 3").assertIsDisplayed()
+        captura("34-encontrado-desde-el-inicio")
+        pantalla.onNode(hasText(coritos[2].titulo) and !hasSetTextAction()).performClick()
+        pantalla.onNodeWithText("3 de ${coritos.size}").assertIsDisplayed()
+        boton("Volver").performClick()
+        boton("Borrar búsqueda").performClick()
+
+        pestana("Favoritos")
+        pantalla.onNodeWithText("Coritos en quechua, n.º 3").assertIsDisplayed()
+        tocar(coritos[2].titulo)
+        boton("Quitar de favoritos").performClick()
+        pantalla.onNodeWithText("3. ${coritos[2].titulo}").assertIsDisplayed()
+        boton("Volver").performClick()
+
+        boton("Ajustes").performClick()
+        tocar("Oscuro")
+        pestana("Quechua")
+        captura("35-himnario-oscuro")
     }
 
     @Test
