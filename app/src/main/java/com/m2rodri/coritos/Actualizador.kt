@@ -9,6 +9,7 @@ import android.content.pm.PackageInstaller.SessionParams
 import android.os.Build
 import android.util.Log
 import java.io.File
+import java.io.FileOutputStream
 import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.URL
@@ -27,24 +28,58 @@ data class VersionApp(
 fun apkBajado(version: VersionApp, carpeta: File): File? =
     File(carpeta, "app-${version.codigo}.apk").takeIf { it.exists() && sha256(it) == version.sha256 }
 
-/** Deja el APK de [version] en [carpeta] y lo devuelve; si ya estaba, no lo baja otra vez. */
-fun bajarApk(version: VersionApp, carpeta: File, alAvanzar: (porcentaje: Int) -> Unit = {}): File {
+/** Para que una descarga interrumpida que todavía no terminó de cerrarse no escriba a la vez que la que la continúa. */
+private val unaALaVez = Any()
+
+/**
+ * Deja el APK de [version] en [carpeta] y lo devuelve; si ya estaba, no lo baja otra vez.
+ * Si se corta internet, lo que ya llegó queda guardado, y la próxima vez sigue desde ahí.
+ */
+fun bajarApk(version: VersionApp, carpeta: File, alAvanzar: (porcentaje: Int) -> Unit = {}): File = synchronized(unaALaVez) {
     apkBajado(version, carpeta)?.let { return it }
     val apk = File(carpeta, "app-${version.codigo}.apk")
+    val temporal = File(carpeta, "bajando-${version.sha256}.tmp")
     carpeta.mkdirs()
-    carpeta.listFiles()?.forEach { it.delete() }
+    carpeta.listFiles()?.forEach { if (it != temporal) it.delete() }
 
-    val temporal = File(carpeta, "bajando.tmp")
-    val conexion = URL(version.url).openConnection() as HttpURLConnection
+    while (true) {
+        val antes = temporal.length()
+        try {
+            seguirBajando(version.url, temporal, alAvanzar)
+            break
+        } catch (e: IOException) {
+            // Mientras cada intento avance algo, se sigue enseguida; si no, se espera a que vuelva internet.
+            if (temporal.length() <= antes) throw e
+        }
+    }
+    if (sha256(temporal) != version.sha256) {
+        temporal.delete()
+        throw IOException("El APK llegó dañado")
+    }
+    if (!temporal.renameTo(apk)) throw IOException("No se pudo guardar el APK")
+    apk
+}
+
+/** Baja [url] a [destino], continuando lo que ya tenga. */
+private fun seguirBajando(url: String, destino: File, alAvanzar: (porcentaje: Int) -> Unit) {
+    val conexion = URL(url).openConnection() as HttpURLConnection
     try {
         conexion.connectTimeout = 10_000
         conexion.readTimeout = 30_000
-        if (conexion.responseCode != HttpURLConnection.HTTP_OK) throw IOException("No está el APK")
-        val total = conexion.contentLength
+        conexion.setRequestProperty("Accept-Encoding", "identity")
+        val tenia = destino.length()
+        if (tenia > 0) conexion.setRequestProperty("Range", "bytes=$tenia-")
+        val codigo = conexion.responseCode
+        // Ya estaba entero: solo faltaba comprobarlo.
+        if (codigo == NO_HAY_MAS && tenia > 0) return
+        val continua = codigo == HttpURLConnection.HTTP_PARTIAL &&
+            conexion.getHeaderField("Content-Range").orEmpty().startsWith("bytes $tenia-")
+        if (!continua && codigo != HttpURLConnection.HTTP_OK) throw IOException("No está el APK: $codigo")
+        var bajado = if (continua) tenia else 0L
+        val total = if (conexion.contentLength > 0) bajado + conexion.contentLength else 0L
         conexion.inputStream.use { entrada ->
-            temporal.outputStream().use { salida ->
+            FileOutputStream(destino, continua).use { salida ->
                 val parte = ByteArray(32 * 1024)
-                var bajado = 0L
                 while (true) {
                     val leido = entrada.read(parte)
                     if (leido < 0) break
@@ -54,12 +89,14 @@ fun bajarApk(version: VersionApp, carpeta: File, alAvanzar: (porcentaje: Int) ->
                 }
             }
         }
+        if (bajado < total) throw IOException("Se cortó la descarga")
     } finally {
         conexion.disconnect()
     }
-    if (sha256(temporal) != version.sha256 || !temporal.renameTo(apk)) throw IOException("El APK llegó dañado")
-    return apk
 }
+
+/** El servidor no tiene nada después de lo que ya se bajó. */
+private const val NO_HAY_MAS = 416
 
 private fun sha256(archivo: File): String =
     MessageDigest.getInstance("SHA-256").digest(archivo.readBytes()).joinToString("") { "%02x".format(it) }

@@ -166,6 +166,8 @@ def main():
     respuestas = {}
     empezado, bajado = threading.Event(), threading.Event()
     demora = [0.5]
+    # Cuántas veces se corta la conexión en medio de la descarga, y desde dónde se pidió seguir.
+    cortes, seguidas = [0], []
 
     def publicar(codigo):
         datos = json.loads(Path("contenido/coritos.json").read_text(encoding="utf-8"))
@@ -180,7 +182,14 @@ def main():
     class Servidor(BaseHTTPRequestHandler):
         def do_GET(self):
             cuerpo = respuestas.get(self.path) or respuestas["/archivo"]
-            self.send_response(200)
+            desde = int((re.match(r"bytes=(\d+)-", self.headers.get("Range") or "") or [0, 0])[1])
+            if desde:
+                seguidas.append(desde)
+                self.send_response(206)
+                self.send_header("Content-Range", f"bytes {desde}-{len(cuerpo) - 1}/{len(cuerpo)}")
+                cuerpo = cuerpo[desde:]
+            else:
+                self.send_response(200)
             self.send_header("Content-Length", str(len(cuerpo)))
             self.end_headers()
             if self.path != "/app.apk":
@@ -190,6 +199,10 @@ def main():
             empezado.set()
             parte = len(cuerpo) // 20 + 1
             for i in range(0, len(cuerpo), parte):
+                if cortes[0] and i >= parte * 5:
+                    cortes[0] -= 1
+                    self.close_connection = True
+                    return
                 self.wfile.write(cuerpo[i:i + parte])
                 time.sleep(demora[0])
             bajado.set()
@@ -248,9 +261,13 @@ def main():
     comprobar_guardado()
 
     # Con la app abierta se instala tocando el botón. Si se cancela, lo dice y se puede tocar otra vez.
+    # Mientras baja se corta internet dos veces: tiene que seguir desde donde quedó.
     demora[0] = 0.2
+    cortes[0] = 2
     publicar(100)
     esperar(bajado.is_set, 60, "bajar la tercera versión")
+    assert len(seguidas) == 2 and 0 < seguidas[0] < seguidas[1], f"No siguió desde donde quedó: {seguidas}"
+    print("Siguió la descarga después de los cortes:", seguidas)
 
     def cancelar():
         vistos = {texto.lower(): centro for texto, centro in textos().items()}

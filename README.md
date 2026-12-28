@@ -48,8 +48,8 @@ margen: `*`, `Coro:`, `1.` o nada. `<b>` es negrita e `<i>` es cursiva.
 
 ## Cómo se publica una versión nueva de la app
 
-Desde la 1.1, la app también se actualiza sola. Baja el APK en segundo plano; la primera vez pide permiso y, desde
-Android 12, las siguientes se instalan al salir de la app.
+Desde la 1.1, la app también se actualiza sola. Baja el APK en segundo plano y, si se corta internet, sigue
+desde donde quedó. La primera vez pide permiso y, desde Android 12, las siguientes se instalan al salir de la app.
 En los anteriores avisa cuando está lista y Android pide confirmar.
 
 1. Subir `versionCode` y `versionName` en `app/build.gradle.kts`, compilar y firmar con la misma llave de siempre.
