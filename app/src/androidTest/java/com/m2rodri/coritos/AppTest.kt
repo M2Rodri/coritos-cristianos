@@ -212,7 +212,7 @@ class AppTest {
         ningunaPestana()
         captura("24-acerca")
         // El dedo llega hasta el final de la última tarjeta, sin que la tape el menú.
-        pantalla.onRoot().performTouchInput { swipeUp(startY = height * 0.7f, endY = height * 0.2f) }
+        repeat(2) { pantalla.onRoot().performTouchInput { swipeUp(startY = height * 0.7f, endY = height * 0.2f) } }
         pantalla.onNodeWithText("sin internet", substring = true).assertIsDisplayed()
         captura("24c-acerca-abajo")
         boton("Volver").performClick()

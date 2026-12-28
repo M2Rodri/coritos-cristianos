@@ -17,4 +17,23 @@
                 android:endColor="#FF141B45" />
         </aapt:attr>
     </path>
+    <!-- Tejido andino. -->
+    <path
+        android:fillColor="#FFF2B632"
+        android:pathData="M0,74h108v2.4h-108z" />
+    <path
+        android:fillColor="#FFB3262E"
+        android:pathData="M0,76.4h108v9.6h-108z" />
+    <path
+        android:fillColor="#FF2E8B57"
+        android:pathData="M0,86h108v2.4h-108z" />
+    <path
+        android:fillColor="#FFF2B632"
+        android:pathData="M0,88.4h108v19.6h-108z" />
+    <path
+        android:fillColor="#FFFFF1C9"
+        android:pathData="M6,77.4l4.4,3.8l-4.4,3.8l-4.4,-3.8zM18,77.4l4.4,3.8l-4.4,3.8l-4.4,-3.8zM30,77.4l4.4,3.8l-4.4,3.8l-4.4,-3.8zM42,77.4l4.4,3.8l-4.4,3.8l-4.4,-3.8zM54,77.4l4.4,3.8l-4.4,3.8l-4.4,-3.8zM66,77.4l4.4,3.8l-4.4,3.8l-4.4,-3.8zM78,77.4l4.4,3.8l-4.4,3.8l-4.4,-3.8zM90,77.4l4.4,3.8l-4.4,3.8l-4.4,-3.8zM102,77.4l4.4,3.8l-4.4,3.8l-4.4,-3.8z" />
+    <path
+        android:fillColor="#FF1B2560"
+        android:pathData="M6,79.6l1.8,1.6l-1.8,1.6l-1.8,-1.6zM18,79.6l1.8,1.6l-1.8,1.6l-1.8,-1.6zM30,79.6l1.8,1.6l-1.8,1.6l-1.8,-1.6zM42,79.6l1.8,1.6l-1.8,1.6l-1.8,-1.6zM54,79.6l1.8,1.6l-1.8,1.6l-1.8,-1.6zM66,79.6l1.8,1.6l-1.8,1.6l-1.8,-1.6zM78,79.6l1.8,1.6l-1.8,1.6l-1.8,-1.6zM90,79.6l1.8,1.6l-1.8,1.6l-1.8,-1.6zM102,79.6l1.8,1.6l-1.8,1.6l-1.8,-1.6z" />
 </vector>

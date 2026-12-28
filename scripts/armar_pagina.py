@@ -19,7 +19,7 @@ if hashlib.sha256(apk.read_bytes()).hexdigest() != app["sha256"]:
 destino = RAIZ / "build/pagina"
 shutil.rmtree(destino, ignore_errors=True)
 shutil.copytree(RAIZ / "pagina", destino, ignore=shutil.ignore_patterns("*.svg"))
-shutil.copyfile(apk, destino / "Coritos-Cristianos.apk")
+shutil.copyfile(apk, destino / "Coritos-Taquiycuna.apk")
 
 pagina = destino / "index.html"
 html = pagina.read_text(encoding="utf-8")

@@ -1,5 +1,5 @@
 {
- "firma": "3046022100b7db69e2fc54bb73c00a32a986b17470f1b18503c5c7723ace1be41f1cb9e8b70221009b8456bfe24b622d8f10a7e419ea0b764df48dd9a2f3869e66af9a980d573267",
+ "firma": "30450220560f2999a0fd675f041aa44249c3fd15f258cbe163d9e74ec420316bda41ee68022100bcc217efa4c881c4d9143bdd51ce86050001b15164c7a2547e79dc3d767064c6",
  "formato": 1,
  "version": 15,
  "acerca": [
@@ -21,7 +21,8 @@
   {
    "titulo": "Los coritos",
    "texto": [
-    "Coritos que cantamos en nuestras asambleas, reunidos en un solo lugar."
+    "Coritos e himnos en español y quechua que cantamos en nuestras asambleas, reunidos en un solo lugar.",
+    "Los himnos y los coritos en quechua provienen del himnario impreso «Evangelio Taquiycuna», publicado por Verdades Bíblicas."
    ]
   },
   {
