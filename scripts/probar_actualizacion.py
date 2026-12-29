@@ -237,7 +237,7 @@ def main():
             return "Allow" in vistos
 
         esperar(permitir, 15, "pedir permiso para notificar")
-    esperar(lambda: any(re.search(r"Bajando la versión 99: \d+ %", visto) for visto in textos()), 15, "mostrar el porcentaje")
+    esperar(lambda: any(re.search(r"Paso 1 de 2: bajando… \d+ %", visto) for visto in textos()), 15, "mostrar el porcentaje")
     captura("bajando")
     adb("shell", "input", "keyevent", "HOME")
     assert not bajado.is_set()

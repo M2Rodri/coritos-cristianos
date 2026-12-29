@@ -30,6 +30,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
@@ -43,6 +44,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.DialogProperties
+import kotlinx.coroutines.delay
 
 private const val AJUSTES = "ajustes"
 private const val ACERCA = "acerca"
@@ -274,17 +276,23 @@ fun TarjetaVersion(modelo: CoritosViewModel) {
     ) {
         when (version) {
             is EstadoVersion.Bajando -> Column(Modifier.padding(16.dp)) {
-                Text("Bajando la versión ${version.version.nombre}: ${version.porcentaje} %")
+                Text("Paso 1 de 2: bajando… ${version.porcentaje} %")
                 LinearProgressIndicator({ version.porcentaje / 100f }, Modifier.fillMaxWidth().padding(top = 8.dp))
             }
 
             is EstadoVersion.Lista -> Column(Modifier.padding(start = 16.dp, end = 8.dp, top = 8.dp, bottom = 8.dp)) {
                 // Si Android deja instalarla sin preguntar, no hace falta tocar nada.
                 val sola = version.problema == null && modelo.seInstalaSola(version.version)
+                val instalado by produceState<Int?>(null, version.instalando) {
+                    while (version.instalando) {
+                        value = modelo.porcentajeInstalado()
+                        delay(500)
+                    }
+                }
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
                         when {
-                            version.instalando -> "Instalando actualización…"
+                            version.instalando -> "Paso 2 de 2: instalando…" + instalado?.let { " $it %" }.orEmpty()
                             sola -> "Actualización lista. Se instalará sola al salir de la app."
                             else -> "La versión ${version.version.nombre} está lista"
                         },
@@ -297,6 +305,12 @@ fun TarjetaVersion(modelo: CoritosViewModel) {
                     }
                 }
                 if (version.instalando) {
+                    Text(
+                        "Espera un momento. La app se cerrará sola al terminar.",
+                        Modifier.padding(end = 8.dp),
+                        fontSize = 14.sp,
+                    )
+                    // El porcentaje de Android se detiene mientras revisa: la barra en movimiento muestra que no se trabó.
                     LinearProgressIndicator(Modifier.fillMaxWidth().padding(top = 4.dp, end = 8.dp, bottom = 8.dp))
                 }
                 version.problema?.let { problema ->

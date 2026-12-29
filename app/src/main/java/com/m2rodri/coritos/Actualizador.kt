@@ -14,6 +14,7 @@ import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.URL
 import java.security.MessageDigest
+import kotlin.math.roundToInt
 
 /** Una versión de la app publicada junto a los coritos. */
 data class VersionApp(
@@ -125,6 +126,10 @@ class Actualizador(private val contexto: Context) {
         val hace = System.currentTimeMillis() - preferencias.getLong(EMPEZADA, 0)
         return hace in 0 until MAXIMO_EN_CURSO_MS && contexto.packageManager.packageInstaller.mySessions.any { it.sessionId == id }
     }
+
+    /** Cuánto dice Android que lleva de la instalación, o `null` si no hay ninguna. */
+    fun porcentaje(): Int? = contexto.packageManager.packageInstaller
+        .getSessionInfo(preferencias.getInt(SESION, -1))?.let { (it.progress * 100).roundToInt() }
 
     /** Si [sesion] es la última que se empezó, y no una anterior que se canceló. */
     fun esLaUltima(sesion: Int) = sesion == preferencias.getInt(SESION, -1)
