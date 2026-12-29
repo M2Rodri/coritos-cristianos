@@ -14,6 +14,7 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.PersistableBundle
+import android.os.SystemClock
 import androidx.core.app.NotificationChannelCompat
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
@@ -132,21 +133,25 @@ class TrabajoActualizar : JobService() {
         )
         val actualizador = Actualizador(this)
         val tarea = tareas[BAJAR]
+        var avisado = 0L
         bajarApk(version, actualizador.carpeta) { porcentaje ->
             tarea?.ensureActive()
             val nuevo = EstadoVersion.Bajando(version, porcentaje)
             if (Descarga.estado.value != nuevo) {
                 Descarga.estado.value = nuevo
-                if (!Descarga.appALaVista) avisar(this, "Bajando la versión ${version.nombre}", porcentaje)
+                val ahora = SystemClock.elapsedRealtime()
+                if (!Descarga.appALaVista && ahora - avisado >= 1_000) {
+                    avisado = ahora
+                    avisar(this, "Bajando la versión ${version.nombre}", porcentaje)
+                }
             }
         }
         Descarga.estado.value = EstadoVersion.Lista(version)
         anotar("Actualización: la versión ${version.nombre} (${version.codigo}) está bajada")
+        NotificationManagerCompat.from(this).cancel(AVISO_BAJANDO)
         // Nunca se instala sola: la persona decide cuándo.
         if (!Descarga.appALaVista && !actualizador.enCurso() && actualizador.tocaNotificar(version)) {
             avisar(this, "La versión ${version.nombre} está lista. Toca para actualizar", instalar = true)
-        } else {
-            quitarAviso(this)
         }
     }
 
@@ -166,9 +171,15 @@ class RecienActualizada : BroadcastReceiver() {
 }
 
 private const val AVISO = 1
+
+/** Va aparte: Android descarta los cambios muy seguidos de una notificación, y se perdería el aviso de que está lista. */
+private const val AVISO_BAJANDO = 2
 private const val CANAL = "versiones"
 
-fun quitarAviso(contexto: Context) = NotificationManagerCompat.from(contexto).cancel(AVISO)
+fun quitarAviso(contexto: Context) = NotificationManagerCompat.from(contexto).run {
+    cancel(AVISO)
+    cancel(AVISO_BAJANDO)
+}
 
 /** Muestra una notificación; con [porcentaje], la de la descarga. Con [instalar], al tocarla se instala la versión nueva. */
 @SuppressLint("MissingPermission")
@@ -198,5 +209,5 @@ private fun avisar(contexto: Context, texto: String, porcentaje: Int? = null, in
         .setAutoCancel(true)
         .setSilent(porcentaje != null)
     if (porcentaje != null) aviso.setProgress(100, porcentaje, false)
-    avisos.notify(AVISO, aviso.build())
+    avisos.notify(if (porcentaje == null) AVISO else AVISO_BAJANDO, aviso.build())
 }
