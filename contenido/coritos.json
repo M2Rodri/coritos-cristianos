@@ -1,5 +1,5 @@
 {
- "firma": "3045022100e8823a269f9199842b6d66f10c7b61472e84029f8221f11c34dd619021792f4d0220584a3da1b6a439209385f0bedfa22b2c5b126fe6ce1a7280ce0e0d3c2acfddf2",
+ "firma": "30450220072e3b7c920525342d9b86b3895eed6ac2545b9c2d7c4962fbe6a16c13e92d97022100882278e64ee7d88740fc67d8981e30b3b748b5a17d7c750c50a8f5b78fb52d3b",
  "formato": 1,
  "version": 25,
  "acerca": [
@@ -16678,7 +16678,7 @@
       {
        "id": "quechua-29",
        "numero": 29,
-       "titulo": "Cusiyta Cristo Kowan sonkoy uqhhupi",
+       "titulo": "Cusiyta Cristo Kowan sonkoy uqhhipi",
        "letra": [
         "<i>Tono: C C 29 do C</i>",
         "<i>M.T.</i>",
