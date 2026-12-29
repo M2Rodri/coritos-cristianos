@@ -47,6 +47,7 @@ import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ProvideTextStyle
 import androidx.compose.material3.Scaffold
@@ -722,6 +723,7 @@ private fun Letra(lineas: List<String>, letra: TextUnit, modifier: Modifier = Mo
         }
     }
     val alto = letra * 1.45f
+    val delLibro = LocalTextStyle.current.fontFamily == TIPO_DE_LIBRO
     val anchoLetra = with(LocalDensity.current) { letra.toDp() }
     Column(modifier, verticalArrangement = Arrangement.spacedBy(anchoLetra)) {
         estrofas.forEach { estrofa ->
@@ -731,12 +733,16 @@ private fun Letra(lineas: List<String>, letra: TextUnit, modifier: Modifier = Mo
                 estrofa.forEach { linea ->
                     if ('\t' in linea) {
                         Row {
+                            val esCoro = "Coro" in linea.substringBefore('\t')
                             Text(
                                 conEstilo(linea.substringBefore('\t')),
                                 Modifier.width(anchoLetra * (0.6f + 0.5f * marca.coerceAtLeast(1))),
                                 fontSize = letra,
                                 lineHeight = alto,
-                                textAlign = if ("Coro" in linea.substringBefore('\t')) TextAlign.Start else TextAlign.End,
+                                // Como en el himnario impreso.
+                                fontWeight = if (esCoro && delLibro) FontWeight.Bold else null,
+                                fontStyle = if (esCoro && delLibro) FontStyle.Italic else null,
+                                textAlign = if (esCoro) TextAlign.Start else TextAlign.End,
                                 maxLines = 1,
                                 softWrap = false,
                             )

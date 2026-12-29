@@ -69,7 +69,9 @@ class CancioneroTest {
         assertEquals(2, coritos.canciones.first { it.id == "quechua-70" }.tonos.size)
         assertTrue((himnos.canciones + coritos.canciones).all { it.comoHimnario && it.tipoDeLibro && it.audio == null && it.soloLetra.none { linea -> "<i>" in linea } })
         assertTrue(cancionero.general.canciones.none { it.comoHimnario || it.tipoDeLibro })
-        assertEquals("Coro:\tWalejmin chay p’unchay,", himnos.canciones[50].letra.first { "Coro:" in it })
+        // El coro de los himnos va en negrita.
+        assertEquals("Coro:\t<b>Walejmin chay p’unchay,</b>", himnos.canciones[50].letra.first { "Coro:" in it })
+        assertEquals(102, himnos.canciones.count { himno -> himno.letra.any { "<b>" in it } })
 
         val id = himnos.canciones[2].id
         assertEquals(himnos, cancionero.listaDe(id))
