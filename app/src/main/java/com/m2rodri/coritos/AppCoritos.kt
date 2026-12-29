@@ -232,8 +232,6 @@ fun AppCoritos(modelo: CoritosViewModel) {
         val bienvenida = modelo.bienvenida
         if (bienvenida != null) {
             AvisoBienvenida(bienvenida) { modelo.cerrarBienvenida(bienvenida) }
-        } else if (modelo.huboCierre) {
-            AvisoCierre(cancionero?.version, modelo::cierreVisto)
         } else if (modelo.novedades.isNotEmpty()) {
             AvisoNovedades(modelo.novedades, modelo::novedadesVistas)
         } else if (app != null) {
@@ -333,29 +331,6 @@ private fun AvisoApp(app: VersionApp, alActualizar: () -> Unit, alPosponer: () -
             Text(
                 "Ya está descargada la versión ${app.nombre}. ¿Quieres actualizar ahora? Android te pedirá confirmar. " +
                     "Tus favoritos no se pierden.",
-            )
-        },
-    )
-}
-
-/** Después de un error que cerró la app: ofrece enviar el registro, para poder corregirlo. */
-@Composable
-private fun AvisoCierre(version: Int?, alCerrar: () -> Unit) {
-    val contexto = LocalContext.current
-    AlertDialog(
-        onDismissRequest = alCerrar,
-        confirmButton = {
-            TextButton({
-                alCerrar()
-                enviarRegistro(contexto, version)
-            }) { Text("Enviar") }
-        },
-        dismissButton = { TextButton(alCerrar) { Text("Ahora no") } },
-        title = { Text("La app se cerró por un error") },
-        text = {
-            Text(
-                "¿Nos ayudas a corregirlo? Toca Enviar y mándale el registro a quien te pasó la app. " +
-                    "No lleva tu nombre, tu número ni tus archivos.",
             )
         },
     )

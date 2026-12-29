@@ -3,7 +3,6 @@ package com.m2rodri.coritos
 import java.io.File
 import java.util.Date
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -35,15 +34,6 @@ class RegistroTest {
         assertTrue(entradas.size > 5)
         assertTrue(entradas.last().contains("Anotación 499"))
         assertTrue(entradas.all { it.endsWith("con detalle") && it.startsWith("2") })
-    }
-
-    @Test
-    fun `recuerda que hubo un cierre hasta que se avisa`() {
-        assertFalse(Registro(carpeta.root).cierrePendiente)
-        Registro(carpeta.root).cierrePendiente = true
-        assertTrue(Registro(carpeta.root).cierrePendiente)
-        Registro(carpeta.root).cierrePendiente = false
-        assertFalse(Registro(carpeta.root).cierrePendiente)
     }
 
     @Test

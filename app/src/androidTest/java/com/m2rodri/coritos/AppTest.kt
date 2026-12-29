@@ -82,7 +82,6 @@ class AppTest {
     @Before
     fun limpiar() {
         contexto.filesDir.listFiles { it -> it.name.startsWith("coritos") }?.forEach { it.delete() }
-        registro(contexto).cierrePendiente = false
         contexto.getSharedPreferences("coritos", Context.MODE_PRIVATE).edit().clear()
             .putString("bienvenida", leerCancionero(incluido).bienvenida?.id).commit()
         fuente = Fuente("http://127.0.0.1:1/", "http://127.0.0.1:1/%s", "http://127.0.0.1:1/", llaves.public) // Nadie responde: como estar sin internet.
@@ -147,17 +146,9 @@ class AppTest {
     }
 
     @Test
-    fun despuesDeUnErrorOfreceEnviarElRegistro() {
+    fun elRegistroSeVeEnAjustes() {
         registro(contexto).anotar("Error de prueba")
-        registro(contexto).cierrePendiente = true
         abrir()
-        pantalla.onNodeWithText("La app se cerró por un error").assertIsDisplayed()
-        captura("25-aviso-de-error")
-        tocar("Ahora no")
-        app.close()
-
-        abrir()
-        pantalla.onNodeWithText("La app se cerró por un error").assertDoesNotExist()
         boton("Ajustes").performClick()
         pantalla.onNodeWithText("Registro de la app").performScrollTo()
         captura("26-ajustes-con-registro")

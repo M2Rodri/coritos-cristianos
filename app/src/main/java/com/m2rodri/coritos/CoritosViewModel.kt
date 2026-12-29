@@ -69,10 +69,6 @@ class CoritosViewModel(app: Application) : AndroidViewModel(app) {
     var appPorConfirmar by mutableStateOf<VersionApp?>(null)
         private set
 
-    /** La app se cerró por un error la última vez, y hay que ofrecer enviar el registro. */
-    var huboCierre by mutableStateOf(registro(app).cierrePendiente)
-        private set
-
     /** `true` mientras gira el círculo de refrescar. */
     var refrescando by mutableStateOf(false)
         private set
@@ -207,11 +203,6 @@ class CoritosViewModel(app: Application) : AndroidViewModel(app) {
             // Si se borró el archivo, se baja otra vez.
             if (!apk.exists()) versionNueva.value = null else Descarga.noSeInstalo("No se pudo preparar la instalación. ($e)")
         }
-    }
-
-    fun cierreVisto() {
-        huboCierre = false
-        registro(getApplication()).cierrePendiente = false
     }
 
     fun mensajeVisto() {

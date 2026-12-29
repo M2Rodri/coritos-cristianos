@@ -22,15 +22,6 @@ import java.util.Locale
  */
 class Registro(private val carpeta: File, private val maximo: Int = 200 * 1024) {
     private val archivo get() = File(carpeta, "registro.txt")
-    private val marcaCierre get() = File(carpeta, "registro.cierre")
-
-    /** La app se cerró por un error y todavía no se le ofreció a la persona enviarlo. */
-    var cierrePendiente: Boolean
-        get() = marcaCierre.exists()
-        set(pendiente) {
-            // Que no se pueda anotar nunca tiene que romper la app.
-            runCatching { if (pendiente) marcaCierre.writeText("") else marcaCierre.delete() }
-        }
 
     @Synchronized
     fun anotar(que: String, hora: Date = Date()) {
@@ -84,16 +75,15 @@ class App : Application() {
         val deAndroid = Thread.getDefaultUncaughtExceptionHandler()
         Thread.setDefaultUncaughtExceptionHandler { hilo, error ->
             registro.anotar("LA APP SE CERRÓ POR UN ERROR (${hilo.name})\n${error.stackTraceToString().take(MAXIMO_ERROR)}")
-            registro.cierrePendiente = true
             deAndroid?.uncaughtException(hilo, error)
         }
         anotar("Empieza la app: versión ${version()}, ${celular()}")
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) runCatching { anotarCierresAnteriores(registro) }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) runCatching { anotarCierresAnteriores() }
     }
 
     /** Lo que la app no alcanza a ver por sí misma, porque Android la cerró: trabas, falta de memoria... */
     @RequiresApi(Build.VERSION_CODES.R)
-    private fun anotarCierresAnteriores(registro: Registro) {
+    private fun anotarCierresAnteriores() {
         val preferencias = getSharedPreferences("registro", MODE_PRIVATE)
         val visto = preferencias.getLong(VISTO, 0)
         val nuevos = getSystemService(ActivityManager::class.java).getHistoricalProcessExitReasons(null, 0, 10)
@@ -101,7 +91,6 @@ class App : Application() {
         if (nuevos.isEmpty()) return
         preferencias.edit().putLong(VISTO, nuevos.last().timestamp).apply()
         for (cierre in nuevos) {
-            val grave = cierre.reason == ApplicationExitInfo.REASON_ANR || cierre.reason == ApplicationExitInfo.REASON_CRASH_NATIVE
             val motivo = when (cierre.reason) {
                 ApplicationExitInfo.REASON_ANR -> "LA APP SE TRABÓ"
                 ApplicationExitInfo.REASON_CRASH_NATIVE -> "LA APP SE CERRÓ POR UN ERROR INTERNO"
@@ -122,8 +111,6 @@ class App : Application() {
                 null
             }
             anotar(listOfNotNull("Cierre anterior ($hora): $motivo. ${cierre.description.orEmpty()}", traba).joinToString("\n"))
-            // La primera vez pueden ser de una versión anterior: se anotan, pero no se molesta a nadie.
-            if (grave && visto > 0) registro.cierrePendiente = true
         }
     }
 

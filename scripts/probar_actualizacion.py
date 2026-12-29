@@ -85,6 +85,15 @@ def textos():
     return vistos
 
 
+def centro_de_boton(descripcion):
+    """El centro del botón con ícono que se llama así."""
+    adb("shell", "uiautomator", "dump", "/sdcard/pantalla.xml")
+    raiz = ET.fromstring(adb("shell", "cat", "/sdcard/pantalla.xml"))
+    nodo = next(n for n in raiz.iter("node") if n.get("content-desc") == descripcion)
+    x1, y1, x2, y2 = map(int, re.findall(r"\d+", nodo.get("bounds")))
+    return (x1 + x2) // 2, (y1 + y2) // 2
+
+
 def abrir():
     adb("shell", "am", "start", "-W", "-n", f"{PAQUETE}/com.m2rodri.coritos.MainActivity")
 
@@ -330,17 +339,22 @@ def main():
     esperar(lambda: "Ya está actualizada" in adb("shell", "dumpsys", "notification", "--noredact"), 20, "avisar que ya está actualizada")
     comprobar_guardado()
 
-    # Un error que cierra la app queda anotado, y al volver ofrece enviarlo.
+    # Un error que cierra la app queda anotado, sin mostrarle nada a la persona.
     adb("shell", "am", "crash", PAQUETE)
     time.sleep(3)
     abrir()
-    esperar(lambda: "La app se cerró por un error" in textos(), 40, "ofrecer enviar el registro")
-    captura("error-aviso")
+    esperar(lambda: "Favoritos" in textos(), 40, "abrir otra vez después de un error")
+    time.sleep(3)
+    captura("despues-de-un-error")
+    assert not se_ve("error"), "Mostró un aviso del error"
     guardado = adb("shell", "run-as", PAQUETE, "cat", "files/registro.txt")
     print(guardado)
     assert "LA APP SE CERRÓ POR UN ERROR" in guardado and "at android." in guardado
-    adb("shell", "input", "tap", *map(str, textos()["Enviar"]))
-    esperar(lambda: se_ve("registro-coritos.txt") or se_ve("Enviar registro"), 20, "elegir por dónde enviarlo")
+    adb("shell", "input", "tap", *map(str, centro_de_boton("Ajustes")))
+    for texto in ("Registro de la app", "Enviar registro"):
+        esperar(lambda: texto in textos(), 20, f"mostrar {texto}")
+        adb("shell", "input", "tap", *map(str, textos()[texto]))
+    esperar(lambda: se_ve("registro-coritos.txt") or "Enviar registro" in textos() and "Registro de la app" not in textos(), 20, "elegir por dónde enviarlo")
     captura("error-enviar")
 
     for apk in SALIDA.glob("*.apk"):
