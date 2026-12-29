@@ -49,13 +49,20 @@ margen: `*`, `Coro:`, `1.` o nada. `<b>` es negrita e `<i>` es cursiva.
 ## Cómo se publica una versión nueva de la app
 
 Desde la 1.1, la app también se actualiza sola. Baja el APK en segundo plano y, si se corta internet, sigue
-desde donde quedó. La primera vez pide permiso y, desde Android 12, las siguientes se instalan al salir de la app.
-En los anteriores avisa cuando está lista y Android pide confirmar. Cuando hay que confirmar, una notificación dice que ya
-está actualizada, porque Android cierra la app para cambiarla. La pantalla de Play Protect la decide Google.
+desde donde quedó. Desde la compilación 16 nunca se instala sin preguntar: cuando está lista, la persona elige
+"Actualizar ahora" o "Más tarde", y Android pide confirmar. Con "Más tarde" se vuelve a preguntar al día siguiente. Después, una
+notificación dice que ya está actualizada, porque Android cierra la app para cambiarla. La pantalla de Play Protect la decide Google.
 
 1. Subir `versionCode` y `versionName` en `app/build.gradle.kts`, compilar y firmar con la misma llave de siempre.
 2. `python3 scripts/publicar_app.py ruta/al/firmado.apk`
 3. Llevar los cambios a `main`.
+
+## Si algo falla en un celular
+
+Desde la compilación 16, la app anota en el mismo celular lo que va pasando: modelo y Android, pantallas abiertas, descargas,
+actualizaciones y errores, también los que la cierran. Se ve en *Ajustes > Registro de la app*, y con "Enviar registro" la persona
+lo manda por WhatsApp como archivo de texto. Si la app se cerró por un error, lo ofrece al volver a abrirla.
+Nada se envía solo. El registro guarda lo último, hasta 200 KB. El código está en `Registro.kt`.
 
 ## La página para repartir la app
 

@@ -6,8 +6,6 @@ import android.content.pm.PackageManager
 import android.graphics.Color
 import android.os.Build
 import android.os.Bundle
-import android.os.PowerManager
-import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
@@ -54,7 +52,7 @@ class MainActivity : ComponentActivity() {
                     try {
                         startActivity(confirmar)
                     } catch (e: RuntimeException) {
-                        Log.w("Actualizador", "No se pudo abrir la confirmación", e)
+                        anotar("Actualización: no se pudo abrir la confirmación: $e")
                         Descarga.noSeInstalo("No se pudo abrir la pantalla de Android para instalar.")
                     }
                 }
@@ -95,6 +93,7 @@ class MainActivity : ComponentActivity() {
     override fun onStart() {
         super.onStart()
         Descarga.appALaVista = true
+        anotar("A la vista")
         // Lo que decía ya se ve en la app.
         quitarAviso(this)
     }
@@ -102,9 +101,7 @@ class MainActivity : ComponentActivity() {
     override fun onStop() {
         super.onStop()
         Descarga.appALaVista = false
-        // Si solo se apagó la pantalla, puede estar en medio de un corito: se espera.
-        val pantallaPrendida = getSystemService(PowerManager::class.java).isInteractive
-        if (pantallaPrendida && !isChangingConfigurations) modelo.alSalir()
+        anotar("Fuera de la vista")
     }
 
     companion object {

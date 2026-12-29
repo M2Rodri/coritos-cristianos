@@ -34,6 +34,8 @@ sealed interface Resultado {
 class Repositorio(
     private val carpeta: File,
     private val fuente: Fuente,
+    /** Recibe lo que falle, para el registro. */
+    private val anotar: (String) -> Unit = {},
     private val incluido: () -> String,
 ) {
     /** Lo último que se revisó, para no volver a bajarlo. */
@@ -44,7 +46,8 @@ class Repositorio(
 
     fun cargar(): Cancionero {
         val delApk = leerCancionero(incluido())
-        val guardado = runCatching { leerCancionero(descargado.readText()) }.getOrNull()
+        val guardado = runCatching { leerCancionero(descargado.readText()) }
+            .onFailure { if (descargado.exists()) anotar("Coritos: no se pudo leer lo descargado: $it") }.getOrNull()
         return if (guardado != null && guardado.version > delApk.version) guardado else delApk
     }
 
@@ -57,7 +60,8 @@ class Repositorio(
         val marca = leerMarca()?.takeIf { it.version <= actual.version }
         val commit = if (alInstante) ultimoCommit() else null
         if (commit != null && commit == marca?.commit) Resultado.SinCambios else descargar(actual, commit, marca)
-    } catch (_: IOException) {
+    } catch (e: IOException) {
+        anotar("Coritos: no se pudo buscar: $e")
         Resultado.SinInternet // Se sigue con lo que ya hay.
     }
 
@@ -99,12 +103,18 @@ class Repositorio(
     private class Bajado(val texto: String, val etag: String)
 
     private fun Bajado.cancionero(): Cancionero? =
-        if (firmaValida(texto, fuente.llave)) runCatching { leerCancionero(texto) }.getOrNull() else null
+        if (firmaValida(texto, fuente.llave)) {
+            runCatching { leerCancionero(texto) }.onFailure { anotar("Coritos: el archivo publicado no se pudo leer: $it") }.getOrNull()
+        } else {
+            anotar("Coritos: el archivo publicado no tiene una firma válida")
+            null
+        }
 
     /** Baja el archivo de GitHub o, si no atiende, del respaldo. Es `null` si no cambió desde [etag]. */
     private fun bajar(commit: String?, etag: String?): Bajado? = try {
         bajarDe(fuente.archivo.format(commit ?: RAMA), etag)
-    } catch (_: IOException) {
+    } catch (e: IOException) {
+        anotar("Coritos: GitHub no atendió, se prueba el respaldo: $e")
         // La etiqueta es de GitHub: no sirve para el respaldo, ni la del respaldo para GitHub.
         bajarDe(fuente.respaldo, null)?.let { Bajado(it.texto, etag = "") }
     }

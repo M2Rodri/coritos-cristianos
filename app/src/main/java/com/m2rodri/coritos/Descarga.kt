@@ -62,6 +62,7 @@ object Descarga {
     /** Baja [version] aunque se salga de la app. Si se corta internet, Android la sigue cuando vuelve. */
     fun empezar(contexto: Context, version: VersionApp) {
         if (estado.value?.version == version) return
+        anotar("Actualización: empieza a bajar la versión ${version.nombre} (${version.codigo})")
         estado.value = EstadoVersion.Bajando(version, 0)
         val datos = PersistableBundle().apply {
             putInt("codigo", version.codigo)
@@ -99,7 +100,8 @@ class TrabajoActualizar : JobService() {
             val repetir = try {
                 if (parametros.jobId == BAJAR) bajar(parametros.extras) else vigilar()
                 false
-            } catch (_: IOException) {
+            } catch (e: IOException) {
+                anotar("Segundo plano: no se pudo ${if (parametros.jobId == BAJAR) "bajar la actualización" else "buscar versiones"}, se intentará otra vez: $e")
                 true
             }
             jobFinished(parametros, repetir)
@@ -113,7 +115,7 @@ class TrabajoActualizar : JobService() {
     }
 
     private fun vigilar() {
-        val repositorio = Repositorio(filesDir, fuente) {
+        val repositorio = Repositorio(filesDir, fuente, ::anotar) {
             assets.open("coritos.json").use { it.readBytes().decodeToString() }
         }
         // Los coritos nuevos no se guardan aquí, para que la app los anuncie cuando se abra.
@@ -130,7 +132,7 @@ class TrabajoActualizar : JobService() {
         )
         val actualizador = Actualizador(this)
         val tarea = tareas[BAJAR]
-        val apk = bajarApk(version, actualizador.carpeta) { porcentaje ->
+        bajarApk(version, actualizador.carpeta) { porcentaje ->
             tarea?.ensureActive()
             val nuevo = EstadoVersion.Bajando(version, porcentaje)
             if (Descarga.estado.value != nuevo) {
@@ -139,13 +141,12 @@ class TrabajoActualizar : JobService() {
             }
         }
         Descarga.estado.value = EstadoVersion.Lista(version)
-        when {
-            Descarga.appALaVista -> quitarAviso(this)
-            actualizador.necesitaPermiso(version) -> avisar(this, "La versión ${version.nombre} está lista. Toca para instalar", instalar = true)
-            !actualizador.enCurso() -> {
-                quitarAviso(this)
-                actualizador.instalar(apk, version, callada = true)
-            }
+        anotar("Actualización: la versión ${version.nombre} (${version.codigo}) está bajada")
+        // Nunca se instala sola: la persona decide cuándo.
+        if (!Descarga.appALaVista && !actualizador.enCurso() && actualizador.tocaNotificar(version)) {
+            avisar(this, "La versión ${version.nombre} está lista. Toca para actualizar", instalar = true)
+        } else {
+            quitarAviso(this)
         }
     }
 
@@ -159,7 +160,7 @@ class TrabajoActualizar : JobService() {
 class RecienActualizada : BroadcastReceiver() {
     override fun onReceive(contexto: Context, intent: Intent) {
         if (intent.action != Intent.ACTION_MY_PACKAGE_REPLACED) return
-        // Si se instaló sola, no hay a quién avisarle.
+        anotar("Actualización: quedó instalada la ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})")
         if (Actualizador(contexto).seAcabaDeConfirmar()) avisar(contexto, "Ya está actualizada. Toca para abrir")
     }
 }

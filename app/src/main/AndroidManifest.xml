@@ -4,14 +4,14 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <!-- Android 14 y posteriores lo piden para esperar a tener conexión antes de bajar. -->
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-    <!-- Para que la app instale sus propias versiones nuevas; desde Android 12, sin preguntar. -->
+    <!-- Para que la app instale sus propias versiones nuevas, cuando la persona lo acepta. -->
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
-    <uses-permission android:name="android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION" />
     <!-- Para avisar que hay una versión nueva, y seguir atento después de reiniciar el celular. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
     <application
+        android:name=".App"
         android:dataExtractionRules="@xml/copia_de_seguridad"
         android:fullBackupContent="@xml/copia_de_seguridad_antigua"
         android:icon="@mipmap/ic_launcher"
@@ -29,6 +29,16 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <!-- Para adjuntar el registro cuando la persona lo envía. -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.archivos"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/archivos_para_enviar" />
+        </provider>
         <service
             android:name=".TrabajoActualizar"
             android:exported="false"
