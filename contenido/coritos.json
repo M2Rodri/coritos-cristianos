@@ -1,7 +1,7 @@
 {
- "firma": "304502207c0f26dcf1700506ffaf8b4f56f6481bcf3c33cd80e1c1f9af5230deac3acd3c022100fd06f24ee85b9ae0652736ded92be67d890ae3d32dd4a1b1e0097e68afc6d586",
+ "firma": "304502204acfe38ec4f8f6761c585f27adc6a50adb954861e816996abd1a59b978f1dde5022100ec97192a0606a53af7ffba91909a91cab7ec1c8581953d2c4f6ebe828fe48da3",
  "formato": 1,
- "version": 23,
+ "version": 24,
  "acerca": [
   "<i>\"Sed llenos del Espíritu, hablando entre vosotros con salmos, con himnos y cánticos espirituales, cantando y alabando al Señor en vuestros corazones; dando siempre gracias por todo al Dios y Padre, en el nombre de nuestro Señor Jesucristo.\"</i>",
   "<i>Efesios 5: 18, 19, 20</i>",
@@ -11762,13 +11762,13 @@
         "<i>A. H. S.</i>",
         "",
         "\tAllin p’unchaymin carka chay,",
-        "\tMaykenpl Salvadorniypaj",
-        "\tChurarkayqui, Señor Diosnly,",
+        "\tMaykenpi Salvadorniypaj",
+        "\tChurarkayqui, Señor Diosniy,",
         "\tÑaupajta ricuwarkanqui.",
         "",
         "Coro:\tWalejmin chay p’unchay,",
-        "\tMaykenpi mayllawarkanqui",
-        "\tJuchasniymanta, Señorniy,",
+        "\tMayquenpi mayllawarkanqui",
+        "\tJuchasniymanta Señorniy,",
         "\tYachachiwanqui orayta,",
         "\tCusiska cacuyta,",
         "\tYachachiwanqui, Señorniy.",
@@ -11784,7 +11784,7 @@
         "\tÑokajtataj Salvadorniy.",
         "",
         "\tÑa samarillayña, sonkoy,",
-        "\tRuwaskanpí samarillay.",
+        "\tRuwaskanpi samarillay.",
         "\tAmañataj Señormanta",
         "\tCutinquichu, pay Diosniyqui."
        ]
@@ -12905,7 +12905,7 @@
         "\tChimpamuychej sayc’uskas ñokaman,",
         "\tSamacuyta koyquichej.",
         "\tKayllamuychej yarkaskas ñokaman,",
-        "\tSajsachIskayquichejtaj.",
+        "\tSajsachiskayquichejtaj.",
         "",
         "\tCay mundoj c’anchaynin ñoka cani,",
         "\tNiwanchej Señor Jesús,",
@@ -13570,7 +13570,7 @@
         "<i>L. A</i>",
         "",
         "\tRiy, creyente, willamunqui",
-        "\tSaIvadorniyquimanta.",
+        "\tSalvadorniyquimanta.",
         "\tRillay, tucuyman willanqui",
         "\tDiospa evangelionta.",
         "",
@@ -15028,7 +15028,7 @@
         "\tUj llajtayojllataj canchej Chayman rishanchej.",
         "",
         "\tMundo pasacapun, ni wiñaypajchu",
-        "\tDiospa igIesianri, wiñaynintinpaj",
+        "\tDiospa iglesianri, wiñaynintinpaj",
         "\tMana pi atinchu urmachiytaka.",
         "\tSinch’i sayashallanpuni ñaupajman rishan."
        ]
@@ -15548,7 +15548,7 @@
         "",
         "\tJuchayquiwan jamuy payman",
         "\tCristo salvasunka.",
-        "\tKanraycu cruzpl wañurka,",
+        "\tKanraycu cruzpi wañurka,",
         "\tCuentayquimanta.",
         "",
         "\tPusasunka ch’ekan ñanpi,",
@@ -15600,7 +15600,7 @@
       {
        "id": "himno-quechua-166",
        "numero": 166,
-       "titulo": "JANAJ PACHAMAMTA DIOS WAJYAN",
+       "titulo": "JANAJ PACHAMANTA DIOS WAJYAN",
        "letra": [
         "<i>Tono: Mensajes 78</i>",
         "",
