@@ -1,5 +1,5 @@
 {
- "firma": "3045022100d5292843fc10cae8bee774501d18bf6369225a77ef92173928bd3ef94ee21a3d0220676e92f79d8b7e863bffc173864b2a5367dc80c3af043edba7c7196740fefff8",
+ "firma": "3045022100e8823a269f9199842b6d66f10c7b61472e84029f8221f11c34dd619021792f4d0220584a3da1b6a439209385f0bedfa22b2c5b126fe6ce1a7280ce0e0d3c2acfddf2",
  "formato": 1,
  "version": 25,
  "acerca": [
@@ -10123,12 +10123,12 @@
         "<i>Tono: H. E. mi bemol Eb</i>",
         "<i>G. A.</i>",
         "",
-        "\tCristo Diospa Churin,",
+        "\tCristo Diospa Churin",
         "\tSalvadorniy canqui.",
         "\tJuchasapa cani,",
-        "\tKantaj Diospa Santón.",
+        "\tKantaj Diospa Santon.",
         "",
-        "\tCalvarioj cruzninman",
+        "\tCalvario cruzninman",
         "\tRiyta Munarkanqui.",
         "\tTatayquej wasinman",
         "\tWajyacuarcanqui.",
@@ -10139,14 +10139,14 @@
         "\tQhuyayniyqui quichan.",
         "",
         "\tCiego purej cani",
-        "\tKan ñawisníy canqui.",
+        "\tKan ñawisniy canqui.",
         "\tWañuska carkani.",
         "\tKan causayniy canqui.",
         "",
-        "\tSalvadorniy canqui,",
+        "\tSalvadorniy canqui",
         "\tKanta khatiscayqui.",
         "\tAtiyniyoj canqui,",
-        "\tKan sayachiwanqui.",
+        "\tkan sayachiwanqui.",
         "",
         "\tMunacuyniyquipi",
         "\tCaypi sirviskayqui.",
@@ -10165,7 +10165,7 @@
         "\tJesucristo cruzpi wañun,",
         "\tAma ñoka wañunaypaj.",
         "\tWañuy cay pachaman jamun,",
-        "\tNispa: Kanpaj, kanpaj wañuni.",
+        "\tNispa: kanpaj, kanpaj wañuni.",
         "",
         "\tSalvador Jesusman riyman,",
         "\tWajyawajta uyarispa,",
@@ -10178,19 +10178,19 @@
         "\tNispa: Causay, causay ñokapi.",
         "",
         "\tSalvadorniy wicharerka,",
-        "\tTiacuj Diospa ladunman.",
+        "\tTiacuy Diospa ladunman.",
         "\tRuwaj ñokapi Pay rerka,",
         "\tNispa: Mañay, Mañay paymanta.",
         "",
-        "\tSalvadorniy cutimunka,",
-        "\tPataman pusanawanpaj.",
+        "\tSalvadorniy cutimonka,",
+        "\tPataman pusanawampaj.",
         "\tUjtawan cayman jamuspa,",
         "\tNenka: Wichay, wichay ñokaman.",
         "",
         "\tJesusniy, uskhayta jamuy.",
         "\tSuyashayqui, Salvadorniy",
         "\tUskhayta, Señor, cutimuy,",
-        "\tNiyqui: Jamuy, jamuy Señorniy"
+        "\tNiyqui: jamuy, jamuy Señorniy"
        ]
       },
       {
@@ -16260,7 +16260,7 @@
         "",
         "\tPitaj kanta salvasunka",
         "\tPilla salvasunka",
-        "\t¿Condencionmantaka?",
+        "\t¿Condenacionmantaka?",
         "\tJuchamanta, larwaymanta",
         "\tPilla salvasunka,",
         "\t¿Cay sajra causaymanta?",
@@ -16284,13 +16284,16 @@
         "\tÑokaraycu ñokaraycu.",
         "\tPay calvariocama ñokaraycu rin,",
         "\tSalvoñataj cani.",
-        "\tJuchasapapis ñoka cashaspa,",
-        "\tPay juchayta khechuwan cruzpi wañuspa.",
+        "\tJuchasapapis ñoka cashaspa.",
+        "\tPay juchayta khechuwan cruzpi wañuspa",
         "\tJuchayta khechuwan cruzpi wañuspa.",
         "\tPay cielocamapis ñokaraycu rin,",
         "\tÑokaraycu, ñokaraycu,",
         "\tPay cielocamapis ñokaraycu rin,",
-        "\tChaypi mañashantaj."
+        "\tChaypi mañashantaj.",
+        "\tJuchasapapis ñoka cashaspa,",
+        "\tPay juchayta khechuwan cruzpi wañuspa,",
+        "\tJuchayta khechuwan cruzpi wañuspa."
        ]
       },
       {
@@ -16631,8 +16634,10 @@
         "",
         "\tCristo causayta kon, causayta, causayta",
         "\tCristo causayta kon creejman.",
+        "",
         "\tCristoka pichawan juchayta, juchayta.",
         "\tCristoka pichawan juchayta.",
+        "",
         "\tCristoka atipan juchata, juchata.",
         "\tCristoka atipan juchata."
        ]
@@ -16662,6 +16667,7 @@
         "\tAncho cay mundo jina,",
         "\tAlto cielo jinataj,",
         "\tKocha jina ukutaj ari,",
+        "",
         "\tCristoj munacuynin.",
         "\tJuchasniypi cashajtiy,",
         "\tÑokata salvawarka.",
@@ -16672,15 +16678,16 @@
       {
        "id": "quechua-29",
        "numero": 29,
-       "titulo": "Cusiyta Cristo Kowan sonkoy uqhhipi",
+       "titulo": "Cusiyta Cristo Kowan sonkoy uqhhupi",
        "letra": [
         "<i>Tono: C C 29 do C</i>",
         "<i>M.T.</i>",
         "",
-        "\tCusiyta Cristo Kowan sonkoy uqhhipi",
+        "\tCusiyta Cristo Kowan sonkoy uqhhupi",
         "\tSonkoy uqhupi sonkoy uqhupi.",
         "\tCusiyta Cristo kowan sonkoy uqhupi.",
         "\tGloria cachun payman.",
+        "",
         "\tPazniyta cristo kowan, etc.",
         "\tMunacuyninta kowan, etc.",
         "\tCusiyta, pazta, munacuyta kowan, etc."
@@ -16789,6 +16796,7 @@
         "<i>D.S. y E.</i>",
         "",
         "\t\"Con Cristo en la familia\"",
+        "",
         "\tCristowan wasinchejpi uj sumaj cusiy,",
         "\tUj sumaj cusiy, uj sumaj cusiy.",
         "\tCristowan wasinchejpi uj sumaj cusiy",
@@ -16822,7 +16830,7 @@
         "\tSumaj tataycu, janajpachapi,",
         "\tGraciasta kosunyku t'antaycumanta.",
         "\tSumaj tataycu agradeceycu,",
-        "\tJanajpacha t'antamanta, mayken wiñaypaj."
+        "\tJanaj t'antamanta, mayken wiñaypaj."
        ]
       },
       {
@@ -16835,7 +16843,7 @@
         "",
         "\tGracias, gracias Diosman koni",
         "\tPay callpanta kon.",
-        "\tJuchamantaj ari",
+        "\tJuchamantataj ari",
         "\tCacharichishawan."
        ]
       },
@@ -16860,9 +16868,9 @@
         "<i>H.P. (adaptado)</i>",
         "",
         "\tKhaticusaj, khaticusajpuni,",
-        "\tMaytapis pusajtin ñoka katisaj,",
-        "\tKhaticusaj, Jesusta katisaj,",
-        "\tMayllatapis pusawajtin katisaj."
+        "\tMaytapis pusajtin ñoka khatisaj,",
+        "\tKhaticusaj, Jesusta khatisaj,",
+        "\tMayllatapis pusawajtin khatisaj."
        ]
       },
       {
@@ -16874,6 +16882,7 @@
         "",
         "\tYachani Dios yanapawaskanta",
         "\tYachani Dios yanapawaskanta",
+        "",
         "\tC'achituta purejtiy,",
         "\tSajrata chejnispaka;",
         "\tYachani Dios Yanapawaskanta"
@@ -16954,7 +16963,7 @@
         "<i>Tono: R.S. coro 6 fa - F</i>",
         "<i>M.A.H.</i>",
         "",
-        "\tKayllacuy, kayllacuy.",
+        "\tKayllacuy, kayllaycuy.",
         "\tKayllacuy Jesusman.",
         "\tWasimpa ojllayninman,",
         "\tSuyashasunqui Jesús."
@@ -17091,7 +17100,7 @@
         "\tCusiricuni ñokaj sonkoypi,",
         "\tSalvadorniy chaypi causashan",
         "\tC'anchayninta apaycamun",
-        "\tWjch'ushantaj juchayta,",
+        "\tWijch'ushantaj juchayta,",
         "\tTaquishani cunan sonkoy uqhupi."
        ]
       },
@@ -17247,14 +17256,17 @@
         "\tCristo Salvador",
         "\tMundoman jamurka",
         "\tSalvanawanpaj.",
+        "",
         "\tMana mancharinichu",
         "\tPay ñokawan cashan",
         "\tSumaj michejniymin.",
         "\tPay jallch'awaska.",
+        "",
         "\tKan canqui oh Cristo,",
         "\tTucuy munayniy,",
         "\tKanllaman koyqui",
         "\tTucuy sonkoyta.",
+        "",
         "\tJallch'away, oh Cristo,",
         "\tTucuy munayniy,",
         "\tWiñaypaj munani",
@@ -17277,8 +17289,8 @@
        "numero": 70,
        "titulo": "Causay t'antata miqhushanimin",
        "letra": [
-        "<i>Tono: Mensajes 583</i>",
         "<i>Tono: \"I'm Feeding on the Living\"</i>",
+        "<i>Tono: Mensajes 583</i>",
         "<i>A.H.S.</i>",
         "",
         "\tCausay t'antata miqhushanimin,",
@@ -17302,14 +17314,19 @@
         "",
         "\tJesucristo seguisajpuni, (3v)",
         "\tNi khepaman cutiymanchu.",
+        "",
         "\tCristo ñaupajta perdonawarka, (3v)",
         "\tNi khepaman cutiymanchu.",
+        "",
         "\tÑa sakeniña mundo cosasta (3v)",
         "\tNi khepaman cutiymanchu.",
+        "",
         "\tSapaypis casaj seguisajpuni, (3v)",
         "\tNi khepaman cutiymanchu.",
+        "",
         "\tJesucristowan cusiska cani, (3v)",
         "\tNi khepaman cutiymanchu.",
+        "",
         "\tPhuticuyniypi pay sonkochawan, (3v)",
         "\tNi khepaman cutiymanchu."
        ]
