@@ -306,7 +306,7 @@ fun TarjetaVersion(modelo: CoritosViewModel) {
                 }
                 if (version.instalando) {
                     Text(
-                        "Espera un momento. La app se cerrará sola al terminar. Es normal.",
+                        "Espera un momento. La app se cerrará sola al terminar.",
                         Modifier.padding(end = 8.dp),
                         fontSize = 14.sp,
                     )
