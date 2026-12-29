@@ -163,6 +163,8 @@ class CoritosViewModel(app: Application) : AndroidViewModel(app) {
 
     fun seInstalaSola(version: VersionApp) = !actualizador.necesitaPermiso(version)
 
+    fun porcentajeInstalado(): Int? = actualizador.porcentaje()
+
     /** Al salir de la app se instala la versión nueva, porque Android la cierra para cambiarla. */
     fun alSalir() {
         val lista = versionNueva.value as? EstadoVersion.Lista ?: return
