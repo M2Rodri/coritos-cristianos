@@ -48,6 +48,7 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ProvideTextStyle
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
@@ -94,6 +95,9 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
@@ -616,7 +620,8 @@ fun PantallaCancion(
                         fontSize = 14.sp,
                     )
                 }
-                val letra = 18.sp * (tamano / 100f)
+                // El tipo del libro es más menudo: un poco más grande se lee igual que el otro.
+                val letra = (if (visible.tipoDeLibro) 20.sp else 18.sp) * (tamano / 100f)
                 if (visible.comoHimnario) {
                     HojaConAudio(visible, letra)
                 } else {
@@ -633,7 +638,7 @@ fun PantallaCancion(
                                 modifier = Modifier.align(Alignment.TopEnd).size(190.dp),
                                 tint = MaterialTheme.colorScheme.primary.copy(alpha = 0.08f),
                             )
-                            Letra(visible.letra, letra, Modifier.padding(20.dp))
+                            ConTipoDeLetra(visible) { Letra(visible.letra, letra, Modifier.padding(20.dp)) }
                         }
                     }
                 }
@@ -667,22 +672,43 @@ fun PantallaCancion(
     }
 }
 
+/** El tipo de letra del himnario impreso, un Times. */
+private val TIPO_DE_LIBRO = FontFamily(
+    Font(R.font.tinos_regular),
+    Font(R.font.tinos_cursiva, style = FontStyle.Italic),
+    Font(R.font.tinos_negrita, FontWeight.Bold),
+    Font(R.font.tinos_negrita_cursiva, FontWeight.Bold, FontStyle.Italic),
+)
+
+/** Muestra el [contenido] con el tipo de letra que le toca a la [cancion]. */
+@Composable
+private fun ConTipoDeLetra(cancion: Cancion, contenido: @Composable () -> Unit) {
+    if (cancion.tipoDeLibro) {
+        ProvideTextStyle(TextStyle(fontFamily = TIPO_DE_LIBRO, letterSpacing = 0.sp), contenido)
+    } else {
+        contenido()
+    }
+}
+
 /** Una canción de un himnario: el audio y el tono arriba, la letra centrada y el autor abajo. */
 @Composable
 private fun ColumnScope.HojaConAudio(cancion: Cancion, letra: TextUnit) {
     val suave = MaterialTheme.colorScheme.onSurfaceVariant
     BarraAudio(cancion.audio)
-    cancion.tonos.forEach { Text(it, Modifier.padding(top = 8.dp), color = suave, fontSize = 14.sp, lineHeight = 18.sp) }
-    HorizontalDivider(Modifier.padding(top = 12.dp, bottom = 16.dp))
-    Letra(cancion.soloLetra, letra, Modifier.align(Alignment.CenterHorizontally).width(IntrinsicSize.Max))
-    cancion.autor?.let {
-        Text(
-            it,
-            Modifier.align(Alignment.End).padding(top = 24.dp, bottom = 16.dp),
-            color = suave,
-            fontSize = 14.sp,
-            fontStyle = FontStyle.Italic,
-        )
+    val chica = if (cancion.tipoDeLibro) 16.sp else 14.sp
+    ConTipoDeLetra(cancion) {
+        cancion.tonos.forEach { Text(it, Modifier.padding(top = 8.dp), color = suave, fontSize = chica, lineHeight = 20.sp) }
+        HorizontalDivider(Modifier.padding(top = 12.dp, bottom = 16.dp))
+        Letra(cancion.soloLetra, letra, Modifier.align(Alignment.CenterHorizontally).width(IntrinsicSize.Max))
+        cancion.autor?.let {
+            Text(
+                it,
+                Modifier.align(Alignment.End).padding(top = 24.dp, bottom = 16.dp),
+                color = suave,
+                fontSize = chica,
+                fontStyle = FontStyle.Italic,
+            )
+        }
     }
 }
 

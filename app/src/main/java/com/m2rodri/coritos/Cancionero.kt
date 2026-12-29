@@ -11,6 +11,7 @@ import org.json.JSONObject
  * [libro] es el nombre del libro del que viene, solo donde hay canciones de varios; [numeroEnLibro], su número allí.
  * [seccion] es el título de la parte de la lista en la que va, si tiene. [decirLibro], si la lista muestra debajo el libro.
  * [comoHimnario], si se muestra con el audio y el tono arriba y el autor abajo. [audio] es la dirección de su grabación.
+ * [tipoDeLibro], si su letra se ve con el tipo de letra del himnario impreso.
  */
 data class Cancion(
     val id: String,
@@ -24,6 +25,7 @@ data class Cancion(
     val decirLibro: Boolean = false,
     val comoHimnario: Boolean = false,
     val audio: String? = null,
+    val tipoDeLibro: Boolean = false,
 ) {
     val primeraLinea: String by lazy {
         // Las líneas sin tabulador son indicaciones, no letra: solo si no hay otra cosa.
@@ -253,17 +255,18 @@ private fun leerVersionApp(a: JSONObject) = VersionApp(
     sha256 = a.getString("sha256"),
 )
 
-private fun leerColeccion(c: JSONObject): Coleccion = leerColeccion(c, comoHimnario = c.optBoolean("aparte"))
+private fun leerColeccion(c: JSONObject): Coleccion = c.optBoolean("aparte").let { leerColeccion(c, comoHimnario = it, tipoDeLibro = it) }
 
-/** [comoHimnario] es el diseño de la sección; cada libro puede decir otro. */
-private fun leerColeccion(c: JSONObject, comoHimnario: Boolean): Coleccion {
+/** [comoHimnario] y [tipoDeLibro] son el diseño y el tipo de letra de la sección; cada libro puede decir otros. */
+private fun leerColeccion(c: JSONObject, comoHimnario: Boolean, tipoDeLibro: Boolean): Coleccion {
     val propio = if (c.has("diseno")) c.optString("diseno") == "himnario" else comoHimnario
+    val tipoPropio = if (c.has("tipoDeLetra")) c.optString("tipoDeLetra") == "libro" else tipoDeLibro
     return Coleccion(
         id = c.getString("id"),
         nombre = c.getString("nombre"),
-        canciones = c.optJSONArray("canciones")?.objetos().orEmpty().map { leerCancion(it, propio) },
+        canciones = c.optJSONArray("canciones")?.objetos().orEmpty().map { leerCancion(it, propio, tipoPropio) },
         detalle = if (c.has("detalle")) c.getString("detalle") else null,
-        albumes = c.optJSONArray("albumes")?.objetos()?.map { leerColeccion(it, propio) },
+        albumes = c.optJSONArray("albumes")?.objetos()?.map { leerColeccion(it, propio, tipoPropio) },
         libro = if (c.has("libro")) c.getString("libro") else null,
         cada = c.optString("cada", "corito"),
         aparte = c.optBoolean("aparte"),
@@ -271,7 +274,7 @@ private fun leerColeccion(c: JSONObject, comoHimnario: Boolean): Coleccion {
     )
 }
 
-private fun leerCancion(c: JSONObject, comoHimnario: Boolean): Cancion {
+private fun leerCancion(c: JSONObject, comoHimnario: Boolean, tipoDeLibro: Boolean): Cancion {
     val letra = c.getJSONArray("letra").textos()
     require(letra.any { it.isNotBlank() }) { "Canción sin letra" }
     return Cancion(
@@ -282,6 +285,7 @@ private fun leerCancion(c: JSONObject, comoHimnario: Boolean): Cancion {
         grupo = if (c.has("grupo")) c.getString("grupo") else null,
         comoHimnario = comoHimnario,
         audio = c.optString("audio").ifEmpty { null },
+        tipoDeLibro = tipoDeLibro,
     )
 }
 

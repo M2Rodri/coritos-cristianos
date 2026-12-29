@@ -34,6 +34,8 @@ Desde la compilación 11 también se cambia sin instalar nada:
 
 - `diseno`, en un libro o una sección: con `"himnario"`, sus letras se ven con el audio y el tono arriba y el autor abajo; con `"hoja"`,
   en un recuadro. Las secciones `aparte` van como himnario si no dicen otra cosa.
+- `tipoDeLetra`, en un libro o una sección (desde la compilación 16): con `"libro"`, sus letras se ven con el tipo del himnario
+  impreso (Tinos, un Times); con `"normal"`, con el del celular. Las secciones `aparte` van con el del libro si no dicen otra cosa.
 - `icono`, en una sección: `{"dibujo": "M...", "lleno": "M..."}`, el de su botón del menú, con trazos de SVG de 24 x 24.
 - `bienvenida`: el mensaje que sale al abrir la app, con `id`, `titulo`, `texto` (una lista de párrafos) y `boton`. Cada celular lo
   muestra una sola vez; para que vuelva a salir, por ejemplo con un aviso nuevo, se cambia el `id`.
