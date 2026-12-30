@@ -21,7 +21,7 @@ final class PruebasPantalla: XCTestCase {
 
     private func entrar() {
         let entrar = app.buttons["Entrar"]
-        XCTAssertTrue(entrar.waitForExistence(timeout: 30))
+        XCTAssertTrue(entrar.waitForExistence(timeout: 60))
         entrar.tap()
     }
 
@@ -30,7 +30,13 @@ final class PruebasPantalla: XCTestCase {
     }
 
     private func espera(_ elemento: XCUIElement, _ linea: UInt = #line) {
-        XCTAssertTrue(elemento.waitForExistence(timeout: 15), line: linea)
+        XCTAssertTrue(elemento.waitForExistence(timeout: 60), line: linea)
+    }
+
+    /// Las Mac de GitHub son lentas: se espera a que el botón esté antes de tocarlo.
+    private func tocar(_ elemento: XCUIElement, _ linea: UInt = #line) {
+        espera(elemento, linea)
+        elemento.tap()
     }
 
     func testRecorrido() {
@@ -40,78 +46,79 @@ final class PruebasPantalla: XCTestCase {
         espera(texto("A LA BATALLA"))
         captura("02-lista")
 
-        texto("A LA BATALLA").tap()
+        tocar(texto("A LA BATALLA"))
         espera(app.buttons["Siguiente"])
         captura("03-letra")
-        app.buttons["Siguiente"].tap()
+        tocar(app.buttons["Siguiente"])
         espera(texto("2 de "))
         app.swipeLeft()
         espera(texto("3 de "))
-        app.buttons["Agrandar la letra"].tap()
+        tocar(app.buttons["Agrandar la letra"])
         espera(texto("110 %"))
-        app.buttons["Achicar la letra"].tap()
-        app.buttons["Agregar a favoritos"].tap()
+        tocar(app.buttons["Achicar la letra"])
+        tocar(app.buttons["Agregar a favoritos"])
         espera(app.buttons["Quitar de favoritos"])
-        app.navigationBars.buttons.element(boundBy: 0).tap()
+        tocar(app.navigationBars.buttons.element(boundBy: 0))
         espera(texto("Sigue donde te quedaste"))
         captura("04-sigue-donde-te-quedaste")
 
         let buscador = app.textFields.firstMatch
-        buscador.tap()
+        tocar(buscador)
+        espera(app.keyboards.firstMatch)
         buscador.typeText("jehova es mi pastor")
         espera(texto("Salmos 23"))
         captura("05-busqueda")
-        app.buttons["Borrar búsqueda"].tap()
+        tocar(app.buttons["Borrar búsqueda"])
 
-        app.buttons["Ir a un número"].firstMatch.tap()
+        tocar(app.buttons["Ir a un número"].firstMatch)
         espera(app.buttons["5"])
-        app.buttons["5"].tap()
-        app.buttons["1"].tap()
+        tocar(app.buttons["5"])
+        tocar(app.buttons["1"])
         captura("06-teclado")
-        app.buttons["Ir"].tap()
+        tocar(app.buttons["Ir"])
         espera(texto("51 de "))
     }
 
     func testSecciones() {
         entrar()
-        app.tabBars.buttons["Recopilación"].tap()
+        tocar(app.tabBars.buttons["Recopilación"])
         espera(texto("Conferencias Bíblicas"))
         captura("07-recopilacion")
-        texto("Conferencias Bíblicas").tap()
+        tocar(texto("Conferencias Bíblicas"))
         espera(texto("ANHELO TRABAJAR"))
         captura("08-album")
 
-        app.tabBars.buttons["Quechua"].tap()
+        tocar(app.tabBars.buttons["Quechua"])
         espera(texto("CRISTO, DIOSPA CHURIN"))
         captura("09-quechua")
-        texto("CRISTO, DIOSPA CHURIN").tap()
+        tocar(texto("CRISTO, DIOSPA CHURIN"))
         espera(texto("G. A."))
         captura("10-himno")
-        app.buttons["Agregar a favoritos"].tap()
-        app.navigationBars.buttons.element(boundBy: 0).tap()
-        app.buttons["libro quechua"].tap()
+        tocar(app.buttons["Agregar a favoritos"])
+        tocar(app.navigationBars.buttons.element(boundBy: 0))
+        tocar(app.buttons["libro quechua"])
         espera(texto("Pitaj kanta salvasunka"))
         captura("10b-quechua-coritos")
 
-        app.tabBars.buttons["Favoritos"].tap()
+        tocar(app.tabBars.buttons["Favoritos"])
         espera(texto("1 corito"))
         captura("11-favoritos")
     }
 
     func testAjustesYTemaOscuro() {
         entrar()
-        app.buttons["Ajustes"].firstMatch.tap()
+        tocar(app.buttons["Ajustes"].firstMatch)
         espera(texto("Automático"))
         captura("12-ajustes")
-        app.buttons["Oscuro"].tap()
+        tocar(app.buttons["Oscuro"])
         captura("13-ajustes-oscuro")
-        texto("Acerca de la app").tap()
+        tocar(texto("Acerca de la app"))
         espera(texto("Versión 1.0"))
         captura("14-acerca")
-        app.tabBars.buttons["Coritos"].tap()
+        tocar(app.tabBars.buttons["Coritos"])
         espera(texto("A LA BATALLA"))
         captura("15-lista-oscura")
-        texto("A LA BATALLA").tap()
+        tocar(texto("A LA BATALLA"))
         espera(app.buttons["Siguiente"])
         captura("16-letra-oscura")
     }
@@ -120,16 +127,16 @@ final class PruebasPantalla: XCTestCase {
     func testRecuerda() {
         entrar()
         espera(texto("A LA BATALLA"))
-        texto("A LA BATALLA").tap()
-        app.buttons["Agregar a favoritos"].tap()
-        app.buttons["Agrandar la letra"].tap()
+        tocar(texto("A LA BATALLA"))
+        tocar(app.buttons["Agregar a favoritos"])
+        tocar(app.buttons["Agrandar la letra"])
         espera(texto("110 %"))
         app.terminate()
         app.launchArguments = []
         app.launch()
         espera(texto("Sigue donde te quedaste"))
         XCTAssertFalse(app.buttons["Entrar"].exists)
-        texto("Sigue donde te quedaste").tap()
+        tocar(texto("Sigue donde te quedaste"))
         espera(app.buttons["Quitar de favoritos"])
         espera(texto("110 %"))
     }
