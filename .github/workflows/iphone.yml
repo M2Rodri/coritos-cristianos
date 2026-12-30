@@ -16,19 +16,11 @@ concurrency:
 jobs:
   iphone:
     # Con chip de Apple: en las Mac con Intel el simulador va tan lento que la app no alcanza a responder a las pruebas.
+    # Todo en un solo trabajo, porque GitHub presta pocas de estas a la vez y las que no consigue las cancela.
     runs-on: macos-15
     timeout-minutes: 45
     env:
       DEVELOPER_DIR: /Applications/Xcode_26.2.app
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - { parte: general, solo: "-only-testing:Pruebas -only-testing:PruebasPantalla/PruebasPantalla/testRecuerda" }
-          - { parte: recorrido, solo: "-only-testing:PruebasPantalla/PruebasPantalla/testRecorrido" }
-          - { parte: secciones, solo: "-only-testing:PruebasPantalla/PruebasPantalla/testSecciones" }
-          - { parte: cambios, solo: "-only-testing:PruebasPantalla/PruebasPantalla/testCambiarDeSeccion" }
-          - { parte: ajustes, solo: "-only-testing:PruebasPantalla/PruebasPantalla/testAjustesYTemaOscuro" }
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
@@ -47,7 +39,7 @@ jobs:
           xcrun simctl bootstatus "$id" -b
       - name: Probar en el iPhone simulado
         working-directory: ios
-        run: bash probar.sh ${{ matrix.solo }}
+        run: bash probar.sh
       - name: Guardar las capturas
         if: always()
         working-directory: ios
@@ -64,7 +56,7 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
-          name: capturas-iphone-${{ matrix.parte }}
+          name: capturas-iphone
           path: ios/build/capturas
 
   telefono:
