@@ -23,6 +23,8 @@ final class PruebasPantalla: XCTestCase {
         let entrar = app.buttons["Entrar"]
         XCTAssertTrue(entrar.waitForExistence(timeout: 60))
         entrar.tap()
+        // Hasta que el aviso no se va, tapa el menú de abajo.
+        XCTAssertTrue(entrar.waitForNonExistence(timeout: 60))
     }
 
     private func texto(_ parte: String) -> XCUIElement {
@@ -30,7 +32,9 @@ final class PruebasPantalla: XCTestCase {
     }
 
     private func espera(_ elemento: XCUIElement, _ linea: UInt = #line) {
-        XCTAssertTrue(elemento.waitForExistence(timeout: 60), line: linea)
+        if elemento.waitForExistence(timeout: 60) { return }
+        captura("fallo")
+        XCTFail("No apareció \(elemento). En la pantalla: \(app.staticTexts.allElementsBoundByIndex.prefix(12).map(\.label))", line: linea)
     }
 
     /// Las Mac de GitHub son lentas: se espera a que el botón esté antes de tocarlo.

@@ -24,10 +24,12 @@ vigilar &
 vigia=$!
 trap 'kill $vigia' EXIT
 
+telefono="name=iPhone 17"
+[ -n "$IPHONE" ] && telefono="id=$IPHONE"
 for intento in 1 2 3; do
   rm -rf build/Pruebas.xcresult
   xcodebuild test-without-building -project Coritos.xcodeproj -scheme Coritos \
-    -destination 'platform=iOS Simulator,name=iPhone 17' -derivedDataPath build -resultBundlePath build/Pruebas.xcresult "$@" 2>&1 \
+    -destination "platform=iOS Simulator,$telefono" -derivedDataPath build -resultBundlePath build/Pruebas.xcresult "$@" 2>&1 \
     | tee build/pruebas.txt | grep --line-buffered -E 'error|Test Case|Test Suite|XCTAssert|\*\* |Executed'
   resultado=$?
   [ $resultado = 0 ] && exit 0
