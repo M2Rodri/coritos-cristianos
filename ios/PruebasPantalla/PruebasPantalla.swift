@@ -89,7 +89,7 @@ final class PruebasPantalla: XCTestCase {
         captura("10-himno")
         app.buttons["Agregar a favoritos"].tap()
         app.navigationBars.buttons.element(boundBy: 0).tap()
-        app.buttons.matching(NSPredicate(format: "label == 'Coritos'")).firstMatch.tap()
+        app.buttons["libro quechua"].tap()
         espera(texto("Pitaj kanta salvasunka"))
         captura("10b-quechua-coritos")
 

@@ -35,6 +35,8 @@ jobs:
         working-directory: ios
         run: |
           set -o pipefail
+          # Recién encendido, el simulador tarda tanto que la app no llega a abrirse: se espera a que termine.
+          xcrun simctl bootstatus 'iPhone 17' -b
           xcodebuild test -project Coritos.xcodeproj -scheme Coritos -destination 'platform=iOS Simulator,name=iPhone 17' \
             -derivedDataPath build -resultBundlePath build/Pruebas.xcresult CODE_SIGNING_ALLOWED=NO \
             ${{ matrix.solo }} | grep --line-buffered -E 'error:|warning: |Test Case|Test Suite|XCTAssert|\*\* |Executed'

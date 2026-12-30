@@ -170,6 +170,8 @@ private struct PantallaSeccion: View {
                 }
                 .buttonStyle(.plain)
                 .accessibilityAddTraits(activo ? .isSelected : [])
+                // El menú de abajo tiene otro botón que también dice "Coritos".
+                .accessibilityIdentifier("libro " + libro.id)
             }
         }
         .clipShape(Capsule())
