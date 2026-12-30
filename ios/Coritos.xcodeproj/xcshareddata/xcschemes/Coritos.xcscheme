@@ -7,7 +7,7 @@
          </BuildActionEntry>
       </BuildActionEntries>
    </BuildAction>
-   <TestAction buildConfiguration="Debug" selectedDebuggerIdentifier="Xcode.DebuggerFoundation.Debugger.LLDB" selectedLauncherIdentifier="Xcode.DebuggerFoundation.Launcher.LLDB" shouldUseLaunchSchemeArgsEnv="YES">
+   <TestAction buildConfiguration="Debug" preferredScreenCaptureFormat="screenshots" selectedDebuggerIdentifier="Xcode.DebuggerFoundation.Debugger.LLDB" selectedLauncherIdentifier="Xcode.DebuggerFoundation.Launcher.LLDB" shouldUseLaunchSchemeArgsEnv="YES">
       <Testables>
          <TestableReference skipped="NO"><BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="C0A1D05A000000000000001A" BuildableName="Pruebas.xctest" BlueprintName="Pruebas" ReferencedContainer="container:Coritos.xcodeproj"/></TestableReference>
          <TestableReference skipped="NO"><BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="C0A1D05A0000000000000024" BuildableName="PruebasPantalla.xctest" BlueprintName="PruebasPantalla" ReferencedContainer="container:Coritos.xcodeproj"/></TestableReference>

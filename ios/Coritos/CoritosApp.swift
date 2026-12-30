@@ -49,11 +49,13 @@ struct PantallaPrincipal: View {
         let elegida = secciones.contains { $0.id == seccion } ? seccion : secciones[0].id
         return TabView(selection: Binding(get: { elegida }, set: { nueva in
             // Al tocar la sección en la que ya se está, se vuelve a su lista.
-            if nueva == elegida { rutas[nueva] = [] }
-            seccion = nueva
+            // Solo se cambia lo que es distinto: iOS también llama aquí mientras acomoda el menú, y volver a guardar
+            // lo mismo lo haría acomodarse otra vez, sin fin.
+            if nueva == elegida, rutas[nueva]?.isEmpty == false { rutas[nueva] = [] }
+            if nueva != seccion { seccion = nueva }
         })) {
             ForEach(secciones) { opcion in
-                NavigationStack(path: Binding(get: { rutas[opcion.id] ?? [] }, set: { rutas[opcion.id] = $0 })) {
+                NavigationStack(path: Binding(get: { rutas[opcion.id] ?? [] }, set: { if $0 != rutas[opcion.id] ?? [] { rutas[opcion.id] = $0 } })) {
                     PantallaSeccion(seccion: opcion, esInicio: opcion.id == secciones[0].id) { rutas[opcion.id, default: []].append($0) }
                         .navigationDestination(for: Ruta.self) { ruta in
                             destino(ruta) { rutas[opcion.id, default: []].append($0) }

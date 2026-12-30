@@ -105,6 +105,25 @@ final class PruebasPantalla: XCTestCase {
         captura("11-favoritos")
     }
 
+    /// Pasa muchas veces de una sección a otra, también con una letra abierta: la app no puede quedarse trabada.
+    func testCambiarDeSeccion() {
+        entrar()
+        for vuelta in 1...4 {
+            tocar(app.tabBars.buttons["Recopilación"])
+            espera(texto(vuelta == 1 ? "Conferencias Bíblicas" : "ANHELO TRABAJAR"))
+            if vuelta == 1 { tocar(texto("Conferencias Bíblicas")) }
+            espera(texto("ANHELO TRABAJAR"))
+            tocar(app.tabBars.buttons["Quechua"])
+            tocar(texto("CRISTO, DIOSPA CHURIN"))
+            tocar(app.buttons["Siguiente"])
+            tocar(app.navigationBars.buttons.element(boundBy: 0))
+            tocar(app.tabBars.buttons["Favoritos"])
+            espera(texto("Toca el corazón"))
+            tocar(app.tabBars.buttons["Coritos"])
+            espera(texto("A LA BATALLA"))
+        }
+    }
+
     func testAjustesYTemaOscuro() {
         entrar()
         tocar(app.buttons["Ajustes"].firstMatch)

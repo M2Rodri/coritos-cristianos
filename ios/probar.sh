@@ -3,6 +3,27 @@
 # A veces, en esas Mac, el simulador no responde a tiempo y las pruebas ni empiezan. Solo en ese caso se intenta otra vez,
 # hasta tres: una prueba que empezó y falló no se repite nunca.
 set -o pipefail
+
+# Si la app se queda trabada, trabajando sin parar, deja escrito en qué.
+vigilar() {
+  local seguidas=0
+  while sleep 10; do
+    local id uso
+    id=$(pgrep -x Coritos | head -1)
+    [ -z "$id" ] && { seguidas=0; continue; }
+    uso=$(ps -o %cpu= -p "$id" | tr ',' '.' | cut -d. -f1)
+    [ "${uso:-0}" -ge 80 ] && seguidas=$((seguidas + 1)) || seguidas=0
+    if [ $seguidas = 6 ]; then
+      echo "La app lleva un minuto trabajando sin parar ($uso %):"
+      sample "$id" 3 -file build/trabada.txt > /dev/null 2>&1
+      grep -E '^ +[+!:| ]*[0-9]+ ' build/trabada.txt | head -150 | cut -c 1-220
+    fi
+  done
+}
+vigilar &
+vigia=$!
+trap 'kill $vigia' EXIT
+
 for intento in 1 2 3; do
   rm -rf build/Pruebas.xcresult
   xcodebuild test-without-building -project Coritos.xcodeproj -scheme Coritos \

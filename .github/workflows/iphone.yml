@@ -26,6 +26,7 @@ jobs:
           - { parte: general, solo: "-only-testing:Pruebas -only-testing:PruebasPantalla/PruebasPantalla/testRecuerda" }
           - { parte: recorrido, solo: "-only-testing:PruebasPantalla/PruebasPantalla/testRecorrido" }
           - { parte: secciones, solo: "-only-testing:PruebasPantalla/PruebasPantalla/testSecciones" }
+          - { parte: cambios, solo: "-only-testing:PruebasPantalla/PruebasPantalla/testCambiarDeSeccion" }
           - { parte: ajustes, solo: "-only-testing:PruebasPantalla/PruebasPantalla/testAjustesYTemaOscuro" }
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
