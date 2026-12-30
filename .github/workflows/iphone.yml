@@ -31,15 +31,22 @@ jobs:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           persist-credentials: false
-      - name: Probar en un iPhone simulado
+      - name: Compilar
         working-directory: ios
         run: |
           set -o pipefail
-          # Recién encendido, el simulador tarda tanto que la app no llega a abrirse: se espera a que termine.
-          xcrun simctl bootstatus 'iPhone 17' -b
-          xcodebuild test -project Coritos.xcodeproj -scheme Coritos -destination 'platform=iOS Simulator,name=iPhone 17' \
-            -derivedDataPath build -resultBundlePath build/Pruebas.xcresult CODE_SIGNING_ALLOWED=NO \
-            ${{ matrix.solo }} | grep --line-buffered -E 'error:|warning: |Test Case|Test Suite|XCTAssert|\*\* |Executed'
+          xcodebuild build-for-testing -project Coritos.xcodeproj -scheme Coritos -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build ARCHS=x86_64 CODE_SIGNING_ALLOWED=NO | grep --line-buffered -E 'error:|\*\* '
+      # Recién ahora, porque compilar con el simulador encendido deja a la Mac sin fuerzas y las pruebas no llegan a empezar.
+      - name: Encender el iPhone simulado
+        run: xcrun simctl bootstatus 'iPhone 17' -b
+      - name: Probar en el iPhone simulado
+        working-directory: ios
+        run: |
+          set -o pipefail
+          xcodebuild test-without-building -project Coritos.xcodeproj -scheme Coritos \
+            -destination 'platform=iOS Simulator,name=iPhone 17' -derivedDataPath build -resultBundlePath build/Pruebas.xcresult \
+            ${{ matrix.solo }} | grep --line-buffered -E 'error|Test Case|Test Suite|XCTAssert|\*\* |Executed'
       - name: Guardar las capturas
         if: always()
         working-directory: ios
