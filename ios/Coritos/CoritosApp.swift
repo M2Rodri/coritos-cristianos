@@ -136,15 +136,8 @@ private struct PantallaSeccion: View {
             if seccion.aparte {
                 if libros.count > 1 { selector(libros, abierto) }
                 if let abierto {
-                    // Cada libro recuerda por dónde iba.
-                    ZStack {
-                        ForEach(libros) { libro in
-                            ListaCanciones(coleccion: libro, abrir: abrir)
-                                .opacity(libro.id == abierto.id ? 1 : 0)
-                                .accessibilityHidden(libro.id != abierto.id)
-                                .allowsHitTesting(libro.id == abierto.id)
-                        }
-                    }
+                    // Una sola lista a la vez: con dos encimadas, iOS 26 se queda acomodándolas sin parar y la app se cuelga.
+                    ListaCanciones(coleccion: abierto, abrir: abrir).id(abierto.id)
                 } else {
                     Aviso(texto: SIN_CORITOS)
                 }

@@ -61,10 +61,12 @@ struct PantallaCancion: View {
     private func titulo(_ cancion: Cancion) -> some View {
         VStack(spacing: 1) {
             Text(cancion.tituloCompleto)
-                .font(.app(17, .semibold))
+                // Los títulos largos van en dos renglones, más chicos.
+                .font(.system(size: cancion.tituloCompleto.count > 18 ? 14 : 17, weight: .semibold))
                 .lineLimit(cancion.grupo == nil ? 2 : 1)
-                .minimumScaleFactor(0.75)
+                .minimumScaleFactor(0.8)
                 .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
             if let grupo = cancion.grupo {
                 Text(nombreGrupo(grupo)).font(.app(13, .bold)).foregroundColor(.principal)
             }

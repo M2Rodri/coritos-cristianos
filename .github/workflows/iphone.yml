@@ -18,6 +18,15 @@ jobs:
     # Las Mac con Intel también son gratis, y suelen tener menos fila que las otras.
     runs-on: macos-26-intel
     timeout-minutes: 45
+    # En partes y a la vez, porque el simulador es lento en estas Mac.
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { parte: general, solo: "-only-testing:Pruebas -only-testing:PruebasPantalla/PruebasPantalla/testRecuerda" }
+          - { parte: recorrido, solo: "-only-testing:PruebasPantalla/PruebasPantalla/testRecorrido" }
+          - { parte: secciones, solo: "-only-testing:PruebasPantalla/PruebasPantalla/testSecciones" }
+          - { parte: ajustes, solo: "-only-testing:PruebasPantalla/PruebasPantalla/testAjustesYTemaOscuro" }
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
@@ -28,7 +37,7 @@ jobs:
           set -o pipefail
           xcodebuild test -project Coritos.xcodeproj -scheme Coritos -destination 'platform=iOS Simulator,name=iPhone 17' \
             -derivedDataPath build -resultBundlePath build/Pruebas.xcresult CODE_SIGNING_ALLOWED=NO \
-            | grep --line-buffered -E 'error:|warning: |Test Case|Test Suite|XCTAssert|\*\* |Executed'
+            ${{ matrix.solo }} | grep --line-buffered -E 'error:|warning: |Test Case|Test Suite|XCTAssert|\*\* |Executed'
       - name: Guardar las capturas
         if: always()
         working-directory: ios
@@ -45,7 +54,7 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
-          name: capturas-iphone
+          name: capturas-iphone-${{ matrix.parte }}
           path: ios/build/capturas
 
   telefono:
@@ -78,7 +87,7 @@ jobs:
         with:
           path: archivos
       - run: |
-          cd archivos/capturas-iphone && zip -qr ../capturas-iphone.zip . && cd ..
+          cd archivos && zip -qr capturas-iphone.zip . -i '*.png'
           gh release delete borrador-iphone --yes || true
           gh release create borrador-iphone --draft --title "Borrador iPhone (compilación ${{ github.run_number }})" \
             --notes "Commit ${{ github.sha }}" capturas-iphone.zip

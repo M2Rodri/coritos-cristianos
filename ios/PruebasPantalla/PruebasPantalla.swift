@@ -70,8 +70,10 @@ final class PruebasPantalla: XCTestCase {
         captura("06-teclado")
         app.buttons["Ir"].tap()
         espera(texto("51 de "))
-        app.navigationBars.buttons.element(boundBy: 0).tap()
+    }
 
+    func testSecciones() {
+        entrar()
         app.tabBars.buttons["Recopilación"].tap()
         espera(texto("Conferencias Bíblicas"))
         captura("07-recopilacion")
@@ -85,13 +87,19 @@ final class PruebasPantalla: XCTestCase {
         texto("CRISTO, DIOSPA CHURIN").tap()
         espera(texto("G. A."))
         captura("10-himno")
+        app.buttons["Agregar a favoritos"].tap()
         app.navigationBars.buttons.element(boundBy: 0).tap()
-        app.buttons["Coritos"].firstMatch.tap()
+        app.buttons.matching(NSPredicate(format: "label == 'Coritos'")).firstMatch.tap()
+        espera(texto("Pitaj kanta salvasunka"))
+        captura("10b-quechua-coritos")
 
         app.tabBars.buttons["Favoritos"].tap()
         espera(texto("1 corito"))
         captura("11-favoritos")
+    }
 
+    func testAjustesYTemaOscuro() {
+        entrar()
         app.buttons["Ajustes"].firstMatch.tap()
         espera(texto("Automático"))
         captura("12-ajustes")

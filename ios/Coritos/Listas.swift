@@ -62,6 +62,13 @@ extension View {
     }
 }
 
+private extension View {
+    @ViewBuilder
+    func sinHuecosEntreSecciones() -> some View {
+        if #available(iOS 17, *) { listSectionSpacing(0) } else { self }
+    }
+}
+
 /// El buscador y, debajo, las canciones de `coleccion`.
 struct ListaCanciones: View {
     /// Dónde se ofrece "Sigue donde te quedaste".
@@ -181,6 +188,7 @@ struct ListaCanciones: View {
                     }
                 }
                 .listStyle(.plain)
+                .sinHuecosEntreSecciones()
                 .scrollContentBackground(.hidden)
                 .environment(\.defaultMinListRowHeight, 10)
                 .scrollDismissesKeyboard(.immediately)
