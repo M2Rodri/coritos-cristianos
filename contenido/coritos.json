@@ -1,7 +1,7 @@
 {
- "firma": "30450221009a0ce3720f68cb552a8d338ce674f63778ce6589ceebb851e0522596cc64df28022006b02bdc63b21b5c199a99912a910eeea6f3ffcf1db2d96333811efa7325ffe8",
+ "firma": "3045022061dd10971e974b6f4f8482f2797cb7d50f6313e90720daf06c1d363eae6dbe2b022100cd23804662efa344285c1da3c1a52dcc043aa87c191c3a8cbf7927384fbfedbd",
  "formato": 1,
- "version": 25,
+ "version": 26,
  "acerca": [
   "<i>\"Sed llenos del Espíritu, hablando entre vosotros con salmos, con himnos y cánticos espirituales, cantando y alabando al Señor en vuestros corazones; dando siempre gracias por todo al Dios y Padre, en el nombre de nuestro Señor Jesucristo.\"</i>",
   "<i>Efesios 5: 18, 19, 20</i>",
@@ -11229,7 +11229,7 @@
       {
        "id": "himno-quechua-035",
        "numero": 35,
-       "titulo": "CAUSACHUM JESÚS DIVINO",
+       "titulo": "CAUSACHUN JESÚS DIVINO",
        "letra": [
         "<i>Tono: Mensajes 320</i>",
         "<i>H. P. (adaptado)</i>",
@@ -14279,7 +14279,7 @@
       {
        "id": "himno-quechua-125",
        "numero": 125,
-       "titulo": "CAYSAYKA TUCUCUNKA",
+       "titulo": "CAUSAYKA TUCUCUNKA",
        "letra": [
         "<i>Tono: Mensajes 7</i>",
         "",
@@ -16678,7 +16678,7 @@
       {
        "id": "quechua-29",
        "numero": 29,
-       "titulo": "Cusiyta Cristo Kowan sonkoy uqhhipi",
+       "titulo": "Cusiyta Cristo Kowan sonkoy uqhhupi",
        "letra": [
         "<i>Tono: C C 29 do C</i>",
         "<i>M.T.</i>",
@@ -17177,7 +17177,7 @@
       {
        "id": "quechua-63",
        "numero": 63,
-       "titulo": "Crsito, Cristo, Cristo",
+       "titulo": "Cristo, Cristo, Cristo",
        "letra": [
         "<i>Tono: Mensajes 748</i>",
         "<i>H.P. (adaptado)</i>",
