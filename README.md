@@ -78,6 +78,18 @@ GitHub compila el APK en cada cambio (pestaña *Actions*, "APK"). En una computa
 El nombre de la app está en `app/src/main/res/values/strings.xml`.
 GitHub compila el APK definitivo sin firmar. La llave de firma la guarda el dueño de la app y nunca se sube aquí.
 
+## La app de iPhone
+
+Está en `ios/`, hecha en Swift. Lleva el mismo `contenido/coritos.json` y baja las novedades de la misma dirección, comprobando la
+misma firma: agregar o corregir coritos se hace una sola vez y llega a los dos. Los cambios de la app en sí se hacen en cada una.
+Pide iOS 16 o más nuevo.
+
+- GitHub la compila en una Mac y la usa en un iPhone simulado (pestaña *Actions*, "iPhone"). Las capturas quedan en un borrador de
+  *Releases*. Es gratis mientras el repositorio sea público.
+- Para instalarla en iPhones o subirla a la App Store hace falta la cuenta de desarrollador de Apple. Todavía no está firmada.
+- Se actualiza por la App Store: `contenido/coritos.json` > `app` es solo para Android.
+- En una Mac se abre `ios/Coritos.xcodeproj` con Xcode 26 o más nuevo.
+
 ## Seguridad
 
 - Los coritos van firmados. La llave que firma y la de la app las guarda el dueño y nunca se suben; aquí solo está
