@@ -42,11 +42,7 @@ jobs:
         run: xcrun simctl bootstatus 'iPhone 17' -b
       - name: Probar en el iPhone simulado
         working-directory: ios
-        run: |
-          set -o pipefail
-          xcodebuild test-without-building -project Coritos.xcodeproj -scheme Coritos \
-            -destination 'platform=iOS Simulator,name=iPhone 17' -derivedDataPath build -resultBundlePath build/Pruebas.xcresult \
-            ${{ matrix.solo }} | grep --line-buffered -E 'error|Test Case|Test Suite|XCTAssert|\*\* |Executed'
+        run: bash probar.sh ${{ matrix.solo }}
       - name: Guardar las capturas
         if: always()
         working-directory: ios
