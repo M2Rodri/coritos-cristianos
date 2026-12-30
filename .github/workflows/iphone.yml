@@ -15,7 +15,8 @@ concurrency:
 
 jobs:
   iphone:
-    runs-on: macos-26
+    # Las Mac con Intel también son gratis, y suelen tener menos fila que las otras.
+    runs-on: macos-26-intel
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
@@ -41,6 +42,19 @@ jobs:
                   nombre = foto["suggestedHumanReadableName"].split("_")[0]
                   os.rename(f'build/capturas/{foto["exportedFileName"]}', f'build/capturas/{nombre}{os.path.splitext(foto["exportedFileName"])[1]}')
           FIN
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: capturas-iphone
+          path: ios/build/capturas
+
+  telefono:
+    runs-on: macos-26-intel
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
       - name: Compilar para un iPhone de verdad, sin firmar
         working-directory: ios
         run: |
@@ -48,16 +62,11 @@ jobs:
           xcodebuild build -project Coritos.xcodeproj -scheme Coritos -configuration Release -destination 'generic/platform=iOS' \
             -derivedDataPath build CODE_SIGNING_ALLOWED=NO | grep --line-buffered -E 'error:|warning: |\*\* '
           du -sh build/Build/Products/Release-iphoneos/Coritos.app
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
-        if: always()
-        with:
-          name: capturas-iphone
-          path: ios/build/capturas
 
   # Las capturas quedan en un borrador de "Releases", que solo ve el dueño del repositorio.
   borrador:
     needs: iphone
-    if: ${{ !cancelled() }}
+    if: ${{ !cancelled() && contains(fromJSON('["success", "failure"]'), needs.iphone.result) }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
