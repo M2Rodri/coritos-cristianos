@@ -7,7 +7,6 @@ import android.content.Intent
 import android.content.pm.PackageInstaller
 import android.content.pm.PackageInstaller.SessionParams
 import android.os.Build
-import android.util.Log
 import java.io.File
 import java.io.FileOutputStream
 import java.io.IOException
@@ -105,17 +104,11 @@ private fun sha256(archivo: File): String =
 /**
  * Instala una versión nueva encima de esta. Android solo la acepta si está firmada con la misma llave.
  *
- * La primera vez, Android pide permiso y confirmación. Después, desde Android 12, se actualiza sin preguntar;
- * en los anteriores hay que confirmar siempre.
+ * Solo se instala cuando la persona lo pide, y Android siempre le pide confirmar.
  */
 class Actualizador(private val contexto: Context) {
     private val preferencias = contexto.getSharedPreferences("actualizador", Context.MODE_PRIVATE)
     val carpeta = File(contexto.filesDir, "actualizacion")
-
-    /** Si para instalar [version] hay que pedírselo a la persona. */
-    fun necesitaPermiso(version: VersionApp): Boolean =
-        Build.VERSION.SDK_INT < Build.VERSION_CODES.S || !contexto.packageManager.canRequestPackageInstalls() ||
-            preferencias.getInt(PREGUNTAR, 0) == version.codigo
 
     /**
      * Si Android todavía está con una instalación: revisándola, o esperando que se acepte.
@@ -137,10 +130,9 @@ class Actualizador(private val contexto: Context) {
     fun terminada() = preferencias.edit().remove(SESION).apply()
 
     /**
-     * Si la instalación [callada] necesita confirmación, no molesta: queda anotado para preguntar después.
-     * Si no es callada, Android siempre muestra su pantalla: sin ella, Play Protect puede rechazarla sin decir nada.
+     * Le pide a Android que muestre siempre su pantalla: sin ella, Play Protect puede rechazarla sin decir nada.
      */
-    fun instalar(apk: File, version: VersionApp, callada: Boolean) {
+    fun instalar(apk: File, version: VersionApp) {
         val instalador = contexto.packageManager.packageInstaller
         // Android también avisa que se canceló cada intento anterior: eso ya no le interesa a nadie.
         terminada()
@@ -148,21 +140,17 @@ class Actualizador(private val contexto: Context) {
         val opciones = SessionParams(SessionParams.MODE_FULL_INSTALL)
         opciones.setAppPackageName(contexto.packageName)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            opciones.setRequireUserAction(
-                if (callada) SessionParams.USER_ACTION_NOT_REQUIRED else SessionParams.USER_ACTION_REQUIRED,
-            )
+            opciones.setRequireUserAction(SessionParams.USER_ACTION_REQUIRED)
         }
         val id = instalador.createSession(opciones)
         preferencias.edit().putInt(SESION, id).putLong(EMPEZADA, System.currentTimeMillis())
-            .putInt(CONFIRMADA, if (callada) 0 else version.codigo).apply()
+            .putInt(CONFIRMADA, version.codigo).apply()
         instalador.openSession(id).use { sesion ->
             sesion.openWrite("app", 0, apk.length()).use { salida ->
                 apk.inputStream().use { it.copyTo(salida) }
                 sesion.fsync(salida)
             }
             val respuesta = Intent(contexto, RespuestaInstalador::class.java)
-                .putExtra(CALLADA, callada)
-                .putExtra(CODIGO, version.codigo)
             // Android agrega el resultado a este aviso, por eso tiene que poder modificarse.
             val mutable = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) PendingIntent.FLAG_MUTABLE else 0
             val aviso = PendingIntent.getBroadcast(contexto, id, respuesta, PendingIntent.FLAG_UPDATE_CURRENT or mutable)
@@ -170,19 +158,34 @@ class Actualizador(private val contexto: Context) {
         }
     }
 
-    /** Si la versión que está instalada la instaló la persona desde la app, y no se instaló sola. Solo lo dice una vez. */
+    /** Si la versión que está instalada la pidió la persona desde la app. Solo lo dice una vez. */
     fun seAcabaDeConfirmar(): Boolean {
         val confirmada = preferencias.getInt(CONFIRMADA, 0) == BuildConfig.VERSION_CODE
         preferencias.edit().remove(CONFIRMADA).apply()
         return confirmada
     }
 
-    fun preguntarLaProximaVez(codigo: Int) = preferencias.edit().putInt(PREGUNTAR, codigo).apply()
+    /** La persona eligió "Más tarde": no se le vuelve a preguntar por [version] hasta el día siguiente. */
+    fun posponer(version: VersionApp) = preferencias.edit().putInt(POSPUESTA, version.codigo)
+        .putLong(POSPUESTA_HORA, System.currentTimeMillis()).putInt(AVISADA, version.codigo).apply()
+
+    fun pospuesta(version: VersionApp): Boolean {
+        val hace = System.currentTimeMillis() - preferencias.getLong(POSPUESTA_HORA, 0)
+        return preferencias.getInt(POSPUESTA, 0) == version.codigo && hace in 0 until UN_DIA_MS
+    }
+
+    /** Si falta la notificación de que [version] está lista. Se muestra una sola vez por versión, para no insistir. */
+    fun tocaNotificar(version: VersionApp): Boolean {
+        if (preferencias.getInt(AVISADA, 0) == version.codigo) return false
+        preferencias.edit().putInt(AVISADA, version.codigo).apply()
+        return true
+    }
 
     companion object {
-        const val CALLADA = "callada"
-        const val CODIGO = "codigo"
-        private const val PREGUNTAR = "preguntar"
+        private const val POSPUESTA = "pospuesta"
+        private const val POSPUESTA_HORA = "pospuestaHora"
+        private const val AVISADA = "avisada"
+        private const val UN_DIA_MS = 24 * 60 * 60_000L
         private const val SESION = "sesion"
         private const val CONFIRMADA = "confirmada"
         private const val EMPEZADA = "empezada"
@@ -206,25 +209,19 @@ class RespuestaInstalador : BroadcastReceiver() {
     override fun onReceive(contexto: Context, intent: Intent) {
         val estado = intent.getIntExtra(PackageInstaller.EXTRA_STATUS, PackageInstaller.STATUS_FAILURE)
         if (estado == PackageInstaller.STATUS_SUCCESS) return
-        val callada = intent.getBooleanExtra(Actualizador.CALLADA, false)
-        Log.i("Actualizador", "estado $estado: ${intent.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE)}")
+        val detalle = intent.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE)
 
-        if (estado == PackageInstaller.STATUS_PENDING_USER_ACTION && !callada) {
+        if (estado == PackageInstaller.STATUS_PENDING_USER_ACTION) {
+            anotar("Actualización: Android pide confirmar")
             @Suppress("DEPRECATION") // La forma nueva falla en Android 13.
             Descarga.porConfirmar.value = intent.getParcelableExtra(Intent.EXTRA_INTENT)
             return
         }
-        val sesion = intent.getIntExtra(PackageInstaller.EXTRA_SESSION_ID, -1)
-        // Que falte confirmar no es un problema: se pregunta la próxima vez.
+        anotar("Actualización: no se instaló, estado $estado: $detalle")
+        // La respuesta puede ser de un intento anterior que se canceló al empezar otro.
         val actualizador = Actualizador(contexto)
-        val esLaUltima = actualizador.esLaUltima(sesion)
-        if (esLaUltima) actualizador.terminada()
-        if (estado != PackageInstaller.STATUS_PENDING_USER_ACTION && esLaUltima) {
-            Descarga.noSeInstalo(problemaAlInstalar(estado, intent.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE)))
-        }
-        if (callada) {
-            if (esLaUltima) actualizador.preguntarLaProximaVez(intent.getIntExtra(Actualizador.CODIGO, 0))
-            runCatching { contexto.packageManager.packageInstaller.abandonSession(sesion) }
-        }
+        if (!actualizador.esLaUltima(intent.getIntExtra(PackageInstaller.EXTRA_SESSION_ID, -1))) return
+        actualizador.terminada()
+        Descarga.noSeInstalo(problemaAlInstalar(estado, detalle))
     }
 }

@@ -48,6 +48,7 @@ import kotlinx.coroutines.delay
 
 private const val AJUSTES = "ajustes"
 private const val ACERCA = "acerca"
+private const val REGISTRO = "registro"
 private const val PESTANA = "pestana/"
 private const val LISTA = "lista/"
 private const val CANCION = "cancion/"
@@ -129,10 +130,13 @@ fun AppCoritos(modelo: CoritosViewModel) {
             }
 
             val pantalla = pila.lastOrNull() ?: (PESTANA + pestanas.first().coleccion.id)
+            LaunchedEffect(pantalla) { anotar("Pantalla: $pantalla") }
             CompositionLocalProvider(LocalListaCompleta provides cancionero.lista.completa) {
                 estados.SaveableStateProvider(claveEstado(pantalla)) {
                     when {
-                        pantalla == AJUSTES -> PantallaAjustes(modelo, { abrir(ACERCA) }, ::volver, menu)
+                        pantalla == AJUSTES -> PantallaAjustes(modelo, { abrir(REGISTRO) }, { abrir(ACERCA) }, ::volver, menu)
+
+                        pantalla == REGISTRO -> PantallaRegistro(cancionero.version, ::volver, menu)
 
                         pantalla == ACERCA -> PantallaAcerca(cancionero, ::volver, menu)
 
@@ -281,8 +285,6 @@ fun TarjetaVersion(modelo: CoritosViewModel) {
             }
 
             is EstadoVersion.Lista -> Column(Modifier.padding(start = 16.dp, end = 8.dp, top = 8.dp, bottom = 8.dp)) {
-                // Si Android deja instalarla sin preguntar, no hace falta tocar nada.
-                val sola = version.problema == null && modelo.seInstalaSola(version.version)
                 val instalado by produceState<Int?>(null, version.instalando) {
                     while (version.instalando) {
                         value = modelo.porcentajeInstalado()
@@ -293,16 +295,11 @@ fun TarjetaVersion(modelo: CoritosViewModel) {
                     Text(
                         when {
                             version.instalando -> "Paso 2 de 2: instalando…" + instalado?.let { " $it %" }.orEmpty()
-                            sola -> "Actualización lista. Se instalará sola al salir de la app."
                             else -> "La versión ${version.version.nombre} está lista"
                         },
                         Modifier.weight(1f).padding(top = 8.dp, bottom = 8.dp, end = 8.dp),
                     )
-                    when {
-                        version.instalando -> {}
-                        sola -> TextButton(modelo::confirmarApp) { Text("Instalar ahora") }
-                        else -> Button(modelo::confirmarApp) { Text("Instalar") }
-                    }
+                    if (!version.instalando) Button(modelo::confirmarApp) { Text("Actualizar") }
                 }
                 if (version.instalando) {
                     Text(
@@ -327,12 +324,12 @@ fun TarjetaVersion(modelo: CoritosViewModel) {
 private fun AvisoApp(app: VersionApp, alActualizar: () -> Unit, alPosponer: () -> Unit) {
     AlertDialog(
         onDismissRequest = alPosponer,
-        confirmButton = { TextButton(alActualizar) { Text("Instalar") } },
-        dismissButton = { TextButton(alPosponer) { Text("Después") } },
+        confirmButton = { TextButton(alActualizar) { Text("Actualizar ahora") } },
+        dismissButton = { TextButton(alPosponer) { Text("Más tarde") } },
         title = { Text("Hay una versión nueva de la app") },
         text = {
             Text(
-                "Ya está descargada la versión ${app.nombre}. Toca Instalar y luego acepta lo que pregunte Android. " +
+                "Ya está descargada la versión ${app.nombre}. ¿Quieres actualizar ahora? Android te pedirá confirmar. " +
                     "Tus favoritos no se pierden.",
             )
         },

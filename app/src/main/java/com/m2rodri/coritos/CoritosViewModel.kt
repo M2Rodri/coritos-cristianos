@@ -2,7 +2,6 @@ package com.m2rodri.coritos
 
 import android.app.Application
 import android.content.Context
-import android.util.Log
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -26,13 +25,14 @@ var fuente = Fuente(
 
 class CoritosViewModel(app: Application) : AndroidViewModel(app) {
     private val preferencias = app.getSharedPreferences("coritos", Context.MODE_PRIVATE)
-    private val repositorio = Repositorio(app.filesDir, fuente) {
+    private val repositorio = Repositorio(app.filesDir, fuente, ::anotar) {
         app.assets.open("coritos.json").use { it.readBytes().decodeToString() }
     }
     private val actualizador = Actualizador(app)
     private var trabajo: Job? = null
     private var espera: Job? = null
-    private var pospuesta = false
+    /** Ya se le preguntó y tocó "Actualizar ahora": si no se pudo instalar, el botón sigue en la pantalla. */
+    private var aceptada = false
 
     /** `null` mientras se cargan las canciones. */
     var cancionero by mutableStateOf<Cancionero?>(null)
@@ -65,7 +65,7 @@ class CoritosViewModel(app: Application) : AndroidViewModel(app) {
     /** Cómo va la versión nueva de la app, o `null` si no hay. */
     val versionNueva = Descarga.estado
 
-    /** Versión nueva, ya descargada, que hay que ofrecer porque no se puede instalar sola. */
+    /** Versión nueva, ya descargada, por la que hay que preguntar: "Actualizar ahora" o "Más tarde". */
     var appPorConfirmar by mutableStateOf<VersionApp?>(null)
         private set
 
@@ -130,6 +130,7 @@ class CoritosViewModel(app: Application) : AndroidViewModel(app) {
             preferencias.edit().putLong(CONSULTA, System.currentTimeMillis()).apply()
         }
         if (resultado is Resultado.Nuevo) {
+            anotar("Coritos: llegó la versión ${resultado.cancionero.version}")
             novedades = novedades + resultado.cancionero.nuevasDesde(actual)
             mostrar(resultado.cancionero)
         }
@@ -158,27 +159,20 @@ class CoritosViewModel(app: Application) : AndroidViewModel(app) {
             versionNueva.value = EstadoVersion.Lista(version, instalando = enCurso)
             if (enCurso) esperarRespuesta()
         }
-        if (!pospuesta && !actualizador.enCurso() && actualizador.necesitaPermiso(version)) appPorConfirmar = version
+        if (!aceptada && !actualizador.pospuesta(version) && !actualizador.enCurso()) appPorConfirmar = version
     }
-
-    fun seInstalaSola(version: VersionApp) = !actualizador.necesitaPermiso(version)
 
     fun porcentajeInstalado(): Int? = actualizador.porcentaje()
 
-    /** Al salir de la app se instala la versión nueva, porque Android la cierra para cambiarla. */
-    fun alSalir() {
-        val lista = versionNueva.value as? EstadoVersion.Lista ?: return
-        // La pantalla de Play Protect también cuenta como salir: no hay que empezar otra vez.
-        if (!actualizador.enCurso() && seInstalaSola(lista.version)) instalarApp(lista.version, callada = true)
-    }
-
     /** Instala ya la versión descargada, porque la persona lo pidió. */
     fun confirmarApp() {
-        posponerApp()
+        aceptada = true
+        appPorConfirmar = null
         val lista = versionNueva.value as? EstadoVersion.Lista ?: return
         if (lista.instalando) return
+        anotar("Actualización: tocó actualizar")
         versionNueva.value = lista.copy(instalando = true, problema = null)
-        instalarApp(lista.version, callada = false)
+        instalarApp(lista.version)
         esperarRespuesta()
     }
 
@@ -187,22 +181,25 @@ class CoritosViewModel(app: Application) : AndroidViewModel(app) {
         espera = viewModelScope.launch {
             delay(ESPERA_MS)
             if ((versionNueva.value as? EstadoVersion.Lista)?.instalando == true) {
+                anotar("Actualización: Android no contestó")
                 Descarga.noSeInstalo("Android todavía no contestó.")
             }
         }
     }
 
+    /** "Más tarde": se vuelve a preguntar al día siguiente. Mientras, puede actualizar con el botón de la pantalla. */
     fun posponerApp() {
-        pospuesta = true
+        appPorConfirmar?.let(actualizador::posponer)
         appPorConfirmar = null
+        anotar("Actualización: eligió más tarde")
     }
 
-    private fun instalarApp(version: VersionApp, callada: Boolean) {
+    private fun instalarApp(version: VersionApp) {
         val apk = File(actualizador.carpeta, "app-${version.codigo}.apk")
         try {
-            actualizador.instalar(apk, version, callada)
+            actualizador.instalar(apk, version)
         } catch (e: Exception) {
-            Log.w("Actualizador", "No se pudo pedir la instalación", e)
+            anotar("Actualización: no se pudo pedir la instalación\n${e.stackTraceToString()}")
             // Si se borró el archivo, se baja otra vez.
             if (!apk.exists()) versionNueva.value = null else Descarga.noSeInstalo("No se pudo preparar la instalación. ($e)")
         }

@@ -1,7 +1,8 @@
 """Comprueba en el emulador que la app se actualiza a sí misma.
 
 Instala una versión y publica en un servidor local otras más nuevas: la primera se acepta tocando lo que pregunta
-Android; la segunda, desde Android 12, se tiene que instalar sola al salir. Comprueba que no se pierda lo guardado.
+Android; la segunda y la tercera nunca se instalan sin permiso, y se puede elegir "Más tarde". Comprueba que no se pierda lo
+guardado, y que un error que cierra la app quede en el registro.
 """
 import hashlib
 import json
@@ -35,7 +36,7 @@ COMMIT_VIEJO = "00089944350c0f7c3f744b25847554066cb72991"
 SALIDA = Path("app/build/actualizacion")
 # Botones de la app y de Android que llevan a instalar, en el orden en que conviene tocarlos.
 # "Entendido" cierra el aviso de coritos nuevos, que sale antes que el de la versión nueva.
-BOTONES = ["Entendido", "Instalar", "Instalar ahora", "Actualizar", "Settings", "Allow from this source", "Update", "Install", "Continue"]
+BOTONES = ["Entendido", "Instalar", "Instalar ahora", "Actualizar ahora", "Actualizar", "Settings", "Allow from this source", "Update", "Install", "Continue"]
 
 
 def adb(*orden):
@@ -84,6 +85,15 @@ def textos():
     return vistos
 
 
+def centro_de_boton(descripcion):
+    """El centro del botón con ícono que se llama así."""
+    adb("shell", "uiautomator", "dump", "/sdcard/pantalla.xml")
+    raiz = ET.fromstring(adb("shell", "cat", "/sdcard/pantalla.xml"))
+    nodo = next(n for n in raiz.iter("node") if n.get("content-desc") == descripcion)
+    x1, y1, x2, y2 = map(int, re.findall(r"\d+", nodo.get("bounds")))
+    return (x1 + x2) // 2, (y1 + y2) // 2
+
+
 def abrir():
     adb("shell", "am", "start", "-W", "-n", f"{PAQUETE}/com.m2rodri.coritos.MainActivity")
 
@@ -99,9 +109,9 @@ def esperar(condicion, segundos, que):
             return
         time.sleep(1)
     captura("fallo")
-    print(adb("logcat", "-d", "-s", "Actualizador", "PackageInstaller", "PackageInstallerSession", "PackageManager",
+    print(adb("logcat", "-d", "-s", "Coritos", "PackageInstaller", "PackageInstallerSession", "PackageManager",
               "AndroidRuntime", "ActivityTaskManager"))
-    print(adb("shell", "run-as", PAQUETE, "ls", "-lR", "cache/actualizacion", "shared_prefs"))
+    print(adb("shell", "run-as", PAQUETE, "ls", "-lR", "files", "shared_prefs"))
     raise SystemExit(f"No ocurrió: {que}")
 
 
@@ -242,22 +252,20 @@ def main():
     adb("shell", "input", "keyevent", "HOME")
     assert not bajado.is_set()
     esperar(bajado.is_set, 60, "terminar de bajar en segundo plano")
-    if int(adb("shell", "getprop", "ro.build.version.sdk")) >= 31:
-        esperar(lambda: version_instalada() == 99, 60, "actualizarse sola en segundo plano")
-        print("Se actualizó sola, sin preguntar")
-    else:
-        # Antes de Android 12 siempre hay que confirmar: una notificación avisa que está lista.
-        esperar(lambda: "99 está lista" in adb("shell", "dumpsys", "notification", "--noredact"), 20, "avisar que está lista")
-        empezado.clear()
-        adb("shell", "cmd", "statusbar", "expand-notifications")
-        time.sleep(2)
-        captura("notificacion")
-        toque = next(centro for texto, centro in textos().items() if "99 está lista" in texto)
-        adb("shell", "input", "tap", *map(str, toque))
-        time.sleep(3)
-        assert "Hay una versión nueva de la app" not in textos(), "Volvió a preguntar después de tocar la notificación"
-        actualizar_a_mano(99)
-        assert not empezado.is_set(), "Bajó dos veces la misma versión"
+    # Nunca se instala sola: una notificación avisa que está lista, y al tocarla se actualiza.
+    esperar(lambda: "99 está lista" in adb("shell", "dumpsys", "notification", "--noredact"), 20, "avisar que está lista")
+    time.sleep(5)
+    assert version_instalada() == 98, "Se instaló sin permiso"
+    empezado.clear()
+    adb("shell", "cmd", "statusbar", "expand-notifications")
+    time.sleep(2)
+    captura("notificacion")
+    toque = next(centro for texto, centro in textos().items() if "99 está lista" in texto)
+    adb("shell", "input", "tap", *map(str, toque))
+    time.sleep(3)
+    assert "Hay una versión nueva de la app" not in textos(), "Volvió a preguntar después de tocar la notificación"
+    actualizar_a_mano(99)
+    assert not empezado.is_set(), "Bajó dos veces la misma versión"
     comprobar_guardado()
 
     # Con la app abierta se instala tocando el botón. Si se cancela, lo dice y se puede tocar otra vez.
@@ -269,11 +277,36 @@ def main():
     assert len(seguidas) == 2 and 0 < seguidas[0] < seguidas[1], f"No siguió desde donde quedó: {seguidas}"
     print("Siguió la descarga después de los cortes:", seguidas)
 
+    # Con "Más tarde" no se instala al salir, no se vuelve a preguntar enseguida y el botón queda a mano.
+    def mas_tarde():
+        vistos = textos()
+        if "Más tarde" in vistos:
+            captura("tercera-pregunta")
+            adb("shell", "input", "tap", *map(str, vistos["Más tarde"]))
+            return True
+        if "Entendido" in vistos:
+            adb("shell", "input", "tap", *map(str, vistos["Entendido"]))
+        return False
+
+    esperar(mas_tarde, 60, "preguntar si actualizar ahora o más tarde")
+    time.sleep(2)
+    adb("shell", "input", "keyevent", "HOME")
+    time.sleep(10)
+    assert version_instalada() == 99, "Se instaló sin permiso"
+    adb("shell", "am", "force-stop", PAQUETE)
+    abrir()
+    esperar(lambda: "Actualizar" in textos(), 40, "dejar el botón para actualizar")
+    # Más que lo que tarda en volver a consultar.
+    time.sleep(25)
+    assert "Más tarde" not in textos(), "Volvió a preguntar enseguida"
+    captura("tercera-mas-tarde")
+    print("Con \"Más tarde\" no se instaló ni insistió")
+
     def cancelar():
         vistos = {texto.lower(): centro for texto, centro in textos().items()}
         if any("se canceló la instalación" in texto for texto in vistos):
             return "bajarla con el navegador" in vistos
-        for boton in ("cancel", "instalar", "instalar ahora"):
+        for boton in ("cancel", "actualizar ahora", "actualizar"):
             if boton in vistos:
                 captura(f"tercera-{boton}")
                 adb("shell", "input", "tap", *map(str, vistos[boton]))
@@ -288,8 +321,8 @@ def main():
     # Salir en medio, como cuando se abre la pantalla de Play Protect, no cancela la instalación.
     def pide_confirmar():
         vistos = {texto.lower(): centro for texto, centro in textos().items()}
-        if "instalar" in vistos and "cancel" not in vistos:
-            adb("shell", "input", "tap", *map(str, vistos["instalar"]))
+        if "actualizar" in vistos and "cancel" not in vistos:
+            adb("shell", "input", "tap", *map(str, vistos["actualizar"]))
             time.sleep(2)
         return "cancel" in vistos
 
@@ -305,6 +338,24 @@ def main():
     # Android cerró la app para cambiarla: una notificación dice que ya se puede volver.
     esperar(lambda: "Ya está actualizada" in adb("shell", "dumpsys", "notification", "--noredact"), 20, "avisar que ya está actualizada")
     comprobar_guardado()
+
+    # Un error que cierra la app queda anotado, sin mostrarle nada a la persona.
+    adb("shell", "am", "crash", PAQUETE)
+    time.sleep(3)
+    abrir()
+    esperar(lambda: "Favoritos" in textos(), 40, "abrir otra vez después de un error")
+    time.sleep(3)
+    captura("despues-de-un-error")
+    assert not se_ve("error"), "Mostró un aviso del error"
+    guardado = adb("shell", "run-as", PAQUETE, "cat", "files/registro.txt")
+    print(guardado)
+    assert "LA APP SE CERRÓ POR UN ERROR" in guardado and "at android." in guardado
+    adb("shell", "input", "tap", *map(str, centro_de_boton("Ajustes")))
+    for texto in ("Registro de la app", "Enviar registro"):
+        esperar(lambda: texto in textos(), 20, f"mostrar {texto}")
+        adb("shell", "input", "tap", *map(str, textos()[texto]))
+    esperar(lambda: se_ve("registro-coritos.txt") or "Enviar registro" in textos() and "Registro de la app" not in textos(), 20, "elegir por dónde enviarlo")
+    captura("error-enviar")
 
     for apk in SALIDA.glob("*.apk"):
         apk.unlink()

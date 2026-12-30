@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lo único que otra app puede leer, y solo cuando la persona lo envía. -->
+<paths>
+    <cache-path name="registro" path="registro/" />
+</paths>

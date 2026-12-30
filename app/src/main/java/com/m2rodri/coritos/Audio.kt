@@ -56,17 +56,18 @@ private class Reproductor(private val url: String) {
             estado = Sonido.SONANDO
         }
         nuevo.setOnCompletionListener { estado = Sonido.PARADO }
-        nuevo.setOnErrorListener { _, _, _ ->
-            fallar()
+        nuevo.setOnErrorListener { _, tipo, detalle ->
+            fallar("$tipo, $detalle")
             true
         }
         runCatching {
             nuevo.setDataSource(url)
             nuevo.prepareAsync()
-        }.onFailure { fallar() }
+        }.onFailure { fallar(it.toString()) }
     }
 
-    private fun fallar() {
+    private fun fallar(causa: String) {
+        anotar("Audio: no se pudo reproducir $url: $causa")
         soltar()
         estado = Sonido.FALLO
     }

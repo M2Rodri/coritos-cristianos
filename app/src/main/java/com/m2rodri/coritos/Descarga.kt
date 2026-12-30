@@ -14,6 +14,7 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.PersistableBundle
+import android.os.SystemClock
 import androidx.core.app.NotificationChannelCompat
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
@@ -62,6 +63,7 @@ object Descarga {
     /** Baja [version] aunque se salga de la app. Si se corta internet, Android la sigue cuando vuelve. */
     fun empezar(contexto: Context, version: VersionApp) {
         if (estado.value?.version == version) return
+        anotar("Actualización: empieza a bajar la versión ${version.nombre} (${version.codigo})")
         estado.value = EstadoVersion.Bajando(version, 0)
         val datos = PersistableBundle().apply {
             putInt("codigo", version.codigo)
@@ -99,7 +101,8 @@ class TrabajoActualizar : JobService() {
             val repetir = try {
                 if (parametros.jobId == BAJAR) bajar(parametros.extras) else vigilar()
                 false
-            } catch (_: IOException) {
+            } catch (e: IOException) {
+                anotar("Segundo plano: no se pudo ${if (parametros.jobId == BAJAR) "bajar la actualización" else "buscar versiones"}, se intentará otra vez: $e")
                 true
             }
             jobFinished(parametros, repetir)
@@ -113,7 +116,7 @@ class TrabajoActualizar : JobService() {
     }
 
     private fun vigilar() {
-        val repositorio = Repositorio(filesDir, fuente) {
+        val repositorio = Repositorio(filesDir, fuente, ::anotar) {
             assets.open("coritos.json").use { it.readBytes().decodeToString() }
         }
         // Los coritos nuevos no se guardan aquí, para que la app los anuncie cuando se abra.
@@ -130,22 +133,25 @@ class TrabajoActualizar : JobService() {
         )
         val actualizador = Actualizador(this)
         val tarea = tareas[BAJAR]
-        val apk = bajarApk(version, actualizador.carpeta) { porcentaje ->
+        var avisado = 0L
+        bajarApk(version, actualizador.carpeta) { porcentaje ->
             tarea?.ensureActive()
             val nuevo = EstadoVersion.Bajando(version, porcentaje)
             if (Descarga.estado.value != nuevo) {
                 Descarga.estado.value = nuevo
-                if (!Descarga.appALaVista) avisar(this, "Bajando la versión ${version.nombre}", porcentaje)
+                val ahora = SystemClock.elapsedRealtime()
+                if (!Descarga.appALaVista && ahora - avisado >= 1_000) {
+                    avisado = ahora
+                    avisar(this, "Bajando la versión ${version.nombre}", porcentaje)
+                }
             }
         }
         Descarga.estado.value = EstadoVersion.Lista(version)
-        when {
-            Descarga.appALaVista -> quitarAviso(this)
-            actualizador.necesitaPermiso(version) -> avisar(this, "La versión ${version.nombre} está lista. Toca para instalar", instalar = true)
-            !actualizador.enCurso() -> {
-                quitarAviso(this)
-                actualizador.instalar(apk, version, callada = true)
-            }
+        anotar("Actualización: la versión ${version.nombre} (${version.codigo}) está bajada")
+        NotificationManagerCompat.from(this).cancel(AVISO_BAJANDO)
+        // Nunca se instala sola: la persona decide cuándo.
+        if (!Descarga.appALaVista && !actualizador.enCurso() && actualizador.tocaNotificar(version)) {
+            avisar(this, "La versión ${version.nombre} está lista. Toca para actualizar", instalar = true)
         }
     }
 
@@ -159,15 +165,21 @@ class TrabajoActualizar : JobService() {
 class RecienActualizada : BroadcastReceiver() {
     override fun onReceive(contexto: Context, intent: Intent) {
         if (intent.action != Intent.ACTION_MY_PACKAGE_REPLACED) return
-        // Si se instaló sola, no hay a quién avisarle.
+        anotar("Actualización: quedó instalada la ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})")
         if (Actualizador(contexto).seAcabaDeConfirmar()) avisar(contexto, "Ya está actualizada. Toca para abrir")
     }
 }
 
 private const val AVISO = 1
+
+/** Va aparte: Android descarta los cambios muy seguidos de una notificación, y se perdería el aviso de que está lista. */
+private const val AVISO_BAJANDO = 2
 private const val CANAL = "versiones"
 
-fun quitarAviso(contexto: Context) = NotificationManagerCompat.from(contexto).cancel(AVISO)
+fun quitarAviso(contexto: Context) = NotificationManagerCompat.from(contexto).run {
+    cancel(AVISO)
+    cancel(AVISO_BAJANDO)
+}
 
 /** Muestra una notificación; con [porcentaje], la de la descarga. Con [instalar], al tocarla se instala la versión nueva. */
 @SuppressLint("MissingPermission")
@@ -197,5 +209,5 @@ private fun avisar(contexto: Context, texto: String, porcentaje: Int? = null, in
         .setAutoCancel(true)
         .setSilent(porcentaje != null)
     if (porcentaje != null) aviso.setProgress(100, porcentaje, false)
-    avisos.notify(AVISO, aviso.build())
+    avisos.notify(if (porcentaje == null) AVISO else AVISO_BAJANDO, aviso.build())
 }

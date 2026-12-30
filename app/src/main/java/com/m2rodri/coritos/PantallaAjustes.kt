@@ -31,6 +31,7 @@ import androidx.compose.ui.unit.sp
 @Composable
 fun PantallaAjustes(
     modelo: CoritosViewModel,
+    alAbrirRegistro: () -> Unit,
     alAbrirAcerca: () -> Unit,
     alVolver: () -> Unit,
     menu: @Composable () -> Unit,
@@ -75,7 +76,7 @@ fun PantallaAjustes(
             HorizontalDivider(Modifier.padding(top = 12.dp))
             Seccion("Actualizaciones")
             Text(
-                "Los coritos nuevos llegan solos cuando hay internet.",
+                "Los coritos nuevos llegan solos cuando hay internet. Para actualizar la app, siempre se te pregunta.",
                 Modifier.padding(horizontal = 20.dp),
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -87,14 +88,21 @@ fun PantallaAjustes(
             ) { Text("Buscar actualizaciones") }
 
             HorizontalDivider(Modifier.padding(top = 12.dp))
-            Row(
-                Modifier.fillMaxWidth().clickable(onClick = alAbrirAcerca).padding(horizontal = 20.dp, vertical = 20.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text("Acerca de la app", Modifier.weight(1f), fontSize = 17.sp, fontWeight = FontWeight.Medium)
-                Icon(painterResource(R.drawable.ic_siguiente), null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
-            }
+            Enlace("Registro de la app", alAbrirRegistro)
+            HorizontalDivider()
+            Enlace("Acerca de la app", alAbrirAcerca)
         }
+    }
+}
+
+@Composable
+private fun Enlace(texto: String, alTocar: () -> Unit) {
+    Row(
+        Modifier.fillMaxWidth().clickable(onClick = alTocar).padding(horizontal = 20.dp, vertical = 20.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(texto, Modifier.weight(1f), fontSize = 17.sp, fontWeight = FontWeight.Medium)
+        Icon(painterResource(R.drawable.ic_siguiente), null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
 
