@@ -167,7 +167,7 @@ struct ListaCanciones: View {
                         Section {
                             ForEach(hallazgo.canciones) { fila($0, buscado, marcada) }
                         } header: {
-                            if let titulo = titulo(hallazgo) { TituloGrupo(texto: titulo) }
+                            if let aviso = self.titulo(hallazgo) { TituloGrupo(texto: aviso) }
                         }
                     } else {
                         tarjetaMarcador

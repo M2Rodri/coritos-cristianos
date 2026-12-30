@@ -180,7 +180,7 @@ extension Icono {
         let texto = elegida ? lleno : dibujo
         let clave = "\(elegida) \(texto)"
         if let hecho = Self.hechos[clave] { return hecho }
-        guard let trazo = trazo(texto) else { return nil }
+        guard let hecho = trazo(texto) else { return nil }
         let lado: CGFloat = 26
         let imagen = UIGraphicsImageRenderer(size: CGSize(width: lado, height: lado)).image { contexto in
             let cg = contexto.cgContext
@@ -189,11 +189,11 @@ extension Icono {
             cg.setLineCap(.round)
             cg.setLineJoin(.round)
             if elegida {
-                cg.addPath(trazo.cgPath)
+                cg.addPath(hecho.cgPath)
                 cg.fillPath(using: .evenOdd)
             }
             // En los llenos con huecos, el borde es fino para no taparlos.
-            cg.addPath(trazo.cgPath)
+            cg.addPath(hecho.cgPath)
             cg.strokePath()
         }.withRenderingMode(.alwaysTemplate)
         Self.hechos[clave] = imagen

@@ -24,7 +24,7 @@ struct PantallaCancion: View {
     }
 
     var body: some View {
-        let coleccion = coleccion
+        let coleccion = self.coleccion
         let canciones = coleccion.canciones
         let posicion = canciones.firstIndex { $0.id == id }
         Group {
@@ -287,10 +287,10 @@ struct Letra: View {
         VStack(alignment: .leading, spacing: puntos) {
             ForEach(Array(estrofas.enumerated()), id: \.offset) { _, estrofa in
                 // El margen es tan ancho como la marca más larga de la estrofa.
-                let marca = estrofa.map { marca($0).map { textoPlano($0).count } ?? 0 }.max() ?? 0
+                let ancho = estrofa.map { marcaDe($0).map { textoPlano($0).count } ?? 0 }.max() ?? 0
                 VStack(alignment: .leading, spacing: puntos * 0.26) {
                     ForEach(Array(estrofa.enumerated()), id: \.offset) { _, linea in
-                        renglon(linea, margen: puntos * (0.6 + 0.5 * CGFloat(max(marca, 1))))
+                        renglon(linea, margen: puntos * (0.6 + 0.5 * CGFloat(max(ancho, 1))))
                     }
                 }
             }
@@ -299,13 +299,13 @@ struct Letra: View {
         .textSelection(.enabled)
     }
 
-    private func marca(_ linea: String) -> String? {
+    private func marcaDe(_ linea: String) -> String? {
         linea.firstIndex(of: "\t").map { String(linea[..<$0]) }
     }
 
     @ViewBuilder
     private func renglon(_ linea: String, margen: CGFloat) -> some View {
-        if let marca = marca(linea) {
+        if let marca = marcaDe(linea) {
             let esCoro = marca.contains("Coro")
             HStack(alignment: .firstTextBaseline, spacing: puntos * 0.4) {
                 // Como en el himnario impreso.

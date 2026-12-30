@@ -111,7 +111,7 @@ final class Modelo: ObservableObject {
 
     private func cargar() async {
         guard cancionero == nil else { return }
-        let repositorio = repositorio
+        let repositorio = self.repositorio
         let leido = await Task.detached(priority: .userInitiated) { try? repositorio.cargar() }.value
         if let leido, cancionero == nil { mostrar(leido) }
     }
@@ -119,7 +119,7 @@ final class Modelo: ObservableObject {
     private func buscar(alInstante: Bool) async -> Resultado {
         await cargar()
         guard let actual = cancionero else { return .sinInternet }
-        let repositorio = repositorio
+        let repositorio = self.repositorio
         // Va aparte para que no se corte si se suelta la pantalla o se cambia de sección.
         let tarea = Task.detached { await repositorio.buscarActualizacion(actual: actual.version, alInstante: alInstante) }
         trabajo = tarea
