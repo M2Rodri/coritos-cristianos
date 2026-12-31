@@ -1,7 +1,7 @@
 {
- "firma": "304602210085062462c175c9cdc45edfed805ce4164bb34ce43c8d4dbd4abb9220ccce7c92022100dd7832bb11bbd278654cbe3d16597a7f082c6d991d7721aec4ef8cf336432d9d",
+ "firma": "3046022100a8eb3fe075fbd2f13da91262790372df20cb647343badb92d376c51a00f990be022100d75fcd4fdaf8985fbbcdadf6227fb6e9e98ae06fe4327240122e2852641acb38",
  "formato": 1,
- "version": 28,
+ "version": 29,
  "acerca": [
   "<i>\"Sed llenos del Espíritu, hablando entre vosotros con salmos, con himnos y cánticos espirituales, cantando y alabando al Señor en vuestros corazones; dando siempre gracias por todo al Dios y Padre, en el nombre de nuestro Señor Jesucristo.\"</i>",
   "<i>Efesios 5: 18, 19, 20</i>",
@@ -10196,7 +10196,7 @@
       {
        "id": "himno-quechua-003",
        "numero": 3,
-       "titulo": "SANTA BIBLIAPI WILLA WANCHEJ DIOS",
+       "titulo": "SANTA BIBLIAPI WILLAWANCHEJ DIOS",
        "letra": [
         "<i>Tono mensajes 171</i>",
         "<i>D. V. N.</i>",
@@ -12826,7 +12826,7 @@
       {
        "id": "himno-quechua-082",
        "numero": 82,
-       "titulo": "JESUCRISTO MAN JAMUY CUNAN",
+       "titulo": "JESUCRISTOMAN JAMUY CUNAN",
        "letra": [
         "<i>Tono: Mensajes 26</i>",
         "",
@@ -13429,7 +13429,7 @@
       {
        "id": "himno-quechua-100",
        "numero": 100,
-       "titulo": "KANMAN, DIOSNÍY, ORACIONPI",
+       "titulo": "KANMAN, DIOSNIY, ORACIONPI",
        "letra": [
         "<i>Tono: Mensajes 943</i>",
         "<i>H. P. (adaptado)</i>",
@@ -13707,7 +13707,7 @@
       {
        "id": "himno-quechua-108",
        "numero": 108,
-       "titulo": "JUCHAPIMIN CASHARKÁNI",
+       "titulo": "JUCHAPIMIN CASHARKANI",
        "letra": [
         "<i>Tono mensajes 197</i>",
         "<i>H. P. (adaptado)</i>",
@@ -15168,7 +15168,7 @@
       {
        "id": "himno-quechua-152",
        "numero": 152,
-       "titulo": "CRISTO CUTIMUMKA",
+       "titulo": "CRISTO CUTIMUNKA",
        "letra": [
         "<i>Tono: Mensajes 57</i>",
         "",
@@ -15960,7 +15960,7 @@
       {
        "id": "himno-quechua-177",
        "numero": 177,
-       "titulo": "SURMAJ WILLAY CASHAN",
+       "titulo": "SUMAJ WILLAY CASHAN",
        "letra": [
         "<i>Tono: Mensajes 41</i>",
         "",
@@ -16022,7 +16022,7 @@
       {
        "id": "himno-quechua-179",
        "numero": 179,
-       "titulo": "CHACATASKA WAÑUN SEÑOR NINCHEJ",
+       "titulo": "CHACATASKA WAÑUN SEÑORNINCHEJ",
        "letra": [
         "<i>Tono: Mensajes 8</i>",
         "",
