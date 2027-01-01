@@ -61,10 +61,8 @@ notificación dice que ya está actualizada, porque Android cierra la app para c
 
 ## Si algo falla en un celular
 
-Desde la compilación 16, la app anota en el mismo celular lo que va pasando: modelo y Android, pantallas abiertas, descargas,
-actualizaciones y errores, también los que la cierran. Se ve en *Ajustes > Registro de la app*, y con "Enviar registro" la persona
-lo manda por WhatsApp como archivo de texto. Si la app se cierra por un error, queda anotado sin mostrar ningún aviso.
-Nada se envía solo. El registro guarda lo último, hasta 200 KB. El código está en `Registro.kt`.
+La app anota en el mismo celular, hasta 200 KB, los errores (también los que la cierran) y cómo van las descargas y actualizaciones.
+Desde la compilación 17 no se ve en ninguna pantalla ni se puede enviar. El código está en `Registro.kt`.
 
 ## La página para repartir la app
 
