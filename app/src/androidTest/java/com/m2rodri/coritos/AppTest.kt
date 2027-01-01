@@ -306,6 +306,13 @@ class AppTest {
     fun losDelCoreroDeSalmosVanAlFinalDeSuLibroYEnLaListaGeneral() {
         val (libro, mas) = leerCancionero(incluido).libros.let { libros -> libros.first() to libros.first { it.id == "nuevos" } }
         abrir()
+        // Primero la general: después de abrir una letra, la lista se mueve sola hasta ella.
+        for (titulo in listOf("Salmos 4:8", "GLORIA CANTARÉ")) {
+            pantalla.onNode(hasScrollToNodeAction()).performScrollToIndex(numero(titulo) - 4)
+            captura("42-general-${numero(titulo)}")
+            pantalla.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("${numero(titulo)}. $titulo"))
+            pantalla.onNodeWithText("${numero(titulo)}. $titulo").assertIsDisplayed()
+        }
         for ((album, desde, cuantos) in listOf(Triple(libro, 277, 12), Triple(mas, 188, 4))) {
             pestana("Recopilación")
             pantalla.onNodeWithText(album.nombre).performScrollTo().performClick()
@@ -321,12 +328,6 @@ class AppTest {
             }
             boton("Volver").performClick()
             boton("Volver").performClick()
-        }
-        pestana("Coritos")
-        for (titulo in listOf("Salmos 4:8", "GLORIA CANTARÉ")) {
-            pantalla.onNode(hasScrollToNodeAction()).performScrollToIndex(numero(titulo) - 4)
-            pantalla.onNodeWithText("${numero(titulo)}. $titulo").assertIsDisplayed()
-            captura("42-general-${numero(titulo)}")
         }
     }
 
