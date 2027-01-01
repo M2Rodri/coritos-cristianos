@@ -161,7 +161,8 @@ def main():
     subprocess.run(["openssl", "pkey", "-in", llave, "-pubout", "-out", publica], check=True)
     nuevos = {c: compilar(f"{c}.apk", CODIGO_PRUEBA=str(c), LLAVE_PRUEBA=str(publica)).read_bytes() for c in (98, 99, 100)}
     copia = Path(tempfile.mkdtemp()) / "viejo"
-    subprocess.run(["git", "fetch", "-q", "--depth=1", "origin", COMMIT_VIEJO], check=True)
+    if subprocess.run(["git", "cat-file", "-e", COMMIT_VIEJO]).returncode != 0:
+        subprocess.run(["git", "fetch", "-q", "--depth=1", "origin", COMMIT_VIEJO], check=True)
     subprocess.run(["git", "worktree", "add", "-q", str(copia), COMMIT_VIEJO], check=True)
     viejo = compilar("viejo.apk", copia)
     respuestas = {}
