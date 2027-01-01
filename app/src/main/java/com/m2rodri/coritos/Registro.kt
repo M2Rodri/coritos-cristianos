@@ -3,22 +3,18 @@ package com.m2rodri.coritos
 import android.app.ActivityManager
 import android.app.Application
 import android.app.ApplicationExitInfo
-import android.content.ClipData
 import android.content.Context
-import android.content.Intent
 import android.os.Build
 import android.util.Log
 import androidx.annotation.RequiresApi
-import androidx.core.app.NotificationManagerCompat
-import androidx.core.content.FileProvider
 import java.io.File
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
 /**
- * Lo que va pasando en la app, para averiguar qué falló en un celular que no se tiene a mano.
- * Queda solo en ese celular: sale únicamente si la persona lo envía.
+ * Errores y actualizaciones de la app, para averiguar qué falló. Queda solo en ese celular:
+ * no se muestra en ninguna pantalla ni se envía.
  */
 class Registro(private val carpeta: File, private val maximo: Int = 200 * 1024) {
     private val archivo get() = File(carpeta, "registro.txt")
@@ -123,38 +119,3 @@ class App : Application() {
 private fun version() = "${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})"
 
 private fun celular() = "${Build.MANUFACTURER} ${Build.MODEL}, Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})"
-
-/** Lo que conviene saber del celular para entender un error. Nada que diga de quién es. */
-fun resumenDelCelular(contexto: Context, coritos: Int?): String {
-    val pantalla = contexto.resources.configuration
-    fun siNo(valor: Boolean) = if (valor) "sí" else "no"
-    val instala = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) contexto.packageManager.canRequestPackageInstalls() else null
-    return listOfNotNull(
-        "App: versión ${version()}",
-        "Coritos: versión ${coritos ?: "?"}",
-        "Celular: ${celular()}",
-        "Pantalla: ${pantalla.screenWidthDp} x ${pantalla.screenHeightDp}, letra ${(pantalla.fontScale * 100).toInt()} %",
-        "Idioma: ${Locale.getDefault().toLanguageTag()}",
-        "Espacio libre: ${contexto.filesDir.usableSpace / (1024 * 1024)} MB",
-        instala?.let { "Permiso para instalar: ${siNo(it)}" },
-        "Notificaciones: ${siNo(NotificationManagerCompat.from(contexto).areNotificationsEnabled())}",
-    ).joinToString("\n")
-}
-
-/** Abre WhatsApp, el correo o lo que la persona elija, con el registro en un archivo adjunto. */
-fun enviarRegistro(contexto: Context, coritos: Int?) {
-    try {
-        val archivo = File(contexto.cacheDir, "registro/registro-coritos.txt")
-        archivo.parentFile?.mkdirs()
-        archivo.writeText(
-            resumenDelCelular(contexto, coritos) + "\n\n" + registro(contexto).entradas().joinToString("\n") + "\n",
-        )
-        val uri = FileProvider.getUriForFile(contexto, "${contexto.packageName}.archivos", archivo)
-        val enviar = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_STREAM, uri)
-            .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-        enviar.clipData = ClipData.newRawUri(null, uri)
-        contexto.startActivity(Intent.createChooser(enviar, "Enviar registro"))
-    } catch (e: Exception) {
-        anotar("No se pudo enviar el registro: $e")
-    }
-}

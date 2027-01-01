@@ -146,20 +146,6 @@ class AppTest {
     }
 
     @Test
-    fun elRegistroSeVeEnAjustes() {
-        registro(contexto).anotar("Error de prueba")
-        abrir()
-        boton("Ajustes").performClick()
-        pantalla.onNodeWithText("Registro de la app").performScrollTo()
-        captura("26-ajustes-con-registro")
-        tocar("Registro de la app")
-        pantalla.onNodeWithText("Enviar registro").assertIsDisplayed()
-        pantalla.waitUntilAtLeastOneExists(hasText("Pantalla: ", substring = true), 5_000)
-        captura("27-registro")
-        pantalla.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Error de prueba", substring = true))
-    }
-
-    @Test
     fun usoNormalSinInternet() {
         abrir()
         pantalla.onNodeWithText(primero).assertIsDisplayed()
@@ -241,6 +227,7 @@ class AppTest {
         pantalla.onNodeWithText("Blanco").assertDoesNotExist()
         boton("Ajustes").performClick()
         captura("11-ajustes")
+        pantalla.onNodeWithText("registro", substring = true, ignoreCase = true).assertDoesNotExist()
         pantalla.onNodeWithText("Acerca de la app").performScrollTo().performClick()
         pantalla.onNodeWithText("Versión ${BuildConfig.VERSION_NAME}").assertIsDisplayed()
         ningunaPestana()

@@ -48,7 +48,6 @@ import kotlinx.coroutines.delay
 
 private const val AJUSTES = "ajustes"
 private const val ACERCA = "acerca"
-private const val REGISTRO = "registro"
 private const val PESTANA = "pestana/"
 private const val LISTA = "lista/"
 private const val CANCION = "cancion/"
@@ -130,13 +129,10 @@ fun AppCoritos(modelo: CoritosViewModel) {
             }
 
             val pantalla = pila.lastOrNull() ?: (PESTANA + pestanas.first().coleccion.id)
-            LaunchedEffect(pantalla) { anotar("Pantalla: $pantalla") }
             CompositionLocalProvider(LocalListaCompleta provides cancionero.lista.completa) {
                 estados.SaveableStateProvider(claveEstado(pantalla)) {
                     when {
-                        pantalla == AJUSTES -> PantallaAjustes(modelo, { abrir(REGISTRO) }, { abrir(ACERCA) }, ::volver, menu)
-
-                        pantalla == REGISTRO -> PantallaRegistro(cancionero.version, ::volver, menu)
+                        pantalla == AJUSTES -> PantallaAjustes(modelo, { abrir(ACERCA) }, ::volver, menu)
 
                         pantalla == ACERCA -> PantallaAcerca(cancionero, ::volver, menu)
 

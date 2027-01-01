@@ -93,7 +93,6 @@ class MainActivity : ComponentActivity() {
     override fun onStart() {
         super.onStart()
         Descarga.appALaVista = true
-        anotar("A la vista")
         // Lo que decía ya se ve en la app.
         quitarAviso(this)
     }
@@ -101,7 +100,6 @@ class MainActivity : ComponentActivity() {
     override fun onStop() {
         super.onStop()
         Descarga.appALaVista = false
-        anotar("Fuera de la vista")
     }
 
     companion object {

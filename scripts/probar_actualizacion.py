@@ -85,15 +85,6 @@ def textos():
     return vistos
 
 
-def centro_de_boton(descripcion):
-    """El centro del botón con ícono que se llama así."""
-    adb("shell", "uiautomator", "dump", "/sdcard/pantalla.xml")
-    raiz = ET.fromstring(adb("shell", "cat", "/sdcard/pantalla.xml"))
-    nodo = next(n for n in raiz.iter("node") if n.get("content-desc") == descripcion)
-    x1, y1, x2, y2 = map(int, re.findall(r"\d+", nodo.get("bounds")))
-    return (x1 + x2) // 2, (y1 + y2) // 2
-
-
 def abrir():
     adb("shell", "am", "start", "-W", "-n", f"{PAQUETE}/com.m2rodri.coritos.MainActivity")
 
@@ -350,12 +341,6 @@ def main():
     guardado = adb("shell", "run-as", PAQUETE, "cat", "files/registro.txt")
     print(guardado)
     assert "LA APP SE CERRÓ POR UN ERROR" in guardado and "at android." in guardado
-    adb("shell", "input", "tap", *map(str, centro_de_boton("Ajustes")))
-    for texto in ("Registro de la app", "Enviar registro"):
-        esperar(lambda: texto in textos(), 20, f"mostrar {texto}")
-        adb("shell", "input", "tap", *map(str, textos()[texto]))
-    esperar(lambda: se_ve("registro-coritos.txt") or "Enviar registro" in textos() and "Registro de la app" not in textos(), 20, "elegir por dónde enviarlo")
-    captura("error-enviar")
 
     for apk in SALIDA.glob("*.apk"):
         apk.unlink()

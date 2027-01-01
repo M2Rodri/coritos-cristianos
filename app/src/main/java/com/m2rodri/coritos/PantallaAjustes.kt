@@ -31,7 +31,6 @@ import androidx.compose.ui.unit.sp
 @Composable
 fun PantallaAjustes(
     modelo: CoritosViewModel,
-    alAbrirRegistro: () -> Unit,
     alAbrirAcerca: () -> Unit,
     alVolver: () -> Unit,
     menu: @Composable () -> Unit,
@@ -88,8 +87,6 @@ fun PantallaAjustes(
             ) { Text("Buscar actualizaciones") }
 
             HorizontalDivider(Modifier.padding(top = 12.dp))
-            Enlace("Registro de la app", alAbrirRegistro)
-            HorizontalDivider()
             Enlace("Acerca de la app", alAbrirAcerca)
         }
     }
