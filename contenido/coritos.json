@@ -1,7 +1,7 @@
 {
- "firma": "3045022100d4b00119a7c8609c323b1ff961e57d9d7acd294b2c0ea7fd6e448e1f1ab1fe3f022046cf3567cc07ed626871d7e797a5c59e1184c2a6558231084dc59279364debca",
+ "firma": "30450220405b5f8f9c23ee9919cc09ebc9349c999ea0f76c117ff7ad886e4371cfb151e10221009aa895670b20c1790c8dca9936fcfd6d65a9acd64a323628dec880f9441e1fbf",
  "formato": 1,
- "version": 30,
+ "version": 31,
  "acerca": [
   "<i>\"Sed llenos del Espíritu, hablando entre vosotros con salmos, con himnos y cánticos espirituales, cantando y alabando al Señor en vuestros corazones; dando siempre gracias por todo al Dios y Padre, en el nombre de nuestro Señor Jesucristo.\"</i>",
   "<i>Efesios 5: 18, 19, 20</i>",
@@ -18,12 +18,13 @@
   "sha256": "06d2bcf0ece8cc5b2690579d65945229e5c1878a6de5aa9a9605aebe0caeadd0"
  },
  "bienvenida": {
-  "id": "1",
+  "id": "2",
   "titulo": "¡Dios te bendiga!",
   "texto": [
    "Gracias por usar Coritos Taquiycuna. Que cada canto sea para la gloria del Señor.",
    "<i>\"Cantando y alabando al Señor en vuestros corazones.\"</i>",
-   "Efesios 5:19"
+   "Efesios 5:19",
+   "<b>Si arriba ves el botón Actualizar, tócalo: hay una mejora lista.</b>"
   ],
   "boton": "Entrar"
  },

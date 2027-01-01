@@ -28,7 +28,7 @@ PREFERENCIAS = """<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
 <map>
     <set name="favoritos"><string>sc-035</string></set>
     <string name="marcador">coritos/sc-035</string>
-    <string name="bienvenida">1</string>
+    <string name="bienvenida">BIENVENIDA</string>
 </map>
 """
 # La primera versión que se repartió con actualizador: desde ella tiene que funcionar siempre.
@@ -216,7 +216,7 @@ def main():
     subprocess.run(["adb", "install", str(viejo)], check=True)
     assert version_instalada() < 98
     subprocess.run(["adb", "shell", f"run-as {PAQUETE} sh -c 'mkdir -p shared_prefs; cat > shared_prefs/coritos.xml'"],
-                   input=PREFERENCIAS, text=True, check=True)
+                   input=PREFERENCIAS.replace("BIENVENIDA", json.loads(Path("contenido/coritos.json").read_text(encoding="utf-8"))["bienvenida"]["id"]), text=True, check=True)
 
     # La primera vez, Android pide permiso y confirmación.
     abrir()
