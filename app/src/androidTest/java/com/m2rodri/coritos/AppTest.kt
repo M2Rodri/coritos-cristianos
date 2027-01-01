@@ -28,6 +28,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToIndex
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTouchInput
@@ -280,7 +281,7 @@ class AppTest {
         boton("Borrar búsqueda").performClick()
         pantalla.onNode(hasSetTextAction()).performTextInput("zarza")
         tocar("Éxodo 3:2 a 5")
-        pantalla.onNodeWithText("2 de 276").assertIsDisplayed()
+        pantalla.onNodeWithText("2 de ${leerCancionero(incluido).libros.first().total}").assertIsDisplayed()
         boton("Volver").performClick()
         boton("Volver").performClick()
 
@@ -299,6 +300,34 @@ class AppTest {
         boton("Volver").performClick()
         pantalla.waitUntilAtLeastOneExists(hasText("Estás aquí"), 5_000)
         captura("23-lista-general")
+    }
+
+    @Test
+    fun losDelCoreroDeSalmosVanAlFinalDeSuLibroYEnLaListaGeneral() {
+        val (libro, mas) = leerCancionero(incluido).libros.let { libros -> libros.first() to libros.first { it.id == "nuevos" } }
+        abrir()
+        for ((album, desde, cuantos) in listOf(Triple(libro, 277, 12), Triple(mas, 188, 4))) {
+            pestana("Recopilación")
+            pantalla.onNodeWithText(album.nombre).performScrollTo().performClick()
+            pantalla.onNode(hasScrollToNodeAction()).performScrollToIndex(album.total - 1)
+            captura("40-final-de-${album.id}")
+            val nuevos = album.canciones.drop(desde - 1).take(cuantos)
+            pantalla.onNode(hasScrollToNodeAction()).performScrollToNode(hasText(nuevos.first().titulo, substring = true))
+            pantalla.onNode(hasText(nuevos.first().titulo, substring = true) and hasClickAction()).performClick()
+            nuevos.forEachIndexed { i, nuevo ->
+                if (i > 0) boton("Siguiente").performClick()
+                pantalla.onNodeWithText("${desde + i} de ${album.total}").assertIsDisplayed()
+                captura("41-${nuevo.id}")
+            }
+            boton("Volver").performClick()
+            boton("Volver").performClick()
+        }
+        pestana("Coritos")
+        for (titulo in listOf("Salmos 4:8", "GLORIA CANTARÉ")) {
+            pantalla.onNode(hasScrollToNodeAction()).performScrollToIndex(numero(titulo) - 4)
+            pantalla.onNodeWithText("${numero(titulo)}. $titulo").assertIsDisplayed()
+            captura("42-general-${numero(titulo)}")
+        }
     }
 
     @Test
