@@ -1,7 +1,7 @@
 {
- "firma": "3045022100d4b00119a7c8609c323b1ff961e57d9d7acd294b2c0ea7fd6e448e1f1ab1fe3f022046cf3567cc07ed626871d7e797a5c59e1184c2a6558231084dc59279364debca",
+ "firma": "3045022013d19a7cd2e251bfd8bcc5911aa793a52cb81ef95efcc058037ebba7010c4bb9022100a9b057bc21a9d5875af467fa87c55a8a5ceae72a19e832635d122af79d205b30",
  "formato": 1,
- "version": 30,
+ "version": 31,
  "acerca": [
   "<i>\"Sed llenos del Espíritu, hablando entre vosotros con salmos, con himnos y cánticos espirituales, cantando y alabando al Señor en vuestros corazones; dando siempre gracias por todo al Dios y Padre, en el nombre de nuestro Señor Jesucristo.\"</i>",
   "<i>Efesios 5: 18, 19, 20</i>",
@@ -105,6 +105,7 @@
    "nuevos-077",
    "nuevos-174",
    "nuevos-142",
+   "nuevos-278",
    "nuevos-154",
    "nuevos-178",
    "sucre-2026-52",
@@ -151,6 +152,7 @@
    "nuevos-089",
    "nuevos-171",
    "nuevos-094",
+   "sc-284",
    "sc-237",
    "sc-238",
    "sc-239",
@@ -188,7 +190,10 @@
    "sc-244",
    "sc-276",
    "sc-236",
+   "sc-287",
+   "sc-288",
    "sc-001",
+   "nuevos-281",
    "nuevos-216",
    "nuevos-092",
    "nuevos-249",
@@ -261,11 +266,13 @@
    "nuevos-210",
    "sucre-2026-74",
    "nuevos-212",
+   "sc-285",
    "sc-178",
    "nuevos-169",
    "nuevos-120",
    "nuevos-167",
    "nuevos-095",
+   "nuevos-280",
    "sucre-2026-63",
    "sc-216",
    "nuevos-231",
@@ -329,6 +336,7 @@
    "sucre-2026-08",
    "sucre-2026-73",
    "sucre-2026-66",
+   "nuevos-279",
    "nuevos-257",
    "nuevos-235",
    "sucre-2026-68",
@@ -340,6 +348,7 @@
    "sc-222",
    "sc-223",
    "sc-224",
+   "sc-286",
    "sc-225",
    "sc-226",
    "sc-227",
@@ -348,9 +357,11 @@
    "sc-012",
    "sc-013",
    "sc-014",
+   "sc-277",
    "sc-015",
    "sc-016",
    "sc-017",
+   "sc-278",
    "sc-018",
    "sc-019",
    "sc-020",
@@ -397,6 +408,7 @@
    "sc-061",
    "sc-062",
    "sc-063",
+   "sc-279",
    "sc-064",
    "sc-065",
    "sc-066",
@@ -441,6 +453,7 @@
    "sc-104",
    "sc-105",
    "sc-106",
+   "sc-280",
    "sc-107",
    "sc-108",
    "sc-109",
@@ -484,9 +497,12 @@
    "sc-143",
    "sc-144",
    "sc-145",
+   "sc-281",
    "sc-146",
    "sc-147",
+   "sc-282",
    "sc-148",
+   "sc-283",
    "sc-149",
    "sc-150",
    "sc-151",
@@ -5121,6 +5137,205 @@
       "\tSiempre guarda a su grey, Cristo, el Señor.",
       "\tMuy pronto volverá, a su pueblo llevará,",
       "\tDo luz y paz habrá, Cristo, el Señor."
+     ]
+    },
+    {
+     "id": "sc-277",
+     "numero": 277,
+     "titulo": "Salmos 4:8",
+     "letra": [
+      "\tEn paz me acostaré, y asimismo dormiré;",
+      "\tPorque solo tú, Señor me haces vivir confiado.",
+      "",
+      "\tEn paz me acostaré, y asimismo dormiré;",
+      "\tPorque solo tú, Señor me haces vivir confiado."
+     ]
+    },
+    {
+     "id": "sc-278",
+     "numero": 278,
+     "titulo": "Salmos 7:1,2",
+     "letra": [
+      "\tJehová Dios mío, en ti he confiado;",
+      "\tSálvame de los que me persiguen, y líbrame,",
+      "\tNo sea que desgarren mi alma cual león,",
+      "\tY me destrocen sin que haya quien me libre.",
+      "",
+      "\tSálvame de los que me persiguen, y líbrame,",
+      "\tNo sea que desgarren mi alma cual león,",
+      "\tY me destrocen sin que haya quien, quien me libre."
+     ]
+    },
+    {
+     "id": "sc-279",
+     "numero": 279,
+     "titulo": "Salmos 42:1,2 (#2)",
+     "letra": [
+      "\tComo el ciervo brama por las aguas",
+      "\tAsí clama mi alma por ti.",
+      "\tMi alma tiene sed de Dios, del Dios vivo,",
+      "\tDel Dios de mi salvación.",
+      "",
+      "\tSolo tú eres mi roca,",
+      "\tMi escudo y mi galardón.",
+      "\tSolo tú eres mi deseo",
+      "\tY quiero adorarte, Dios."
+     ]
+    },
+    {
+     "id": "sc-280",
+     "numero": 280,
+     "titulo": "Salmos 101:1 a 3",
+     "letra": [
+      "\tMisericordia y juicio cantaré,",
+      "\tOh Jehová a ti cantaré,",
+      "\tEntenderé el camino recto",
+      "\tCuando vengas a mí. //",
+      "",
+      "\tEn la integridad de mi corazón,",
+      "\tEn mi casa andaré.",
+      "\tNo pondré delante de mis ojos",
+      "\tCosa injusta. //",
+      "",
+      "\tMisericordia y juicio cantaré,",
+      "\tOh Jehová a ti cantaré,",
+      "\tEntenderé el camino recto",
+      "\tCuando vengas a mí."
+     ]
+    },
+    {
+     "id": "sc-281",
+     "numero": 281,
+     "titulo": "Salmos 139:7 a 11",
+     "letra": [
+      "\t¿A dónde me iré de tu Espíritu?",
+      "\t¿Y a dónde huiré de tu presencia?",
+      "\tSi subiere a los cielos, allí estás tú.",
+      "\tSi al Seol bajare, he aquí, allí tú estás.",
+      "\tSi tomare las alas del alba",
+      "\tY habitare en el extremo del mar,",
+      "\tAun allí me guiará tu mano.",
+      "\tSi dijere: Ciertamente las tinieblas me encubrirán,",
+      "",
+      "\tAun la noche resplandecerá alrededor de mí. //"
+     ]
+    },
+    {
+     "id": "sc-282",
+     "numero": 282,
+     "titulo": "Salmos 139:23,24",
+     "letra": [
+      "*\tExamíname oh Dios,",
+      "\tY conoce mi corazón.",
+      "\tPruébame y conoce mis pensamientos.",
+      "\tY ve si hay en mi camino de perversidad.",
+      "\tY guíame en el camino eterno. (bis)",
+      "",
+      "\tY guíame en el camino eterno."
+     ]
+    },
+    {
+     "id": "sc-283",
+     "numero": 283,
+     "titulo": "Salmos 143:10",
+     "letra": [
+      "\tEnséñame <i>(V)</i>",
+      "\tEnséñame <i>(M)</i>",
+      "\tSeñor a hacer tu voluntad",
+      "\tY lléname <i>(V)</i>",
+      "\tY lléname <i>(M)</i>",
+      "\tDe tu poder <i>(V)</i>",
+      "\tY tu amor <i>(V)</i>",
+      "\tCaminaré si tú vas delante de mí",
+      "\tTe seguiré <i>(V)</i>",
+      "\tTe seguiré <i>(M)</i>",
+      "\tSolo a ti."
+     ]
+    },
+    {
+     "id": "sc-284",
+     "numero": 284,
+     "titulo": "Eclesiastés 12:1",
+     "letra": [
+      "\tAcuérdate,",
+      "\tAcuérdate de tu Creador en los días de tu juventud,",
+      "\tAntes que vengan los días malos,",
+      "\tY lleguen los años de los cuales digas:",
+      "\tNo tengo en ellos contentamiento."
+     ]
+    },
+    {
+     "id": "sc-285",
+     "numero": 285,
+     "titulo": "Lamentaciones 3:23,24",
+     "letra": [
+      "\tNuevas son cada mañana;",
+      "\tGrande es tu fidelidad.",
+      "\tMi porción es Jehová, dijo mi alma;",
+      "\tPor tanto, en él esperaré.",
+      "",
+      "\tNuevas son <i>(M)</i>",
+      "\tNuevas son <i>(V)</i>",
+      "\tCada mañana",
+      "\tGrande es tu fidelidad oh Dios",
+      "\tY mi porción <i>(M)</i>",
+      "\tY mi porción <i>(V)</i>",
+      "\tEs Jehová <i>(M)</i>",
+      "\tEs Jehová <i>(V)</i>",
+      "",
+      "\tDijo mi alma",
+      "\tEn él esperaré."
+     ]
+    },
+    {
+     "id": "sc-286",
+     "numero": 286,
+     "titulo": "Romanos 10:14,15",
+     "letra": [
+      "\t<b>Cuán hermosos son los pies de los que anuncian la PAZ</b>",
+      "\t<b>De los que anuncian las BUENAS NUEVAS del Evangelio de JESÚS</b>",
+      "",
+      "\t¿Cómo, pues, invocarán de quien NO han creído?",
+      "\t¿Cómo creerán de quien NO han oído?",
+      "\t¿Cómo oirán si no les predican?",
+      "\t¿Cómo predicarán si no fueren enviados?",
+      "\tComo está escrito:",
+      "",
+      "\t<b>Cuán hermosos son los pies de los que anuncian la PAZ</b>",
+      "\t<b>De los que anuncian las BUENAS NUEVAS del Evangelio de JESÚS</b>"
+     ]
+    },
+    {
+     "id": "sc-287",
+     "numero": 287,
+     "titulo": "Gálatas 2:20 (#2)",
+     "letra": [
+      "\tCon Cristo estoy juntamente crucificado,",
+      "\tY ya no vivo yo.",
+      "\tY lo que ahora lo vivo en la carne",
+      "\tLo vivo en la fe del Hijo de Dios",
+      "\tEl cual me amó y se entregó a sí mismo por mí.",
+      "",
+      "\tEl cual me amó y se entregó a sí mismo por mí."
+     ]
+    },
+    {
+     "id": "sc-288",
+     "numero": 288,
+     "titulo": "Gálatas 2:20 y 6:14",
+     "letra": [
+      "\tPero lejos esté de mí gloriarme",
+      "\tSino en la cruz de nuestro Señor Jesucristo.",
+      "\tPor quien el mundo me es crucificado a mí,",
+      "\tY yo a él.",
+      "\tEstoy con Cristo crucificado,",
+      "\tY ya no vivo yo",
+      "\tMas Cristo vive en mí.",
+      "",
+      "\tY yo a él.",
+      "\tEstoy con Cristo crucificado,",
+      "\tY ya no vivo yo",
+      "\tMas Cristo vive en mí."
      ]
     }
    ]
@@ -10098,6 +10313,96 @@
         "",
         "\tPerfecta paz allá por siempre gozaré",
         "\tY la vida mundana jamás desearé."
+       ]
+      },
+      {
+       "id": "nuevos-278",
+       "numero": 188,
+       "titulo": "¿CÓMO INVOCARÁN?",
+       "letra": [
+        "\t¿Cómo invocarán a aquel en quien no han creído?",
+        "\t¿Y cómo creerán en aquel de quien no han oído?",
+        "\t¿Y cómo oirán si no hay quien les predique?",
+        "\t¿Quién les predicará si no hay quien los envíe?",
+        "",
+        "*\t<b>Cuán hermosos son los pies</b>",
+        "\t<b>De los que anuncian la paz</b>",
+        "\t<b>Los que llevan buenas nuevas. (bis)</b>"
+       ]
+      },
+      {
+       "id": "nuevos-279",
+       "numero": 189,
+       "titulo": "¿QUIÉN IRÁ?",
+       "letra": [
+        "\tEl evangelio de poder,",
+        "\tEl mundo debe conocer",
+        "\tA ti y a mí Dios escogió,",
+        "\tPara hablar de su amor.",
+        "\tCon su poder nos envió,",
+        "\tA los perdidos rescatar",
+        "\tSaquear las almas a Satán,",
+        "\tPara el cielo así poblar.",
+        "",
+        "\t<b>Id por todo el mundo y predicad</b>",
+        "\t<b>El EVANGELIO a toda criatura</b>",
+        "\t<b>¿Y quién irá? ¿Quién por nosotros hablará?</b>",
+        "\t<b>Heme aquí Señor, envíame a mí. //</b>",
+        "",
+        "\tNos eligió para brillar,",
+        "\tEntre tinieblas de maldad",
+        "\tLa sal y luz Él nos llamó,",
+        "\tPara este mundo transformar.",
+        "\tTantos que sufren sin saber",
+        "\tQue a Satanás pueden vencer",
+        "\tCristo nos manda a predicar,",
+        "\tLos campos blancos ya están.",
+        "",
+        "\t<b>Id por todo el mundo y predicad</b>",
+        "\t<b>El EVANGELIO a toda criatura</b>",
+        "\t<b>¿Y quién irá? ¿Quién por nosotros hablará?</b>",
+        "\t<b>Heme aquí Señor, envíame a mí. (5 veces)</b>"
+       ]
+      },
+      {
+       "id": "nuevos-280",
+       "numero": 190,
+       "titulo": "LLEGÓ LA HORA",
+       "letra": [
+        "\tLlegó la hora de partir",
+        "\tA nuestro hogar con el Señor",
+        "\tDonde no habrá más sufrir",
+        "\tNi tampoco trabajar",
+        "\tDonde estemos tan feliz con él.",
+        "",
+        "\tQué hermoso será ver el más allá",
+        "\tTodos los redimidos por Jesús",
+        "\tNos volvamos a encontrar",
+        "\tNos volvamos a abrazar",
+        "\tOh qué gran felicidad será."
+       ]
+      },
+      {
+       "id": "nuevos-281",
+       "numero": 191,
+       "titulo": "GLORIA CANTARÉ",
+       "letra": [
+        "\tGloria cantaré por su grandioso amor.",
+        "\tLe bendeciré por su dulce amor.",
+        "\tLe alabaré.",
+        "*\tEntonando eterna gratitud",
+        "\tGloria cantaré",
+        "\tGloria cantaré",
+        "\tGloria cantaré por su eterno amor. (bis)",
+        "",
+        "\tGloria cantaré por su grandioso amor",
+        "\tLe bendeciré por su dulce amor",
+        "\tLe alabaré.",
+        "\tEntonando eterna gratitud",
+        "",
+        "*\tGloria cantaré",
+        "\tGloria cantaré",
+        "\tGloria cantaré por su grandioso amor. (bis)"
        ]
       }
      ]
