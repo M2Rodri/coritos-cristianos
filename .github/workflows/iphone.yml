@@ -1,0 +1,95 @@
+name: iPhone
+
+# Compila la app de iPhone en una Mac de GitHub y la usa en un iPhone simulado. Es gratis mientras el repositorio sea público.
+on:
+  push:
+    paths: [ios/**, .github/workflows/iphone.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: iphone-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  iphone:
+    # Con chip de Apple: en las Mac con Intel el simulador va tan lento que la app no alcanza a responder a las pruebas.
+    # Todo en un solo trabajo, porque GitHub presta pocas de estas a la vez y las que no consigue las cancela.
+    runs-on: macos-15
+    timeout-minutes: 45
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.2.app
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - name: Compilar
+        working-directory: ios
+        run: |
+          set -o pipefail
+          xcodebuild build-for-testing -project Coritos.xcodeproj -scheme Coritos -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build ARCHS=arm64 CODE_SIGNING_ALLOWED=NO | grep --line-buffered -E 'error:|\*\* '
+      # Recién ahora, porque compilar con el simulador encendido deja a la Mac sin fuerzas y las pruebas no llegan a empezar.
+      - name: Encender el iPhone simulado
+        run: |
+          id=$(xcrun simctl list devices available -j | jq -r '[.devices | to_entries[] | select(.key | test("iOS-26")) | {os: .key, id: (.value[] | select(.name == "iPhone 17") | .udid)}] | sort_by(.os) | last.id')
+          echo "IPHONE=$id" >> "$GITHUB_ENV"
+          xcrun simctl bootstatus "$id" -b
+      - name: Probar en el iPhone simulado
+        working-directory: ios
+        run: bash probar.sh
+      - name: Guardar las capturas
+        if: always()
+        working-directory: ios
+        run: |
+          mkdir -p build/capturas
+          xcrun xcresulttool export attachments --path build/Pruebas.xcresult --output-path build/capturas
+          python3 - <<'FIN'
+          import json, os
+          for prueba in json.load(open("build/capturas/manifest.json")):
+              for foto in prueba["attachments"]:
+                  nombre = foto["suggestedHumanReadableName"].split("_")[0]
+                  os.rename(f'build/capturas/{foto["exportedFileName"]}', f'build/capturas/{nombre}{os.path.splitext(foto["exportedFileName"])[1]}')
+          FIN
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: capturas-iphone
+          path: ios/build/capturas
+
+  telefono:
+    runs-on: macos-26-intel
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - name: Compilar para un iPhone de verdad, sin firmar
+        working-directory: ios
+        run: |
+          set -o pipefail
+          xcodebuild build -project Coritos.xcodeproj -scheme Coritos -configuration Release -destination 'generic/platform=iOS' \
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO | grep --line-buffered -E 'error:|warning: |\*\* '
+          du -sh build/Build/Products/Release-iphoneos/Coritos.app
+
+  # Las capturas quedan en un borrador de "Releases", que solo ve el dueño del repositorio.
+  borrador:
+    needs: iphone
+    if: ${{ !cancelled() && contains(fromJSON('["success", "failure"]'), needs.iphone.result) }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          path: archivos
+      - run: |
+          cd archivos && zip -qr capturas-iphone.zip . -i '*.png'
+          gh release delete borrador-iphone --yes || true
+          gh release create borrador-iphone --draft --title "Borrador iPhone (compilación ${{ github.run_number }})" \
+            --notes "Commit ${{ github.sha }}" capturas-iphone.zip

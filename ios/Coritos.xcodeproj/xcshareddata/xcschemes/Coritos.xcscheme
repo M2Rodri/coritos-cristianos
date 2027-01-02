@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Scheme LastUpgradeVersion="2600" version="1.7">
+   <BuildAction parallelizeBuildables="YES" buildImplicitDependencies="YES">
+      <BuildActionEntries>
+         <BuildActionEntry buildForTesting="YES" buildForRunning="YES" buildForProfiling="YES" buildForArchiving="YES" buildForAnalyzing="YES">
+            <BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="C0A1D05A0000000000000010" BuildableName="Coritos.app" BlueprintName="Coritos" ReferencedContainer="container:Coritos.xcodeproj"/>
+         </BuildActionEntry>
+      </BuildActionEntries>
+   </BuildAction>
+   <TestAction buildConfiguration="Debug" preferredScreenCaptureFormat="screenshots" selectedDebuggerIdentifier="Xcode.DebuggerFoundation.Debugger.LLDB" selectedLauncherIdentifier="Xcode.DebuggerFoundation.Launcher.LLDB" shouldUseLaunchSchemeArgsEnv="YES">
+      <Testables>
+         <TestableReference skipped="NO"><BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="C0A1D05A000000000000001A" BuildableName="Pruebas.xctest" BlueprintName="Pruebas" ReferencedContainer="container:Coritos.xcodeproj"/></TestableReference>
+         <TestableReference skipped="NO"><BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="C0A1D05A0000000000000024" BuildableName="PruebasPantalla.xctest" BlueprintName="PruebasPantalla" ReferencedContainer="container:Coritos.xcodeproj"/></TestableReference>
+      </Testables>
+   </TestAction>
+   <LaunchAction buildConfiguration="Debug" selectedDebuggerIdentifier="Xcode.DebuggerFoundation.Debugger.LLDB" selectedLauncherIdentifier="Xcode.DebuggerFoundation.Launcher.LLDB" launchStyle="0">
+      <BuildableProductRunnable><BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="C0A1D05A0000000000000010" BuildableName="Coritos.app" BlueprintName="Coritos" ReferencedContainer="container:Coritos.xcodeproj"/></BuildableProductRunnable>
+   </LaunchAction>
+   <ProfileAction buildConfiguration="Release"><BuildableProductRunnable><BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="C0A1D05A0000000000000010" BuildableName="Coritos.app" BlueprintName="Coritos" ReferencedContainer="container:Coritos.xcodeproj"/></BuildableProductRunnable></ProfileAction>
+   <ArchiveAction buildConfiguration="Release" revealArchiveInOrganizer="YES"/>
+</Scheme>
