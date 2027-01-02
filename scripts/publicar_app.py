@@ -1,4 +1,6 @@
-"""Prepara la publicación de una versión nueva de la app: python3 scripts/publicar_app.py ruta/al/firmado.apk
+"""Prepara la publicación de la app: python3 scripts/publicar_app.py ruta/al/firmado.apk
+
+Sirve para una versión nueva y también, con el mismo versionCode, para que el instalador ya traiga los últimos coritos.
 
 Copia el APK a apk/, junto al publicado antes, y lo anota en contenido/coritos.json. Al llegar a main, las apps instaladas lo bajan solas.
 Necesita aapt (viene con el SDK de Android).
@@ -20,8 +22,8 @@ if paquete != "com.m2rodri.coritos":
     sys.exit(f"Ese APK no es el definitivo: {paquete}")
 datos = json.loads(CORITOS.read_text(encoding="utf-8"))
 datos.pop("firma", None)  # Ya no vale: hay que firmar de nuevo.
-if int(codigo) <= datos.get("app", {}).get("codigo", 0):
-    sys.exit("Ya se publicó esa versión o una más nueva: sube versionCode en app/build.gradle.kts.")
+if int(codigo) < datos.get("app", {}).get("codigo", 0):
+    sys.exit("Ya se publicó una versión más nueva: sube versionCode en app/build.gradle.kts.")
 
 carpeta = Path("apk")
 carpeta.mkdir(exist_ok=True)
@@ -31,7 +33,9 @@ for anterior in carpeta.glob("*.apk"):
     if anterior.name != publicado:
         anterior.unlink()
 # El nombre cambia en cada versión para que nadie reciba uno viejo de la caché de GitHub.
-archivo = carpeta / f"coritos-{codigo}.apk"
+# Con el mismo versionCode solo cambian los coritos que trae adentro: es para quien instala por primera vez, y a los demás no les avisa.
+mismo = int(codigo) == datos.get("app", {}).get("codigo", 0)
+archivo = carpeta / (f"coritos-{codigo}-{datos['version']}.apk" if mismo else f"coritos-{codigo}.apk")
 archivo.write_bytes(apk)
 
 app = {"codigo": int(codigo), "nombre": nombre, "url": f"{URL}/{archivo.name}", "sha256": hashlib.sha256(apk).hexdigest()}
