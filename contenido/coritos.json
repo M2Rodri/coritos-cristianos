@@ -1,7 +1,7 @@
 {
- "firma": "3045022013d19a7cd2e251bfd8bcc5911aa793a52cb81ef95efcc058037ebba7010c4bb9022100a9b057bc21a9d5875af467fa87c55a8a5ceae72a19e832635d122af79d205b30",
+ "firma": "304502204f353fe31133b216a35c97e8d31a99a63dde41c1fca5c178889b7d05b77ff65f022100e32da3090324bc5bd74eae34ff961a20820990e0a8b3df22796f88b4918b4ca0",
  "formato": 1,
- "version": 31,
+ "version": 32,
  "acerca": [
   "<i>\"Sed llenos del Espíritu, hablando entre vosotros con salmos, con himnos y cánticos espirituales, cantando y alabando al Señor en vuestros corazones; dando siempre gracias por todo al Dios y Padre, en el nombre de nuestro Señor Jesucristo.\"</i>",
   "<i>Efesios 5: 18, 19, 20</i>",
@@ -14,8 +14,8 @@
  "app": {
   "codigo": 17,
   "nombre": "1.0",
-  "url": "https://raw.githubusercontent.com/m2rodri/coritos-cristianos/main/apk/coritos-17.apk",
-  "sha256": "06d2bcf0ece8cc5b2690579d65945229e5c1878a6de5aa9a9605aebe0caeadd0"
+  "url": "https://raw.githubusercontent.com/m2rodri/coritos-cristianos/main/apk/coritos-17-31.apk",
+  "sha256": "e621900ec4b37e5122bc47c777d4dad08cdec8146a32cde7dbc1665153a067df"
  },
  "bienvenida": {
   "id": "1",

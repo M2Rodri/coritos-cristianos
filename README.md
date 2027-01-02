@@ -17,6 +17,8 @@ el que la app descarga de la rama `main`.
 2. Subir en 1 el número de `version` del principio. Sin eso, los celulares no la toman.
 3. Firmar, siempre al final: `python3 scripts/firmar.py ruta/a/la/llave.pem`. Sin la firma, los celulares ignoran el archivo.
 4. Al llegar a `main`, la app la recibe al abrirla con internet, cada 15 a 20 minutos si sigue abierta, o al instante deslizando hacia abajo. La caché de GitHub puede demorarla unos 5 minutos.
+5. Para que quien instala por primera vez ya los tenga sin internet, compilar otra vez con el **mismo** `versionCode`, firmar el APK,
+   `python3 scripts/publicar_app.py ruta/al/firmado.apk` y firmar los coritos. A quien ya tiene la app no le pide actualizar.
 
 Antes de unir un cambio, GitHub revisa que el archivo se pueda leer, que esté firmado, que no haya ids repetidos ni números
 repetidos o salteados, que no falte ninguna canción y que la lista general vaya de la A a la Z.
